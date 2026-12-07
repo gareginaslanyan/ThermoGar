@@ -8,9 +8,9 @@
   "superseded_count_method": "line-oriented ^PHASE search over the whole file, which also matched bibliography entries beginning with the word Phase",
   "superseded_count": 136,
   "conversion_report_path": "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb.json",
-  "conversion_report_phase_count": 136,
-  "conversion_report_is_stale": true,
-  "conversion_report_stale_reason": "The report SHA-256 and byte size are pinned by the runtime loaders and by the ne03/ne04 config domains. Re-signing the report cascades into files outside one wave's ownership, so the stale field is documented here instead of rewritten.",
+  "conversion_report_phase_count": 132,
+  "conversion_report_is_stale": false,
+  "conversion_report_stale_reason": "Corrected 07.12.2026 (BL-3): the report now carries 132, the count this note computes; its SHA-256 and byte size are re-pinned in the ne03 and ne04 config domains. The report still embeds legacy absolute paths (/Volumes/Disk/...).",
   "phases": [
     "ALN",
     "ALN_EQU",
