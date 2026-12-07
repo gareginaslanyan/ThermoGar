@@ -126,7 +126,14 @@ PORYADOK_NI_MAC = ("IN718", "HAYNES Waspaloy", "VJ159")
 JOB_LIMIT_MAC_S = 45 * 60
 SVOBODNO_LOG_S = 10.0
 
-MEMORY_POLL_S = 1.0
+# BL-45: опрос раз в 0,2 с вместо 1,0 — за одну секунду скрипт «Лилит» съедал
+# больше гигабайта, и сторож срабатывал уже при 0,04–0,25 ГиБ свободных.
+MEMORY_POLL_S = 0.2
+# Упреждение: если при текущем темпе порог будет пройден за это время, снимаем
+# сразу, не дожидаясь факта. Ниже порога темпа упреждение не работает, чтобы
+# случайный всплеск не снимал расчёт.
+MEMORY_LOOKAHEAD_S = 1.0
+MEMORY_RATE_FLOOR_GIB_S = 0.2
 JOB_TIMEOUT_S = 4 * 3600
 WAIT_FOR_MEMORY_S = 3600
 
@@ -654,9 +661,11 @@ def watch(proc, stop: threading.Event, record: dict[str, Any], abort_gib: float)
     import psutil
 
     swap_do = psutil.swap_memory().used / 2**20
-    record.update({"pik_MiB": 0.0, "min_svobodno_GiB": free_gib(), "snyat": False,
+    free_at_start = free_gib()
+    record.update({"pik_MiB": 0.0, "min_svobodno_GiB": free_at_start, "snyat": False,
                    "swap_do_MiB": swap_do, "pik_swap_MiB": swap_do,
                    "prirost_swap_MiB": 0.0})
+    previous_free, previous_at = free_at_start, time.perf_counter()
     while not stop.is_set():
         try:
             rss = 0
@@ -669,13 +678,21 @@ def watch(proc, stop: threading.Event, record: dict[str, Any], abort_gib: float)
         except psutil.Error:
             pass
         free = free_gib()
+        now = time.perf_counter()
+        rate = (previous_free - free) / max(now - previous_at, 1e-6)
+        previous_free, previous_at = free, now
         record["min_svobodno_GiB"] = min(record["min_svobodno_GiB"], free)
+        record["skorost_GiB_v_s"] = max(record.get("skorost_GiB_v_s", 0.0), rate)
         record["pik_swap_MiB"] = max(record["pik_swap_MiB"], psutil.swap_memory().used / 2**20)
         record["prirost_swap_MiB"] = max(record["prirost_swap_MiB"],
                                          psutil.swap_memory().used / 2**20 - swap_do)
-        if free < abort_gib and not record["snyat"]:
+        overshoot = free < abort_gib
+        warned = (not overshoot and rate > MEMORY_RATE_FLOOR_GIB_S
+                  and free - rate * MEMORY_LOOKAHEAD_S < abort_gib)
+        if (overshoot or warned) and not record["snyat"]:
             record["snyat"] = True
             record["svobodno_pri_snyatii_GiB"] = free
+            record["prichina_snyatiya"] = "порог" if overshoot else "упреждение"
             try:
                 for p in proc.children(recursive=True):
                     p.kill()

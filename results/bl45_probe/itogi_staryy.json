@@ -1,0 +1,43 @@
+{
+  "rezhim": "staryy",
+  "poll_s": 1.0,
+  "lookahead_s": 0.0,
+  "porog_GiB": 3.0,
+  "povtorov": 3,
+  "hudshiy_promah_GiB": 0.649,
+  "itogi": [
+    {
+      "svobodno_na_starte_GiB": 7.653,
+      "porog_GiB": 3.0,
+      "minimum_svobodno_GiB": 2.351,
+      "promah_GiB": 0.649,
+      "snyat": true,
+      "prichina": "порог",
+      "svobodno_pri_snyatii_GiB": 2.351,
+      "skorost_GiB_v_s": 0.974,
+      "sekund": 5.64
+    },
+    {
+      "svobodno_na_starte_GiB": 7.831,
+      "porog_GiB": 3.0,
+      "minimum_svobodno_GiB": 2.564,
+      "promah_GiB": 0.436,
+      "snyat": true,
+      "prichina": "порог",
+      "svobodno_pri_snyatii_GiB": 2.564,
+      "skorost_GiB_v_s": 1.031,
+      "sekund": 5.19
+    },
+    {
+      "svobodno_na_starte_GiB": 7.576,
+      "porog_GiB": 3.0,
+      "minimum_svobodno_GiB": 2.439,
+      "promah_GiB": 0.561,
+      "snyat": true,
+      "prichina": "порог",
+      "svobodno_pri_snyatii_GiB": 2.439,
+      "skorost_GiB_v_s": 1.054,
+      "sekund": 5.2
+    }
+  ]
+}
