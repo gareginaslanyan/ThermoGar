@@ -20,6 +20,7 @@ import threading
 import uuid
 from typing import Any, Callable, Mapping, Sequence
 
+from thermogar_database_catalog import default_catalog
 from thermogar_secure_io import (
     MAX_TDB_SNAPSHOT_BYTES,
     assert_plain_path,
@@ -41,6 +42,8 @@ FEATURE_REVISION = "1"
 SCIENTIFIC_LANE_ID = "steel-numerical-v1"
 C15_PHASE = "C15_LAVES"
 FE_PATCH_ID = "TG-FE-2062-C15-001"
+# Ключ профиля базы стали в контракте NE03; у остальных баз профиля нет.
+_FE_PROFILE_KEY = "thermogar_patch"
 PARSER_SEAM_REVISION = "b1-injected-only"
 MAX_PASSPORT_BYTES = 1024 * 1024
 MAX_PHYSICAL_PDB_BYTES = 16 * 1024 * 1024
@@ -455,22 +458,19 @@ class _ArtifactSpec:
         )
 
 
+# BL-6 (24-А): путь, SHA-256 и размер файла базы берутся из паспорта, а не
+# повторяются здесь второй раз. Проверка байтов при чтении остаётся прежней:
+# сверяется ровно то, что объявил паспорт.
+_CATALOG = default_catalog()
 _TDB_SPECS = {
-    "ni": _ArtifactSpec(
-        "databases/converted/mc_ni_v2036_with_mobility.garcalc.tdb",
-        "1882d841a337063e0585d261c690ae7e565838234e231e21b8541a5cb0dba391",
-        466074, "application/vnd.thermogar.tdb", MAX_TDB_SNAPSHOT_BYTES,
-    ),
-    "al": _ArtifactSpec(
-        "databases/converted/al/mc_al_v2037_with_mobility.thermogar.tdb",
-        "f9bdf21d434fbe78b5ef3f7f2de69763fa40b81335cdc58889907d41c80cd717",
-        351241, "application/vnd.thermogar.tdb", MAX_TDB_SNAPSHOT_BYTES,
-    ),
-    "fe": _ArtifactSpec(
-        "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb",
-        "236ec4d9b0540de04e4e6305faa208672f31fbdf45b2ae84e92f80bd98053612",
-        568690, "application/vnd.thermogar.tdb", MAX_TDB_SNAPSHOT_BYTES,
-    ),
+    key: _ArtifactSpec(
+        passport.relative_path,
+        passport.sha256,
+        passport.size_bytes,
+        "application/vnd.thermogar.tdb",
+        MAX_TDB_SNAPSHOT_BYTES,
+    )
+    for key, passport in _CATALOG.items()
 }
 _FE_PASSPORT_SPEC = _ArtifactSpec(
     "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.passport.json",
@@ -493,22 +493,24 @@ def canonical_release_manifest() -> dict[str, Any]:
     def artifact(spec: _ArtifactSpec) -> dict[str, Any]:
         return spec.evidence().to_dict()
 
+    def entry(key: str, passport: Any) -> dict[str, Any]:
+        patches = [
+            str(item.get("patch_id", ""))
+            for item in passport.patches
+            if item.get("patch_id")
+        ]
+        return {
+            "display_label": _DISPLAY_LABELS.get(key, passport.label),
+            "profile_key": _FE_PROFILE_KEY if key == "fe" else None,
+            "patch_id": patches[0] if patches else None,
+            "tdb": artifact(_TDB_SPECS[key]),
+            "passport": artifact(_FE_PASSPORT_SPEC) if key == "fe" else None,
+        }
+
     return {
         "schema": "thermogar.artifact-catalog-policy.v1",
         "databases": {
-            "ni": {
-                "display_label": _DISPLAY_LABELS["ni"], "profile_key": None,
-                "patch_id": None, "tdb": artifact(_TDB_SPECS["ni"]), "passport": None,
-            },
-            "al": {
-                "display_label": _DISPLAY_LABELS["al"], "profile_key": None,
-                "patch_id": None, "tdb": artifact(_TDB_SPECS["al"]), "passport": None,
-            },
-            "fe": {
-                "display_label": _DISPLAY_LABELS["fe"], "profile_key": "thermogar_patch",
-                "patch_id": FE_PATCH_ID, "tdb": artifact(_TDB_SPECS["fe"]),
-                "passport": artifact(_FE_PASSPORT_SPEC),
-            },
+            key: entry(key, passport) for key, passport in _CATALOG.items()
         },
         "physical_pdb": artifact(_PHYSICAL_PDB_SPEC),
     }
