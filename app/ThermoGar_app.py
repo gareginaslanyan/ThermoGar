@@ -287,6 +287,7 @@ from thermogar_app_common import (
     verified_b3_refresh_result,
     verified_b3_store_result,
 )
+from thermogar_tab_databases import render_databases_section
 from thermogar_tab_kinetics import render_kinetics_tab
 from thermogar_tab_properties import render_properties_tab
 
@@ -9315,6 +9316,7 @@ with reference_tab:
         )
 
     with database_passport_subtab:
+        render_databases_section(PROJECT_ROOT, EMPTY_CELL_TEXT)
         st.subheader("Паспорт текущей базы")
         st.caption(
             "Паспорт показывает файл базы и известные ограничения, "
