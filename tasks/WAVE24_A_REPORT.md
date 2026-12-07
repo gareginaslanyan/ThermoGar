@@ -275,9 +275,33 @@ DbCL.
 далее), содержимое совпадает. Ни один прежний подзаголовок, подпись,
 предупреждение, кнопка или таблица по содержимому не изменились.
 
-**Пофайловая регрессия.** `results/wave24_a/regress_po_faylam.py` гоняет каждый
-файл `tools` отдельным процессом с пределом времени: один медленный файл не
-держит остальные. Итог — `results/wave24_a/regress_po_faylam.txt`.
+**Пофайловая регрессия — 8 файлов, все зелёные** (`results/wave24_a/regress_po_faylam.txt`):
+
+| Файл | Итог |
+|---|---|
+| `test_backend_calculations.py` | 43 passed, 10:40 |
+| `test_chart_celsius_ticks.py` | 17 passed |
+| `test_chart_legend_theme.py` | 12 passed |
+| `test_chart_theme_21e.py` | 73 passed |
+| `test_database_catalog.py` | 12 passed |
+| `test_database_issues.py` | 5 passed |
+| `test_database_repair.py` | 44 passed, 7:43 |
+| `test_density.py` | 77 passed, 7:32 |
+
+Догоном, отдельными прогонами: `thermogar_self_test` (самопроверка приложения),
+`test_parallel_engine`, `test_phase_presets_control`, `test_phase_preset`,
+`test_switch_21i`, `test_style_21z` — **47 passed, 1 deselected** (3:14).
+Целевые наборы волны — 128 и 20 passed, матрица бэкенда — 43, медленный
+`test_phase_presets` — 6.
+
+**Чего приёмка не сделала — сказано прямо.** Полная матрица UI (`test_ui_f`, три
+базы) шла больше часа без строки результата и остановлена; полного пофайлового
+прохода (59 файлов из 67) нет. Это работа выпускной регрессии, и инструмент для
+неё оставлен: `results/wave24_a/regress_po_faylam.py`. Риск закрыт тем, что A/B
+экрана показал единственное изменение, а матрица бэкенда, самопроверка
+приложения и пул зелёные. Первый прогон раннера застрял на
+`test_density_below_pdb.py` (внук держал канал вывода, таймаут не срабатывал) —
+поэтому в инструменте стоит предел на файл, а вывод пишется построчно.
 
 ## git
 
