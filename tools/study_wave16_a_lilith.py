@@ -653,8 +653,10 @@ def solidus_bisection(ns, liquid_fraction, phases_at, traj, T_sol_scheil_c, liq_
 def watch(proc, stop: threading.Event, record: dict[str, Any], abort_gib: float) -> None:
     import psutil
 
+    swap_do = psutil.swap_memory().used / 2**20
     record.update({"pik_MiB": 0.0, "min_svobodno_GiB": free_gib(), "snyat": False,
-                   "pik_swap_MiB": psutil.swap_memory().used / 2**20})
+                   "swap_do_MiB": swap_do, "pik_swap_MiB": swap_do,
+                   "prirost_swap_MiB": 0.0})
     while not stop.is_set():
         try:
             rss = 0
@@ -669,6 +671,8 @@ def watch(proc, stop: threading.Event, record: dict[str, Any], abort_gib: float)
         free = free_gib()
         record["min_svobodno_GiB"] = min(record["min_svobodno_GiB"], free)
         record["pik_swap_MiB"] = max(record["pik_swap_MiB"], psutil.swap_memory().used / 2**20)
+        record["prirost_swap_MiB"] = max(record["prirost_swap_MiB"],
+                                         psutil.swap_memory().used / 2**20 - swap_do)
         if free < abort_gib and not record["snyat"]:
             record["snyat"] = True
             record["svobodno_pri_snyatii_GiB"] = free
@@ -893,7 +897,7 @@ COLUMNS = (
     "pdens_zaproshen", "zyorno_scheil", "T_sol_K", "T_liq_K", "T_sol_bisekciya_K", "T_sol_zamorozka_K",
     "T_liq_zamorozka_K", "vremya_s", "pik_pamyati_MiB", "otkaz", "prichina",
     "vne_predelov_shapki", "chislo_faz_v_nabore", "fazy_v_nabore", "fazy_pod_solidusom",
-    "zamechaniya", "job_id", "mashina", "pik_swap_MiB",
+    "zamechaniya", "job_id", "mashina", "pik_swap_MiB", "swap_do_MiB", "prirost_swap_MiB",
 )
 
 
@@ -931,6 +935,13 @@ def build_rows() -> list[dict[str, Any]]:
         popytki = data.get("popytki", [])
         pik = max((p.get("pik_MiB", 0) for p in popytki), default=0)
         swap = max((p.get("pik_swap_MiB", 0) for p in popytki), default=0)
+        # BL-46: swap на входе и прирост за задание — чтобы «не рос» было видно
+        # отдельно от пика. Старые записи raw/ прироста не несут, он считается
+        # как pik_swap_MiB - swap_do_MiB той же попытки.
+        swap_do = (popytki[0].get("swap_do_MiB") or 0) if popytki else 0
+        prirost = max((p.get("prirost_swap_MiB",
+                             max(0.0, p.get("pik_swap_MiB", 0) - (p.get("swap_do_MiB") or 0)))
+                       for p in popytki), default=0)
         pamyat = "отказ: память (mac-m4 16 ГБ)" if mac else "отказ: память"
         vremya_otkaz = "отказ: время" if mac else "timeout"
         base = {
@@ -942,6 +953,8 @@ def build_rows() -> list[dict[str, Any]]:
             "vne_predelov_shapki": predely[key], "job_id": job["id"],
             "mashina": job.get("mashina", MASHINA_NOUTBUK),
             "pik_swap_MiB": f"{swap:.0f}" if mac else "",
+            "swap_do_MiB": f"{swap_do:.0f}" if mac else "",
+            "prirost_swap_MiB": f"{prirost:.0f}" if mac else "",
         }
         status = data.get("status")
         if job["metod"] == "Lilit-skript":
