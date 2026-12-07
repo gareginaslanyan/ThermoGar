@@ -17,6 +17,7 @@ from types import MappingProxyType
 from typing import Final
 
 from thermogar_database_catalog import default_catalog
+from thermogar_phase_preset import auto_preset as phase_preset_auto
 from thermogar_user_errors import UserMessage
 
 
@@ -166,15 +167,17 @@ def preset_phases(
 ) -> list[str]:
     """Пересечение совместимых фаз с быстрым набором базы.
 
-    Порядок исходного списка сохраняется. Если набора для базы нет или
-    пересечение пусто, возвращается исходный список: быстрый набор не
-    имеет права оставить расчёт вовсе без фаз.
+    Порядок исходного списка сохраняется. Если набора для базы нет, работает
+    автонабор (24-А): все фазы базы, кроме исключённых паспортом — так новая
+    база считает корректно без рукописного JSON. Если набор есть, но
+    пересечение пусто, возвращается исходный список: быстрый набор не имеет
+    права оставить расчёт вовсе без фаз.
     """
 
     ordered = list(dict.fromkeys(phases))
     preset = presets.get(database_key)
     if not preset:
-        return ordered
+        return phase_preset_auto(_CATALOG.get(database_key), ordered)
     allowed = {str(name).upper() for name in preset}
     reduced = [phase for phase in ordered if str(phase).upper() in allowed]
     return reduced or ordered

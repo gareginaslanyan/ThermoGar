@@ -92,9 +92,9 @@ def first_mention(relative: str) -> str | None:
 
 def test_payload_list_is_complete() -> None:
     payload = tracked(*PAYLOAD_TREES) + list(PAYLOAD_FILES)
-    # 24-А (BL-6): +app/thermogar_database_catalog.py и три паспорта
-    # configs/databases/{ni,al,fe}.json — 82 -> 86.
-    assert len(payload) == 86, len(payload)
+    # 24-А (BL-6): +app/thermogar_database_catalog.py, +app/thermogar_phase_preset.py
+    # и три паспорта configs/databases/{ni,al,fe}.json — 82 -> 87.
+    assert len(payload) == 87, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

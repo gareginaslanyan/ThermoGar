@@ -1,0 +1,26 @@
+{
+  "ni": {
+    "phases_total": 99,
+    "override_count": 35,
+    "auto_count": 99,
+    "override_is_subset": true,
+    "dropped_by_override": 64,
+    "override_missing_in_base": []
+  },
+  "al": {
+    "phases_total": 195,
+    "override_count": 73,
+    "auto_count": 195,
+    "override_is_subset": true,
+    "dropped_by_override": 122,
+    "override_missing_in_base": []
+  },
+  "fe": {
+    "phases_total": 132,
+    "override_count": 43,
+    "auto_count": 131,
+    "override_is_subset": true,
+    "dropped_by_override": 88,
+    "override_missing_in_base": []
+  }
+}
