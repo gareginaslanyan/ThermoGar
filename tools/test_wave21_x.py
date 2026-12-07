@@ -54,5 +54,5 @@ def test_718_stop_is_overshoot_without_broken_balance() -> None:
 
 
 def test_release_number_and_guide() -> None:
-    assert APP_VERSION == "0.5.0"
-    assert (ROOT / "docs" / "guide" / "ThermoGar_Guide_0.5.0.html").is_file()
+    assert APP_VERSION == "0.6.0"
+    assert (ROOT / "docs" / "guide" / "ThermoGar_Guide_0.6.0.html").is_file()
