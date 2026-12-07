@@ -148,9 +148,11 @@ def auto_worker_count() -> int:
 
 
 _SPAWN_FLAGS_PATCHED = False
+# Снимать ли с воркера изоляцию от окружения (нужно только ради PYTHONHASHSEED).
+_KEEP_WORKER_ENVIRONMENT = False
 
 
-def _keep_worker_environment() -> None:
+def _keep_worker_environment(keep_environment: bool = True) -> None:
     """Снять с командной строки воркера изоляцию от переменных окружения.
 
     ``multiprocessing`` переносит в воркер флаги родительского интерпретатора
@@ -169,10 +171,20 @@ def _keep_worker_environment() -> None:
     пользовательский site-packages не подключается) без запрета на переменные
     окружения; ``-E``, если он там оказался, убирается. Путь поиска модулей
     воркеру всё равно передаёт сам ``multiprocessing.spawn``, а не окружение.
-    Замена ставится один раз на процесс и только когда движку заказана
-    фиксированная затравка.
+    Замена ставится один раз на процесс; снятие изоляции включается тогда и
+    только тогда, когда движку заказана фиксированная затравка
+    (``keep_environment``).
+
+    Независимо от затравки воркеру добавляется ``-B`` (BL-60): дочерний процесс
+    не должен оставлять байткод в ``app/__pycache__`` — он мешает
+    ``tools/thermogar_paths_test.py::test_005``. Флаг родителя до воркера
+    доходит, но полагаться на то, как запущен родитель, нельзя: при прогоне без
+    ``-B`` воркеры писали ``thermogar_db_cache.pyc`` и
+    ``thermogar_database_repair.pyc`` (замерено 07.12.2026).
     """
-    global _SPAWN_FLAGS_PATCHED
+    global _SPAWN_FLAGS_PATCHED, _KEEP_WORKER_ENVIRONMENT
+    if keep_environment:
+        _KEEP_WORKER_ENVIRONMENT = True
     if _SPAWN_FLAGS_PATCHED:
         return
     import multiprocessing.util as multiprocessing_util
@@ -182,12 +194,14 @@ def _keep_worker_environment() -> None:
     def worker_interpreter_flags() -> list[str]:
         arguments: list[str] = []
         for item in original():
-            if item == "-I":
+            if _KEEP_WORKER_ENVIRONMENT and item == "-I":
                 arguments.extend(("-P", "-s"))
-            elif item == "-E":
+            elif _KEEP_WORKER_ENVIRONMENT and item == "-E":
                 continue
             else:
                 arguments.append(item)
+        if "-B" not in arguments:
+            arguments.append("-B")
         return arguments
 
     multiprocessing_util._args_from_interpreter_flags = worker_interpreter_flags
@@ -679,8 +693,7 @@ class ParallelEquilibrium:
             # Затравка ставится на всё время жизни пула: spawn читает окружение
             # родителя при старте воркера, в том числе когда пул поднимает
             # очередной процесс по мере поступления заданий.
-            if self._hash_seed is not None:
-                _keep_worker_environment()
+            _keep_worker_environment(keep_environment=self._hash_seed is not None)
             self._apply_hash_seed()
             try:
                 # ProcessPoolExecutor, а не multiprocessing.Pool: у Pool смерть

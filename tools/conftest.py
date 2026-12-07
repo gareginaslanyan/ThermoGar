@@ -21,6 +21,14 @@ import pytest
 
 GIB = 2**30
 
+# BL-60: прогон тестов не оставляет байткода в app/. Штатные раннеры и так
+# запускают pytest с -B, но ручной `pytest` без флага писал .pyc — и
+# tools/thermogar_paths_test.py::test_005 краснел от собственного импорта:
+# thermogar_paths.pyc появлялся раньше тела теста. Флаг ставится здесь, до
+# импорта тестовых модулей; он же виден в sys.flags, поэтому воркеры пула
+# получают -B через multiprocessing.util._args_from_interpreter_flags.
+sys.dont_write_bytecode = True
+
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "slow: длительные расчёты диаграмм")

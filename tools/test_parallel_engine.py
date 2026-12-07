@@ -266,8 +266,14 @@ def test_sequential_and_parallel_agree_bytewise(db_path: Path, db_sha: str) -> N
     environment = dict(os.environ)
     environment["PYTHONHASHSEED"] = tp.DEFAULT_HASH_SEED
     environment["PYTHONIOENCODING"] = "utf-8"
+    # BL-60: дочерний процесс не оставляет байткода в app/__pycache__ — иначе
+    # прогон без -B писал thermogar_parallel.pyc, thermogar_user_errors.pyc,
+    # thermogar_db_cache.pyc и thermogar_database_repair.pyc и ронял
+    # tools/thermogar_paths_test.py::test_005. Флаг -B и переменная — оба, чтобы
+    # не зависеть от того, чем именно запущен дочерний интерпретатор.
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
     completed = subprocess.run(
-        [sys.executable, "-X", "utf8", str(Path(__file__).resolve()), "--identity"],
+        [sys.executable, "-B", "-X", "utf8", str(Path(__file__).resolve()), "--identity"],
         capture_output=True,
         text=True,
         encoding="utf-8",
