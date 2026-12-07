@@ -208,6 +208,43 @@ def _keep_worker_environment(keep_environment: bool = True) -> None:
     _SPAWN_FLAGS_PATCHED = True
 
 
+_MAIN_MODULE_PATCHED = False
+
+
+def _worker_skips_main_module() -> None:
+    """Не давать воркеру повторно исполнять главный модуль родителя (BL-64).
+
+    ``multiprocessing.spawn.get_preparation_data`` кладёт в подготовку воркера
+    путь главного модуля (``init_main_from_path``) либо его имя
+    (``init_main_from_name``), и ``spawn.prepare`` исполняет этот модуль в
+    дочернем процессе как ``__mp_main__``. У приложения главный модуль —
+    ``app/ThermoGar_app.py``, то есть весь сценарий интерфейса: воркер зовёт
+    ``st.*`` без контекста сеанса и пишет в журнал около 2000 строк
+    «missing ScriptRunContext» на воркер, а попутно повторно проходит
+    материализацию умолчаний и миграцию состояния.
+
+    Движку это не нужно: в воркер уезжают только ``_run_point`` из этого модуля
+    и обычные данные, а не функции главного модуля. Поэтому записи о главном
+    модуле из подготовки убираются — воркер оставляет ``__main__`` обёрткой
+    ``spawn``. Ставится один раз на процесс, перед первым поднятием пула.
+    """
+    global _MAIN_MODULE_PATCHED
+    if _MAIN_MODULE_PATCHED:
+        return
+    import multiprocessing.spawn as spawn_module
+
+    original = spawn_module.get_preparation_data
+
+    def preparation_data(name: str) -> dict[str, Any]:
+        data = original(name)
+        data.pop("init_main_from_path", None)
+        data.pop("init_main_from_name", None)
+        return data
+
+    spawn_module.get_preparation_data = preparation_data
+    _MAIN_MODULE_PATCHED = True
+
+
 def hash_seed_is_effective() -> bool:
     """Дойдёт ли ``PYTHONHASHSEED`` до воркера (см. ``_keep_worker_environment``)."""
     return not bool(sys.flags.ignore_environment) or _SPAWN_FLAGS_PATCHED
@@ -694,6 +731,7 @@ class ParallelEquilibrium:
             # родителя при старте воркера, в том числе когда пул поднимает
             # очередной процесс по мере поступления заданий.
             _keep_worker_environment(keep_environment=self._hash_seed is not None)
+            _worker_skips_main_module()
             self._apply_hash_seed()
             try:
                 # ProcessPoolExecutor, а не multiprocessing.Pool: у Pool смерть
