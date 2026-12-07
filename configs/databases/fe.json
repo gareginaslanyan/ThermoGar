@@ -1,0 +1,37 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "fe",
+  "order": 3,
+  "label": "Стали и Fe-сплавы — mc_fe 2.062",
+  "database_filename": "mc_fe_v2062_with_mobility.thermogar.tdb",
+  "relative_path": "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb",
+  "sha256": "236ec4d9b0540de04e4e6305faa208672f31fbdf45b2ae84e92f80bd98053612",
+  "size_bytes": 568690,
+  "elements": [
+    "AL", "B", "C", "CO", "CR", "CU", "FE", "H", "HF", "LA", "MN", "MO",
+    "N", "NB", "NI", "O", "P", "PD", "S", "SI", "TA", "TI", "V", "W", "Y"
+  ],
+  "licenses": [
+    { "name": "ODbL-1.0", "relative_path": "licenses/ODbL-1.0.txt" },
+    { "name": "DbCL-1.0", "relative_path": "licenses/DbCL-1.0.txt" }
+  ],
+  "provenance": {
+    "upstream": "MatCalc, свободная термодинамическая база mc_fe",
+    "version": "2.062",
+    "mobility_source": "mc_fe 2016 (databases/original/fe/mc_fe_v2016.ddb)",
+    "converted_by": "scripts/thermogar_convert_matcalc_tdb.py",
+    "merged_by": "scripts/thermogar_merge_matcalc_ddb_v3.py",
+    "note": "Правообладатель и источники — SOURCES.txt; родословная — results/wave16_b/rodoslovnaya_16B.md"
+  },
+  "restrictions": [
+    "Патч TG-FE-2062-C15-001: реципрокные параметры C15_LAVES отключены, фаза исключена из расчётов — docs/DATABASES.md, раздел 6"
+  ],
+  "patches": [
+    {
+      "patch_id": "TG-FE-2062-C15-001",
+      "what": "реципрокные параметры C15_LAVES отключены в поставляемом файле",
+      "why": "значение выглядит нефизичным — docs/DATABASES.md, разделы 6.2-6.4"
+    }
+  ],
+  "excluded_phases": ["C15_LAVES"]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "ni",
+  "order": 1,
+  "label": "Никелевые сплавы — mc_ni 2.036",
+  "database_filename": "mc_ni_v2036_with_mobility.garcalc.tdb",
+  "relative_path": "databases/converted/mc_ni_v2036_with_mobility.garcalc.tdb",
+  "sha256": "1882d841a337063e0585d261c690ae7e565838234e231e21b8541a5cb0dba391",
+  "size_bytes": 466074,
+  "elements": [
+    "AL", "B", "C", "CO", "CR", "CU", "FE", "HF", "LA", "MN", "MO",
+    "N", "NB", "NI", "O", "S", "SI", "TI", "V", "W", "Y", "ZR"
+  ],
+  "licenses": [
+    { "name": "ODbL-1.0", "relative_path": "licenses/ODbL-1.0.txt" },
+    { "name": "DbCL-1.0", "relative_path": "licenses/DbCL-1.0.txt" }
+  ],
+  "provenance": {
+    "upstream": "MatCalc, свободная термодинамическая база mc_ni",
+    "version": "2.036",
+    "mobility_source": "mc_ni 2.012 (databases/original/ni/mc_ni_v2012.ddb)",
+    "converted_by": "scripts/garcalc_convert_matcalc_tdb.py",
+    "merged_by": "scripts/garcalc_merge_matcalc_ddb.py",
+    "note": "Правообладатель и источники — SOURCES.txt; родословная — results/wave16_b/rodoslovnaya_16B.md"
+  },
+  "restrictions": [],
+  "patches": [],
+  "excluded_phases": []
+}
