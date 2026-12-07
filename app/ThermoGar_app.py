@@ -9316,7 +9316,9 @@ with reference_tab:
         )
 
     with database_passport_subtab:
-        render_databases_section(PROJECT_ROOT, EMPTY_CELL_TEXT)
+        render_databases_section(
+            PROJECT_ROOT, EMPTY_CELL_TEXT, THERMOGAR_PATHS.state_root
+        )
         st.subheader("Паспорт текущей базы")
         st.caption(
             "Паспорт показывает файл базы и известные ограничения, "

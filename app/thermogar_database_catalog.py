@@ -174,6 +174,64 @@ def default_catalog() -> Mapping[str, DatabasePassport]:
     return load_catalog(find_project_root())
 
 
+USER_CATALOG_RELATIVE_PATH: Final = "databases"
+
+
+def user_catalog_root(state_root: str | Path) -> Path:
+    """Папка пользовательских баз внутри данных пользователя."""
+
+    return Path(state_root) / USER_CATALOG_RELATIVE_PATH
+
+
+@lru_cache(maxsize=8)
+def _cached_user_catalog(catalog_path: str) -> Mapping[str, DatabasePassport]:
+    folder = Path(catalog_path)
+    if not folder.is_dir():
+        return MappingProxyType({})
+    passports = [_parse(path) for path in sorted(folder.glob("*.json"))]
+    seen: set[str] = set()
+    for passport in passports:
+        if passport.id in seen:
+            raise DatabaseCatalogError(f"База {passport.id!r} объявлена дважды.")
+        seen.add(passport.id)
+    ordered = sorted(passports, key=lambda item: (item.order, item.id))
+    return MappingProxyType({passport.id: passport for passport in ordered})
+
+
+def load_user_catalog(state_root: str | Path) -> Mapping[str, DatabasePassport]:
+    """Паспорта пользовательских баз; пустая папка — это не ошибка.
+
+    Отличие от отгружаемого каталога намеренное: у пользователя баз может не
+    быть вовсе, и это нормальное состояние, а не отказ.
+    """
+
+    folder = user_catalog_root(state_root)
+    if not folder.is_dir():
+        return MappingProxyType({})
+    return _cached_user_catalog(str(folder.resolve()))
+
+
+def merged_catalog(
+    project_root: str | Path,
+    state_root: str | Path | None = None,
+) -> Mapping[str, DatabasePassport]:
+    """Отгружаемые базы плюс пользовательские; подменить поставку нельзя."""
+
+    shipped = load_catalog(project_root)
+    if state_root is None:
+        return shipped
+    user = load_user_catalog(state_root)
+    clash = sorted(set(user) & set(shipped))
+    if clash:
+        raise DatabaseCatalogError(
+            "Идентификатор базы уже занят поставкой: " + ", ".join(clash)
+            + ". Дайте пользовательской базе другой идентификатор."
+        )
+    combined = dict(shipped)
+    combined.update(user)
+    return MappingProxyType(combined)
+
+
 def database_path(passport: DatabasePassport, project_root: str | Path) -> Path:
     """Путь к файлу базы; выход за пределы дерева проекта запрещён."""
 
@@ -251,13 +309,23 @@ class DatabaseOverview:
     patches: tuple[str, ...]
 
 
-@lru_cache(maxsize=4)
-def _overview_for_root(root: str) -> tuple[DatabaseOverview, ...]:
+@lru_cache(maxsize=8)
+def _overview_for_root(root: str, state_root: str | None) -> tuple[DatabaseOverview, ...]:
     from pycalphad import Database
 
+    # Слияние вызывается и ради проверки подмены: дубль идентификатора — отказ.
+    merged_catalog(root, state_root)
+    sources: list[tuple[DatabasePassport, str]] = [
+        (passport, root) for passport in load_catalog(root).values()
+    ]
+    if state_root is not None:
+        sources.extend(
+            (passport, state_root)
+            for passport in load_user_catalog(state_root).values()
+        )
     result: list[DatabaseOverview] = []
-    for passport in load_catalog(root).values():
-        database = Database.from_file(database_path(passport, root))
+    for passport, base in sources:
+        database = Database.from_file(database_path(passport, base))
         upstream = str(passport.provenance.get("upstream", "")).strip()
         version = str(passport.provenance.get("version", "")).strip()
         provenance = " ".join(part for part in (upstream, version) if part)
@@ -279,7 +347,13 @@ def _overview_for_root(root: str) -> tuple[DatabaseOverview, ...]:
     return tuple(result)
 
 
-def overview(project_root: str | Path) -> tuple[DatabaseOverview, ...]:
-    """Сводка по установленным базам, в порядке каталога."""
+def overview(
+    project_root: str | Path,
+    state_root: str | Path | None = None,
+) -> tuple[DatabaseOverview, ...]:
+    """Сводка по установленным базам: отгружаемые и пользовательские."""
 
-    return _overview_for_root(str(Path(project_root).resolve()))
+    return _overview_for_root(
+        str(Path(project_root).resolve()),
+        None if state_root is None else str(Path(state_root).resolve()),
+    )

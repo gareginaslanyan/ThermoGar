@@ -58,13 +58,19 @@ def _license_text(passport, project_root: str | Path) -> str:
 def render_databases_section(
     project_root: str | Path,
     empty_cell_text: str = "—",
+    state_root: str | Path | None = None,
 ) -> None:
-    """Нарисовать раздел «Базы» целиком."""
+    """Нарисовать раздел «Базы» целиком.
+
+    ``state_root`` — данные пользователя; если он задан, в таблицу попадают и
+    пользовательские базы (``<state_root>/databases/*.json``). Подменить
+    отгружаемую базу пользовательская не может: дубль идентификатора — отказ.
+    """
 
     st.subheader(SECTION_TITLE)
     st.caption(SECTION_CAPTION)
     try:
-        items = catalog.overview(project_root)
+        items = catalog.overview(project_root, state_root)
     except catalog.DatabaseCatalogError:
         st.error(MISSING_PASSPORT)
         return
