@@ -1,0 +1,154 @@
+{
+  "ni": {
+    "id": "ni",
+    "pairs": [
+      [
+        "BCC_B2",
+        "BCC_A2"
+      ]
+    ],
+    "reciprocal_phases": [
+      "ALPHA_MN",
+      "BCC_A2",
+      "BCC_B2",
+      "BETA_MN",
+      "CEMENTITE",
+      "DELTA",
+      "D_NIMO",
+      "ETA",
+      "FCC_A1",
+      "GAMMA_DP",
+      "GAMMA_PRIME",
+      "HCP_A3",
+      "LAVES",
+      "LAV_C14",
+      "M23C6",
+      "M6C_WY",
+      "NI2CR",
+      "NIAL",
+      "NITI2",
+      "SIGMA",
+      "SPINEL",
+      "TIB",
+      "TIB2",
+      "ZET"
+    ],
+    "reciprocal_count": 24,
+    "excluded_phases": [],
+    "excluded_present_in_base": [],
+    "patches": []
+  },
+  "al": {
+    "id": "al",
+    "pairs": [
+      [
+        "GP_MAT",
+        "FCC_A1"
+      ]
+    ],
+    "reciprocal_phases": [
+      "AL11CR2",
+      "AL11MN4",
+      "AL12MG2CR",
+      "AL12MN",
+      "AL13CR2",
+      "AL13FE4",
+      "AL3MG",
+      "AL3NI2",
+      "AL3TI_H",
+      "AL3TI_L",
+      "AL3ZR",
+      "AL4CR",
+      "AL4MN",
+      "AL5FE2",
+      "AL6MN",
+      "ALCR",
+      "ALCR2",
+      "ALCRCU_TAU",
+      "ALCRFEMNSI_A",
+      "ALCUZN_T",
+      "ALCU_ETL",
+      "ALFENI_T2",
+      "ALM_D019",
+      "ALTI",
+      "BETA_AL3MG2",
+      "CL_CUMG0",
+      "CL_CUMG1",
+      "CRSI2",
+      "CUZN_G",
+      "FESI",
+      "GP_MAT",
+      "G_AL12MG17",
+      "LAVES_C15",
+      "LAVES_C36",
+      "LC14_ZN2MG",
+      "MG2ZN11",
+      "MG2ZN3",
+      "MGALCUZN_T",
+      "MGALZN_PHI",
+      "MGZN",
+      "MN2ZR",
+      "SI2ZR",
+      "S_PHASE",
+      "THETA_AL2CU",
+      "TH_DP_GPB"
+    ],
+    "reciprocal_count": 45,
+    "excluded_phases": [],
+    "excluded_present_in_base": [],
+    "patches": []
+  },
+  "fe": {
+    "id": "fe",
+    "pairs": [
+      [
+        "BCC_B2",
+        "BCC_A2"
+      ]
+    ],
+    "reciprocal_phases": [
+      "ALPHA_MN",
+      "BCC_A2",
+      "BCC_B2",
+      "BCC_DISL",
+      "BETA_MN",
+      "CEMENTITE",
+      "ETA",
+      "FCC_A1",
+      "GAMMA_PRIME",
+      "G_PHASE",
+      "HCP_A3",
+      "LAVES_PHASE",
+      "M23C6",
+      "M6C",
+      "MNNI",
+      "MOC_ETA",
+      "MU_PHASE_I",
+      "NI2SIH",
+      "NITI2",
+      "PD3MN",
+      "PDFE_L12",
+      "PDMN_AF",
+      "PDMN_B2",
+      "PDMN_P",
+      "SIGMA",
+      "SPINEL",
+      "TIB",
+      "TIB2",
+      "ZET"
+    ],
+    "reciprocal_count": 29,
+    "excluded_phases": [
+      "C15_LAVES"
+    ],
+    "excluded_present_in_base": [],
+    "patches": [
+      "TG-FE-2062-C15-001"
+    ]
+  },
+  "patch_confirmation": {
+    "twin": "databases/diagnostic/fe/mc_fe_v2062_unpatched_with_mobility.thermogar.tdb",
+    "c15_laves_reciprocal": 1,
+    "shipped_c15_laves_reciprocal": 0
+  }
+}

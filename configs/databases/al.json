@@ -1,0 +1,28 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "al",
+  "order": 2,
+  "label": "Алюминиевые сплавы — mc_al 2.037",
+  "database_filename": "mc_al_v2037_with_mobility.thermogar.tdb",
+  "relative_path": "databases/converted/al/mc_al_v2037_with_mobility.thermogar.tdb",
+  "sha256": "f9bdf21d434fbe78b5ef3f7f2de69763fa40b81335cdc58889907d41c80cd717",
+  "size_bytes": 351241,
+  "elements": [
+    "AL", "CR", "CU", "FE", "MG", "MN", "NI", "SC", "SI", "TI", "ZN", "ZR"
+  ],
+  "licenses": [
+    { "name": "ODbL-1.0", "relative_path": "licenses/ODbL-1.0.txt" },
+    { "name": "DbCL-1.0", "relative_path": "licenses/DbCL-1.0.txt" }
+  ],
+  "provenance": {
+    "upstream": "MatCalc, свободная термодинамическая база mc_al",
+    "version": "2.037",
+    "mobility_source": "mc_al 2008 (databases/original/al/mc_al_v2008.ddb)",
+    "converted_by": "scripts/thermogar_convert_matcalc_tdb_v2.py",
+    "merged_by": "scripts/thermogar_merge_matcalc_ddb_v2.py",
+    "note": "Правообладатель и источники — SOURCES.txt; родословная — results/wave16_b/rodoslovnaya_16B.md"
+  },
+  "restrictions": [],
+  "patches": [],
+  "excluded_phases": []
+}

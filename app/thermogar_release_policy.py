@@ -16,6 +16,8 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Final
 
+from thermogar_database_catalog import default_catalog
+from thermogar_phase_preset import auto_preset as phase_preset_auto
 from thermogar_user_errors import UserMessage
 
 
@@ -30,67 +32,30 @@ RELEASE_CLASS: Final = (
 SOFTWARE_RELEASE_STATUS: Final = "RESEARCH_SOFTWARE"
 SCIENTIFIC_MATERIAL_STATUS: Final = "EXPERIMENTAL_QUALIFICATION_NOT_PERFORMED"
 PRODUCTION_USE: Final = "NOT_ASSESSED"
-RELEASE_DATABASE_KEYS: Final = ("ni", "al", "fe")
+# BL-6 (24-А): база объявлена паспортом в configs/databases/<id>.json. Ниже —
+# только производные карты; имена и типы публичных имён не меняются, чтобы
+# вызывающий код читал их как раньше.
+_CATALOG: Final = default_catalog()
+RELEASE_DATABASE_KEYS: Final = tuple(_CATALOG)
 DIAGNOSTIC_DATABASE_KEYS: Final = ()
 RELEASE_DATABASE_ELEMENTS: Final = MappingProxyType(
-    {
-        "ni": frozenset(
-            {
-                "AL", "B", "C", "CO", "CR", "CU", "FE", "HF", "LA",
-                "MN", "MO", "N", "NB", "NI", "O", "S", "SI", "TI",
-                "V", "W", "Y", "ZR",
-            }
-        ),
-        "al": frozenset(
-            {
-                "AL", "CR", "CU", "FE", "MG", "MN", "NI", "SC", "SI",
-                "TI", "ZN", "ZR",
-            }
-        ),
-        "fe": frozenset(
-            {
-                "AL", "B", "C", "CO", "CR", "CU", "FE", "H", "HF", "LA",
-                "MN", "MO", "N", "NB", "NI", "O", "P", "PD", "S", "SI",
-                "TA", "TI", "V", "W", "Y",
-            }
-        ),
-    }
+    {key: passport.elements for key, passport in _CATALOG.items()}
 )
 RELEASE_DATABASE_FILENAMES: Final = MappingProxyType(
-    {
-        "ni": "mc_ni_v2036_with_mobility.garcalc.tdb",
-        "al": "mc_al_v2037_with_mobility.thermogar.tdb",
-        "fe": "mc_fe_v2062_with_mobility.thermogar.tdb",
-    }
+    {key: passport.database_filename for key, passport in _CATALOG.items()}
 )
 RELEASE_DATABASE_LABELS: Final = MappingProxyType(
-    {
-        "ni": "Никелевые сплавы — mc_ni 2.036",
-        "al": "Алюминиевые сплавы — mc_al 2.037",
-        "fe": "Стали и Fe-сплавы — mc_fe 2.062",
-    }
+    {key: passport.label for key, passport in _CATALOG.items()}
 )
 RELEASE_DATABASE_RELATIVE_PATHS: Final = MappingProxyType(
-    {
-        "ni": "databases/converted/mc_ni_v2036_with_mobility.garcalc.tdb",
-        "al": (
-            "databases/converted/al/"
-            "mc_al_v2037_with_mobility.thermogar.tdb"
-        ),
-        "fe": (
-            "databases/converted/fe/"
-            "mc_fe_v2062_with_mobility.thermogar.tdb"
-        ),
-    }
+    {key: passport.relative_path for key, passport in _CATALOG.items()}
 )
 RELEASE_DATABASE_SHA256: Final = MappingProxyType(
-    {
-        "ni": "1882d841a337063e0585d261c690ae7e565838234e231e21b8541a5cb0dba391",
-        "al": "f9bdf21d434fbe78b5ef3f7f2de69763fa40b81335cdc58889907d41c80cd717",
-        "fe": "236ec4d9b0540de04e4e6305faa208672f31fbdf45b2ae84e92f80bd98053612",
-    }
+    {key: passport.sha256 for key, passport in _CATALOG.items()}
 )
-FE_EXCLUDED_PHASES: Final = frozenset({"C15_LAVES"})
+FE_EXCLUDED_PHASES: Final = frozenset(
+    _CATALOG["fe"].excluded_phases if "fe" in _CATALOG else ()
+)
 
 
 def effective_release_phases(
@@ -202,15 +167,17 @@ def preset_phases(
 ) -> list[str]:
     """Пересечение совместимых фаз с быстрым набором базы.
 
-    Порядок исходного списка сохраняется. Если набора для базы нет или
-    пересечение пусто, возвращается исходный список: быстрый набор не
-    имеет права оставить расчёт вовсе без фаз.
+    Порядок исходного списка сохраняется. Если набора для базы нет, работает
+    автонабор (24-А): все фазы базы, кроме исключённых паспортом — так новая
+    база считает корректно без рукописного JSON. Если набор есть, но
+    пересечение пусто, возвращается исходный список: быстрый набор не имеет
+    права оставить расчёт вовсе без фаз.
     """
 
     ordered = list(dict.fromkeys(phases))
     preset = presets.get(database_key)
     if not preset:
-        return ordered
+        return phase_preset_auto(_CATALOG.get(database_key), ordered)
     allowed = {str(name).upper() for name in preset}
     reduced = [phase for phase in ordered if str(phase).upper() in allowed]
     return reduced or ordered
