@@ -106,6 +106,24 @@ class DatabaseCatalogTest(unittest.TestCase):
             with self.assertRaises(catalog.DatabaseCatalogError):
                 catalog.load_catalog(temporary)
 
+    def test_011_overview_reports_installed_bases(self) -> None:
+        rows = catalog.overview(ROOT)
+        self.assertEqual([row.id for row in rows], ["ni", "al", "fe"])
+        self.assertEqual([row.phases for row in rows], [99, 195, 132])
+        self.assertEqual([row.elements for row in rows], [22, 12, 25])
+        for row in rows:
+            self.assertTrue(row.label)
+            self.assertIn("ODbL-1.0", row.licenses)
+            self.assertIn("DbCL-1.0", row.licenses)
+            self.assertTrue(row.provenance, row.id)
+
+    def test_012_overview_carries_patch_and_exclusions(self) -> None:
+        rows = {row.id: row for row in catalog.overview(ROOT)}
+        self.assertEqual(rows["fe"].patches, ("TG-FE-2062-C15-001",))
+        self.assertEqual(rows["fe"].excluded_phases, ("C15_LAVES",))
+        self.assertEqual(rows["ni"].patches, ())
+        self.assertEqual(rows["ni"].excluded_phases, ())
+
 
 if __name__ == "__main__":
     unittest.main()

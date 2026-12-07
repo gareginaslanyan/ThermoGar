@@ -230,3 +230,56 @@ def license_paths(passport: DatabasePassport, project_root: str | Path) -> list[
             )
         result.append(path)
     return result
+
+
+@dataclass(frozen=True)
+class DatabaseOverview:
+    """Что установлено и чем покрыто — данные раздела «Базы» (24-А, шаг 4).
+
+    Здесь только числа и уже существующие строки: подпись базы, имена лицензий
+    и запись происхождения из паспорта. Новых слов для экрана модуль не
+    придумывает — их утверждает владелец.
+    """
+
+    id: str
+    label: str
+    elements: int
+    phases: int
+    licenses: tuple[str, ...]
+    provenance: str
+    excluded_phases: tuple[str, ...]
+    patches: tuple[str, ...]
+
+
+@lru_cache(maxsize=4)
+def _overview_for_root(root: str) -> tuple[DatabaseOverview, ...]:
+    from pycalphad import Database
+
+    result: list[DatabaseOverview] = []
+    for passport in load_catalog(root).values():
+        database = Database.from_file(database_path(passport, root))
+        upstream = str(passport.provenance.get("upstream", "")).strip()
+        version = str(passport.provenance.get("version", "")).strip()
+        provenance = " ".join(part for part in (upstream, version) if part)
+        result.append(
+            DatabaseOverview(
+                id=passport.id,
+                label=passport.label,
+                elements=len(passport.elements),
+                phases=len(database.phases),
+                licenses=tuple(name for name, _relative in passport.licenses),
+                provenance=provenance,
+                excluded_phases=tuple(sorted(passport.excluded_phases)),
+                patches=tuple(
+                    str(item.get("patch_id", "")) for item in passport.patches
+                    if item.get("patch_id")
+                ),
+            )
+        )
+    return tuple(result)
+
+
+def overview(project_root: str | Path) -> tuple[DatabaseOverview, ...]:
+    """Сводка по установленным базам, в порядке каталога."""
+
+    return _overview_for_root(str(Path(project_root).resolve()))
