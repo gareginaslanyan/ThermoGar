@@ -1,0 +1,477 @@
+{
+  "pdb": "databases\\physical\\original\\physical_data_v103.pdb",
+  "pdb_sha256": "4cf81c992b57263c50b370ea47eb0d5bb4f622cf23c18479bab54267762f20bd",
+  "overrides": "off",
+  "defaults": {
+    "FCC_A1": [
+      {
+        "constituents": "*",
+        "expression": "D0BCC_FE+DTFEFCC"
+      },
+      {
+        "constituents": "*:C",
+        "expression": "0.4*D0BCC_FE+0.6*D0DIAM_C+DTFEFCC"
+      },
+      {
+        "constituents": "*:N",
+        "expression": "0.4*D0BCC_FE+0.6*D0DIAM_C+DTFEFCC"
+      }
+    ],
+    "BCC_A2": [
+      {
+        "constituents": "*",
+        "expression": "D0BCC_FE+DTFEBCC"
+      },
+      {
+        "constituents": "*:C",
+        "expression": "0.25*D0BCC_FE+0.75*D0DIAM_C+DTFEBCC"
+      },
+      {
+        "constituents": "*:N",
+        "expression": "0.25*D0BCC_FE+0.75*D0DIAM_C+DTFEBCC"
+      }
+    ],
+    "LIQUID": [
+      {
+        "constituents": "*",
+        "expression": "D0BCC_FE+DTFELIQ"
+      }
+    ],
+    "HCP_A3": [
+      {
+        "constituents": "*",
+        "expression": "D0HCP_TI+DTFEBCC"
+      }
+    ]
+  },
+  "inherited": [
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "element": "ZR",
+      "phase_model_density": 8139.1,
+      "element_own_density": 6565.1,
+      "volume_error_pct": -19.34
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "element": "HF",
+      "phase_model_density": 8139.1,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "element": "Y",
+      "phase_model_density": 8139.1,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2987.3,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "BCC_A2",
+      "element": "ZR",
+      "phase_model_density": 7875.5,
+      "element_own_density": 6565.1,
+      "volume_error_pct": -16.64
+    },
+    {
+      "T_K": 300.15,
+      "phase": "BCC_A2",
+      "element": "HF",
+      "phase_model_density": 7875.5,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "BCC_A2",
+      "element": "Y",
+      "phase_model_density": 7875.5,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "BCC_A2",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2987.3,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "LIQUID",
+      "element": "ZR",
+      "phase_model_density": 8284.4,
+      "element_own_density": 6565.1,
+      "volume_error_pct": -20.75
+    },
+    {
+      "T_K": 300.15,
+      "phase": "LIQUID",
+      "element": "HF",
+      "phase_model_density": 8284.4,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "LIQUID",
+      "element": "Y",
+      "phase_model_density": 8284.4,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "LIQUID",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2987.3,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "NI",
+      "phase_model_density": 4500.5,
+      "element_own_density": 8908.7,
+      "volume_error_pct": 97.95
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "FE",
+      "phase_model_density": 4500.5,
+      "element_own_density": 8139.1,
+      "volume_error_pct": 80.85
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "CR",
+      "phase_model_density": 4500.5,
+      "element_own_density": 7181.2,
+      "volume_error_pct": 59.56
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "MO",
+      "phase_model_density": 4500.5,
+      "element_own_density": 10223.3,
+      "volume_error_pct": 127.16
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "MN",
+      "phase_model_density": 4500.5,
+      "element_own_density": 7436.4,
+      "volume_error_pct": 65.23
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "NB",
+      "phase_model_density": 4500.5,
+      "element_own_density": 8849.1,
+      "volume_error_pct": 96.62
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "HF",
+      "phase_model_density": 4500.5,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "Y",
+      "phase_model_density": 4500.5,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "HCP_A3",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2987.3,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "element": "ZR",
+      "phase_model_density": 7752.5,
+      "element_own_density": 6456.0,
+      "volume_error_pct": -16.72
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "element": "HF",
+      "phase_model_density": 7752.5,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "element": "Y",
+      "phase_model_density": 7752.5,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2913.8,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "BCC_A2",
+      "element": "ZR",
+      "phase_model_density": 7634.8,
+      "element_own_density": 6456.0,
+      "volume_error_pct": -15.44
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "BCC_A2",
+      "element": "HF",
+      "phase_model_density": 7634.8,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "BCC_A2",
+      "element": "Y",
+      "phase_model_density": 7634.8,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "BCC_A2",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2913.8,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "LIQUID",
+      "element": "ZR",
+      "phase_model_density": 7700.0,
+      "element_own_density": 6456.0,
+      "volume_error_pct": -16.16
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "LIQUID",
+      "element": "HF",
+      "phase_model_density": 7700.0,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "LIQUID",
+      "element": "Y",
+      "phase_model_density": 7700.0,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "LIQUID",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2913.8,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "NI",
+      "phase_model_density": 4259.8,
+      "element_own_density": 8611.4,
+      "volume_error_pct": 102.15
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "FE",
+      "phase_model_density": 4259.8,
+      "element_own_density": 7752.5,
+      "volume_error_pct": 81.99
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "CR",
+      "phase_model_density": 4259.8,
+      "element_own_density": 6806.2,
+      "volume_error_pct": 59.78
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "MO",
+      "phase_model_density": 4259.8,
+      "element_own_density": 10103.4,
+      "volume_error_pct": 137.18
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "MN",
+      "phase_model_density": 4259.8,
+      "element_own_density": 7061.0,
+      "volume_error_pct": 65.76
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "NB",
+      "phase_model_density": 4259.8,
+      "element_own_density": 8462.5,
+      "volume_error_pct": 98.66
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "HF",
+      "phase_model_density": 4259.8,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "Y",
+      "phase_model_density": 4259.8,
+      "element_own_density": null,
+      "volume_error_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "HCP_A3",
+      "element": "SC",
+      "phase_model_density": null,
+      "element_own_density": 2913.8,
+      "volume_error_pct": null
+    }
+  ],
+  "fcc_cases": [
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "solute": "ZR",
+      "at_fraction": 0.01,
+      "model_density": 8895.7,
+      "corrected_density": 8859.8,
+      "delta_pct": 0.405
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "solute": "ZR",
+      "at_fraction": 0.02,
+      "model_density": 8882.9,
+      "corrected_density": 8812.0,
+      "delta_pct": 0.804
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "solute": "ZR",
+      "at_fraction": 0.05,
+      "model_density": 8845.5,
+      "corrected_density": 8674.5,
+      "delta_pct": 1.971
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "solute": "HF",
+      "at_fraction": 0.02,
+      "model_density": 8859.7,
+      "corrected_density": null,
+      "delta_pct": null
+    },
+    {
+      "T_K": 300.15,
+      "phase": "FCC_A1",
+      "solute": "Y",
+      "at_fraction": 0.02,
+      "model_density": 8883.5,
+      "corrected_density": null,
+      "delta_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "solute": "ZR",
+      "at_fraction": 0.01,
+      "model_density": 8596.6,
+      "corrected_density": 8567.1,
+      "delta_pct": 0.345
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "solute": "ZR",
+      "at_fraction": 0.02,
+      "model_density": 8582.1,
+      "corrected_density": 8523.9,
+      "delta_pct": 0.683
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "solute": "ZR",
+      "at_fraction": 0.05,
+      "model_density": 8539.8,
+      "corrected_density": 8399.3,
+      "delta_pct": 1.673
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "solute": "HF",
+      "at_fraction": 0.02,
+      "model_density": 8556.0,
+      "corrected_density": null,
+      "delta_pct": null
+    },
+    {
+      "T_K": 1000.0,
+      "phase": "FCC_A1",
+      "solute": "Y",
+      "at_fraction": 0.02,
+      "model_density": 8582.8,
+      "corrected_density": null,
+      "delta_pct": null
+    }
+  ]
+}
