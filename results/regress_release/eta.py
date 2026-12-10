@@ -30,6 +30,11 @@ JOURNAL = HERE / "zhurnal.txt"
 # Измеренный коэффициент: сегодняшние замеры против приёмки 07.12.2026.
 ZAGRUZKA = 1.33
 
+# Измеренный рост матрицы интерфейса: test_ui_f сегодня 2156 с против 756 с в
+# 11-Р при том же числе тестов (38 passed, 21 deselected). Отношение и есть
+# поправка для соседних матриц, чей собственный замер сегодня не снят.
+ROST_UI = 2156.0 / 755.83
+
 # Замеры (не-slow), секунды. Источник — задача, а не догадка.
 ZAMER: dict[str, tuple[float, str]] = {
     "test_backend_calculations.py": (802.0, "сегодня"),
@@ -45,9 +50,10 @@ ZAMER: dict[str, tuple[float, str]] = {
     "test_parallel_engine.py": (69.0 * ZAGRUZKA, "11-Р ×1,33"),
     "test_parallel_integration.py": (69.0 * ZAGRUZKA, "11-Р ×1,33"),
     "test_phase_presets.py": (38.0 * ZAGRUZKA, "11-Р ×1,33"),
-    "test_ui_f.py": (756.0 * ZAGRUZKA, "11-Р ×1,33"),
-    "test_ui_g.py": (205.0 * ZAGRUZKA, "11-Р ×1,33"),
-    "test_ui_h.py": (323.0 * ZAGRUZKA, "11-Р ×1,33"),
+    # Матрицы интерфейса: замер 11-Р × измеренный рост матрицы (ROST_UI).
+    "test_ui_f.py": (755.83 * ROST_UI, "11-Р ×2,85"),
+    "test_ui_g.py": (205.17 * ROST_UI, "11-Р ×2,85"),
+    "test_ui_h.py": (323.21 * ROST_UI, "11-Р ×2,85"),
 }
 
 # Цена одного теста у лёгких файлов, секунды (замерено сегодня).
@@ -66,6 +72,17 @@ def zamer_zhurnala(marker: str) -> dict[str, float]:
             result[parts[0]] = float(parts[3].removesuffix(" с"))
         except ValueError:
             continue
+    return result
+
+
+def kody_zhurnala(marker: str) -> dict[str, str]:
+    result: dict[str, str] = {}
+    if not JOURNAL.exists():
+        return result
+    for line in JOURNAL.read_text(encoding="utf-8").splitlines():
+        parts = line.split("\t")
+        if len(parts) == 5 and parts[1] == marker:
+            result[parts[0]] = parts[2]
     return result
 
 
@@ -105,6 +122,17 @@ def main() -> int:
     ostalos_sum = sum(seconds for name, seconds, source in ostalos)
 
     print(f"файлов {len(rows)}, пройдено {len(sdelano)}, осталось {len(ostalos)}")
+    kody = kody_zhurnala(args.marker)
+    pustye = sorted(name for name, code in kody.items() if code == "5")
+    if pustye:
+        print(f"код 5 (нечего гонять: все тесты помечены slow) — {len(pustye)}: "
+              + ", ".join(pustye))
+    slomannye = sorted(name for name, code in kody.items()
+                       if code not in ("0", "5", "таймаут"))
+    if slomannye:
+        print(f"С ОШИБКОЙ — {len(slomannye)}: " + ", ".join(slomannye))
+    if any(code == "таймаут" for code in kody.values()):
+        print("ТАЙМАУТ: " + ", ".join(sorted(n for n, c in kody.items() if c == "таймаут")))
     print(f"пройдено по замеру: {sdelano_sum / 60:.1f} мин")
     print(f"осталось по оценке: {ostalos_sum / 60:.1f} мин "
           f"(полоса {ostalos_sum * args.optimizma / 60:.0f}–"

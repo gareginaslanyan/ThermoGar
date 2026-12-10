@@ -50,7 +50,19 @@ ITOGI = HERE / "itogi.json"
 # Файлы, которые заведомо тяжёлые: AppTest по трём базам, запуск приложения.
 HEAVY = {"test_ui_f.py", "test_ui_g.py", "test_ui_h.py", "test_backend_calculations.py"}
 
-MARKERS = {"notslow": "not slow", "slow": "slow", "all": None}
+MARKERS = {"notslow": "not slow", "slow": "slow", "all": None, "scenario": None}
+
+# Сценарные скрипты: pytest в них тест-кейсов не видит (собран 0 тестов), они
+# запускаются своим способом — как обычная программа. Так их гонял и 11-Р.
+SCENARNYE = [
+    "thermogar_converter_patch_test.py",
+    "thermogar_diffusion_test.py",
+    "thermogar_fe_database_test.py",
+    "thermogar_physical_test.py",
+    "thermogar_precipitation_test.py",
+    "thermogar_properties_test.py",
+    "thermogar_self_test.py",
+]
 
 
 def test_files() -> list[str]:
@@ -108,11 +120,17 @@ def kill_tree(pid: int) -> None:
 def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
     tag = marker.replace(" ", "_")
     log = LOGS / f"{name}__{tag}.log"
-    command = [str(PYTHON), "-B", "-X", "utf8", "-m", "pytest", f"tools/{name}",
-               "-q", "-p", "no:cacheprovider"]
-    expression = MARKERS[marker]
-    if expression:
-        command += ["-m", expression]
+    if marker == "scenario":
+        command = [str(PYTHON), "-B", "-X", "utf8", f"tools/{name}"]
+        text = (TOOLS / name).read_text(encoding="utf-8", errors="replace")
+        if "--project-root" in text:
+            command += ["--project-root", str(ROOT)]
+    else:
+        command = [str(PYTHON), "-B", "-X", "utf8", "-m", "pytest", f"tools/{name}",
+                   "-q", "-p", "no:cacheprovider"]
+        expression = MARKERS[marker]
+        if expression:
+            command += ["-m", expression]
 
     env = dict(os.environ)
     env["PYTHONHASHSEED"] = "0"
@@ -157,7 +175,7 @@ def main() -> int:
     args = parser.parse_args()
 
     LOGS.mkdir(parents=True, exist_ok=True)
-    names = test_files()
+    names = SCENARNYE if args.marker == "scenario" else test_files()
     if args.only:
         wanted = [part.strip() for part in args.only.split(",") if part.strip()]
         unknown = [name for name in wanted if name not in names]
@@ -189,10 +207,16 @@ def main() -> int:
               f"{row['seconds']:.0f} с — {row['verdict']}", flush=True)
 
     mine = [row for row in rows if str(row["marker"]) == args.marker]
-    bad = [row for row in mine if str(row["code"]) != "0"]
+    # Код 5 — pytest не собрал ни одного теста: у файла все кейсы помечены slow,
+    # он пойдёт в медленном проходе. Это не ошибка, а «здесь гонять нечего».
+    bad = [row for row in mine if str(row["code"]) not in ("0", "5")]
+    empty = [row for row in mine if str(row["code"]) == "5"]
     total = time.perf_counter() - began
     print(f"\nитог: файлов {len(mine)}, с ошибкой {len(bad)}, "
+          f"без тестов для этой метки {len(empty)}, "
           f"этот прогон {total / 60:.1f} мин", flush=True)
+    for row in empty:
+        print(f"  пусто {row['file']}: {row['verdict']}", flush=True)
     for row in bad:
         print(f"  ОШИБКА {row['file']}: {row['verdict']}", flush=True)
     return 0 if not bad else 1

@@ -1,7 +1,7 @@
 """Решение владельца 26.09.2026 по пустым ячейкам (BL-68) и недочёты BL-70–BL-72 (21-У).
 
 * BL-68, вариант Б: пустая ячейка таблицы на экране — прочерк «—» (U+2014);
-  постоянная ``EMPTY_CELL_TEXT`` и параметр ``placeholder`` у каждого из 64
+  постоянная ``EMPTY_CELL_TEXT`` и параметр ``placeholder`` у каждого из 65
   вызовов ``st.dataframe`` / ``st.data_editor`` в ``app/*.py``; данные таблиц
   не меняются (T₀ стали по умолчанию: в строках C 1.8–2.0 мас.% — NaN);
 * BL-70: VRH считается, если «Примечание» стёрто (None) или в
@@ -39,7 +39,11 @@ import streamlit as st  # noqa: E402
 from thermogar_user_errors import EMPTY_CELL_TEXT  # noqa: E402
 
 KNOWN_FOREIGN_ERRORS = ("BINDING_STALE",)
-# Опись 21-С (results/wave21_s/tablicy.csv): 64 вызова, по файлам.
+# Опись 21-С (results/wave21_s/tablicy.csv): 65 вызовов, по файлам.
+# 24-А добавила один вызов — таблица раздела «Базы» в
+# ``thermogar_tab_databases.py``; текст пустой ячейки она получает параметром
+# от приложения, поэтому связка проверяется отдельно
+# (``test_databases_section_gets_the_constant_from_the_app``).
 TABLE_CALLS = {
     "ThermoGar_app.py": 27,
     "thermogar_app_common.py": 1,
@@ -49,6 +53,7 @@ TABLE_CALLS = {
     "thermogar_diffusion.py": 5,
     "thermogar_stage14.py": 5,
     "thermogar_properties.py": 4,
+    "thermogar_tab_databases.py": 1,
 }
 ELASTIC_PREPARE_STATE = "_thermogar_vlb_b4b_result_property_elastic_prepare"
 ELASTIC_VRH_STATE = "_thermogar_vlb_b4b_result_property_elastic_vrh"
@@ -118,7 +123,7 @@ def _frames_with(app_test, column: str) -> list[Any]:
 
 
 # --------------------------------------------------------------------------- #
-# BL-68: постоянная и 64 вызова
+# BL-68: постоянная и 65 вызовов
 # --------------------------------------------------------------------------- #
 
 
@@ -137,6 +142,12 @@ def _table_calls(tree: ast.AST) -> list[ast.Call]:
     ]
 
 
+# На месте ``placeholder`` допустимы два имени: сама постоянная и параметр
+# ``empty_cell_text`` раздела «Базы» (24-А). Второе имя ничего не ослабляет —
+# следующая проверка требует, чтобы приложение передало в раздел постоянную.
+PLACEHOLDER_NAMES = ("EMPTY_CELL_TEXT", "empty_cell_text")
+
+
 def test_every_table_call_has_the_placeholder() -> None:
     found: dict[str, int] = {}
     missing: list[str] = []
@@ -150,12 +161,36 @@ def test_every_table_call_has_the_placeholder() -> None:
             if not (
                 len(values) == 1
                 and isinstance(values[0], ast.Name)
-                and values[0].id == "EMPTY_CELL_TEXT"
+                and values[0].id in PLACEHOLDER_NAMES
             ):
                 missing.append(f"{path.name}:{call.lineno}")
     assert found == TABLE_CALLS
-    assert sum(found.values()) == 64
+    assert sum(found.values()) == 65
     assert not missing, missing
+
+
+def test_databases_section_gets_the_constant_from_the_app() -> None:
+    """24-А: раздел «Базы» получает текст пустой ячейки из приложения.
+
+    Модуль раздела — не приложение, а библиотека: постоянную
+    ``EMPTY_CELL_TEXT`` он импортировать не может, поэтому принимает её
+    параметром. Послабление в описи выше держится этой проверкой: приложение
+    обязано передать в раздел именно постоянную.
+    """
+
+    tree = ast.parse((APP / "ThermoGar_app.py").read_text(encoding="utf-8"))
+    calls = [
+        node for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "render_databases_section"
+    ]
+    assert calls, "приложение не вызывает раздел «Базы»"
+    for call in calls:
+        assert any(
+            isinstance(argument, ast.Name) and argument.id == "EMPTY_CELL_TEXT"
+            for argument in call.args
+        ), f"строке {call.lineno} раздела «Базы» передан не EMPTY_CELL_TEXT"
 
 
 def test_tzero_steel_table_shows_dash_and_keeps_nan() -> None:
