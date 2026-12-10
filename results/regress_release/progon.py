@@ -140,7 +140,13 @@ def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
     env["PYTHONHASHSEED"] = "0"
     env["PYTHONIOENCODING"] = "utf-8"
 
-    began = time.perf_counter()
+    # Предел по стенным часам, а не по монотонному счётчику: машина уходит в сон,
+    # и тогда process.wait(timeout=...) не срабатывает — 10.12.2026 файл
+    # test_phase_presets_control провисел 2 ч 56 мин при пределе 40 мин и набрал
+    # 8,6 мин процессорного времени. Здесь срок проверяется опросом, поэтому сон
+    # его только приближает.
+    began = time.time()
+    deadline = began + limit
     with log.open("wb") as out:
         flags = 0
         if os.name == "nt":
@@ -149,17 +155,26 @@ def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
             command, cwd=str(ROOT), stdout=out, stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL, env=env, creationflags=flags,
         )
-        try:
-            code: object = process.wait(timeout=limit)
-        except subprocess.TimeoutExpired:
-            kill_tree(process.pid)
-            try:
-                process.wait(timeout=120)
-            except subprocess.TimeoutExpired:
-                pass
-            code = "таймаут"
+        next_beat = began + 300
+        while True:
+            code: object = process.poll()
+            if code is not None:
+                break
+            now = time.time()
+            if now >= deadline:
+                kill_tree(process.pid)
+                try:
+                    process.wait(timeout=120)
+                except subprocess.TimeoutExpired:
+                    pass
+                code = "таймаут"
+                break
+            if now >= next_beat:
+                print(f"    … {name}: идёт {now - began:.0f} с", flush=True)
+                next_beat = now + 300
+            time.sleep(2)
 
-    seconds = time.perf_counter() - began
+    seconds = time.time() - began
     verdict = last_line(log)
     if code == "таймаут":
         verdict = f"предел {limit} с, хвост: {verdict or 'вывода нет'}"
