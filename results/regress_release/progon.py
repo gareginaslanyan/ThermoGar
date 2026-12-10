@@ -131,6 +131,10 @@ def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
         expression = MARKERS[marker]
         if expression:
             command += ["-m", expression]
+        if name in HEAVY:
+            # У тяжёлых файлов нужен видимый ход: -q не печатает ничего до
+            # итоговой строки, и по логу нельзя понять, живёт прогон или встал.
+            command.append("-v")
 
     env = dict(os.environ)
     env["PYTHONHASHSEED"] = "0"

@@ -56,6 +56,21 @@ ZAMER: dict[str, tuple[float, str]] = {
     "test_ui_h.py": (323.21 * ROST_UI, "11-Р ×2,85"),
 }
 
+# Замеры медленного прохода (-m slow), секунды.
+ZAMER_SLOW: dict[str, tuple[float, str]] = {
+    "test_backend_calculations.py": (1377.0, "сегодня"),
+    "test_equilibrium_solidus_fallback.py": (944.0, "сегодня"),
+    "test_phase_presets.py": (459.0, "сегодня"),
+    "test_liquidus_bisection.py": (390.0, "сегодня"),
+    "test_density_thermal_expansion.py": (61.0, "сегодня"),
+    "test_phase_presets_control.py": (829.0 * ZAGRUZKA, "11-Р ×1,33"),
+    # Медленные ячейки интерфейса — диаграммы; рост взят тот же измеренный,
+    # что у быстрой части матрицы.
+    "test_ui_f.py": (1370.56 * ROST_UI, "11-Р ×2,85"),
+    "test_ui_g.py": (2515.81 * ROST_UI, "11-Р ×2,85"),
+    "test_ui_h.py": (49.94 * ROST_UI, "11-Р ×2,85"),
+}
+
 # Цена одного теста у лёгких файлов, секунды (замерено сегодня).
 CENA_TESTA = 3.0
 
@@ -105,17 +120,24 @@ def main() -> int:
     args = parser.parse_args()
 
     sdelano = zamer_zhurnala(args.marker)
+    tablica = ZAMER_SLOW if args.marker == "slow" else ZAMER
+    # На медленной метке у большинства файлов медленных тестов нет вовсе:
+    # прогон упирается в сборку, а не в расчёт.
+    cena_prostoya = 5.0 if args.marker == "slow" else None
     rows: list[tuple[str, float, str, bool]] = []
     for path in test_files():
         name = path.name
         if name in sdelano:
             rows.append((name, sdelano[name], "пройден", True))
-        elif name in ZAMER:
-            seconds, source = ZAMER[name]
+        elif name in tablica:
+            seconds, source = tablica[name]
             rows.append((name, seconds, source, False))
         else:
-            seconds = max(5.0, schet(path) * CENA_TESTA)
-            rows.append((name, seconds, "счёт тестов", False))
+            seconds = (cena_prostoya if cena_prostoya is not None
+                       else max(5.0, schet(path) * CENA_TESTA))
+            rows.append((name, seconds,
+                         "пусто" if cena_prostoya is not None else "счёт тестов",
+                         False))
 
     sdelano_sum = sum(seconds for name, seconds, source, done in rows if done)
     ostalos = [(name, seconds, source) for name, seconds, source, done in rows if not done]
