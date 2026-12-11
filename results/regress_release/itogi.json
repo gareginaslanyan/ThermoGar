@@ -312,9 +312,9 @@
     {
       "file": "test_wave21_u.py",
       "marker": "notslow",
-      "code": "1",
-      "seconds": 366.6,
-      "verdict": "1 failed, 7 passed in 364.56s (0:06:04)"
+      "code": "0",
+      "seconds": 333.5,
+      "verdict": "9 passed in 331.61s (0:05:31)"
     },
     {
       "file": "test_wave21_x.py",
@@ -471,221 +471,522 @@
       "verdict": "25 passed, 2 subtests passed in 1.46s"
     },
     {
+      "file": "thermogar_converter_patch_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 2.1,
+      "verdict": "RESULT: PASSED"
+    },
+    {
+      "file": "thermogar_diffusion_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 30.2,
+      "verdict": "RESULT: PASSED"
+    },
+    {
+      "file": "thermogar_fe_database_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 327.7,
+      "verdict": "Reports: D:\\Pets\\ThermoGar\\results\\validation\\stage13_2"
+    },
+    {
+      "file": "thermogar_physical_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 2.0,
+      "verdict": "RESULT: PASSED"
+    },
+    {
+      "file": "thermogar_precipitation_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 44.3,
+      "verdict": "RESULT: PASSED"
+    },
+    {
+      "file": "thermogar_properties_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 8.1,
+      "verdict": "RESULT: PASSED"
+    },
+    {
+      "file": "thermogar_self_test.py",
+      "marker": "scenario",
+      "code": "0",
+      "seconds": 62.355377435684204,
+      "verdict": "=============================================================================="
+    },
+    {
       "file": "test_backend_calculations.py",
       "marker": "slow",
       "code": "0",
-      "seconds": 1376.8277709000104,
+      "seconds": 1376.8,
       "verdict": "14 passed, 43 deselected, 2 warnings in 1375.23s (0:22:55)"
     },
     {
       "file": "test_chart_celsius_ticks.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 1.8796544000215363,
+      "seconds": 1.9,
       "verdict": "17 deselected in 0.99s"
     },
     {
       "file": "test_chart_legend_theme.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 5.8335733999847434,
+      "seconds": 5.8,
       "verdict": "12 deselected in 4.72s"
     },
     {
       "file": "test_chart_theme_21e.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 6.021931199997198,
+      "seconds": 6.0,
       "verdict": "73 deselected in 4.89s"
     },
     {
       "file": "test_database_catalog.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.839181399991503,
+      "seconds": 0.8,
       "verdict": "12 deselected in 0.08s"
     },
     {
       "file": "test_database_issues.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 4.902602699992713,
+      "seconds": 4.9,
       "verdict": "5 deselected in 3.81s"
     },
     {
       "file": "test_database_repair.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 5.026207899994915,
+      "seconds": 5.0,
       "verdict": "44 deselected in 3.97s"
     },
     {
       "file": "test_density.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 5.266325799981132,
+      "seconds": 5.3,
       "verdict": "77 deselected in 4.20s"
     },
     {
       "file": "test_density_below_pdb.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 2.022994600003585,
+      "seconds": 2.0,
       "verdict": "5 deselected in 1.15s"
     },
     {
       "file": "test_density_thermal_expansion.py",
       "marker": "slow",
       "code": "0",
-      "seconds": 60.79982949999976,
+      "seconds": 60.8,
       "verdict": "1 passed, 10 deselected, 1 xfailed in 59.55s"
     },
     {
       "file": "test_dropped_phases_text.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.8389848000078928,
+      "seconds": 0.8,
       "verdict": "2 deselected in 0.09s"
     },
     {
       "file": "test_equilibrium_solidus_fallback.py",
       "marker": "slow",
       "code": "0",
-      "seconds": 944.0030150999955,
+      "seconds": 944.0,
       "verdict": "2 passed, 17 deselected in 942.31s (0:15:42)"
     },
     {
       "file": "test_error_log_worker_21z.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 5.950430700002471,
+      "seconds": 6.0,
       "verdict": "4 deselected in 4.80s"
     },
     {
       "file": "test_installer_shortcut_bl62.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.8123011999996379,
+      "seconds": 0.8,
       "verdict": "5 deselected in 0.08s"
     },
     {
       "file": "test_kwn_step_cap_22b.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 5.858139199990546,
+      "seconds": 5.9,
       "verdict": "9 deselected in 4.74s"
     },
     {
       "file": "test_liquidus_bisection.py",
       "marker": "slow",
       "code": "0",
-      "seconds": 390.44500530001824,
+      "seconds": 390.4,
       "verdict": "2 passed in 389.17s (0:06:29)"
     },
     {
       "file": "test_parallel_engine.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 1.53327809998882,
+      "seconds": 1.5,
       "verdict": "15 deselected in 0.21s"
     },
     {
       "file": "test_parallel_integration.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 13.57029760000296,
+      "seconds": 13.6,
       "verdict": "6 deselected in 12.22s"
     },
     {
       "file": "test_phase_description_order_words.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.8284379999968223,
+      "seconds": 0.8,
       "verdict": "11 deselected in 0.08s"
     },
     {
       "file": "test_phase_description_stub_keys.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.826438899995992,
+      "seconds": 0.8,
       "verdict": "9 deselected in 0.09s"
     },
     {
       "file": "test_phase_preset.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 5.461008000012953,
+      "seconds": 5.5,
       "verdict": "8 deselected in 4.31s"
     },
     {
       "file": "test_phase_presets.py",
       "marker": "slow",
       "code": "0",
-      "seconds": 459.18137679999927,
+      "seconds": 459.2,
       "verdict": "6 passed, 15 deselected in 456.59s (0:07:36)"
     },
     {
       "file": "test_phase_presets_control.py",
       "marker": "slow",
-      "code": "1",
-      "seconds": 13195.218039400002,
-      "verdict": ""
+      "code": "0",
+      "seconds": 1518.0,
+      "verdict": "1 passed in 1514.34s (0:25:14)"
     },
     {
       "file": "test_physical_overrides_toggle.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 4.531852799991611,
+      "seconds": 4.5,
       "verdict": "11 deselected in 3.31s"
     },
     {
       "file": "test_precipitation_bl35.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 19.05289210000774,
+      "seconds": 19.1,
       "verdict": "11 deselected in 17.36s"
     },
     {
       "file": "test_precipitation_grid.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 9.29566590001923,
+      "seconds": 9.3,
       "verdict": "32 deselected in 6.37s"
     },
     {
       "file": "test_sidebar_composition_error.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 1.8356660999997985,
+      "seconds": 1.8,
       "verdict": "9 deselected in 1.04s"
     },
     {
       "file": "test_style_21z.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.781196900003124,
+      "seconds": 0.8,
       "verdict": "11 deselected in 0.08s"
     },
     {
       "file": "test_switch_21i.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.8198166000074707,
+      "seconds": 0.8,
       "verdict": "13 deselected in 0.11s"
     },
     {
       "file": "test_tab_snapshot_compare.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 0.8005262999795377,
+      "seconds": 0.8,
       "verdict": "8 deselected in 0.09s"
     },
     {
       "file": "test_ui_databases.py",
       "marker": "slow",
       "code": "5",
-      "seconds": 1.4751145000045653,
+      "seconds": 1.5,
       "verdict": "3 deselected in 0.71s"
+    },
+    {
+      "file": "test_ui_f.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 3160.3,
+      "verdict": "21 passed, 38 deselected in 3160.30s (0:52:40) — отсоединённый прогон, лог ui_f_slow_diagnostika.log"
+    },
+    {
+      "file": "test_ui_g.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 452.9,
+      "verdict": "3 passed, 29 deselected, 3 warnings in 449.42s (0:07:29) — отсоединённый прогон, лог test_ui_g.py__slow.log"
+    },
+    {
+      "file": "test_ui_h.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 189.0,
+      "verdict": "2 passed, 24 deselected in 186.24s (0:03:06) — отсоединённый прогон, лог test_ui_h.py__slow.log"
+    },
+    {
+      "file": "test_user_database.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "8 deselected in 0.12s"
+    },
+    {
+      "file": "test_user_errors_21zh.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "47 deselected in 0.29s"
+    },
+    {
+      "file": "test_verified_manifest.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "3 deselected in 0.18s"
+    },
+    {
+      "file": "test_version_consistency.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "106 deselected in 0.27s"
+    },
+    {
+      "file": "test_wave15_z.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 10.1,
+      "verdict": "15 deselected in 6.99s"
+    },
+    {
+      "file": "test_wave21_ch.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "5 deselected in 5.85s"
+    },
+    {
+      "file": "test_wave21_m.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "22 deselected in 0.20s"
+    },
+    {
+      "file": "test_wave21_o.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 169.0,
+      "verdict": "2 passed, 11 deselected in 167.12s (0:02:47)"
+    },
+    {
+      "file": "test_wave21_shch.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "16 deselected in 5.81s"
+    },
+    {
+      "file": "test_wave21_ts.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "9 deselected in 5.99s"
+    },
+    {
+      "file": "test_wave21_u.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 4.0,
+      "verdict": "9 deselected in 2.11s"
+    },
+    {
+      "file": "test_wave21_x.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "6 deselected in 6.16s"
+    },
+    {
+      "file": "test_wave21_ya.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "31 deselected in 0.13s"
+    },
+    {
+      "file": "test_wave21_yu.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "7 deselected in 5.81s"
+    },
+    {
+      "file": "thermogar_active_state_io_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 12.1,
+      "verdict": "5 deselected in 8.74s"
+    },
+    {
+      "file": "thermogar_converter_patch_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "no tests ran in 0.08s"
+    },
+    {
+      "file": "thermogar_db_cache_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "10 deselected in 0.10s"
+    },
+    {
+      "file": "thermogar_diffusion_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 4.0,
+      "verdict": "no tests ran in 1.25s"
+    },
+    {
+      "file": "thermogar_fe_database_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "no tests ran in 5.10s"
+    },
+    {
+      "file": "thermogar_fe_internal_smoke_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "15 deselected in 0.41s"
+    },
+    {
+      "file": "thermogar_paths_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "6 deselected in 0.12s"
+    },
+    {
+      "file": "thermogar_physical_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "no tests ran in 0.07s"
+    },
+    {
+      "file": "thermogar_precipitation_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "no tests ran in 0.07s"
+    },
+    {
+      "file": "thermogar_properties_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "no tests ran in 0.30s"
+    },
+    {
+      "file": "thermogar_restricted_fe_core_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "15 deselected in 6.10s"
+    },
+    {
+      "file": "thermogar_secure_io_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "19 deselected in 0.13s"
+    },
+    {
+      "file": "thermogar_self_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "no tests ran in 4.97s"
+    },
+    {
+      "file": "thermogar_state_migration_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "9 deselected in 0.14s"
+    },
+    {
+      "file": "thermogar_verified_equilibrium_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 8.1,
+      "verdict": "18 deselected in 5.64s"
+    },
+    {
+      "file": "thermogar_verified_loaders_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "18 deselected in 0.22s"
+    },
+    {
+      "file": "thermogar_verified_physical_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 4.0,
+      "verdict": "24 deselected in 1.31s"
+    },
+    {
+      "file": "thermogar_verified_properties_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 10.1,
+      "verdict": "39 deselected in 6.90s"
+    },
+    {
+      "file": "thermogar_verified_state_test.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "25 deselected in 0.26s"
     }
   ]
 }
