@@ -253,6 +253,10 @@ def main() -> int:
     for index, name in enumerate(names, start=1):
         limit = args.heavy_limit if name in HEAVY else args.limit
         row = run_one(name, args.marker, limit, args.wall_limit)
+        # Свежий снимок журнала: пока файл считался, в него мог писать другой
+        # прогон. 11.12.2026 так и вышло — два прогона шли одновременно, и
+        # поздний затёр строки, вписанные руками после отсоединённого прогона.
+        rows = read_journal()
         rows = [old for old in rows
                 if not (old["file"] == row["file"] and old["marker"] == row["marker"])]
         rows.append(row)
