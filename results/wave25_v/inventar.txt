@@ -5,7 +5,7 @@
 база     фаз  прямая  связанная  без модели доля без модели, %
 ni        99      11          8          80               80.8
 al       195       4          3         188               96.4
-fe       132      12          3         117               88.6
+fe       132      11          3         117               88.6
 
 Без модели плотности, база ni (80):
   ALPHA_MN, ANILITE, A_CHALC, BETA_MN, BETA_RHOMBO_B, BN_HP4, B_CHALC, CHI_A12, CO3MO, CO3V, CORUND, COV3, COVELLITE, CR2B, CR2VC2, CR3MN5, CR5B3, CRB, CU2S, DELTA, DIGENITE, DISULF, DJURLEITE, D_NIMO, ETA, FC_MONO, FC_ORTHO, FE17Y2, FE3NB3B4, FE4N, FEB, FENBB, FES_P, GAMMA_DP, GRAPHITE, G_PHASE, HALITE, HF1O2_C, HF1O2_M, HF1O2_T, KSI_CARBIDE, LA2O3_A, LA2O3_C, LA2O3_H, M12C, M2B, MN6N4, MN6N5, MNS_Q, MOB, MOB2, MU_PHASE, NB3B2, NB5B6, NBB, NI2CR, NI5HF, NI5Y, NI7HF2, NITI2, O1_GAS, PYRR, P_PHASE, R_PHASE, SIGMA, SIO2, SPINEL, TI2O3, TI3B4, TI4C2S2, TIB, TIB2, TIO2, TIS, TRID, V3C2, WC, Y2O3_C, Y2O3_H, ZET
@@ -28,8 +28,8 @@ fe       132      12          3         117               88.6
 
 18Ni300:
     T, C  покрытие до, %  покрытие после, %   ρ до, кг/м³  ρ после, кг/м³  без модели до
-      25          95.743             95.743          None            None  LAVES_PHASE
-     200          97.056             97.056          None            None  LAVES_PHASE
-     400          97.693             97.693          None            None  LAVES_PHASE
-     600          98.221             98.221          None            None  LAVES_PHASE
+      25          95.743            100.000          None 8213.574652078785  LAVES_PHASE
+     200          97.056            100.000          None 8186.131469202276  LAVES_PHASE
+     400          97.693            100.000          None 8165.202249769521  LAVES_PHASE
+     600          98.221            100.000          None 8162.641957314269  LAVES_PHASE
      800         100.000            100.000 8182.690453514454 8182.690453514454  

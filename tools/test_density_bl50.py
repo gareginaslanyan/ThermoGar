@@ -51,6 +51,13 @@ FE_TDB = ROOT / "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb"
 
 NITROGEN_DENSITY = 2735.7
 
+# Записи, которые волна 25-В добавила в файл поправок; «до волны» — файл без них.
+WAVE_RECORDS = {
+    "n-solid-solution",
+    "laves-nimo-endmember",
+    "laves-simo-endmember",
+}
+
 # Составы — те же, что у марок «Лилит» (`tasks/lilith_16A/marki_16A.csv`),
 # мольные доли, баланс — FE.
 ALLOYS: dict[str, dict[str, Any]] = {
@@ -106,11 +113,16 @@ def _equilibrium(marka: str, temperature_k: float) -> tuple[Any, list[str]]:
 
 @pytest.fixture(scope="module")
 def before_overrides(tmp_path_factory) -> Path:
-    """Файл поправок «до волны»: штатный файл без записи по азоту."""
+    """Файл поправок «до волны»: штатный файл без трёх записей волны 25-В.
+
+    Убираются и азот, и оба конечных члена `LAVES_PHASE`: «до волны» — это
+    состояние `main`, где была только хромовая поправка.
+    """
 
     document = json.loads(default_overrides_path().read_text(encoding="utf-8"))
     document["overrides"] = [
-        item for item in document["overrides"] if item.get("id") != "n-solid-solution"
+        item for item in document["overrides"]
+        if item.get("id") not in WAVE_RECORDS
     ]
     path = tmp_path_factory.mktemp("wave25v") / "overrides_before.json"
     path.write_text(json.dumps(document, ensure_ascii=False, indent=1), "utf-8")

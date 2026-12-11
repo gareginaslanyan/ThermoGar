@@ -121,8 +121,9 @@ def alloy_points() -> dict:
     after_db = physical.PhysicalDensityDatabase(PDB)
     if [e.name for e in before_db.applied_overrides] != ["DTCRBCC"]:
         raise RuntimeError("файл «до» содержит не только хромовую поправку")
-    if [e.name for e in after_db.applied_overrides] != ["DTCRBCC", "D0BCC_N"]:
-        raise RuntimeError("штатный файл содержит не те поправки")
+    after_names = [e.name for e in after_db.applied_overrides]
+    if after_names[:2] != ["DTCRBCC", "D0BCC_N"] or len(after_names) != 4:
+        raise RuntimeError(f"штатный файл содержит не те поправки: {after_names}")
 
     out: dict = {"overrides_before_applied":
                  [e.name for e in before_db.applied_overrides],
