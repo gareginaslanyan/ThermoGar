@@ -1,0 +1,1036 @@
+<!doctype html><html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Osprey | Independent advanced materials platform</title>
+    <meta name="description" content="Osprey engineers the metallurgy, atomisation and material technologies behind manufacturing in aerospace, defence, medical, energy and advanced industry.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A0A0B">
+
+    
+    <link rel="icon" href="https://www.ospreyatomiqs.com/hubfs/favicon-upload-512-3.png">
+    <link rel="apple-touch-icon" href="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/favicon/apple-touch-icon.png">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:description" content="Osprey engineers the metallurgy, atomisation and material technologies behind manufacturing in aerospace, defence, medical, energy and advanced industry.">
+    <meta property="og:title" content="Osprey | Independent advanced materials platform">
+    <meta name="twitter:description" content="Osprey engineers the metallurgy, atomisation and material technologies behind manufacturing in aerospace, defence, medical, energy and advanced industry.">
+    <meta name="twitter:title" content="Osprey | Independent advanced materials platform">
+
+    
+
+    
+
+    <style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:content-box !important;box-sizing:content-box !important;vertical-align:middle}.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px}.hs-breadcrumb-menu-divider:before{content:'›';padding-left:10px}.hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 20px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:none;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px}
+</style>
+
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/template_assets/1/473010424051/1793800717356/template_theme.min.css">
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/module_assets/1/473006656741/1794300764763/module_osprey-site-header.min.css">
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/module_assets/1/473006656734/1790813922883/module_osprey-hero.min.css">
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/module_assets/1/473006656740/1789731828320/module_osprey-stat-band.min.css">
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/module_assets/1/473008562398/1790256762791/module_osprey-capability-grid.min.css">
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/module_assets/1/474169025772/1790808809945/module_osprey-timeline.min.css">
+<link rel="stylesheet" href="https://www.ospreyatomiqs.com/hubfs/hub_generated/module_assets/1/473010424045/1794300764270/module_osprey-site-footer.min.css">
+<!-- Editor Styles -->
+<style id="hs_editor_style" type="text/css">
+.main-row-0-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.main-row-1-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.main-row-2-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.main-row-3-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.main-row-4-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.main-row-5-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+.main-row-6-force-full-width-section > .row-fluid {
+  max-width: none !important;
+}
+</style>
+<style>
+  @font-face {
+    font-family: "Geist";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Geist/700.woff2") format("woff2"), url("/_hcms/googlefonts/Geist/700.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Geist";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Geist/regular.woff2") format("woff2"), url("/_hcms/googlefonts/Geist/regular.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Geist";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/Geist/500.woff2") format("woff2"), url("/_hcms/googlefonts/Geist/500.woff") format("woff");
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/IBM_Plex_Mono/regular.woff2") format("woff2"), url("/_hcms/googlefonts/IBM_Plex_Mono/regular.woff") format("woff");
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("/_hcms/googlefonts/IBM_Plex_Mono/700.woff2") format("woff2"), url("/_hcms/googlefonts/IBM_Plex_Mono/700.woff") format("woff");
+  }
+</style>
+
+    
+
+
+    
+<!--  Added by GoogleTagManager integration -->
+<script data-cookieconsent="ignore">
+var _hsp = window._hsp = window._hsp || [];
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+var useGoogleConsentModeV2 = true;
+var waitForUpdateMillis = 1000;
+
+if (useGoogleConsentModeV2) {
+
+  gtag('set','developer_id.dZTQ1Zm',true);
+
+  gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'analytics_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'wait_for_update': waitForUpdateMillis
+  });
+}
+
+var hsLoadGtm = function loadGtm() {
+    if(window._hsGtmLoadOnce) {
+      return;
+    }
+
+    if (useGoogleConsentModeV2) {
+      _hsp.push(['useGoogleConsentModeV2'])
+    }
+
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MVHFCQLQ');
+
+    window._hsGtmLoadOnce = true;
+};
+
+_hsp.push(['addPrivacyConsentListener', function(consent){
+  if(consent.allowed || (consent.categories && consent.categories.analytics)){
+    hsLoadGtm();
+  }
+}]);
+
+</script>
+
+<!-- /Added by GoogleTagManager integration -->
+
+    <link rel="canonical" href="https://www.ospreyatomiqs.com">
+
+
+<meta property="og:url" content="https://www.ospreyatomiqs.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="content-language" content="en">
+
+
+
+
+
+
+    
+      
+      <meta property="og:image" content="https://www.ospreyatomiqs.com/hubfs/osprey/share/osprey-share-1200x627.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="627">
+      <meta name="twitter:image" content="https://www.ospreyatomiqs.com/hubfs/osprey/share/osprey-share-1200x627.jpg">
+    
+
+    
+    <style>
+      :root {
+        --osprey-background:       #0A0A0B;
+        --osprey-surface:          #16181C;
+        --osprey-surface-elevated: #1C1F24;
+        --osprey-foreground:       #F5F5F2;
+        --osprey-muted:            #8A8F98;
+        --osprey-copper:           #B5703C;
+        --osprey-copper-hi:        #D08A4F;
+        --osprey-border:           rgba(138, 143, 152, 0.14);
+        --osprey-border-strong:    #2A2D33;
+
+        --osprey-font-display: Geist, Helvetica, Arial, sans-serif;
+        --osprey-font-body:    Geist, Helvetica, Arial, sans-serif;
+        --osprey-font-mono:    IBM Plex Mono, ui-monospace, monospace;
+
+        --osprey-container: 1280px;
+        --osprey-radius:    3px;
+
+        --osprey-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --osprey-shadow-glow: 0 0 60px rgba(181, 112, 60, 0.18);
+      }
+      /* Rendering the font field's .css is what makes HubSpot emit the
+         Google Fonts link. Referencing .font alone loads no webfont. */
+      body          { font-family: Geist, Helvetica, Arial, sans-serif; font-weight: 400; }
+      .osprey-display { font-family: Geist, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .osprey-label   { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 400; }
+    </style>
+    
+    <meta name="generator" content="HubSpot"></head><body class="osprey   hs-content-id-475406830820 hs-site-page page ">
+<!--  Added by GoogleTagManager integration -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVHFCQLQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- /Added by GoogleTagManager integration -->
+<div id="hs_cos_wrapper_structured_data" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Osprey",
+  
+  "description": "Osprey is an independent advanced materials platform — engineering the metallurgy, atomisation and material technologies behind next-generation manufacturing.",
+  "foundingDate": "1974",
+  
+  
+  
+  "url": ""
+}
+</script>
+</div>
+    
+
+
+
+
+
+
+
+
+
+
+    
+    
+  
+
+  
+    <div id="hs_cos_wrapper_site_header" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module"><a class="osprey-skip" href="#main-content">Skip to content</a>
+<header class="osprey-header">
+  <div class="osprey-container osprey-header__inner">
+    
+    
+    
+    <a class="osprey-header__logo" href="/?hsLang=en">
+      
+      <img src="https://www.ospreyatomiqs.com/hs-fs/hubfs/raw_assets/public/osprey/images/logo-white.png?height=160&amp;name=logo-white.png" alt="Osprey" height="160">
+    </a>
+    <nav class="osprey-header__nav" id="osprey-nav-site_header" aria-label="Primary">
+      
+      
+        <span id="hs_cos_wrapper_site_header_" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_menu" style="" data-hs-cos-general-type="widget" data-hs-cos-type="menu"><div id="hs_menu_wrapper_site_header_" class="hs-menu-wrapper active-branch flyouts hs-menu-flow-horizontal" role="navigation" data-sitemap-name="default" data-menu-id="472994584817" aria-label="Navigation Menu">
+ <ul role="menu">
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/platform" role="menuitem">The platform</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/materials" role="menuitem">Materials</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/industries" role="menuitem"> Industries</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/heritage" role="menuitem">Heritage</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/company" role="menuitem">Company</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/newsroom" role="menuitem">Newsroom</a></li>
+  <li class="hs-menu-item hs-menu-depth-1" role="none"><a href="https://www.ospreyatomiqs.com/careers" role="menuitem">Careers</a></li>
+ </ul>
+</div></span>
+      
+      
+      <div class="osprey-header__nav-actions">
+        
+          <a class="osprey-btn osprey-btn--ghost" href="https://www.ospreyatomiqs.com/contact?hsLang=en">Contact</a>
+        
+        
+          <a class="osprey-btn osprey-btn--primary" href="https://www.ospreyatomiqs.com/contact?hsLang=en">Speak to a metallurgist</a>
+        
+      </div>
+    </nav>
+    <button class="osprey-header__toggle" type="button" aria-expanded="false" aria-controls="osprey-nav-site_header" aria-label="Menu">
+      <span class="osprey-header__bars" aria-hidden="true"></span>
+    </button>
+    <div class="osprey-header__actions">
+      <a class="osprey-btn osprey-btn--ghost" href="https://www.ospreyatomiqs.com/contact?hsLang=en">Contact</a>
+      <a class="osprey-btn osprey-btn--primary" href="https://www.ospreyatomiqs.com/contact?hsLang=en">Speak to a metallurgist</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var header = document.currentScript.previousElementSibling;
+    if (!header) return;
+    var toggle = header.querySelector(".osprey-header__toggle");
+    var nav = header.querySelector(".osprey-header__nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", function () {
+      var open = header.classList.toggle("osprey-header--open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    // Escape closes it, and focus returns to the control that opened it.
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && header.classList.contains("osprey-header--open")) {
+        header.classList.remove("osprey-header--open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  })();
+</script></div>
+    <main id="main-content">
+  <div class="container-fluid">
+<div class="row-fluid-wrapper">
+<div class="row-fluid">
+<div class="span12 widget-span widget-type-cell " style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-1 main-row-0-force-full-width-section dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-2 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-2" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-hero osprey-hero--full osprey-section--hairline-b">
+  
+  
+  
+    <div class="osprey-hero__media" aria-hidden="">
+      
+        
+        <video src="https://www.ospreyatomiqs.com/hubfs/osprey/hero.mp4" poster="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      
+      <span class="osprey-hero__scrim osprey-hero__scrim--strong" aria-hidden="true"></span>
+    </div>
+  
+
+  <div class="osprey-container osprey-hero__inner">
+    
+    <h1 class="osprey-display osprey-display--xl osprey-fade-up">
+      Materials decide<br>what is <span class="osprey-accent">possible</span>
+    </h1>
+
+    <p class="osprey-lede osprey-fade-up">Osprey is an independent advanced materials platform. For more than fifty years we have engineered the metallurgy, atomisation and material technologies that aerospace, defence, medical, energy and advanced manufacturing depend on.</p>
+
+    
+      <div class="osprey-hero__actions osprey-fade-up">
+        
+          <a class="osprey-btn osprey-btn--primary" href="https://www.ospreyatomiqs.com/platform?hsLang=en">The platform</a>
+        
+        
+          <a class="osprey-btn osprey-btn--ghost" href="https://www.ospreyatomiqs.com/contact?hsLang=en">Speak to a metallurgist</a>
+        
+      </div>
+    
+  </div>
+
+  
+    <div class="osprey-hero__meta">
+      <div class="osprey-container osprey-hero__meta-inner osprey-label">
+        <span>Osprey | Advanced materials platform</span><span>Neath, UK | Sandviken, SE</span><span>Est. 1974</span>
+      </div>
+    </div>
+  
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-3 dnd-section main-row-1-force-full-width-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-4 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-4" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-section--hairline-b osprey-section--surface ">
+  <div class="osprey-container">
+    
+    <div class="osprey-stats ">
+      
+        <div class="osprey-stats__item">
+          <div class="osprey-display osprey-display--lg">50+</div>
+          <div class="osprey-stats__label osprey-label">Years of metallurgy</div>
+        </div>
+      
+        <div class="osprey-stats__item">
+          <div class="osprey-display osprey-display--lg">2,000+</div>
+          <div class="osprey-stats__label osprey-label">Powder grades</div>
+        </div>
+      
+        <div class="osprey-stats__item">
+          <div class="osprey-display osprey-display--lg">11</div>
+          <div class="osprey-stats__label osprey-label">Atomising plants</div>
+        </div>
+      
+        <div class="osprey-stats__item">
+          <div class="osprey-display osprey-display--lg">AS9100</div>
+          <div class="osprey-stats__label osprey-label">AS9100D certified | Sandviken</div>
+        </div>
+      
+    </div>
+    
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-5 main-row-2-force-full-width-section dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-6 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-6" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-section  osprey-section--pad-normal">
+  <div class="osprey-container">
+    
+  
+  <div class="osprey-head">
+    <span class="osprey-label osprey-head__eyebrow">The idea</span>
+    <h2 class="osprey-display osprey-display--md">
+      Never ask what Osprey sells, ask what Osprey <span class="osprey-accent">enables</span>
+    </h2>
+    <p class="osprey-head__lede">Powder is where our capability starts. Across every product line, we apply deep metallurgical expertise to the materials advanced manufacturing depends on.</p>
+  </div>
+
+    <div class="osprey-grid osprey-grid--4">
+      
+        
+        <div class="osprey-cell">
+          
+          
+          
+          
+            <span class="osprey-label osprey-cell__index">01 / 04</span>
+          
+          <h3 class="osprey-cell__title">Metallurgy &amp; material science</h3>
+          <p class="osprey-cell__body">Alloy design, particle morphology and microstructure — controlled and repeatable.</p>
+          
+        </div>
+      
+        
+        <div class="osprey-cell">
+          
+          
+          
+          
+            <span class="osprey-label osprey-cell__index">02 / 04</span>
+          
+          <h3 class="osprey-cell__title">Atomisation &amp; advanced processing</h3>
+          <p class="osprey-cell__body">Gas atomisation at qualified industrial scale, with downstream and speciality routes.</p>
+          
+        </div>
+      
+        
+        <div class="osprey-cell">
+          
+          
+          
+          
+            <span class="osprey-label osprey-cell__index">03 / 04</span>
+          
+          <h3 class="osprey-cell__title">Engineered performance</h3>
+          <p class="osprey-cell__body">Materials specified to the part and qualified to the standard.</p>
+          
+        </div>
+      
+        
+        <div class="osprey-cell">
+          
+          
+          
+          
+            <span class="osprey-label osprey-cell__index">04 / 04</span>
+          
+          <h3 class="osprey-cell__title">Trusted partner</h3>
+          <p class="osprey-cell__body">Embedded from R&amp;D through qualification to serial production, across long horizons.</p>
+          
+        </div>
+      
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-7 dnd-section main-row-3-force-full-width-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-8 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-8" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-section  osprey-section--pad-normal">
+  <div class="osprey-container">
+    
+  
+  <div class="osprey-head">
+    <span class="osprey-label osprey-head__eyebrow">Materials</span>
+    <h2 class="osprey-display osprey-display--md">
+      Built to scale beyond powder
+    </h2>
+    <p class="osprey-head__lede">Materials specified to the part and qualified to the standard — for AM, MIM, HIP and coating technologies, alongside controlled expansion alloys.</p>
+  </div>
+
+    <div class="osprey-grid osprey-grid--2">
+      
+        
+        <a class="osprey-cell" href="https://www.ospreyatomiqs.com/materials-old?hsLang=en">
+          
+          
+            <div class="osprey-cell__media">
+              <img src="https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=1448&amp;height=1086&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png" alt="Topology-Optimized Metal Matrix Cube" loading="lazy" width="1448" height="1086" srcset="https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=724&amp;height=543&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png 724w, https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=1448&amp;height=1086&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png 1448w, https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=2172&amp;height=1629&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png 2172w, https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=2896&amp;height=2172&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png 2896w, https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=3620&amp;height=2715&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png 3620w, https://www.ospreyatomiqs.com/hs-fs/hubfs/Topology-Optimized%20Metal%20Matrix%20Cube.png?width=4344&amp;height=3258&amp;name=Topology-Optimized%20Metal%20Matrix%20Cube.png 4344w" sizes="(max-width: 1448px) 100vw, 1448px">
+            </div>
+          
+          <span class="osprey-label osprey-cell__kicker">AM | L-PBF / EBM / DED</span>
+          
+          <h3 class="osprey-cell__title">Additive manufacturing</h3>
+          <p class="osprey-cell__body">High-sphericity, low-oxygen powders with controlled rheology for laser and electron beam systems at production scale.</p>
+          
+            <span class="osprey-cell__link">See the materials<span aria-hidden="true">↗</span></span>
+          
+        </a>
+      
+        
+        <a class="osprey-cell" href="https://www.ospreyatomiqs.com/materials-old?hsLang=en">
+          
+          
+            <div class="osprey-cell__media">
+              <img src="https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=1254&amp;height=1254&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png" alt="ChatGPT Image Oct 6, 2026, 04_01_55 PM" loading="lazy" width="1254" height="1254" srcset="https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=627&amp;height=627&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png 627w, https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=1254&amp;height=1254&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png 1254w, https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=1881&amp;height=1881&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png 1881w, https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=2508&amp;height=2508&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png 2508w, https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=3135&amp;height=3135&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png 3135w, https://www.ospreyatomiqs.com/hs-fs/hubfs/ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png?width=3762&amp;height=3762&amp;name=ChatGPT%20Image%20Oct%206%2c%202026%2c%2004_01_55%20PM.png 3762w" sizes="(max-width: 1254px) 100vw, 1254px">
+            </div>
+          
+          <span class="osprey-label osprey-cell__kicker">MIM</span>
+          
+          <h3 class="osprey-cell__title">Metal injection moulding</h3>
+          <p class="osprey-cell__body">Fine-cut, narrow particle size distributions for precision components held to density and finish requirements.</p>
+          
+            <span class="osprey-cell__link">See the materials<span aria-hidden="true">↗</span></span>
+          
+        </a>
+      
+        
+        <a class="osprey-cell" href="https://www.ospreyatomiqs.com/materials-old?hsLang=en">
+          
+          
+            <div class="osprey-cell__media">
+              <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/aerospace.jpg" alt="" loading="lazy">
+            </div>
+          
+          <span class="osprey-label osprey-cell__kicker">HIP | Near-net shape</span>
+          
+          <h3 class="osprey-cell__title">Consolidation routes</h3>
+          <p class="osprey-cell__body">Pre-alloyed powders in nickel superalloys, titanium and tool steels for near-net-shape production.</p>
+          
+            <span class="osprey-cell__link">See the materials<span aria-hidden="true">↗</span></span>
+          
+        </a>
+      
+        
+        <a class="osprey-cell" href="https://www.ospreyatomiqs.com/materials-old?hsLang=en">
+          
+          
+            <div class="osprey-cell__media">
+              <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/microscope.jpg" alt="" loading="lazy">
+            </div>
+          
+          <span class="osprey-label osprey-cell__kicker">CE alloys</span>
+          
+          <h3 class="osprey-cell__title">Controlled expansion alloys</h3>
+          <p class="osprey-cell__body">Engineered to hold dimension across temperature where electronics, optics and aerospace assemblies demand it.</p>
+          
+            <span class="osprey-cell__link">See the materials<span aria-hidden="true">↗</span></span>
+          
+        </a>
+      
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-9 dnd-section main-row-4-force-full-width-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-10 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-10" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-section  osprey-section--pad-normal">
+  <div class="osprey-container">
+    
+  
+  <div class="osprey-head">
+    <span class="osprey-label osprey-head__eyebrow">Industries</span>
+    <h2 class="osprey-display osprey-display--md">
+      Built for critical applications
+    </h2>
+    <p class="osprey-head__lede">From jet engines to spinal implants, our materials sit inside the systems that cannot afford to be wrong.</p>
+  </div>
+
+    
+    <div class="osprey-grid osprey-grid--3">
+      
+        <div class="osprey-tile">
+          
+          
+            <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/aerospace.jpg" alt="" loading="lazy">
+          
+          <span class="osprey-tile__scrim" aria-hidden="true"></span>
+          <div class="osprey-tile__body">
+            <span class="osprey-label">01</span>
+            <h3 class="osprey-tile__title">Aerospace</h3>
+          </div>
+        </div>
+      
+        <div class="osprey-tile">
+          
+          
+            <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/defence.jpg" alt="" loading="lazy">
+          
+          <span class="osprey-tile__scrim" aria-hidden="true"></span>
+          <div class="osprey-tile__body">
+            <span class="osprey-label">02</span>
+            <h3 class="osprey-tile__title">Defence</h3>
+          </div>
+        </div>
+      
+        <div class="osprey-tile">
+          
+          
+            <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/medical.jpg" alt="" loading="lazy">
+          
+          <span class="osprey-tile__scrim" aria-hidden="true"></span>
+          <div class="osprey-tile__body">
+            <span class="osprey-label">03</span>
+            <h3 class="osprey-tile__title">Medical</h3>
+          </div>
+        </div>
+      
+        <div class="osprey-tile">
+          
+          
+            <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/energy.jpg" alt="" loading="lazy">
+          
+          <span class="osprey-tile__scrim" aria-hidden="true"></span>
+          <div class="osprey-tile__body">
+            <span class="osprey-label">04</span>
+            <h3 class="osprey-tile__title">Energy</h3>
+          </div>
+        </div>
+      
+        <div class="osprey-tile">
+          
+          
+            <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/additive.jpg" alt="" loading="lazy">
+          
+          <span class="osprey-tile__scrim" aria-hidden="true"></span>
+          <div class="osprey-tile__body">
+            <span class="osprey-label">05</span>
+            <h3 class="osprey-tile__title">Advanced manufacturing</h3>
+          </div>
+        </div>
+      
+        <div class="osprey-tile">
+          
+          
+            <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/microscope.jpg" alt="" loading="lazy">
+          
+          <span class="osprey-tile__scrim" aria-hidden="true"></span>
+          <div class="osprey-tile__body">
+            <span class="osprey-label">06</span>
+            <h3 class="osprey-tile__title">Space</h3>
+          </div>
+        </div>
+      
+    </div>
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-11 main-row-5-force-full-width-section dnd-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-12 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-12" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-section osprey-section--pad-normal ">
+  <div class="osprey-container ">
+    <div>
+      
+  
+  <div class="osprey-head">
+    <span class="osprey-label osprey-head__eyebrow">Heritage</span>
+    <h2 class="osprey-display osprey-display--md">
+      We prefer evidence to adjectives
+    </h2>
+    <p class="osprey-head__lede">Founded in Neath in 1974. Independent since 2026, owned by Mimir.</p>
+  </div>
+
+      
+    </div>
+
+    
+      
+      <div class="osprey-track" data-osprey-track>
+        <div class="osprey-track__scroller">
+          <ol class="osprey-track__list">
+            <span class="osprey-track__rule" aria-hidden="true"></span>
+            <span class="osprey-track__progress" aria-hidden="true"></span>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 0ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">1974</span>
+                <span class="osprey-track__text">Founded as Osprey Metals — Milland Road, Neath, Wales.</span>
+              </li>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 180ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">1986</span>
+                <span class="osprey-track__text">Patent 4779802 — gas metal atomiser.</span>
+              </li>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 360ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">2008</span>
+                <span class="osprey-track__text">VIGA plant commercialised in Sandviken.</span>
+              </li>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 540ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">2012</span>
+                <span class="osprey-track__text">POW 8 — first one-tonne fine-powder plant commissioned.</span>
+              </li>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 720ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">2019</span>
+                <span class="osprey-track__text">POW 11 commissioned; titanium EIGA plant inaugurated in Sandviken.</span>
+              </li>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 900ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">2021</span>
+                <span class="osprey-track__text">AS9100D (Sandviken) and ISO 45001 achieved.</span>
+              </li>
+            
+              <li class="osprey-track__item" style="--osprey-delay: 1080ms">
+                <span class="osprey-track__node" aria-hidden="true"></span>
+                <span class="osprey-track__year">2026</span>
+                <span class="osprey-track__text">Independence — Osprey stands on its own with Mimir as new owner.</span>
+              </li>
+            
+          </ol>
+        </div>
+        
+        <div class="osprey-track__nav">
+          <button type="button" class="osprey-track__btn" data-track-prev aria-label="Earlier entries">←</button>
+          <span class="osprey-label osprey-track__hint">Scroll or drag</span>
+          <button type="button" class="osprey-track__btn" data-track-next aria-label="Later entries">→</button>
+        </div>
+      </div>
+    
+  </div>
+</section>
+
+
+<script>
+  (function () {
+    var section = document.currentScript.previousElementSibling;
+    var track = section && section.querySelector("[data-osprey-track]");
+    if (!track) return;
+
+    var scroller = track.querySelector(".osprey-track__scroller");
+    var prev = track.querySelector("[data-track-prev]");
+    var next = track.querySelector("[data-track-next]");
+    function stepWidth() {
+      var item = scroller.querySelector(".osprey-track__item");
+      return item ? item.getBoundingClientRect().width * 2 : scroller.clientWidth * 0.8;
+    }
+    function updateButtons() {
+      var max = scroller.scrollWidth - scroller.clientWidth;
+      prev.disabled = scroller.scrollLeft <= 1;
+      next.disabled = scroller.scrollLeft >= max - 1;
+    }
+    prev.addEventListener("click", function () { scroller.scrollBy({ left: -stepWidth(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { scroller.scrollBy({ left: stepWidth(), behavior: "smooth" }); });
+    scroller.addEventListener("scroll", updateButtons, { passive: true });
+    window.addEventListener("resize", updateButtons);
+    updateButtons();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    // Only now is it safe to hide anything: without JS it stayed visible.
+    track.classList.add("osprey-track--armed");
+    new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("osprey-track--in");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 }).observe(track);
+  })();
+</script>
+</div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+<div class="row-fluid-wrapper row-depth-1 row-number-13 dnd-section main-row-6-force-full-width-section">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-cell dnd-column" style="" data-widget-type="cell" data-x="0" data-w="12">
+
+<div class="row-fluid-wrapper row-depth-1 row-number-14 dnd-row">
+<div class="row-fluid ">
+<div class="span12 widget-span widget-type-custom_widget dnd-module" style="" data-widget-type="custom_widget" data-x="0" data-w="12">
+<div id="hs_cos_wrapper_main-module-14" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<section class="osprey-band osprey-band--split osprey-band--pad-normal ">
+  
+  
+    <img src="https://www.ospreyatomiqs.com/hubfs/raw_assets/public/osprey/images/microscope.jpg" alt="" loading="lazy">
+    <span class="osprey-band__scrim" aria-hidden="true"></span>
+  
+  <div class="osprey-container osprey-band__inner">
+    <div>
+  
+  <div class="osprey-head">
+    <span class="osprey-label osprey-head__eyebrow">Partnership</span>
+    <h2 class="osprey-display osprey-display--md">
+      Specify the standard. We qualify the material
+    </h2>
+    <p class="osprey-head__lede">We work as an extension of our customers' teams — embedded from R&amp;D and alloy design through qualification to serial production.</p>
+  </div>
+</div>
+    
+      <div class="osprey-band__actions">
+        
+          <a class="osprey-btn osprey-btn--primary" href="https://www.ospreyatomiqs.com/contact?hsLang=en">Speak to a metallurgist</a>
+        
+          <a class="osprey-btn osprey-btn--ghost" href="https://www.ospreyatomiqs.com/platform?hsLang=en">The platform</a>
+        
+      </div>
+    
+  </div>
+</section></div>
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div><!--end row-->
+</div><!--end row-wrapper -->
+
+</div><!--end widget-span -->
+</div>
+</div>
+</div>
+</main>
+    <div id="hs_cos_wrapper_site_footer" class="hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style="" data-hs-cos-general-type="widget" data-hs-cos-type="module">
+<footer class="osprey-footer">
+  <div class="osprey-container osprey-footer__inner">
+    <div class="osprey-footer__grid">
+      <div class="osprey-footer__brand">
+        
+      <img src="https://www.ospreyatomiqs.com/hs-fs/hubfs/raw_assets/public/osprey/images/logo-white.png?height=160&amp;name=logo-white.png" alt="Osprey" height="160">
+        <p class="osprey-footer__blurb">Osprey is an independent advanced materials platform — engineering the metallurgy, atomisation and material technologies behind next-generation manufacturing.</p>
+        
+          <div class="osprey-footer__locations osprey-label">
+            <span>Neath · UK</span><span class="osprey-footer__dot" aria-hidden="true"></span><span>Sandviken · SE</span>
+          </div>
+        
+      </div>
+      
+      
+      
+        <div class="osprey-footer__col">
+          <h2 class="osprey-footer__heading osprey-label">Platform</h2>
+          <ul>
+            
+              <li><a href="https://www.ospreyatomiqs.com/platform?hsLang=en">The platform</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/materials?hsLang=en">Materials</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/industries?hsLang=en">Industries</a></li>
+            
+          </ul>
+        </div>
+      
+        <div class="osprey-footer__col">
+          <h2 class="osprey-footer__heading osprey-label">Company</h2>
+          <ul>
+            
+              <li><a href="/newsroom?hsLang=en">Newsroom</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/heritage?hsLang=en">Heritage</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/company?hsLang=en">About</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/careers?hsLang=en">Careers</a></li>
+            
+          </ul>
+        </div>
+      
+        <div class="osprey-footer__col">
+          <h2 class="osprey-footer__heading osprey-label">Contact</h2>
+          <ul>
+            
+              <li><a href="https://www.ospreyatomiqs.com/contact?hsLang=en">Enquiries</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/contact?hsLang=en">Technical</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/contact?hsLang=en">Media</a></li>
+            
+              <li><a href="https://www.ospreyatomiqs.com/privacy?hsLang=en">Privacy</a></li>
+            
+          </ul>
+        </div>
+      
+    </div>
+    <div class="osprey-footer__legal">
+      <p class="osprey-label osprey-footer__strapline">Trusted. Proven. Dependable.</p>
+      
+<div class="osprey-legal">
+  <p>Osprey Atomiqs Limited · Registered in England and Wales, company no. 01189998</p>
+  <p>Registered office: Red Jacket Works, Milland Road, Neath, SA11 1NJ, United Kingdom</p>
+  <p>VAT no. GB 124 668 756 ·
+     <a href="mailto:info@ospreyatomiqs.com">info@ospreyatomiqs.com</a> ·
+     <a href="/privacy?hsLang=en">Privacy notice</a> ·
+     
+     <button type="button" class="osprey-legal__btn" id="hs_show_banner_button" onclick="(function(){var _hsp=window._hsp=window._hsp||[];_hsp.push(['showBanner']);})()">Cookie settings</button></p>
+  <p>© 2026 Osprey Atomiqs Limited. All rights reserved.</p>
+</div>
+
+    </div>
+  </div>
+</footer></div>
+    
+<!-- HubSpot performance collection script -->
+<script defer src="/hs/hsstatic/content-cwv-embed/static-1.1293/embed.js"></script>
+<script>
+var hsVars = hsVars || {}; hsVars['language'] = 'en';
+</script>
+
+<script src="/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+<script src="/hs/hsstatic/keyboard-accessible-menu-flyouts/static-1.17/bundles/project.js"></script>
+
+
+<!-- Start of HubSpot Analytics Code -->
+<script type="text/javascript">
+var _hsq = _hsq || [];
+_hsq.push(["setContentType", "standard-page"]);
+_hsq.push(["setCanonicalUrl", "https:\/\/www.ospreyatomiqs.com"]);
+_hsq.push(["setPageId", "475406830820"]);
+_hsq.push(["setContentMetadata", {
+    "contentPageId": 475406830820,
+    "legacyPageId": "475406830820",
+    "contentFolderId": null,
+    "contentGroupId": null,
+    "abTestId": null,
+    "languageVariantId": 475406830820,
+    "languageCode": "en",
+    
+    
+}]);
+</script>
+
+<script type="text/javascript" id="hs-script-loader" async defer src="/hs/scriptloader/149336906.js"></script>
+<!-- End of HubSpot Analytics Code -->
+
+
+<script type="text/javascript">
+var hsVars = {
+    render_id: "fe5e4d70-208a-4731-9820-9b60f4ba4021",
+    ticks: 1796247986196,
+    page_id: 475406830820,
+    
+    content_group_id: 0,
+    portal_id: 149336906,
+    app_hs_base_url: "https://app-eu1.hubspot.com",
+    cp_hs_base_url: "https://cp-eu1.hubspot.com",
+    language: "en",
+    analytics_page_type: "standard-page",
+    scp_content_type: "",
+    
+    analytics_page_id: "475406830820",
+    category_id: 1,
+    folder_id: 0,
+    is_hubspot_user: false
+}
+</script>
+
+
+<script defer src="/hs/hsstatic/HubspotToolsMenu/static-1.640/js/index.js"></script>
+
+
+
+
+  
+</body></html>
