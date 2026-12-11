@@ -285,6 +285,15 @@ class DensityOverride:
     wave: str
     user_message: str
     status: str
+    # 26-А (BL-82): правка вида ``density_parameter`` дописывает конечный член
+    # ``PARAMETER DP(фаза, ...)``, которого в базе нет. Поля ``phase``,
+    # ``constituents`` и ``order`` описывают, какой именно член дописывается.
+    # Флаг ``estimate`` помечает дописанное как оценку: фаза на экране получает
+    # статус «оценка эндмемберов модели», а не «прямая модель».
+    phase: str = ""
+    constituents: tuple[tuple[str, ...], ...] = ()
+    order: int = 0
+    estimate: bool = False
 
     @property
     def is_filled(self) -> bool:
@@ -367,6 +376,13 @@ def load_physical_overrides(path: str | Path) -> PhysicalOverrideSet:
                 wave=_override_text(item, "wave"),
                 user_message=_override_text(item, "user_message"),
                 status=_override_text(item, "status") or "filled",
+                phase=_override_text(item, "phase"),
+                constituents=tuple(
+                    tuple(str(species).upper() for species in sublattice)
+                    for sublattice in item.get("constituents", ())
+                ),
+                order=int(item.get("order", 0)),
+                estimate=bool(item.get("estimate", False)),
             )
         )
     return PhysicalOverrideSet(
@@ -500,6 +516,8 @@ class PhysicalDensityDatabase:
         self.overrides: PhysicalOverrideSet | None = self._resolve_overrides(overrides)
         self.applied_overrides: tuple[DensityOverride, ...] = ()
         self.pending_overrides: tuple[DensityOverride, ...] = ()
+        # 26-А (BL-82): фазы, у которых конечный член достроен оценкой проекта.
+        self.estimated_phases: set[str] = set()
         if self.overrides is None:
             return
 
@@ -517,6 +535,12 @@ class PhysicalDensityDatabase:
 
         applied: list[DensityOverride] = []
         for entry in self.overrides.filled:
+            if entry.kind == "density_parameter":
+                self._add_density_parameter(entry)
+                applied.append(entry)
+                if entry.estimate:
+                    self.estimated_phases.add(entry.phase.upper())
+                continue
             if entry.kind != "function":
                 raise UserValueError(
                     "Файл поправок проекта к физической базе повреждён. "
@@ -538,12 +562,55 @@ class PhysicalDensityDatabase:
         self.applied_overrides = tuple(applied)
         self._function_value_cache.clear()
 
+    def _add_density_parameter(self, entry: DensityOverride) -> None:
+        """Дописать конечный член ``PARAMETER DP(фаза, ...)``, которого нет в базе.
+
+        26-А (BL-82): у ``HCP_A3`` есть модель, но её конечные члены ``FE:C``,
+        ``FE:N``, ``CR:C``, ``MO:N``, ``NI:C``, ``NI:N`` в базе не покрыты.
+        Правка дописывает их поверх, ничего в базе не меняя. Границы
+        температуры — как у DP-параметров базы, 298,15…6000 K.
+        """
+
+        phase = entry.phase.upper()
+        if not phase or not entry.constituents:
+            raise UserValueError(
+                f"Перекрытие {entry.identifier} не называет фазу и конечный член."
+            )
+        if phase not in self.parameters_by_phase:
+            raise UserValueError(
+                f"Перекрытие {entry.identifier} ссылается на фазу {phase}, "
+                "у которой нет модели плотности в физической базе."
+            )
+        n_sublattices = _phase_sublattice_count(
+            phase, self.parameters_by_phase[phase]
+        )
+        if len(entry.constituents) != n_sublattices:
+            raise UserValueError(
+                f"Перекрытие {entry.identifier}: у фазы {phase} "
+                f"{n_sublattices} подрешёток, а в записи "
+                f"{len(entry.constituents)}."
+            )
+        parameter = DensityParameter(
+            phase=phase,
+            constituent_array=tuple(
+                tuple(group) for group in entry.constituents
+            ),
+            order=int(entry.order),
+            lower_temperature=REFERENCE_TEMPERATURE_K,
+            expression=_normalize_expression(str(entry.expression)),
+            upper_temperature=6000.0,
+            raw_command=f"OVERRIDE {entry.identifier}",
+        )
+        self.parameters.append(parameter)
+        self.parameters_by_phase[phase].append(parameter)
+
     @property
     def override_notes(self) -> list[str]:
         """Тексты для пользователя обо всех применённых правках.
 
         Если правки выключены пользователем, вместо них — одна строка о том,
-        что именно не применено.
+        что именно не применено. Одинаковые тексты (шесть конечных членов одной
+        фазы называют один источник) показываются один раз.
         """
 
         if self.suppressed_overrides and not self.applied_overrides:
@@ -554,7 +621,7 @@ class PhysicalDensityDatabase:
                     )
                 )
             ]
-        return [
+        notes = [
             entry.user_message
             or (
                 f"Величина {entry.name} заменена поправкой проекта ThermoGar "
@@ -562,6 +629,7 @@ class PhysicalDensityDatabase:
             )
             for entry in self.applied_overrides
         ]
+        return list(dict.fromkeys(notes))
 
     @property
     def phases(self) -> set[str]:
@@ -1380,6 +1448,11 @@ def calculate_physical_properties(
         )
         aggregate["qualities"].add(resolution.quality)
         aggregate["notes"].add(resolution.note)
+        # 26-А (BL-82): конечный член достроен оценкой проекта, а не измерен.
+        if resolution.physical_phase in getattr(
+            physical_db, "estimated_phases", ()
+        ):
+            aggregate["qualities"].add("estimated")
 
         if resolution.physical_phase is None:
             # Своей DP-модели нет. Молчать нельзя: на контрольном никелевом
@@ -1545,6 +1618,8 @@ def calculate_physical_properties(
             status = "прямая модель"
         elif "mixture" in qualities:
             status = "оценка по правилу смеси"
+        elif "estimated" in qualities:
+            status = "оценка эндмемберов модели"
         elif "inherited" in qualities or "structural" in qualities:
             status = "оценка по связанной фазе"
         else:

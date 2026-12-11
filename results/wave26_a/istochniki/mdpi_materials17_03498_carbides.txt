@@ -1,0 +1,729 @@
+Citation: Yong, X.; Liu, X.; Yang, M.;
+Zhou, X. First-Principles Calculate the
+Stability, Mechanical Properties and
+Electronic Structure of Carbide MC,
+M2C and M6C in M50NiL Steel.
+Materials 2024, 17, 3498. https://
+doi.org/10.3390/ma17143498
+Academic Editors: Denis Gryaznov,
+Eugene Kotomin and Roberto
+Dovesi
+Received: 24 May 2024
+Revised: 4 July 2024
+Accepted: 5 July 2024
+Published: 15 July 2024
+Copyright: © 2024 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license (https://
+creativecommons.org/licenses/by/
+4.0/).
+materials
+Article
+First-Principles Calculate the Stability, Mechanical Properties
+and Electronic Structure of Carbide MC, M2C and M6C
+in M50NiL Steel
+Xi Yong 1, Xiating Liu 2, Maosheng Yang 1,* and Xiaolong Zhou 2,*
+1 Institute for Special Steels, Central Iron and Steel Research Institute, Beijing 100081, China;
+yongxi@nercast.com
+2 Faculty of Materials Science and Engineering, Kunming University of Science and Technology,
+Kunming 650093, China; 20212230057@stu.kust.edu.cn
+* Correspondence: mshyang@nercast.com (M.Y.); kmzxlong@163.com (X.Z.)
+Abstract: In this paper, the stability, mechanical properties and electronic structure of carbides in steel
+were calculated using the first-principles method based on the density functional theory (DFT). Firstly,
+the MC, M2C, M6C (M = Cr, Mo, V, Fe) carbides models were established. Then, different interphases’
+lattice constants, formation enthalpy, binding energy and elastic modulus were calculated. The
+stability, hardness, ductility and anisotropy of each phase were finally analyzed. The results show
+that these phases are stable, and the stability is closely related to the electron loss ability of its metal
+elements. The stronger the electron loss ability of its metal elements, the more stable the formed
+phase. As for MC carbides, MoC has the largest bulk modulus and hardness. As for M2C carbides, the
+Poisson’s ratio of Cr2C is the smallest, and all phases except for Cr2C show toughness and ductility.
+The anisotropy of M6C carbides is relatively poor.
+Keywords: carbides; stability; mechanical properties; electronic structure; first-principles calculations
+1. Introduction
+The research of bearing steel has lasted for more than a century to meet different
+mechanical properties under various service conditions [1]. M50NiL-bearing steel has
+excellent mechanical properties at high temperatures, so it is widely used in aerospace.
+M50NiL steel has high toughness in the core area after carburizing, which can meet the
+requirements of stable operation under the condition of a DN value of 3, and it is the most
+widely used bearing steel [2–7]. M50NiL steel shows high strength, hardness and wear
+resistance during use [8,9]. These excellent properties are closely related to the carbides
+formed by their internal elements. The main alloying elements in M50NiL steel are shown
+in Table 1. The main alloying elements are Cr, Mo, Ni, and V. Except for Ni, other alloying
+elements are easy to form carbides such as MC, M2C and M6C with C element [10–12],
+and these carbides’ structures and chemical compositions are different. It is precisely
+because of the formation of these carbides in bearing steel that makes the bearing steel
+have excellent properties. This has attracted the attention of researchers. A variety of
+different research methods were used for experimental and theoretical research. However,
+conducting experimental analysis on numerous carbides will significantly increase the
+material development cycle. With the development of computational materials science,
+using first-principles calculation can significantly reduce the material development cycle
+and be of great help to predict the properties of carbides.
+Materials 2024, 17, 3498. https://doi.org/10.3390/ma17143498 https://www.mdpi.com/journal/materials
+Materials 2024, 17, 3498 2 of 13
+Table 1. Content of each element in M50NiL-bearing steel (wt.%).
+Element Mass Percentage/% YB/T4106-2000 [13]
+C 0.147 0.13~0.15
+Cr 4.14 4.00~4.25
+Mo 4.28 4.00~4.50
+Ni 3.37 3.20~3.60
+V 1.17 1.13~1.33
+Nb 0.02 -
+P 0.003 ≤0.008
+S 0.002 ≤0.003
+Currently, numerous researchers have utilized experimental design to examine the
+properties of carbides in steel. It is mainly achieved by adjusting the material composition
+ratio, altering the structure and composition of phases in bearing steel, optimizing the char-
+acteristics, and ultimately enhancing the properties of bearing steel [3,14–16]. However, the
+low efficiency and high cost of research and development through experimental methods
+can no longer meet the design requirements for modern materials. The first-principles
+method has become a vital calculation method for modern material design. It studies
+the crystal structure of materials and combines the algorithm of quantum mechanics to
+understand the relationship between macroscopic property and microstructure of materials.
+Many scholars have currently used the first-principles method to study the structure and
+property of carbides. Guo et al. [17] studied the stability of MC and M2C carbides in bearing
+steel. During the heat treatment at 1200 ◦C, M2C carbides gradually transform into MC
+carbides until M2C carbides completely disappear. Jang et al. [18] studied the stability of
+(Ti, M)C and M(C, Va) (M = Nb, V, Mo, W) carbides with a NaCl crystal structure using the
+first-principles method. After Mo and W replace Ti atoms, the formation enthalpy values
+significantly increase, and the stability decreases. Wang et al. [19] studied the structure,
+stability and elastic properties of di-transition-metal carbides TixV1−xC by using the first-
+principles with a pseudopotential plane-waves method. The results show that the elastic
+properties of TixV1−xC (0 ≤ x ≤ 1) are varied by doping with V. The bulk modulus of
+Ti0.5V0.5C is larger than that of pure TiC, while Ti0.5V0.5C presents brittleness based on the
+analysis of ductile/brittle behavior. The Ti0.5V0.5C carbide has the lowest formation energy,
+indicating that Ti0.5V0.5C is more stable than all other alloys. According to the type of 3d
+transition metal, Suetin et al. [20] studied the structural, electronic and magnetic properties
+of η-carbides M3W3C (M = Ti, V, Cr, Mn, Fe, Co, Ni) using the first-principles calculations.
+The mechanical properties, such as elastic moduli, mechanical stability, ductility, and for-
+mation enthalpy were predicted and compared with those for binary MxCy carbides. The
+volume modulus, shear modulus and Young’s modulus have parabolic dependences on 3D
+transition metal with the maximum values for Fe3W3C. Lv et al. [21] calculated the effect of
+atomic sites on the electronic and mechanical properties of (Fe, Mo)6C carbides by using
+first-principles calculations and found that the phase stability of Fe3Mo3C-II (Mo at the 48f
+site) is higher than other phases.
+This paper studied the stability and mechanical properties of MC, M2C and M6C
+carbides in M50NiL steel by first-principles which are based on density functional theory.
+Through the existing experiment and calculation data [22], and according to each phase’s
+crystal system and lattice parameters, the models were established and calculated. Using
+first-principles calculations can not only significantly save experimental resources, but also
+can provide theoretical support for developing bearing steel with different mechanical
+properties under various service conditions.
+2. Computational Details
+The carbides in M50NiL steel are MC, M2C and M6C (M = Cr, Mo, V, Fe) types. The
+structural types and lattice parameters of these carbides are shown in Table 2. According
+to these parameters, different models are established using the first-principles method, as
+Materials 2024, 17, 3498 3 of 13
+shown in Figure 1. The atoms are free to relax, and the unit cell parameters and atomic
+sites will change to achieve the most stable states. After the convergence test [23,24],
+GGA-PW91 is selected as the exchange-correlation function in the structural optimization
+process. The cutoff energy is 450 eV, the K-points is 9 × 9 × 9, the energy change is less
+than 1.0 × 10−5 eV/atom, the maximum pressure is 0.03 eV/Å, the internal stress is less
+than 0.02 GPa, the maximum displacement of atom is 0.001 Å, the number of self-consistent
+iterations is equal to 100, and the pseudopotential is ultrasoft pseudopotential.
+Table 2. Structures and lattice parameters of different carbides.
+Carbides Space Group Lattice System a (Å) b (Å) c (Å) Volume (Å3)
+MC
+MoC Fm3m cubic 4.383 - - 84.206
+CrC Fm3m cubic 4.108 - - 69.330
+VC Fm3m cubic 4.162 - - 72.095
+M2C
+Mo2C P3m1 hexagonal 3.073 3.073 4.653 38.052
+Cr2C P3m1 hexagonal 2.833 2.833 4.259 29.603
+V2C P3m1 hexagonal 2.893 2.893 4.532 32.849
+Fe2C P6/mmm hexagonal 3.699 3.699 2.642 31.307
+M6C Fe2Mo4C Fd3m cubic 8.016 8.016 8.016 364.214
+Fe3Mo3C Fd3m cubic 7.824 7.824 7.824 338.668
+Materials 2024, 17, x FOR PEER REVIEW  3  of  14 
+ 
+ 
+to these parameters, diﬀerent models are established using the ﬁrst-principles method, as 
+shown in Figure 1. The atoms are free to relax, and the unit cell parameters and atomic 
+sites will change to achieve the most stable states. After the convergence test [23,24], GGA-
+PW91 is selected as the exchange-correlation function in the structural optimization pro-
+cess. The cutoﬀ energy is 450 eV, the K-points is 9 × 9 × 9, the energy change is less than 
+1.0 × 10−5 eV/atom, the maximum pressure is 0.03 eV/Å, the internal stress is less than 0.02 
+GPa, the maximum displacement of atom is 0.001 Å, the number of self-consistent itera-
+tions is equal to 100, and the pseudopotential is ultrasoft pseudopotential. 
+ 
+Figure 1. Computational models for diﬀerent carbides. 
+The elastic constant Cij describes the relationship between stress and strain during 
+the deformation of materials with diﬀerent structures [25]. After structural optimization, 
+the elastic constants Cij of diﬀerent phases were calculated. The stress–strain relationship 
+can be represented by a matrix [26]. For the triclinic crystal system, there are 21 independ-
+ent matrix elements. The orthogonal crystal system has 21 independent matrix elements, 
+while the cubic crystal system with the highest symmetry only has 3 matrix elements (C11, 
+C12, C44). The steepness number used in this paper is 6, and the maximum strain amplitude 
+is 0.005. The elastic constants were used to calculate the elastic moduli of diﬀerent models, 
+including the bulk modulus, shear modulus, Young’s modulus and Poisson’s ratio. The 
+general anisotropy index  𝐴୙  was calculated, and the mechanical properties of diﬀerent 
+mesophases were analyzed. In this paper, MC, M2C and M6C carbides contained MoC [27], 
+CrC [28], VC [29], Mo2C [30], Cr2C [31], V2C [32], Fe2C [10], Fe2Mo4C [33], Fe3Mo3C [34], 
+respectively. 
+Table  2. Structures and lattice parameters of diﬀerent carbides. 
+Carbides  Space Group  Lattice System  a (Å)  b (Å)  c (Å)  Volume (Å3) 
+MC 
+MoC  𝐹𝑚3𝑚   cubic  4.383  -  -  84.206 
+CrC  𝐹𝑚3𝑚  cubic  4.108  -  -  69.330 
+VC  𝐹𝑚3𝑚   cubic  4.162  -  -  72.095 
+M2C 
+Mo2C 𝑃3𝑚1   hexagonal  3.073  3.073  4.653  38.052 
+Cr2C  𝑃3𝑚1   hexagonal  2.833  2.833  4.259  29.603 
+V2C  𝑃3𝑚1    hexagonal  2.893  2.893  4.532  32.849 
+Fe2C  𝑃6/𝑚𝑚𝑚   hexagonal  3.699  3.699  2.642  31.307 
+Figure 1. Computational models for different carbides.
+The elastic constant Cij describes the relationship between stress and strain during the
+deformation of materials with different structures [25]. After structural optimization, the
+elastic constants Cij of different phases were calculated. The stress–strain relationship can
+be represented by a matrix [26]. For the triclinic crystal system, there are 21 independent
+matrix elements. The orthogonal crystal system has 21 independent matrix elements,
+while the cubic crystal system with the highest symmetry only has 3 matrix elements
+(C11, C12, C44). The steepness number used in this paper is 6, and the maximum strain
+amplitude is 0.005. The elastic constants were used to calculate the elastic moduli of
+different models, including the bulk modulus, shear modulus, Young’s modulus and
+Poisson’s ratio. The general anisotropy index AU was calculated, and the mechanical
+properties of different mesophases were analyzed. In this paper, MC, M2C and M6C
+Materials 2024, 17, 3498 4 of 13
+carbides contained MoC [27], CrC [28], VC [29], Mo2C [30], Cr2C [31], V2C [32], Fe2C [10],
+Fe2Mo4C [33], Fe3Mo3C [34], respectively.
+3. Results and Discussion
+3.1. Crystal Parameters and Stability
+The CASTEP module is used to optimize the geometry of carbides in this paper.
+Energies after structural optimization are shown in Table 3. The formation enthalpy and
+binding energy of different phases were calculated for the stability analysis of various
+intermediate phases. Formation enthalpy is the thermal effect of a stable element in a
+standard state at a specific temperature to produce a pure substance. The value of formation
+enthalpy can be used to determine the feasibility and difficulty of the reaction of the whole
+substance. When this value is negative, the smaller it is, the easier it is to carry out such a
+reaction. Binding energy is the energy that binds two or more parts of a system together.
+In general, the lower the binding energy of the crystal structure, the better the stability
+of crystal. Calculation formulas for formation enthalpy and binding energy are shown as
+follows [32]:
+H = Etotal − xEM solid − yEN solid (1)
+Ecoh xy = Etotal − xEM atom − yEN atom x + y (2)
+where H is the total formation enthalpy, and Etotal is the total energy of unit cell used in
+this calculation. EM solid and EN solid are the energy of single M atom and the energy of single
+N atom, respectively. The number of M atom and the number of N atom are represented by
+x and y, respectively. Ecoh xy is the binding energy of crystal. EM atom and EN atom are the energy
+of free M atom and the energy of free N atom, respectively. Calculated formation enthalpy
+and binding energy values are concluded in Table 3.
+Table 3. Formation enthalpy and binding energy of different carbides.
+Carbides Enthalpy(eV) Formation Enthalpy (eV/atom) Binding Energy (eV/atom) Reference
+MC
+MoC −8371.20 −73.73 −9.22 −10.06 [27]
+CrC −10,495.99 −69.46 −8.68 −9.56 [28]
+VC −8534.52 −71.97 −9.00 −8.1 [29]
+M2C
+Mo2C −8062.40 −57.37 −9.56 -
+Cr2C −10,187.09 −53.00 −8.83 -
+V2C −8223.31 −53.19 −8.86 -
+Fe2C −3772.87 −45.46 −7.58 -
+M6C Fe2Mo4C −38,566.18 −261.65 −9.34 - Fe3Mo3C −34,285.21 −258.38 −9.23 -
+The binding energy was calculated to analyze the stability of each phase. The smaller
+the binding energy, the more stable the phase. As shown in Figure 2, the binding energies
+are all less than 0, indicating that these phases are stable. These phases have been experi-
+mentally proved to exist in M50NiL steel [30,31,33]. This also shows that these phases can
+be stable in steel. As we know, the value of binding energy is related to the structure and is
+also closely related to the metal formation elements. Concluded from Figure 2, the binding
+energy order of MC carbides is MoC < VC < CrC, which means that the stability order is
+MoC > VC > CrC. The binding energy order of M2C carbides is Mo2C < V2C < Cr2C < Fe2C,
+which indicates that the stability order is Mo2C > V2C > Cr2C > Fe2C. The binding energy
+order of M6C carbides is Fe2Mo4C < Fe3Mo3C, which indicates that Fe2Mo4C is more
+stable than Fe3Mo3C. In summary, it is found that for the second phase of the same type,
+the stronger the electron loss ability of its metal elements, the more stable the formed
+phase. The electron loss ability of these metal elements is Mo > V > Cr > Fe. As for M2C
+carbides, the stability order is Mo2C > V2C > Cr2C > Fe2C. As for M6C carbides, the stability
+Materials 2024, 17, 3498 5 of 13
+order is Fe2Mo4C > Fe3Mo3C, and the reason lies in the content of Mo in Fe2Mo4C being
+greater than Fe3Mo3C. This is also consistent with the experimental results of Decaudin’s
+study [35]. In this study, the main element content and crystal structure of the main carbides
+in M50 steel were studied by extracting carbides from the steel and the EDX and STEM
+analyses. Table 4 shows the compositions of different carbides. The alloy content order is
+Mo > Cr > Fe in M2C carbides, indicating that the stability order is Mo2C > Cr2C > Fe2C.
+This is consistent with the calculation results. For M6C carbides, it can be seen from Table 4
+that the content of Mo is greater than Fe, and the stability order is Fe2Mo4C > Fe3Mo3C. This
+is also consistent with the calculation results. In summary, the calculated stability order of
+various carbides is Mo2C > Fe2Mo4C > Fe3Mo3C > MoC > VC > V2C > Cr2C > CrC > Fe2C.
+Materials 2024, 17, x FOR PEER REVIEW  5  of  14 
+ 
+ 
+the stronger the electron loss ability of its metal elements, the more stable the formed 
+phase. The electron loss ability of these metal elements is Mo > V > Cr > Fe. As for M2C 
+carbides, the stability order is Mo2C > V2C > Cr2C > Fe2C. As for M6C carbides, the stability 
+order is Fe2Mo4C > Fe3Mo3C, and the reason lies in the content of Mo in Fe2Mo4C being 
+greater than Fe3Mo3C. This is also consistent with the experimental results of Decaudin’s 
+study [35]. In this study, the main element content and crystal structure of the main car-
+bides in M50 steel were studied by extracting carbides from the steel and the EDX and 
+STEM analyses. Table 4 shows the compositions of diﬀerent carbides. The alloy content 
+order is Mo > Cr > Fe in M2C carbides, indicating that the stability order is Mo2C > Cr2C > 
+Fe2C. This is consistent with the calculation results. For M6C carbides, it can be seen from 
+Table 4 that the content of Mo is greater than Fe, and the stability order is Fe2Mo4C  > 
+Fe3Mo3C. This is also consistent with the calculation results. In summary, the calculated 
+stability order of various carbides is Mo2C > Fe2Mo4C > Fe3Mo3C > MoC > VC > V2C > Cr2C 
+> CrC > Fe2C. 
+ 
+Figure 2. Binding energy of diﬀerent carbides. 
+Table  4. Compositions of diﬀerent carbides (at.%) [35]. 
+Carbides  Fe  Cr  Mo  V 
+M6C  35  7  56  2 
+M2C  3  13  69  15 
+MC  1  6  40  53 
+3.2. Mechanical Properties 
+The elastic constant Cij and ﬂexible constant Sij of each phase were ﬁrstly calculated, 
+and then the elastic modulus was calculated according to the following formulas. Elastic 
+modulus is an important parameter to measure a material’s mechanical properties [36]. It 
+mainly includes bulk modulus B, shear modulus G, Young’s modulus E  and Poisson’s 
+ratio  ν.  Lastly,  the  universal  elastic  anisotropy  index  𝐴୙   was  calculated.  For  diﬀerent 
+crystal systems, the number of elastic constants and the formulas for calculating the elastic 
+modulus are both diﬀerent. The bulk modulus and the shear modulus exhibit the mate-
+rial’s ability to resist deformation. The bulk modulus and the shear modulus of diﬀerent 
+crystal systems can be calculated as follows: 
+Cubic crystal system: 
+Figure 2. Binding energy of different carbides.
+Table 4. Compositions of different carbides (at.%) [35].
+Carbides Fe Cr Mo V
+M6C 35 7 56 2
+M2C 3 13 69 15
+MC 1 6 40 53
+3.2. Mechanical Properties
+The elastic constant Cij and flexible constant Sij of each phase were firstly calculated,
+and then the elastic modulus was calculated according to the following formulas. Elastic
+modulus is an important parameter to measure a material’s mechanical properties [36].
+It mainly includes bulk modulus B, shear modulus G, Young’s modulus E and Poisson’s
+ratio ν. Lastly, the universal elastic anisotropy index AU was calculated. For different
+crystal systems, the number of elastic constants and the formulas for calculating the elastic
+modulus are both different. The bulk modulus and the shear modulus exhibit the material’s
+ability to resist deformation. The bulk modulus and the shear modulus of different crystal
+systems can be calculated as follows:
+Cubic crystal system:
+BV = BR = 1 3 (C11 + 2C12) (3)
+GV = 1 5 (C11 − C12 + 3C44) (4)
+Materials 2024, 17, 3498 6 of 13
+GR =
+[ 4
+5 (C11 − C22)−1 + 3 5 C−1 44
+]−1
+(5)
+Hexagonal crystal system:
+BV = 2(C11 + C12) + C33 + 4C13 9 (6)
+GV = C11 + C12 + 2C33 − 4C13 + 12C44 + 12C66 30 (7)
+BR = (C11 + C12)C33 − 2C2 13 30 (8)
+GR = 5
+[(
+(C11 + C12)C33 − 2C2 13 ) C44C66 ]
+2
+[
+3BVC44C66 +
+(
+(C11 + C22)C33 − 2C2 13 ) (C44 + C66) ] (9)
+Considering that the calculation results of the Voigt and Reuss models will be biased,
+Hill [37] took the arithmetic mean value of these two models’ calculation results to solve
+the deviation between the two calculated values and finally constructed the Hill model.
+The calculated formulas of bulk modulus (B) and shear modulus (G) are as follows [38,39]:
+B = (BR + BV)/2 (10)
+G = GR + GV
+2 (11)
+Young’s modulus (E) is used to assess the stiffness of the material, and the larger the
+Young’s modulus, the greater the stiffness of the material. Poisson’s ratio reflects the lateral
+deformation of the material and is often used to evaluate the shear resistance of the crystal
+structure of the material. The more significant the Poisson’s ratio, the better the plastic
+toughness of the material [35]. Young’s modulus and Poisson’s ratio can be calculated as
+follows [38]:
+E = 9GB G + 3B (12)
+ν = 3B − 2G 6B + 2G (13)
+Elastic anisotropy is also one of the most important mechanical characteristics of
+crystal materials [40]. It is related to the generation of microcracks in materials and the
+response of crystals under applied stress is closely related to anisotropy. The universal
+anisotropic index AU can describe the degree of anisotropy [41]. The calculation method is
+shown in the following formula. The magnitude of AU deviates from 0 and it represents
+the material’s elastic anisotropy degree. The greater the value deviates from 0, the greater
+the degree of anisotropy [42]. When AU = 0, it indicates that the material is isotropic [38]:
+AU = 5 GV
+GR
++ BV
+BR
+− 6 (14)
+The hardness of the material is closely related to the Young’s modulus and the shear
+modulus. In general, the larger the shear modulus and the Young’s modulus, the greater
+the hardness of material [43]. For convenient comparative analysis, Young’s modulus E,
+bulk modulus B and shear modulus G are drawn in Figure 3. It can be seen that carbides
+have a higher shear modulus and Young’s modulus than intermetallic compounds. It also
+indicates that carbides have better toughness and ductility. In particular, Young’s modulus
+represents the rigidity of material. The larger the Young’s modulus, the less likely the
+material will deform. As for MC carbides, the hardness order is VC > CrC > MoC. As
+for M2C carbides, the hardness order is Mo2C > Cr2C > V2C > Fe2C. While for the M6C
+carbides, the hardness order is Fe3Mo3C > Fe2Mo4C.
+Materials 2024, 17, 3498 7 of 13
+Materials 2024, 17, x FOR PEER REVIEW  7  of  14 
+ 
+ 
+bulk modulus B and shear modulus G are drawn in Figure 3. It can be seen that carbides 
+have a higher shear modulus and Young’s modulus than intermetallic compounds. It also 
+indicates that carbides have better toughness and ductility. In particular, Young’s modu-
+lus represents the rigidity of material. The larger the Young’s modulus, the less likely the 
+material will deform. As for MC carbides, the hardness order is VC > CrC > MoC. As for 
+M2C carbides, the hardness order is Mo2C > Cr2C > V2C > Fe2C. While for the M6C carbides, 
+the hardness order is Fe3Mo3C > Fe2Mo4C. 
+ 
+Figure 3. Comparison of B, E and G of diﬀerent carbides. 
+Poisson’s ratio reﬂects the transverse deformation of the material. Materials with a 
+larger Poisson’s ratio show that the transverse deformation of the material is greater than 
+the longitudinal deformation before the plastic deformation of the material with loaded 
+force. It is often used to evaluate the shear resistance of the material crystal structure. Ma-
+terial with a large Poisson’s ratio shows better toughness and smaller hardness. The Pois-
+son’s ratio of steel is generally around 0.3. As can be seen from Figure 4a, except for Cr2C, 
+the toughness of other phases is greater than that of steel itself. The formation of these 
+phases in steel can improve its toughness. The value of B/G can reﬂect the brittleness and 
+toughness of the material. When it is lower than 1.75, it is brittle. When it is above 1.75, it 
+indicates better toughness or ductility of the material. Figure 4b shows the B/G value of 
+each phase. The B/G values of VC and Cr2C are less than 1.75, which shows greater brit-
+tleness. The remaining phases show good toughness. The formation of these phases in 
+steel is beneﬁcial to improve the toughness and ductility of M50NiL-bearing steel. As for 
+the MC carbides, Poisson’s ratio and the B/G order are MoC > CrC > VC. As for the M2C 
+carbides, Poisson’s ratio and the B/G order are Fe2C > V2C > Mo2C > Cr2C. As for the M6C 
+carbides, Poisson’s ratio and the B/G order are Fe2Mo4C > Fe3Mo3C. Overall, the toughness 
+and ductility order of all carbides is Fe2C > MoC > Fe2Mo4C > V2C > Fe3Mo3C > CrC > VC 
+> Mo2C > Cr2C. 
+Figure 3. Comparison of B, E and G of different carbides.
+Poisson’s ratio reflects the transverse deformation of the material. Materials with a
+larger Poisson’s ratio show that the transverse deformation of the material is greater than the
+longitudinal deformation before the plastic deformation of the material with loaded force.
+It is often used to evaluate the shear resistance of the material crystal structure. Material
+with a large Poisson’s ratio shows better toughness and smaller hardness. The Poisson’s
+ratio of steel is generally around 0.3. As can be seen from Figure 4a, except for Cr2C, the
+toughness of other phases is greater than that of steel itself. The formation of these phases in
+steel can improve its toughness. The value of B/G can reflect the brittleness and toughness
+of the material. When it is lower than 1.75, it is brittle. When it is above 1.75, it indicates
+better toughness or ductility of the material. Figure 4b shows the B/G value of each phase.
+The B/G values of VC and Cr2C are less than 1.75, which shows greater brittleness. The
+remaining phases show good toughness. The formation of these phases in steel is beneficial
+to improve the toughness and ductility of M50NiL-bearing steel. As for the MC carbides,
+Poisson’s ratio and the B/G order are MoC > CrC > VC. As for the M2C carbides, Poisson’s
+ratio and the B/G order are Fe2C > V2C > Mo2C > Cr2C. As for the M6C carbides, Poisson’s
+ratio and the B/G order are Fe2Mo4C > Fe3Mo3C. Overall, the toughness and ductility order
+of all carbides is Fe2C > MoC > Fe2Mo4C > V2C > Fe3Mo3C > CrC > VC > Mo2C > Cr2C.
+Materials 2024, 17, x FOR PEER REVIEW  8  of  14 
+ 
+ 
+ 
+Figure 4. Comparison of Poisson’s ratio and B/G values of diﬀerent carbides. (a) refers to the Pois-
+sonʹs ratio value, and (b) refers to the B/G value. The value of dashed line in (a) corresponds to 
+Poissonʹs ratio=0.25, and the value of dashed line in (b) corresponds to B/G=1.75. 
+The universal anisotropy index  𝐴୙  and Young’s modulus spatial distribution map 
+can measure the degree of elastic anisotropy. Universal anisotropy index  𝐴୙  values are 
+shown in Table 5. Based on the criteria described above, the anisotropy degree of diﬀerent 
+phases is MoC > V2C > VC > Cr2C > CrC > Mo2C > Fe2Mo4C > Fe3Mo3C. In order to deeply 
+analyze the elastic anisotropy of each phase, the spatial distribution maps of Young’s mod-
+ulus are drawn according to the ﬂexibility coeﬃcient Sij. Fe2C is too small to analyze the 
+anisotropy due to its stiﬀness. Except for Fe2C, the rest of Young’s modulus spatial distri-
+bution maps are shown in Figure 5. The 3D graph of Young’s modulus should be perfectly 
+spherical for the isotropic crystal, otherwise, the crystal is anisotropic [44]. It is found that 
+the spatial distributions of Young’s modulus in all phases do not show the spherical shape; 
+therefore, all the phases show anisotropy. The  𝐴୙  values of MoC, V2C, and CrC are rela-
+tively large, and the diﬀerences in the x, y and z directions are signiﬁcant. The anisotropy 
+of other phases decreases with the decreased  𝐴୙  value. The closer to 0 of the Young’s 
+modulus spatial distribution, the smaller the diﬀerence in three directions. Fe3Mo3C and 
+Fe2Mo4C show the slightest diﬀerence. According to the analysis of the spatial distribution 
+of the  𝐴୙  value and Young’s modulus results, it can be concluded that the anisotropy of 
+each phase is MoC > V2C > VC > Cr2C > CrC > Mo2C > Fe2Mo4C > Fe3Mo3C. 
+Figure 4. Comparison of Poisson’s ratio and B/G values of different carbides. (a) refers to the
+Poisson’s ratio value, and (b) refers to the B/G value. The value of dashed line in (a) corresponds to
+Poisson’s ratio = 0.25, and the value of dashed line in (b) corresponds to B/G = 1.75.
+Materials 2024, 17, 3498 8 of 13
+The universal anisotropy index AU and Young’s modulus spatial distribution map can
+measure the degree of elastic anisotropy. Universal anisotropy index AU values are shown
+in Table 5. Based on the criteria described above, the anisotropy degree of different phases is
+MoC > V2C > VC > Cr2C > CrC > Mo2C > Fe2Mo4C > Fe3Mo3C. In order to deeply analyze
+the elastic anisotropy of each phase, the spatial distribution maps of Young’s modulus are
+drawn according to the flexibility coefficient Sij. Fe2C is too small to analyze the anisotropy
+due to its stiffness. Except for Fe2C, the rest of Young’s modulus spatial distribution maps
+are shown in Figure 5. The 3D graph of Young’s modulus should be perfectly spherical for
+the isotropic crystal, otherwise, the crystal is anisotropic [44]. It is found that the spatial
+distributions of Young’s modulus in all phases do not show the spherical shape; therefore,
+all the phases show anisotropy. The AU values of MoC, V2C, and CrC are relatively large,
+and the differences in the x, y and z directions are significant. The anisotropy of other
+phases decreases with the decreased AU value. The closer to 0 of the Young’s modulus
+spatial distribution, the smaller the difference in three directions. Fe3Mo3C and Fe2Mo4C
+show the slightest difference. According to the analysis of the spatial distribution of the AU
+value and Young’s modulus results, it can be concluded that the anisotropy of each phase
+is MoC > V2C > VC > Cr2C > CrC > Mo2C > Fe2Mo4C > Fe3Mo3C.
+Materials 2024, 17, x FOR PEER REVIEW  9  of  14 
+ 
+ 
+ 
+Figure 5. Spatial distribution of Young’s modulus. 
+Table  5. Bulk modulus, Shear modulus, Young’s modulus, Poisson’s ratio, B/G and  𝐴୙  of diﬀerent 
+carbides. 
+Carbides  B (GPa)  G (GPa)  E (GPa)  𝝂  B/G  𝐴୙ 
+MC 
+MoC  355.97   85.86   238.42   0.39   4.15   2.87  
+Ref.  328.8 [27]          
+CrC  322.24   170.32   434.41   0.28   1.89   0.26  
+Ref.  317.7 [28]  156.3 [28]  402.8 [28]  0.29 [28]  2.03 [28]  
+VC  305.19   178.08   447.24   0.26   1.71   0.34  
+M2C 
+Mo2C  269.58   151.10   381.94   0.26   1.78   0.20  
+Cr2C  248.75   146.58   367.54   0.25   1.70   0.29  
+V2C  217.68   102.96   266.80   0.30   2.11   2.12  
+Fe2C  198.44   25.22   72.59   0.44   7.87   - 
+M6C  Fe2Mo4C  282.98  125.58  328.20  0.31  2.25  0.001   Fe3Mo3C  295.12  144.92  373.61  0.29  2.04  0.000  
+3.3. Electronic Structure Analysis 
+In order to explore the electronic properties of carbide, the density of states of carbide 
+was calculated, as shown in Figure 6. The black vertical dashed line represents the Fermi 
+surface. It can be seen that the valence electrons of these phases are mainly distributed 
+from −15 eV to 20 eV. The density of states of MoC, CrC and VC are compared and ana-
+lyzed. Generally, the density of states at the Fermi level indicates the number of free elec-
+trons in the bonding orbit. The lower the density of states, the more free electrons the 
+compound has, and the more stable the structure of the corresponding compound [45]. It 
+Figure 5. Spatial distribution of Young’s modulus.
+Materials 2024, 17, 3498 9 of 13
+Table 5. Bulk modulus, Shear modulus, Young’s modulus, Poisson’s ratio, B/G and AU of different
+carbides.
+Carbides B (GPa) G (GPa) E (GPa) ν B/G AU
+MC
+MoC 355.97 85.86 238.42 0.39 4.15 2.87
+Ref. 328.8 [27]
+CrC 322.24 170.32 434.41 0.28 1.89 0.26
+Ref. 317.7 [28] 156.3 [28] 402.8 [28] 0.29 [28] 2.03 [28]
+VC 305.19 178.08 447.24 0.26 1.71 0.34
+M2C
+Mo2C 269.58 151.10 381.94 0.26 1.78 0.20
+Cr2C 248.75 146.58 367.54 0.25 1.70 0.29
+V2C 217.68 102.96 266.80 0.30 2.11 2.12
+Fe2C 198.44 25.22 72.59 0.44 7.87 -
+M6C Fe2Mo4C 282.98 125.58 328.20 0.31 2.25 0.001 Fe3Mo3C 295.12 144.92 373.61 0.29 2.04 0.000
+3.3. Electronic Structure Analysis
+In order to explore the electronic properties of carbide, the density of states of carbide
+was calculated, as shown in Figure 6. The black vertical dashed line represents the Fermi
+surface. It can be seen that the valence electrons of these phases are mainly distributed from
+−15 eV to 20 eV. The density of states of MoC, CrC and VC are compared and analyzed.
+Generally, the density of states at the Fermi level indicates the number of free electrons in
+the bonding orbit. The lower the density of states, the more free electrons the compound
+has, and the more stable the structure of the corresponding compound [45]. It can be
+concluded from Figure 6a–c that the total density of states of CrC for the MC carbides
+type is the largest at the Fermi level, that is, it is more unstable, which is related to the
+outer electron distribution of Cr atom. This is consistent with the results of binding energy
+analysis, which further verify that the stability order is MoC > VC > CrC. For M2C (taking
+Mo2C as an example) carbides, they still have their resonance peaks generated by the C-s
+orbital and Mo-d orbital hybridization between −15 eV and −10 eV, which is similar to the
+situation of MC. In the energy range of −8 eV to 10 eV, it mainly contains the resonance
+peaks generated by the C-p orbital and Mo-d orbital. It is found that the stability order is
+Mo2C > V2C > Cr2C > Fe2C when the peak of the total density of states is compared. For
+M6C carbides, the bonding peaks are mainly contributed by C-s orbital and Mo-d orbital
+between −15 eV and −10 eV. The primary bonding peaks between −10 eV and 10 eV are
+mainly contributed to by the C-p orbital, Mo-d orbital and Fe-d orbital. For Fe2Mo4C,
+the peak value of the Fe-d orbital is lower than that of Fe3Mo3C, while the peak value of
+the Mo-d orbital is larger than that of Fe3Mo3C. Concluded from the analysis of the total
+density of states, the stability order is Fe3Mo3C > Fe2Mo4C. In addition, a “pseudogap”
+exists in all carbides. It indicates that there are covalent bonds in the crystal structure, and
+the width of the pseudogap can reflect the strength of the covalent bonds in the system. In
+general, the wider the pseudogap, the stronger the covalent bond [46]. It can be seen from
+the diagrams that the covalent bond strength order is MC > M2C > M6C.
+In order to further analyze the electronic properties of different carbides, the charge
+density difference in each carbide was calculated and analyzed (as shown in Figure 7).
+The red area represents the charge accumulation and the blue area represents the charge
+consumption. It can be concluded from the diagrams that there is apparent electron
+dispersion around the metal atom, and there is charge accumulation around the C atom.
+This indicates that the charge will be transferred from the metal atom to C atom, and the
+metal bond will form between the metal atom and C atom. For MC carbides, there are
+significant differences in the charge density difference diagrams. The electron dispersion
+around the V atom is more apparent, and the electron transfer is more obvious. It indicates
+that the V atom consumes more charges, and more charges are transferred to the C atom,
+which results in better stability. There is also a larger blue area around the Mo atom. The
+charge consumption around the Cr atoms is the smallest, with only a small amount of
+Materials 2024, 17, 3498 10 of 13
+electron transfer. This is consistent with the results of previous stability analysis. For M2C
+carbides, the charge consumption around the Mo atom is the largest while the charge
+dispersion area of the V atom is far, and there is also charge dispersion around the Cr atom.
+There is an obvious and directional charge distribution in Fe2C, indicating that covalent
+bonds formed between atoms. For M6C carbides, the charge dispersion around the Mo
+atom is more obvious in Fe2Mo4C and Fe3Mo3C, while the charge dispersion around
+the Fe atom is smaller. The charge distribution in Fe2Mo4C is denser and its structure is
+more stable. The results of charge density difference and density of states are mutually
+demonstrated, and they are consistent with the results of binding energy analysis.
+Materials 2024, 17, x FOR PEER REVIEW  10  of  14 
+ 
+ 
+can be concluded from Figure 6a–c that the total density of states of CrC for the MC car-
+bides type is the largest at the Fermi level, that is, it is more unstable, which is related to 
+the outer electron distribution of Cr atom. This is consistent with the results of binding 
+energy analysis, which further verify that the stability order is MoC > VC > CrC. For M2C 
+(taking Mo2C as an example) carbides, they still have their resonance peaks generated by 
+the C-s orbital and Mo-d orbital hybridization between −15 eV and −10 eV, which is similar 
+to the situation of MC. In the energy range of −8 eV to 10 eV, it mainly contains the reso-
+nance peaks generated by the C-p orbital and Mo-d orbital. It is found that the stability 
+order is Mo2C > V2C > Cr2C > Fe2C when the peak of the total density of states is compared. 
+For M6C carbides, the bonding peaks are mainly contributed by C-s orbital and Mo-d or-
+bital between −15 eV and −10 eV. The primary bonding peaks between −10 eV and 10 eV 
+are mainly contributed to by the C-p orbital, Mo-d orbital and Fe-d orbital. For Fe2Mo4C, 
+the peak value of the Fe-d orbital is lower than that of Fe3Mo3C, while the peak value of 
+the Mo-d orbital is larger than that of Fe3Mo3C. Concluded from the analysis of the total 
+density of states, the stability order is Fe3Mo3C > Fe2Mo4C. In addition, a “pseudogap” 
+exists in all carbides. It indicates that there are covalent bonds in the crystal structure, and 
+the width of the pseudogap can reﬂect the strength of the covalent bonds in the system. 
+In general, the wider the pseudogap, the stronger the covalent bond [46]. It can be seen 
+from the diagrams that the covalent bond strength order is MC > M2C > M6C. 
+ 
+Figure 6. Total density of states and partial density of states diagrams of diﬀerent carbides.  
+In order to further analyze the electronic properties of diﬀerent carbides, the charge 
+density diﬀerence in each carbide was calculated and analyzed (as shown in Figure 7). 
+The red area represents the charge accumulation and the blue area represents the charge 
+Figure 6. Total density of states and partial density of states diagrams of different carbides.
+Materials 2024, 17, 3498 11 of 13
+Materials 2024, 17, x FOR PEER REVIEW  11  of  14 
+ 
+ 
+consumption. It can be concluded from the diagrams that there is apparent electron dis-
+persion around the metal atom, and there is charge accumulation around the C atom. This 
+indicates that the charge will be transferred from the metal atom to C atom, and the metal 
+bond will form between the metal atom and C atom. For MC carbides, there are signiﬁcant 
+diﬀerences in the charge density diﬀerence diagrams. The electron dispersion around the 
+V atom is more apparent, and the electron transfer is more obvious. It indicates that the V 
+atom consumes more charges, and more charges are transferred to the C atom, which re-
+sults in better stability. There is also a larger blue area around the Mo atom. The charge 
+consumption around the Cr atoms is the smallest, with only a small amount of electron 
+transfer. This is consistent with the results of previous stability analysis. For M2C carbides, 
+the charge consumption around the Mo atom is the largest while the charge dispersion 
+area of the V atom is far, and there is also charge dispersion around the Cr atom. There is 
+an  obvious  and  directional  charge  distribution  in  Fe2C,  indicating  that  covalent  bonds 
+formed between atoms. For M6C carbides, the charge dispersion around the Mo atom is 
+more obvious in Fe2Mo4C and Fe3Mo3C, while the charge dispersion around the Fe atom 
+is smaller. The charge distribution in Fe2Mo4C is denser and its structure is more stable. 
+The results of charge density diﬀerence and density of states are mutually demonstrated, 
+and they are consistent with the results of binding energy analysis. 
+ 
+Figure 7. Charge density diﬀerence diagrams of diﬀerent carbides. (a–i) refers to MoC, CrC, VC, 
+Mo2C, Cr2C, V2C, Fe2C, Fe2Mo4C, Fe3Mo3C, respectively. 
+Figure 7. Charge density difference diagrams of different carbides. (a–i) refers to MoC, CrC, VC,
+Mo2C, Cr2C, V2C, Fe2C, Fe2Mo4C, Fe3Mo3C, respectively.
+4. Conclusions
+In this paper, the formation enthalpy, binding energy, elastic constants and general
+anisotropy index AU of typical intermediate phases in M50NiL steel were calculated using
+the first-principles method, and the stability, mechanical property and electronic structure
+of these phases are analyzed. The main conclusions are as follows:
+(1) The binding energies of all phases are less than 0, indicating that these phases are
+stable. In the same phase, the stability of the second phase is related to the electron loss
+ability of its metal elements. The stronger the electron loss ability of its metal elements,
+the more stable the formed phase. The stability order of MC carbides is VC > MoC > CrC,
+while the stability order of M2C carbides is Mo2C > V2C > Cr2C > Fe2C. As for M6C
+carbides, the stability order is Fe2Mo4C > Fe3Mo3C.
+(2) Each phase’s hardness, ductility and anisotropy were analyzed by calculating the
+elastic modulus and anisotropy index AU. The hardness was measured by the Young’s
+modulus and the shear modulus. The greater the Young’s modulus and the shear mod-
+ulus, the greater the hardness. For MC carbides, the hardness order is VC > CrC > MoC.
+As for M2C carbides, the hardness order is Mo2C > Cr2C > V2C > Fe2C. As for M6C car-
+Materials 2024, 17, 3498 12 of 13
+bides, the hardness order is Fe3Mo3C > Fe2Mo4C. The toughness and ductility order of
+all carbides is Fe2C > MoC > Fe2Mo4C > V2C > Fe3Mo3C > CrC > VC > Mo2C > Cr2C,
+and the anisotropy order of all carbides is MoC > V2C > VC > Cr2C > CrC > Mo2C >
+Fe2Mo4C > Fe3Mo3C.
+(3) The electronic properties of all carbides are analyzed. The results of the density of
+states and the charge density difference show that ionic bonds and covalent bonds
+will form in most carbides. The main reason is that the metal atom loses electrons,
+and the C atom obtains electrons. The stability of all carbides also conforms to the
+calculation results of binding energy.
+Author Contributions: Conceptualization: X.Y. and X.L.; methodology: X.Y.; data curation: X.Y. and
+X.L.; writing—original draft, X.Y.; writing—review and editing: M.Y. and X.Z.; supervision: M.Y. and
+X.Z. All authors have read and agreed to the published version of the manuscript.
+Funding: This research received no external funding.
+Institutional Review Board Statement: Not applicable.
+Informed Consent Statement: Not applicable.
+Data Availability Statement: The data that support the findings of this study are available on request
+from the authors.
+Conflicts of Interest: Authors Xi Yong and Maosheng Yang were employed by the company Institute
+for Special Steels, Central Iron and Steel Research Institute. The remaining authors declare that the
+research was conducted in the absence of any commercial or financial relationships that could be
+construed as a potential conflict of interest.
+References
+1. Bhadeshia, H.K.D.H. Steels for bearings. Prog. Mater. Sci. 2012, 57, 268–435.
+2. Wang, F.; Sun, Q.; Ren, H.; Cao, N.; Song, X.; Deng, S.; Qian, D.; Wu, M. A novel quenching-electroshocking-tempering process
+for toughness improvement by microstructure refining and austenite stability tailoring in aviation bearing steel. Mater. Sci. Eng.
+A Struct. 2022, 854, 143817. [CrossRef]
+3. Hetzner, D.W.; Van Geertruyden, W. Crystallography and metallography of carbides in high alloy steels. Mater. Charact. 2008, 59,
+825–841. [CrossRef]
+4. Sun, L.; Li, M. High temperature behavior of isothermally compressed M50 steel. J. Iron Steel Res. Int. 2015, 22, 969–976. [CrossRef]
+5. Rosado, L.; Forster, N.H.; Thompson, K.L.; Cooke, J.W. Rolling contact fatigue life and spall propagation of AISI M50, M50NiL,
+and AISI 52100, Part I: Experimental results. Tribol. Trans. 2009, 53, 29–41. [CrossRef]
+6. Ozbek, I. Mechanical properties and kinetics of borided AISI M50 bearing steel. Arab. J. Sci. Eng. 2014, 39, 5185–5192. [CrossRef]
+7. Arakere, N.K.; Branch, N.; Levesque, G.; Svendsen, V.; Forster, N.H. Rolling contact fatigue life and spall propagation of AISI
+M50, M50NiL, and AISI 52100, Part II: Stress modeling. Tribol. Trans. 2009, 53, 42–51. [CrossRef]
+8. Ding, Z.; Guo, J.; Niu, J.; Zhou, L.; Zhang, X.; Ma, X. Fabrication and mechanical properties of micro/nano-crystalline layers in
+M50NiL carburized steel. Mater. Des. 2024, 241, 112888. [CrossRef]
+9. Li, G.; Liang, Y.; Sun, H.; Cao, Y.; Zhu, Z. Effect of pre-existing carbides prepared by different heat treatments on the nitriding
+behaviour during a carburizing and nitriding duplex treatment of an M50NiL steel. Surf. Coat. Technol. 2020, 395, 125930.
+[CrossRef]
+10. Yu, X.; Gao, Y.; Wang, S.; Wang, H.; Xia, Y.; Yang, S.; Su, Y. Effect of deep tempering on microstructure and me-chanical properties
+of G13Cr4Mo4Ni4V steel. Mater. Express 2021, 11, 1200–1206. [CrossRef]
+11. Du, N.; Liu, H.; Cao, Y.; Fu, P.; Sun, C.; Liu, H.; Li, D. Formation mechanism of MC and M2C primary carbides in as-cast M50
+bearing steel. Mater. Charact. 2021, 174, 111011. [CrossRef]
+12. Du, N.; Liu, H.; Cao, Y.; Fu, P.; Sun, C.; Liu, H.; Li, D. In situ investigation of the fracture of primary carbides and its mechanism
+in M50 steel. Mater. Charact. 2022, 186, 111822. [CrossRef]
+13. YB/T 4106-2000; Carburizing Bearing Steel for High Temperature for Aircraft Engine. State Bureau of Metallurgical Industry:
+Beijing, China, 2000.
+14. Vogt, J.B. Fatigue properties of high nitrogen steels. J. Mater. Process. Technol. 2001, 117, 364–369. [CrossRef]
+15. Simmons, J.W. Overview: High-nitrogen alloying of stainless steels. Mater. Sci. Eng. A Struct. 1996, 207, 159–169. [CrossRef]
+16. Su, J.; Qian, D.; Wang, F. Effect of prior cold ring rolling on carbide dissolution during the austenitizing process of an M50 bearing
+steel. Mater. Express 2020, 10, 1010–1019. [CrossRef]
+17. Guo, J.; Liu, S.; Zhou, Y.; Wang, J.; Xing, X.; Ren, X.; Yang, Q. Stability of eutectic carbide in Fe-Cr-Mo-W-V-C alloy. Mater. Lett.
+2016, 171, 216–219. [CrossRef]
+Materials 2024, 17, 3498 13 of 13
+18. Jang, J.H.; Lee, C.H.; Heo, Y.U.; Suh, D.W. Stability of (Ti, M)C (M=Nb, V, Mo and W) carbide in steels using first-principles
+calculations. Acta Mater. 2012, 60, 208–217. [CrossRef]
+19. Wang, X.; Zhang, M.; Ruan, L.; Zou, Z. A first-principles study on elastic properties and stability of TixV1-xC multiple carbide.
+Trans. Nonferrous Metal. Soc. 2011, 21, 1373–1377. [CrossRef]
+20. Suetin, D.V.; Medvedeva, N.I. Structural, electronic and magnetic properties of η-carbides M3W3C (M=Ti, V, Cr, Mn, Fe, Co, Ni). J.
+Alloys Compd. 2016, 681, 508–515. [CrossRef]
+21. Lv, Z.Q.; Wang, B.; Sun, S.H.; Fu, W.T. Effect of atomic sites on electronic and mechanical properties of (Fe,Mo)6C carbides. J.
+Alloys Compd. 2015, 649, 1089–1093. [CrossRef]
+22. Lian, J.; Zheng, L.; Wang, F.; Zhang, H. Evolution of carbides on surface of carburized M50NiL bearing steel. J. Iron Steel Res. Int.
+2018, 25, 1198–1211. [CrossRef]
+23. Baerends, E.J. Perspective on “Self-consistent equations including exchange and correlation effects”. Theor. Chem. Acc. 2000, 103,
+265–269. [CrossRef]
+24. Hohenberg, P.; Kohn, W. Inhomogeneous electron gas. Phys. Rev. 1964, 136, B864–B871. [CrossRef]
+25. Cao, T.; Cuffari, D.; Bongiorno, A. First-principles calculation of third-order elastic constants via numerical differentiation of the
+second Piola-Kirchhoff stress tensor. Phys. Rev. Lett. 2018, 121, 216001. [CrossRef]
+26. Ahmed, R.; Mahamudujjaman, M.; Afzal, M.A.; Islam, M.S.; Islam, R.S.; Naqib, S.H. DFT based comparative analysis of the
+physical properties of some binary transition metal carbides XC(X=Nb, Ta, Ti). J. Mater. Res. Technol. 2023, 24, 4808–4832.
+[CrossRef]
+27. Liu, Y.; Jiang, Y.; Feng, J.; Zhou, R. Elasticity, electronic properties and hardness of MoC investigated by first principles calculations.
+Physica B 2013, 419, 45–50. [CrossRef]
+28. Li, Y.; Gao, Y.; Xiao, B.; Min, T.; Yang, Y.; Ma, S.; Yi, D. The electronic, mechanical properties and theoretical hardness of chromium
+carbides by first-principles calculations. J. Alloys Compd. 2011, 509, 5242–5249. [CrossRef]
+29. Liu, Y.; Jiang, Y.; Zhou, R.; Feng, J. First principles study the stability and mechanical properties of MC(M=Ti, V, Zr, Nb, Hf and
+Ta) compounds. J. Alloys Compd. 2014, 582, 500–504. [CrossRef]
+30. Liu, H.; Zhu, J.; Lai, Z.; Zhao, R.; He, D. A first-principles study on structural and electronic properties of Mo2C. Scripta Mater.
+2009, 60, 949–952. [CrossRef]
+31. Wang, L.; Wen, J.; Jiang, Y.; Ou, Q.; Yu, L.; Xiong, B.S.; Yang, B.; Zhang, C.; Tong, Y. Electrical conduction characteristic of a 2D
+MXene device with Cu/Cr2C/TiN structure based on density functional theory. Materials 2020, 13, 3671. [CrossRef]
+32. Yu, R.; Chong, X.; Jiang, Y.; Zhou, R.; Yuan, W.; Feng, J. The stability, electronic structure, elastic and metallic properties of
+manganese nitrides. RSC Adv. 2015, 5, 1620–1627. [CrossRef]
+33. Liu, Y.; Li, J.; Liang, W.; Gao, J.; Qi, Y.; Shang, C. Precipitation behaviors of carbides in high speed steel during ESR and heat
+treatment. Metals 2021, 11, 1781. [CrossRef]
+34. Zakeri, M.; Rahimipour, M.R.; Khanmohammadian, A. Mechanically activated synthesis of nanocrystalline ternary carbide
+Fe3Mo3C. Mater. Sci. Eng. A Struct. 2008, 492, 311–316. [CrossRef]
+35. Decaudin, B.; Djega-Mariadassou, C.; Cizeron, G. Structural study of M50 steel carbides. J. Alloys Compd. 1995, 226, 208–212.
+[CrossRef]
+36. Eberhart, M.E. The metallic bond: Elastic properties. Acta Mater. 1996, 44, 2495–2504. [CrossRef]
+37. Hill, R. The elastic behaviour of a crystalline aggregate. Proc. Phys. Soc. A 1952, 65, 349–354. [CrossRef]
+38. Hu, W.C.; Liu, Y.; Li, D.J.; Zeng, X.Q.; Xu, C.S. First-principles study of structural and electronic properties of C14-type Laves
+phase Al2Zr and Al2Hf. Comp. Mater. Sci. 2014, 83, 27–34.
+39. Liu, X.; Yang, J.; Zhang, F.; Fu, X.; Li, H.; Yang, C. Experimental and DFT study on cerium inclusions in clean steels. J. Rare Earths
+2021, 39, 477–486. [CrossRef]
+40. Ranganathan, S.I.; Ostoja-Starzewski, M. Universal elastic anisotropy index. Phys. Rev. Lett. 2008, 101, 055504. [CrossRef]
+41. Ali, K.; Arya, A. Cohesive, elastic and anisotropic properties of s-, p- and d-block fission metals substituted Fe-Zr intermetallics.
+Prog. Nucl. Energy 2024, 168, 105025. [CrossRef]
+42. Yang, C.; Duan, Y.; Yu, J.; Peng, M.; Zheng, S.; Li, M. Elastic anisotropy and thermal properties of M-B-N (M=Al, Ga) systems
+using first-principles calculations. Vacuum 2023, 207, 111626. [CrossRef]
+43. Chen, K.; Zhao, L.R.; Rodgers, J.; Tse, J.S. Alloying effects on elastic properties of TiN-based nitrides. J. Phys. D Appl. Phys. 2003,
+36, 2725–2729. [CrossRef]
+44. Ongwen, N.O.; Ogam, E.; Fellah, Z.E.A.; Otunga, H.O.; Oduor, A.O.; Mageto, M. Accurate Ab-initio calculation of elastic constants
+of anisotropic binary alloys: A case of Fe-Al. Solid State Commun. 2022, 353, 114879. [CrossRef]
+45. Chen, X.Q.; Niu, H.; Li, D.; Li, Y. Modeling hardness of polycrystalline materials and bulk metallic glasses. Intermetallics 2011, 19,
+1275–1281. [CrossRef]
+46. Yan, R.; Chen, H.; Chen, Z.; Zhao, H.; Pan, F.; Wang, Y.; Qiao, J.; Liu, Z.; Huang, X.; Ma, X. Electronic structures, elastic and
+anisotropic properties of TiAl3 intermetallics doped with Nb. Physica B 2024, 688, 416158. [CrossRef]
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.
