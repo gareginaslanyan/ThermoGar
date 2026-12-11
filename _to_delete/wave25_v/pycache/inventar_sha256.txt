@@ -1,0 +1,2 @@
+531863ae377141c764274b112e59f7d2289bf2e401bb48af7cb86a362b76f0dd  105718  app/__pycache__/thermogar_physical.cpython-311.pyc
+43d2649f59ae181c4cb3059ec91602c459880df595afafce6671e8a8c432eeab  10307  app/__pycache__/thermogar_user_errors.cpython-311.pyc

@@ -1,0 +1,71 @@
+{
+ "marka": "18Ni300",
+ "T_K": 298.15,
+ "pokrytie_mole_pct": 95.74315198922312,
+ "pokrytie_mass_pct": 94.89996364355619,
+ "plotnost_splyava_seychas": null,
+ "laves_mole_pct": 4.256848009697296,
+ "laves_mass_pct": 5.10003635644381,
+ "laves_site_fractions": [
+  {
+   "FE": 0.6900506188749712,
+   "NI": 0.273784701842157,
+   "SI": 0.036164676559551315
+  },
+  {
+   "MO": 0.9999999984297328
+  }
+ ],
+ "variants": {
+  "base": {
+   "laves_density_kg_m3": 8665.438616717429,
+   "endmembers": [
+    {
+     "endmember": "FE:MO",
+     "weight": 0.6900506177914073,
+     "density_kg_m3": 8675.087356110707,
+     "source": "запись базы"
+    },
+    {
+     "endmember": "NI:MO",
+     "weight": 0.2737847014122418,
+     "density_kg_m3": 9361.487356110707,
+     "source": "формула базы 0.66*D0(A)+0.34*D0(B)+DTFEBCC"
+    },
+    {
+     "endmember": "SI:MO",
+     "weight": 0.03616467650276311,
+     "density_kg_m3": 5015.420356110707,
+     "source": "формула базы 0.66*D0(A)+0.34*D0(B)+DTFEBCC"
+    }
+   ],
+   "alloy_density_kg_m3": 8213.574652078787,
+   "deviation_from_datasheet_pct": 1.4021561985035458
+  },
+  "real": {
+   "laves_density_kg_m3": 8786.735298005604,
+   "endmembers": [
+    {
+     "endmember": "FE:MO",
+     "weight": 0.6900506177914073,
+     "density_kg_m3": 8675.087356110707,
+     "source": "запись базы"
+    },
+    {
+     "endmember": "NI:MO",
+     "weight": 0.2737847014122418,
+     "density_kg_m3": 9500.0,
+     "source": "плотность реального соединения (не вносится)"
+    },
+    {
+     "endmember": "SI:MO",
+     "weight": 0.03616467650276311,
+     "density_kg_m3": 6240.0,
+     "source": "плотность реального соединения (не вносится)"
+    }
+   ],
+   "alloy_density_kg_m3": 8219.059422150282,
+   "deviation_from_datasheet_pct": 1.4698694092627251
+  }
+ }
+}
