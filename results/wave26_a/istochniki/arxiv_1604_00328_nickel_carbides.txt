@@ -1,0 +1,810 @@
+Elastic and Piezoresistive Properties of Nickel Carbides from First-Principles
+Jeﬀrey Kelling,1, 2, 3, ∗ Peter Zahn,1, 3, 4 J¨org Schuster,3, 4, 5, 6 and Sibylle Gemming1, 2, 3, 4, 6, †
+1Helmholtz-Zentrum Dresden - Rossendorf, Institute of Ion Beam Physics
+and Materials Research, Bautzner Landstraße 400, 01328 Dresden, Germany
+2Institute of Physics, TU Chemnitz, 09107 Chemnitz, Germany
+3Helmholtz-Zentrum Dresden - Rossendorf, International Helmholtz Research School for
+Nanoelectronic Networks (IHRS NanoNet), Bautzner Landstraße 400, 01328 Dresden, Germany
+4Dresden Center for Computational Materials Science (DCMS), TU Dresden, 01062 Dresden, Germany
+5Fraunhofer Institute for Electronic Nano Systems (ENAS), Technologie-Campus 3, 09126 Chemnitz, Germany
+6Center for Advancing Electronics Dresden (cfaed), TU Dresden, 01062 Dresden, Germany
+The nickel–carbon system has received increased attention over the past years due to the relevance
+of nickel as a catalyst for carbon nanotube and graphene growth, where Nickel carbide intermediates
+may be involved or carbide interface layers form in the end. Nickel–carbon composite thin ﬁlms
+comprising Ni3C are especially interesting in mechanical sensing applications. Due to the meta-
+stability of nickel carbides, formation conditions and the coupling between mechanical and electrical
+properties are not yet well understood. Using ﬁrst-principles electronic structure methods, we
+calculated the elastic properties of Ni3C, Ni2C and NiC, as well as changes in electronic properties
+under mechanical strain. We observe that the electronic density of states around the Fermi level
+does not change under the considered strains of up to 1 %, which correspond to stresses up to 3 GPa.
+Relative changes in conductivity of Ni3C range up to maximum values of about 10 %.
+I. INTRODUCTION
+Nickel–carbon compounds and composite thin ﬁlms
+containing amorphous carbon are of high interest for var-
+ious applications. Thin ﬁlms have been investigated for
+their piezoresistive properties1 and as low friction solid
+lubricants2. The meta-stable Ni3C has been frequently
+observed in such ﬁlms3–5 and was suggested to cause
+piezoresistive behaviour1. This carbide has been reported
+to be hard to distinguish from hcp-nickel, where a study5
+suggests that hcp-nickel is only stable in the presence of
+carbon and with some carbon content. A meta-study on
+this subject can be found in reference 4. A recent study6
+conﬁrmed, that Ni3C in such ﬁlms only decomposes at
+temperatures well above 250 ◦C.
+The nickel–carbon system is also of interest for the
+catalytic production of carbon nanotubes (CNTs) and
+graphene. CNT-growth was achieved both using nickel
+nanoparticles as a catalyst7,8 and on carbon–nickel
+nanocomposite thin ﬁlms9. While studies suggest, that
+carbides do not form during CNT growth from Ni
+nanoparticles10, Ni3C has been observed in nanoparti-
+cles after CNT growth by plasma enhanced chemical va-
+por deposition was stopped11. A more recent study12
+conﬁrmed, that Ni/Ni3C core-shell structures can indeed
+be produced. In such a setup, the carbide could act as an
+advanced contact material for CNT junctions with prop-
+erties similar to those demonstrated for Mo2C13. The
+advantage would be, that the Ni3C–CNT unit can be
+grown bottom-up. Ni3C does also occur as a parasitic
+by-product of carbon nanoﬁber-growth on nickel foam14.
+Graphene15 and graphene–type interfacial layers16 can
+be produced by metal-induced crystallization and layer
+inversion as well as by epitaxial growth on transition met-
+als, such as nickel17. In the latter case, one study18
+excluded the occurrence of crystalline Ni3C on a poly-
+crystalline Ni surface by XRD measurements. Others
+observed an interface layer between {111}-nickel and
+graphene with the stoichiometry Ni2C by Auger spec-
+troscopy19,20. In both cases, mechanical details, espe-
+cially of carbide intermediates require further study.
+The stability of a range of nickel–carbides has been in-
+vestigated by density functional calculations21, yet, ne-
+glecting the inﬂuence of elastic deformations which we
+address here. The study conﬁrmed that, without exter-
+nally induced strains, Ni3C in space group 167 structure,
+ﬁgure 1(c), is the least unstable carbide and suggests that
+Ni2C is most stable in orthorhombic structures of space
+groups 058 (Pnnm) and 060 (Pbcn), see ﬁgures 1(a) and
+(b).
+All in all, especially the phase Ni3C has potential tech-
+nical applications in heterojunctions consisting of nickel
+and carbon allotropes, including CNTs, acting as electri-
+cal circuit elements, for example piezoresistive sensors22.
+In these applications, the mechanical and piezoresistive
+properties of a potential carbide layer between nickel and
+the carbon structure can become relevant when the de-
+vice is being strained during operation or when the layer
+is under constant epitaxial stress which may be caused
+the large surface tension of nickel23.
+The present work focuses on investigating the elastic
+properties of the three nickel carbides NiC, Ni2C and
+Ni3C in their most stable crystallographic structures.
+Ground state properties of the carbides are compared
+in section III A, the obtained elastic properties are dis-
+cussed in section III B. For the experimentally most rel-
+evant carbide, Ni3C, the inﬂuence of strain on the elec-
+tronic transport properties is dicussed in section III C.
+arXiv:1604.00328v2  [cond-mat.mtrl-sci]  3 Jan 2017
+2
+II. COMPUTATIONAL METHODS
+A. Electronic Structure Calculations
+NiC was calculated in rocksalt (B1) structure, for Ni2C
+the structures proposed by Gibson et al.21 were used
+and for Ni3C the rhombohedral (bainite, space group
+167) structure, which was experimentally found by Na-
+gakura24 was assumed (see ﬁgure 1(c)).
+All results presented here were obtained applying den-
+sity functional theory (DFT), in the generalized gradient
+approximation (GGA) in the Perdew–Burke–Ernzerhof
+(PBE) parametrization25 as exchange–correlation func-
+tional, which is known to give good results for bulk me-
+chanical properties when comparing to experiments26.
+The plane-wave implementation in the ABINIT pack-
+age27–29 was used, employing the projector augmented
+wave (PAW) method30. The PAW atomic data sets treat
+3d84s2 and 2s22p2 as valence for nickel31 and carbon32,
+respectively.
+For numerical accuracy, the plane-wave cutoﬀ was con-
+verged to Ecut ∼ 980 eV (= 36 Ha). Only, for calculations
+of fcc-nickel, the cutoﬀ was set to about 1360 eV (50 Ha)
+in order to reach a convergence of total energy below
+about 2.7 meV (1 × 10−4 Ha) per atom. At this point
+c
+ba
+(a) Ni2C (058)
+c
+b
+a
+(b) Ni2C (060)
+c
+aa (c) Ni3C (167)
+FIG. 1. (color online) Overview of the crystal structures used
+in this work for Ni2C of space groups 058 ((a), two f.u.s)
+and 060 ((b), four f.u.s), both orthorhombic, as well as of
+Ni3C ((c), space group 167, six f.u.s). The latter is displayed
+in a hexagonal unit cell for clarity, where the angle enclosed
+by the a edges in the basal plane is equal to 120◦. A primitive
+rhombohedral cell of only one third the size exists which was
+used for calculations. The grey balls represent carbon and
+the red ones represent nickel. The unit vector ex is always
+parallel to a and ez is parallel to c.
+energy diﬀerences under strain are converged to below
+about 0.27 µeV (1 × 10−8 Ha), which is far more accu-
+rate than required for structural relaxation and the cal-
+culation of elastic properties. The stronger total energy
+criterion was chosen with regard to calculating formation
+enthalpies.
+When calculating ground state properties of carbides
+the Brillouin zone was sampled with a Monkhorst–Pack
+grid of 12×12×12 k-points. Thermal smearing of Fermi-
+Dirac-type33 was ﬁxed to about 27 meV (1 × 10−3 Ha).
+Since the unit cells of nickel and diamond are smaller,
+denser grids of 32 × 32 × 32 and 16 × 16 × 16 k-points,
+respectively, were required in order to get comparable
+sampling accuracy.
+The ground state formation energies per formula unit
+(f.u.) for the carbides were calculated according to
+∆Ef = ENixCy −xEfcc-Ni −y (Ediamond − 25 meV) ,
+(1)
+where Ei is the total energy of compound i. Diamond
+was calculated as carbon reference structure instead of
+graphite because the employed method is not capable
+of correctly calculating van-der-Vaals interactions. An
+empiric correction of ∆EC = 25 meV per carbon atom,
+also used in reference 21, was applied to obtain formation
+energies with respect to graphite.
+B. Frozen Phonon Calculations
+Within the linear regime, elastic properties can be de-
+scribed by the elastic tensor ˆC, which gives the stress
+response ˆσ of a material proportional to a deformation ˆe:
+σi =
+∑
+j
+cij·ej (2)
+Here, Voigt’s notation is used to write the stress and
+deformation tensors as six-vectors (11 → 1; 22 → 2; 33 →
+3; 23 → 4; 13 → 5; 12 → 6), with entries corresponding
+to three axial strains (1 − 3) and shear strains (4 − 6).
+In this way the elastic tensor can be written as a 6 × 6
+matrix from which all elastic properties can be derived.
+The bulk modulus is given by:
+B = 1 3 (⟨c11⟩ + 2 ⟨c12⟩) (3)
+where ⟨c11⟩ denotes an average over the diagonal axial
+strain entries and ⟨c12⟩ an average over the oﬀ–diagonal
+axial strain entries.
+The entries of the elastic tensor were calculated us-
+ing the frozen phonon (FP) method, where the stress-
+response was derived from ground state calculations of
+the deformed primitive cell. A more detailed explana-
+tion can be found in34. The six primitive deformations
+were applied separately with magnitudes ranging up to
+1 %. All elastic constants were then determined using
+equation (2). The diagonal entries of the tensor can also
+3
+be determined from the total energies of the same calcu-
+lations:
+Eδ = E0 + V0 2 ∑ i cii·e2 i (4)
+where E0 and V0 are the total energy and volume of
+the unstrained cell. The calculated tensors were checked
+for consistency by comparing the results of equations (2)
+and (4). The calculation parameters were converged until
+the diﬀerence between the diagonal tensor elements from
+both equations was less than 2 GPa. This criterion called
+for using a 48 × 48× 48 k-point grid for the deformed cell
+of NiC, for the other materials it was met by using the
+aforementioned simulation parameters.
+If the material’s unit cell exhibits internal degrees of
+freedom, performing a ground state calculation of the
+deformed cell without relaxation of the ion positions
+yields entries of the so-called clamped–ion elastic ten-
+sor ˆCc. To obtain the more physical relaxed–ion elastic
+tensor ˆCr, the internal atomic coordinates were relaxed
+using the Broyden–Fletcher–Goldfarb–Shanno algorithm
+as implemented in ABINIT until all forces were below
+5 × 10−4 eV/˚A.
+C. Electronic Transport
+Electronic transport was calculated assuming constant
+relaxation time τ within the Boltzmann formalism where
+the conductivity tensor at zero temperature is given as:35
+ςij = τ e2 (2π)3¯h ∑ n ∫ εn(k)=EFermi dSvn i (k)vn j (k) |vn(k)| (5)
+with vn(k) = 1 ¯h∇kεn(k)
+where εn is the eigenenergy of the nth band and vn(k)
+the vector of the corresponding group velocity. e denotes
+the electron charge and i,j denote cartesian vector com-
+ponents.
+Oﬀ-diagonal elements of ςij are zero by symmetry. For
+the relaxation time τ no speciﬁc value is assumed, though
+it might be anisotropic (τzz ⁄= τxx = τyy) in the case
+of Ni3C due to its rhombohedral structure36. The inte-
+grals on the right-hand side of equation (5) reﬂect the
+anisotropy of the bandstructure of the unperturbed, but
+eventually strained, systems at the Fermi level. Assum-
+ing that τ remains constant under strain in the linear
+regime, since no new scattering centers are created, pre-
+dictions can be made about the change of conductivity
+under strain.
+For strained cells, the bandstructure with relaxed ion
+positions was used as basis for these calculations.
+III. RESULTS AND DISCUSSION
+A. Ground State Results
+The lattice parameters of the investigated materials are
+available in literature, some even from experiments. The
+lattice constant calculated for fcc-nickel in the present
+work (aNi = 3.524 ˚A) agrees very well with values found
+in literature21,37. The obtained lattice parameter for di-
+amond (adiamond = 3.577 ˚A) is only slightly larger than
+the experimental value of 3.567 ˚A38. Lattice parameters
+obtained for the carbides as well as formation enthalpies
+will be given for comparison, the latter with respect to
+fcc–Ni and graphite.
+a. NiC Assuming rocksalt structure, the lattice pa-
+rameter aNiC = 4.073 ˚A was obtained, which is in good
+agreement with ref.21 (4.077 ˚A) and other numerical stud-
+ies cited therein. The calculated formation enthalpy of
+∆Ef,NiC = 49.7 kcal/mol of f.u. also agrees with ref.21
+(48.6 kcal/mol).
+TABLE I. Lattice parameters, formation enthalpies and total
+energies for the two considered orthorhombic structures of
+Ni2C. Length values are given in ˚A, formation enthalpies in
+kcal/mol of f.u. Values from ref.21 are given in parentheses.
+Ni2C (058) Ni2C (060)
+a 4.72(4.72) 4.19(4.19)
+b 4.19(4.17) 5.51(5.51)
+c 2.93(2.92) 4.94(4.94)
+∆Ef 12.2(7.9) 12.0(7.9)
+b. Ni2C The calculated values for the two inves-
+tigated structures are summarized in table I. The lat-
+tice parameters are in excellent agreement with ref.21.
+Only, the formation enthalpies stated therein disagree
+with the present results (see table I, values in parenthe-
+ses). However, there is agreement on the prediction that
+both structures are essentially degenerate, with the vari-
+ant of space group 060 being less than 5 meV lower in
+total energy.
+c. Ni3C The obtained lattice parameters a = 4.60 ˚A
+and c = 13.00 ˚A are in good agreement with ref.21
+(a = 4.49 ˚A, c = 13.02 ˚A) and electron diﬀraction mea-
+surements39 (a = 4.553 ˚A, c = 12.92 ˚A). A formation en-
+thalpy of ∆Ef,Ni3C = 6.3 kcal/mol was obtained, which
+is identical to the value reported in ref21 and reﬂects the
+thermal decomposition observed in40.
+For the relaxed, strain-free geometries, all carbides of
+nickel investigated here are meta-stable at T = 0 K, non-
+magnetic and metallic as observed previously21. Ni2C
+exhibits a very low density of states (DOS) around the
+Fermi energy. The DOS for the investigated carbides and
+the reference phases are plotted in ﬁgure 2.
+In all carbides the C 2s band is located below the con-
+duction band. It is shifted to lower energies (shifted left
+in ﬁgure 2) for Ni2C and Ni3C in comparison to the car-
+bide with higher carbon content, NiC, indicating a deeper
+4
+DOS C 2s C 2p
+diamond
+DOS
+NiC
+C
+DOS
+Ni2C (058) C
+DOS
+Ni2C (060) C
+DOS
+Ni3C C
+-15 -10 -5 0 5
+DOS
+E − EFermi [eV]
+Ni 3dNi 4s
+fcc-Ni up
+fcc-Ni dn
+FIG. 2. Total and projected DOS of carbides compared to
+those of the reference phases. For display, Gaussian smear-
+ing of about 270 meV (1 × 10−2 Ha) was applied. Atomic or-
+bitals are indicated as obtained from calculations of projected
+DOS, ﬁlled areas under curves indicate the fraction of DOS
+attributed to C sites. The arrows indicate the bonding band
+with C 2p and hybrid Ni states.
+potential well for electrons is provided by the carbon
+atoms. They are also more strongly negatively charged
+than in NiC. The Ni 3d states are located below the
+Fermi energy above about −5 eV for Ni2C and Ni3C, for
+NiC they are spread over a broader energy range, start-
+ing at around −6 eV. The Ni 3d orbitals do contribute
+to the DOS at the Fermi level, but much less than in
+fcc-nickel, where the 3d-DOS of the minority spin peaks
+at the Fermi level. Ni 4s and C 2p states also contribute
+to the DOS at the Fermi level. The part of the conduc-
+tion band below about −5 eV is predominately composed
+of C 2p states hybridizing with Ni states, see arrows in
+ﬁgure 2.
+B. Elastic Constants
+As a reference, the elastic tensors of fcc-Ni and dia-
+mond were calculated and the non-zero, not symmetri-
+cally equivalent elements are provided in table II. The
+calculated bulk modulus for diamond is identical to ear-
+lier theoretical works41 and also the tensor components
+agree with earlier literature data42. The bulk modulus for
+Ni is within about 10 GPa of experimental results43. This
+deviation is predominantly attributed to the approxima-
+tions involved in DFT. The following predictions for the
+elastic properties of nickel carbides can be expected to
+have about the same accuracy.
+All carbides exhibit a larger bulk modulus than Nickel
+and a much lower one than diamond, as apparent from
+the last column of table II. Being the carbide with the
+highest carbon content, NiC shows the largest bulk mod-
+ulus of the carbides. Evidently, the bulk modulus in-
+creases with increasing carbon content, that is, the sub-
+stances become harder. Table II lists all calculated non-
+zero and not symmetrically equivalent elastic constants.
+The carbides Ni2C and Ni3C exhibit less symmetric unit
+cells, resulting in more independent entries in the elastic
+tensor.
+d. Ni2C Both investigated hypothetical forms of
+Ni2C are predicted to be equally hard and even show
+quite similar anisotropies, probably due to the fact that
+both are orthorhombic. The elastic properties of the sam-
+ple should not depend on the relative prevalence of these
+two phases. Still, judging by the elastic tensors, deform-
+ing one cell into the equilibrium shape of the other and
+allowing the atoms to rearrange into the other structure
+by relaxation requires overcoming a large potential bar-
+rier. Thus, even under stress, both structures can be
+expected to coexist in one sample.
+e. Ni3C Judging by the obtained bulk moduli, a
+macroscopically isotropic polycrystalline sample of Ni3C
+is predicted to be about as hard as the less stable Ni2C.
+Even for the most extreme simulated deformations of 1 %
+stresses were found to be still in the linear regime. Using
+the calculated value for cr 11, a compression in e1–direction
+of this magnitude corresponds to applying a pressure of
+about 2.7 GPa, which by far exceeds pressures achievable
+in most experiments.
+Investigating DOS and band structure of deformed
+cells, no qualitative diﬀerence with respect to that ob-
+tained for the equilibrium geometry was found. For
+purely axial strains and compressions (i.e. e1, e2 and
+e3, see ﬁgure 3(b)) bands move slightly closer to the
+Fermi-level under strain and further away under com-
+pression. This can be attributed to changing overlaps be-
+tween atomic orbitals. This diﬀerence is marginal close
+to and at the Fermi level, the region most relevant to
+transport properties. For pure shear deformations no
+signiﬁcant changes are observed, see ﬁgure 3(c). Band
+structures shown in ﬁgure 3 for deformed cells use relaxed
+ion positions. Clamped cells show qualitatively identical
+changes, only the shift of bands for strains and compres-
+sions is larger.
+C. Electronic Transport under Strain
+A closer analysis of the Ni3C band structure yields a
+density of states of 2.83 eV−1 per f.u. and anisotropic
+averaged Fermi velocities of vx = vy = 0.90 × 106 m/s
+and vz = 1.10 × 106 m/s. This results in an in-plane/out-
+of-plane conductivity anisotropy of about 0.67.
+The respective eﬀect of axial strains in x and z di-
+rection (e1 and e3) on electronic transport was investi-
+gated. For strains up to ±1% the DOS remains unaf-
+fected within the precision of the calculation. Table III
+summarizes relative changes under strain in both con-
+ductance and Fermi velocities. The strongest changes in
+conductance can be observed for strains along e3, where
+the parallel conductance in z direction changes by 10%,
+the anisotropy increases slightly. For small strains along
+5
+TABLE II. Calculated elastic constants, cij and bulk modulus B, for the considered carbide phases and the reference phases
+diamond and fcc-Nickel in GPa. For phases with atomic degrees of freedom on the unit cell (Ni2C, Ni3C) both clamped-ion
+and relaxed-ion results are listed. All omitted entries are given by or are zero by symmetry. For space group 167 (Ni3C) the
+following relation holds: c56 = c14 = −c24.
+c11 c22 c33 c12 c13 c23 c44 c55 c66 c14 B
+diamond 1049 129 564 435
+NiC 296 231 50 256
+Ni2C (058), clamped 316 262 378 218 175 193 116 91 145 236
+Ni2C (058), relaxed 307 234 344 203 160 163 88 87 145 215
+Ni2C (060), clamped 279 343 359 213 203 171 90 125 135 239
+Ni2C (060), relaxed 251 333 335 205 186 163 78 91 113 225
+Ni3C clamped 321 309 176 184 116 72 -11 227
+Ni3C relaxed 272 276 157 150 91 57 -22 219
+fcc-Ni 266 156 129 192
+K Γ M KH A LM ΓA
+−14
+−12
+−10
+−8
+−6
+−4
+−2
+0
+2
+4
+E − EFermi[eV]
+(a) equilibrium
+K Γ M KH A LM ΓA
+−0.2
+−0.1
+0
+0.1
+0.2
+E − EFermi[eV]
+(b) e3 (strain)
+K Γ M KH A LM ΓA
+−0.2
+−0.1
+0
+0.1
+0.2
+E − EFermi[eV]
+(c) e4 (shear)
+FIG. 3. (color online) Band structure of equilibrium Ni3C for
+a large energy range (a) and for a small interval around EFermi
+in comparison with 1 % uniaxially distorted cells ((b) and (c)).
+The displayed deformation directions are the ones correspond-
+ing to the largest strain (b) and shear (c) components of the
+relaxed elastic tensor. Bands of positively deformed cells are
+plotted in red dash-dotted lines, negative deformations in blue
+dashed lines.
+e1 the in-plane isotropy (xx,yy) is unaﬀected, while the
+in-plane/out-of-plane anisotropy changes slightly.
+Computational and analytical investigations of the
+piezoresistivity of semi-conducting CNTs suggest an in-
+crease in resistance of well above 50 % under longitudinal
+strains of about 0.3 %44,45. To exert the required stress
+on a Ni3C-contacted CNT, the contact material would be
+strained by about 1 %, given the ratio of the established
+Young’s modulus of CNTs of about 1000 GPa46 and the
+elastic coeﬃcients we obtained for axial strains in Ni3C.
+This would cause a change in conductivity of 3 to 10 % in
+the contact material, which is signiﬁcantly smaller than
+the eﬀect observed in the CNT. Thus, the piezoresistive
+properties of a device with Ni-contacted CNTs as func-
+tional structure are dominated by the electronic response
+of the CNTs to mechanical deformations.
+For isotropic compression of a polycrystalline sample,
+linear combination of the axial eﬀects suggests a reduc-
+tion of conductivity. This is mostly a result of the rela-
+tively large decrease in conductivity by axial compression
+in z direction.
+The piezoresistive eﬀect observed by Uhlig et al. in
+Ni3C–containing nickel–carbon thin ﬁlms1,3 under hy-
+drostatic pressure is opposite to this prediction for bulk
+Ni3C based on our calculations. Thus our study excludes
+the possibility, that these observations are dominated by
+bulk eﬀects in Ni3C grains. One may speculate that they
+emerge from eﬀects in nickel grains, since nickel itself is
+known to show piezoresistive eﬀects47,48. Eﬀects at inter-
+faces in the nickel–carbon mixture may also play a role.
+TABLE III. Relative changes in transport properties of Ni3C
+under strain in e1 (x) and e3 (z) direction, respectively.
+Within the accuracy of the calculations, transport coeﬃcients
+in x and y directions are aﬀected equally by the considered
+strain values.
+strain ∆ςxx/ςxx ∆ςzz/ςzz ∆vx/vx ∆vz/vz
+e1 = +1% −3% 0 −2% −0.4%
+e1 = −1% +3% 0 +2% +0.6%
+e3 = +1% +4% +10% +1% +4%
+IV. CONCLUSIONS
+The complete sets of elastic constants of nickel car-
+bides have been calculated in a way that they can be ex-
+pected to be within 10 GPa of experimental values. The
+electronic structure and electronic transport properties
+of bulk Ni3C under stress have been investigated. As-
+suming a constant relaxation time τ, changes in conduc-
+tivity not exceeding about 4 % in-plane and about 10 %
+out-of-plane for stresses below 3 GPa are predicted. As
+6
+a contact material in sensing applications these changes
+are of minor signiﬁcance. These results also show, that
+Ni3C does not contribute signiﬁcantly to the piezoresis-
+tive eﬀects observed in nickel–carbon thin ﬁlms by Uhlig
+and coworkers1.
+For the formation enthalpy of both Ni2C variants, the
+absolute values obtained here diﬀer quantitatively from
+those by Gibson et al.21, but qualitatively both studies
+agree on the relative ordering with respect to the other
+carbide phases. On the enthalpy diﬀerence between the
+ground state Ni2C variants the agreement is excellent.
+The studies also agree on the formation enthalpies of the
+other carbides.
+ACKNOWLEDGMENTS
+We thank R. Wenisch for fruitful discussions. This
+work has been partially ﬁnanced by the Initiative and
+Networking Fund of the German Helmholtz Associa-
+tion via the Helmholtz International Research School
+NanoNet (VH-KO-606) and the W2/W3 Programm
+f¨ur exzellente Wissenschaftlerinnen (W2/W3-026). We
+gratefully acknowledge partial funding by the DFG via
+Research Unit FOR1713 (SMINT) and the Center for
+Advancing Electronics Dresden (cfaed). We thank the
+HZDR computing center for provided computational re-
+sources.
+∗ j.kelling@hzdr.de
+† s.gemming@hzdr.de
+1 Steﬀen Uhlig, Hanna Schmid-Engel, Tobias Spe-
+icher, and G¨unter Schultes. Pressure sensitivity
+of piezoresistive nickel-carbon Ni:a-C:H thin ﬁlms.
+Sens. Actuators A, 193(0):129–135, 2013. ISSN
+0924-4247. doi:10.1016/j.sna.2012.12.027. URL
+http://www.sciencedirect.com/science/article/
+pii/S0924424712007649.
+2 Zachary L Schaefer, Kaitlyn M Weeber, Rajiv Misra, Peter
+Schiﬀer, and Raymond E Schaak. Bridging hcp-Ni and
+Ni3C via a Ni3C1-x Solid Solution: Tunable Composition
+and Magnetism in Colloidal Nickel Carbide Nanoparticles.
+Chem. Mater., 23(9):2475–2480, 2011.
+3 Steﬀen Uhlig, Rudolf Struis, Hanna Schmid-Engel, Jochen
+Bock, Anne-Catherine Probst, Olivia Freitag-Weber,
+Ivo Zizak, Roman Chernikov, and G¨unter Schultes.
+Piezoresistive Ni:a-C:H thin ﬁlms containing hcp-Ni
+or Ni3C investigated by XRD, EXAFS, and wavelet
+analysis. Diam. Relat. Mater., 34(0):25–35, 2013. ISSN
+0925-9635. doi:10.1016/j.diamond.2013.01.013. URL
+http://www.sciencedirect.com/science/article/pii/
+S092596351300023X.
+4 Lin He. Hexagonal close-packed nickel or Ni3C? Journal
+of Magnetism and Magnetic Materials, 322(14):1991–1993,
+2010. ISSN 0304-8853. doi:10.1016/j.jmmm.2010.01.020.
+URL http://www.sciencedirect.com/science/
+article/pii/S0304885310000387.
+5 Andrej Furlan, Jun Lu, Lars Hultman, Ulf Jansson, and
+Martin Magnuson. Crystallization characteristics and
+chemical bonding properties of nickel carbide thin ﬁlm
+nanocomposites. J. Phys. Condens. Matter, 26(41):415501,
+2014. URL http://stacks.iop.org/0953-8984/26/i=
+41/a=415501.
+6 Bernhard C. Bayer, David A. Bosworth, F. Benjamin
+Michaelis, Raoul Blume, Gerlinde Habler, Rainer Abart,
+Robert S. Weatherup, Piran R. Kidambi, Jeremy J. Baum-
+berg, Axel Knop-Gericke, Robert Schloegl, Carsten Bae-
+htz, Zoe H. Barber, Jannik C. Meyer, and Stephan
+Hofmann. In Situ Observations of Phase Transitions
+in Metastable Nickel (Carbide)/Carbon Nanocomposites.
+J. Phys. Chem. C, 120(39):22571–22584, 2016. doi:
+10.1021/acs.jpcc.6b01555. URL http://dx.doi.org/10.
+1021/acs.jpcc.6b01555.
+7 Shintaro Sato, Akio Kawabata, Mizuhisa Nihei, and
+Yuji Awano. Growth of diameter-controlled car-
+bon nanotubes using monodisperse nickel nanopar-
+ticles obtained with a diﬀerential mobility analyzer
+. Chem. Phys. Lett., 382(3-4):361–366, 2003. ISSN
+0009-2614. doi:10.1016/j.cplett.2003.10.076. URL
+http://www.sciencedirect.com/science/article/pii/
+S0009261403018608.
+8 Anders B¨orjesson and Kim Bolton. First Principles Studies
+of the Eﬀect of Nickel Carbide Catalyst Composition on
+Carbon Nanotube Growth. J. Phys. Chem. C, 114(42):
+18045–18050, 2010. doi:10.1021/jp1045707. URL http:
+//pubs.acs.org/doi/abs/10.1021/jp1045707.
+9 Matthias Krause, Miro Haluˇska, Gintautas Abrasonis, and
+Sibylle Gemming. SWCNT growth from C:Ni nanocom-
+posites. Phys. Status Solidi B, 249(12):2357–2360, 2012.
+ISSN 1521-3951. doi:10.1002/pssb.201200107. URL http:
+//dx.doi.org/10.1002/pssb.201200107.
+10 Ming Lin, Joyce Pei Ying Tan, Chris Boothroyd, Kian Ping
+Loh, Eng Soon Tok, and Yong-Lim Foo. Direct Obser-
+vation of Single-Walled Carbon Nanotube Growth at the
+Atomistic Scale. Nano Lett., 6(3):449–452, 2006. doi:
+10.1021/nl052356k. URL http://dx.doi.org/10.1021/
+nl052356k.
+11 C. Ducati, I. Alexandrou, M. Chhowalla, J. Robert-
+son, and G. A. J. Amaratunga. The role of
+the catalytic particle in the growth of carbon nan-
+otubes by plasma enhanced chemical vapor deposi-
+tion. J. Appl. Phys., 95(11):6387–6391, 2004. doi:
+10.1063/1.1728293. URL http://scitation.aip.org/
+content/aip/journal/jap/95/11/10.1063/1.1728293.
+7
+12 Wei Zhou, Kun Zheng, Lin He, Rongming Wang, Lin Guo,
+Chinping Chen, Xiaodong Han, and Ze Zhang. Ni/Ni3C
+Core–Shell Nanochains and Its Magnetic Properties: One-
+Step Synthesis at Low Temperature. Nano Lett., 8(4):
+1147–1152, 2008. doi:10.1021/nl073291j. URL http:
+//dx.doi.org/10.1021/nl073291j. PMID: 18358008.
+13 Qing Cao, Shu-Jen Han, Jerry Tersoﬀ, Aaron D. Franklin,
+Yu Zhu, Zhen Zhang, George S. Tulevski, Jianshi Tang,
+and Wilfried Haensch. End-bonded contacts for car-
+bon nanotube transistors with low, size-independent re-
+sistance. Science, 350(6256):68–72, 2015. ISSN 0036-
+8075. doi:10.1126/science.aac8006. URL http://science.
+sciencemag.org/content/350/6256/68.
+14 James R. McDonough, Jang Wook Choi, Yuan Yang,
+Fabio La Mantia, Yuegang Zhang, and Yi Cui. Car-
+bon nanoﬁber supercapacitors with large areal capaci-
+tances. Appl. Phys. Lett., 95(24):243109, 2009. doi:
+10.1063/1.3273864. URL http://scitation.aip.org/
+content/aip/journal/apl/95/24/10.1063/1.3273864.
+15 Maxwell Zheng, Kuniharu Takei, Benjamin Hsia, Hui
+Fang, Xiaobo Zhang, Nicola Ferralis, Hyunhyub Ko, Yu-
+Lun Chueh, Yuegang Zhang, Roya Maboudian, and Ali
+Javey. Metal-catalyzed crystallization of amorphous car-
+bon to graphene. Appl. Phys. Lett., 96(6):063110, 2010.
+doi:10.1063/1.3318263. URL http://scitation.aip.org/
+content/aip/journal/apl/96/6/10.1063/1.3318263.
+16 R. Wenisch, R. H¨ubner, F. Munnik, S. Melkhanova,
+S. Gemming, G. Abrasonis, and M. Krause. Nickel-
+enhanced graphitic ordering of carbon ad-atoms during
+physical vapor deposition. Carbon, 100:656–663, 2016.
+ISSN 0008-6223. doi:10.1016/j.carbon.2015.12.085. URL
+http://www.sciencedirect.com/science/article/pii/
+S0008622315305510.
+17 Samuel Grandthyll, Stefan Gsell, Michael Weinl, Matthias
+Schreck, Stefan H¨ufner, and Frank M¨uller. Epitaxial
+growth of graphene on transition metal surfaces: chem-
+ical vapor deposition versus liquid phase deposition. J.
+Phys. Condens. Matter, 24(31):314204, 2012. URL http:
+//stacks.iop.org/0953-8984/24/i=31/a=314204.
+18 Robert S. Weatherup, Bernhard C. Bayer, Raoul Blume,
+Caterina Ducati, Carsten Baehtz, Robert Schl¨ogl, and
+Stephan Hofmann. In Situ Characterization of Alloy Cata-
+lysts for Low-Temperature Graphene Growth. Nano Lett.,
+11(10):4154–4160, 2011. doi:10.1021/nl202036y. URL
+http://dx.doi.org/10.1021/nl202036y.
+19 Jayeeta Lahiri, Travis S Miller, Andrew J Ross, Lyud-
+myla Adamska, Ivan I Oleynik, and Matthias Batzill.
+Graphene growth and stability at nickel surfaces. New J.
+Phys., 13(2):025001, 2011. URL http://stacks.iop.org/
+1367-2630/13/i=2/a=025001.
+20 Peter Jacobson, Bernhard St¨oger, Andreas Garhofer,
+Gareth S. Parkinson, Michael Schmid, Roman Caudillo,
+Florian Mittendorfer, Josef Redinger, and Ulrike Diebold.
+Nickel Carbide as a Source of Grain Rotation in Epitax-
+ial Graphene. ACS Nano, 6(4):3564–3572, 2012. doi:
+10.1021/nn300625y. URL http://dx.doi.org/10.1021/
+nn300625y.
+21 Josh S Gibson, Jamal Uddin, Thomas R Cundari, Nelli K
+Bodiford, and Angela K Wilson. First-principle study of
+structure and stability of nickel carbides. J. Phys. Con-
+dens. Matter, 22(44):445503, 2010. URL http://stacks.
+iop.org/0953-8984/22/i=44/a=445503.
+22 Christian Wagner, J¨org Schuster, and Thomas Gessner.
+DFT investigations of the piezoresistive eﬀect of car-
+bon nanotubes for sensor application. Phys. Status So-
+lidi B, 249(12):2450–2453, 2012. ISSN 1521-3951. doi:
+10.1002/pssb.201200113. URL http://dx.doi.org/10.
+1002/pssb.201200113.
+23 A. Erbe, W. Jiang, Z. Bao, D. Abusch-Magder, D. M.
+Tennant, E. Garfunkel, and N. Zhitenev. Nanoscale
+patterning in application to materials and device struc-
+tures. J. Vac. Sci. Technol. B, 23(6):3132–3137, 2005.
+doi:10.1116/1.2130353. URL http://scitation.aip.org/
+content/avs/journal/jvstb/23/6/10.1116/1.2130353.
+24 Sigemaro Nagakura. Study of Metallic Carbides by Elec-
+tron Diﬀraction Part I. Formation and Decomposition
+of Nickel Carbide. J. Phys. Soc. Jpn., 12(5):482–494,
+1957. doi:10.1143/JPSJ.12.482. URL http://jpsj.ipap.
+jp/link?JPSJ/12/482.
+25 John P. Perdew, Kieron Burke, and Matthias
+Ernzerhof. Generalized Gradient Approximation
+Made Simple. Phys. Rev. Lett., 77(18):3865–3868,
+1996. doi:10.1103/PhysRevLett.77.3865. URL
+http://link.aps.org/doi/10.1103/PhysRevLett.
+77.3865;http://www.bibsonomy.org/bibtex/
+2507b0512ae6a0b380c7ffe99c4ac0648/chengguang.
+26 Stefan Kurth, John P. Perdew, and Peter Blaha.
+Molecular and solid-state tests of density func-
+tional approximations: LSD, GGAs, and meta-
+GGAs. Int. J. Quant. Chem., 75(4-5):889–909,
+1999. ISSN 1097-461X. doi:10.1002/(SICI)1097-
+461X(1999)75:4/5¡889::AID-QUA54¿3.0.CO;2-8. URL
+http://dx.doi.org/10.1002/(SICI)1097-461X(1999)
+75:4/5<889::AID-QUA54>3.0.CO.
+27 Xavier Gonze, B. Amadon, P.-M. Anglade, Jean-Michel
+Beuken, F. Bottin, P. Boulanger, F. Bruneval, D. Caliste,
+R Caracas, M. Cˆot´e, Thierry Deutsch, Luigi Gen-
+ovese, Ph. Ghosez, M. Giantomassi, Stefan Goedecker,
+DR Hamann, P. Hermet, F. Jollet, G. Jomard, and
+S. Leroux. ABINIT: First-principles approach to material
+and nanosystem properties. Comput. Phys. Commun.,
+180(12):2582–2615, 2009. URL http://dblp.uni-trier.
+de/db/journals/cphysics/cphysics180.html#
+GonzeAABBBBCCCDGGGGHHJJL09;http://dx.doi.org/
+10.1016/j.cpc.2009.07.007;http://www.bibsonomy.
+org/bibtex/2ba2264f9584526062c5945ddef54d46f/dblp.
+28 Xavier Gonze, J. Beuken, R Caracas, F. Detraux,
+M. Fuchs, G. Rignanese, L. Sindic, M. Verstraete,
+G. Zerah, F. Jollet, M. Torrent, A. Roy, M. Mikami,
+P Ghosez, J. Raty, and DC Allan. First-principles
+computation of material properties: the ABINIT
+software project. Comput. Mater. Sci., 25(3):
+478–492, 2002. doi:10.1016/S0927-0256(02)00325-7.
+URL http://www.ingentaconnect.com/content/els/
+09270256/2002/00000025/00000003/art00325.
+29 Xavier Gonze, GM Rignanese, M. Verstraete, JM Beuken,
+Y Pouillon, R Caracas, F. Jollet, M. Torrent, G Zerah,
+M. Mikami, P Ghosez, M Veithen, JY Raty, V Olevano,
+F Bruneval, L Reining, R Godby, G Onida, DR Hamann,
+and DC Allan. A brief introduction to the ABINIT soft-
+ware package. Z. Kristallogr., 220(5-6):558–562, 2005.
+ISSN 0044-2968. doi:10.1524/zkri.220.5.558.65066.
+30 Marc Torrent, Fran¸cois Jollet, Fran¸cois Bottin, Gilles
+Z´erah, and Xavier Gonze. Implementation of the projec-
+tor augmented-wave method in the ABINIT code: Ap-
+plication to the study of iron under pressure. Comput.
+Mater. Sci., 42(2):337–351, 2008. ISSN 0927-0256. URL
+http://dx.doi.org/10.1016/j.commatsci.2007.07.020.
+8
+31 ABINIT PAW Atomic Data Ni, September 2014.
+URL http://www.abinit.org/downloads/PAW2/TABLES/
+MAIN/028-ni/Ni-GGA-atompaw.
+32 Bernd Meyer and Francois Jollet. ABINIT PAW Atomic
+Data C, September 2014. URL http://www.abinit.org/
+downloads/PAW2/TABLES/MAIN/006-c/C-GGA-hard-uspp.
+33 ABINIT Input Variable occopt, October 2015. URL
+http://www.abinit.org/doc/helpfiles/for-v7.10/
+input_variables/varbas.html#occopt.
+34 Martin F.-X. Wagner and Wolfgang Windl. Lat-
+tice stability, elastic constants and macroscopic
+moduli of NiTi martensites from ﬁrst principles.
+Acta Mater., 56(20):6232–6245, 2008. ISSN 1359-
+6454. doi:10.1016/j.actamat.2008.08.043. URL
+http://www.sciencedirect.com/science/article/
+pii/S1359645408006083.
+35 J. M. Ziman. Principles of the Theory of Solids. Cam-
+bridge University Press, second edition, 1972. ISBN
+9781139644075. URL http://dx.doi.org/10.1017/
+CBO9781139644075. Cambridge Books Online.
+36 B. Yu. Yavorsky, N. F. Hinsche, I. Mertig, and P. Zahn.
+Electronic structure and transport anisotropy of Bi2Te3
+and Sb2Te3. Phys. Rev. B, 84:165208, Oct 2011. doi:
+10.1103/PhysRevB.84.165208. URL http://link.aps.
+org/doi/10.1103/PhysRevB.84.165208.
+37 A. Hull. A New Method of X-Ray Crystal Anal-
+ysis. Phys. Rev., 10:661–696, Dec 1917. doi:
+10.1103/PhysRev.10.661. URL http://link.aps.org/
+doi/10.1103/PhysRev.10.661.
+38 T. Yamanaka, S. Morimoto, and H. Kanda. Inﬂu-
+ence of the isotope ratio on the lattice constant of di-
+amond. Phys. Rev. B, 49:9341–9343, Apr 1994. doi:
+10.1103/PhysRevB.49.9341. URL http://link.aps.org/
+doi/10.1103/PhysRevB.49.9341.
+39 Sigemaro Nagakura. Study of Metallic Carbides by Elec-
+tron Diﬀraction Part II. Crystal Structure Analysis of
+Nickel Carbide. J. Phys. Soc. Jpn., 13(9):1005–1014, 1958.
+doi:10.1143/JPSJ.13.1005. URL http://jpsj.ipap.jp/
+link?JPSJ/13/1005.
+40 Ray-Tung Chiang, Ray-Kuang Chiang, and Fuh-Sheng
+Shieu. Emergence of interstitial-atom-free HCP nickel
+phase during the thermal decomposition of Ni3C
+nanoparticles. RSC Adv., 4:19488–19494, 2014. doi:
+10.1039/C4RA01874E. URL http://dx.doi.org/10.
+1039/C4RA01874E.
+41 Marvin Cohen. Calculation of bulk moduli of diamond and
+zinc-blende solids. Phys. Rev. B, 32:7988–7991, Dec 1985.
+doi:10.1103/PhysRevB.32.7988. URL http://link.aps.
+org/doi/10.1103/PhysRevB.32.7988.
+42 R. H. Telling, C. J. Pickard, M. C. Payne, and J. E.
+Field. Theoretical Strength and Cleavage of Dia-
+mond. Phys. Rev. Lett., 84:5160–5163, May 2000. doi:
+10.1103/PhysRevLett.84.5160. URL http://link.aps.
+org/doi/10.1103/PhysRevLett.84.5160.
+43 S. Rekhi, S.K. Saxena, R. Ahuja, B. Johansson, and
+J. Hu. Experimental and theoretical investigations on
+the compressibility of nanocrystalline nickel. J. Mater.
+Sci., 36(19):4719–4721, 2001. ISSN 0022-2461. doi:
+10.1023/A:1017974904559. URL http://dx.doi.org/10.
+1023/A%3A1017974904559.
+44 Saˇsa Dmitrovi´c, Ivanka Miloˇsevi´c, Milan Damnjanovi´c,
+and Tatjana Vukovi´c. Electronic Properties of Strained
+Carbon Nanotubes: Impact of Induced Deformations.
+J. Phys. Chem. C, 119(24):13922–13928, 2015. doi:
+10.1021/acs.jpcc.5b02455. URL http://dx.doi.org/10.
+1021/acs.jpcc.5b02455.
+45 Christian Wagner, J¨org Schuster, and Thomas Gess-
+ner. Empirical transport model of strained CNT tran-
+sistors used for sensor applications. J. Comput. Elec-
+tron., 15(3):881–890, 2016. ISSN 1572-8137. doi:
+10.1007/s10825-016-0823-4. URL http://dx.doi.org/10.
+1007/s10825-016-0823-4.
+46 Yang Wu, Mingyuan Huang, Feng Wang, X. M. Henry
+Huang, Sami Rosenblatt, Limin Huang, Hugen Yan,
+Stephen P. O’Brien, James Hone, and Tony F. Heinz. De-
+termination of the Young’s Modulus of Structurally De-
+ﬁned Carbon Nanotubes. Nano Lett., 8(12):4158–4161,
+2008. doi:10.1021/nl801563q. URL http://dx.doi.org/
+10.1021/nl801563q.
+47 G. C. Kuczynski. Eﬀect of Elastic Strain on the Electrical
+Resistance of Metals. Phys. Rev., 94:61–64, Apr 1954. doi:
+10.1103/PhysRev.94.61. URL http://link.aps.org/doi/
+10.1103/PhysRev.94.61.
+48 E. Klokholm. Piezoresistance in Evaporated Nickel
+Films. J. Vac. Sci. Technol., 10(1):235–237, 1973. doi:
+10.1116/1.1317950. URL http://scitation.aip.org/
+content/avs/journal/jvst/10/1/10.1116/1.1317950.

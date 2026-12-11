@@ -1,0 +1,854 @@
+arXiv:1810.05463v2  [cond-mat.str-el]  24 Nov 2018
+Electronic structure and magnetic ordering of NiN and Ni2N from ﬁrst principles
+Abdesalem Houari,1, ∗ Samir F. Matar,2, † and Volker Eyert3, ‡
+1Theoretical Physics Laboratory, Department of Physics, University of Bejaia, Bejaia, Algeria
+2Lebanese German University, LGU, Sahel-Alma Campus, Jounieh, Lebanon
+3Materials Design SARL, 92120 Montrouge, France
+(Dated: November 27, 2018)
+The results of ﬁrst-principles electronic structure calculations for the nitrogen-rich nickel nitrides
+NiN and Ni2N are presented. The calculations are based on density functional theory and used the
+generalized gradient approximation (GGA) as well as the GGA+U approach. The latter turned
+out to be crucial for a correct description of the crystal phase stability and magnetic instabilities of
+both compounds. While for NiN GGA calculations predict a non-magnetic ground state with the
+zincblende structure, GGA+U calculations result in a half-metallic ferromagnet with the rocksalt
+structure in line with indications from the neighboring transition-metal nitrides making NiN a
+possible candidate for spin-ﬁlter devices. For Ni2N GGA calculations likewise lead to a non-magnetic
+behavior, which is contrasted with a ferrimagnetic ordering obtained from the GGA+U approach.
+This ground state results from complex three-dimensional exchange interaction via σ-type and π-
+type overlap of the Ni 3d orbitals with the N 2p orbitals and may explain the reported sensitivity of
+the magnetic ordering to details of the crystal structure. For both nitrides, experimental data are
+called for to conﬁrm our predictions.
+PACS numbers: 71.10.-w, 71.15.Mb, 71.15.Nc
+Keywords: NiN, Ni2N, Ni3N, transition-metal nitrides, magnetism, electronic structure calculations
+I. INTRODUCTION
+As compared to the huge class of transition-metal ox-
+ides the respective nitrides have been much less stud-
+ied due in part to comparably greater diﬃculties to syn-
+thesize these systems as a consequence of the high sta-
+bility of the N2 molecule. Nevertheless, a wide spec-
+trum of promising electronic, magnetic, and mechanical
+properties generated high interest in the nitrides since
+long.1 This applies especially to the 3d transition metal
+nitrides, some of which show superconducting phases
+and magnetic instabilities while others allow application,
+e.g. as hard materials, anticorrosion coatings, electrical
+contacts, diﬀusion barriers, catalysts, sensors, and fuel
+cells.2,3 Yet, in particular the late transition-metal ni-
+trides long resisted successful synthesis, a fact attributed
+to the increased ﬁlling of their antibonding 3d-2p states.4
+For this reason, the thermodynamic stability, crystal
+structures as well as the electronic and magnetic proper-
+ties of these latter binaries have been a matter of dispute
+for long and only recently work on these compounds has
+started to measure up with the increasing interest. This
+holds true also for the nickel nitrides. Published phase
+diagrams include mainly three diﬀerent nitride phases,
+namely, Ni8N, Ni4N, and Ni3N.5,6 However, even the
+thermodynamic stabilities of some of these phases were
+controversely discussed for a long time.
+Probably the best studied nickel nitride is Ni3N, which
+was obtained already quite early from nickel metal and
+ammonia.7 From x-ray diﬀraction, the Ni sublattice was
+identiﬁed as a hexagonal close-packed structure with lat-
+tice parameters a = 2.664 ˚A and c = 4.298 ˚A.7 The nitro-
+gen atoms intercalate into the metal sublattice and oc-
+cupy the octahedral interstices. As a result, the crystal
+structure of Ni3N assumes the hexagonal ε-Fe3N struc-
+ture with space group P6322 and the basal-plane lattice
+parameter increased by a factor
+√
+3, i.e. to a ≈ 4.62 ˚A.7–9
+Ni3N like many other binary 3d transition-metal nitrides
+thus falls into the broad class of metallic interstitial com-
+pounds with a metal sublattice, which is characteristic of
+a simple metal (e.g. fcc, bcc, or hcp), and nitrogen atoms
+located at the interstices.9 Possible disorder of the nitro-
+gen atoms was addressed in detail by Leineweber et al.,
+who investigated the ε-phase nitrides of Mn, Fe, and Ni
+using neutron powder diﬀraction. They found an order-
+disorder transition at 550 K in Mn3N1.17, partial disorder
+with increasing temperature in Fe3N1+x, and complete
+order in Ni3N.8–10 The overall trend of this behavior was
+explained by the decrease of lattice parameters along the
+series, which causes decrease in N-N distances. The re-
+sulting increase in repulsive interactions between the in-
+terstitial atoms would then cause their ordering.8 The
+hexagonal ε-Fe3N structure of Ni3N and the above given
+lattice parameters were subsequently conﬁrmed by sev-
+eral groups using powder and nanocrystalline samples as
+well as thin ﬁlms obtained from various synthesization
+processes and characterized by x-ray, neutron, and elec-
+tron diﬀraction.3,6,9–18 Nevertheless, Ni3N was also re-
+ported to thermally decompose at temperatures above
+600-680K.7–9,19 Juza and Sachsze also mentioned the
+metallic bonding in this nickel nitride, which contrasts
+the ionic metal-nitrogen bonding reported for Cu3N.7
+Only few studies focused on the magnetic properties
+of Ni3N. While Gajbhiye et al. found stable ferromag-
+netic order below TC = 634 K, Vempaire et al. as well
+as Leineweber et al. did not observe any indications
+for a magnetic instability.3,10,12,14,15,17 This ﬁnding was
+also supported by ﬁrst principles calculations, which at-
+2
+tributed the suppression of magnetic order to delocaliza-
+tion of the electronic states due to the strong Ni 3d-N 2p
+hybridization.12,14,15,20,21
+In contrast to Ni3N, Ni4N and Ni8N were much
+less studied since they appeared mainly as interme-
+diate phases during the decomposition of the for-
+mer compound.3,19,22,23 Nevertheless, Ni4N was char-
+acterized as having a cubic lattice with lattice con-
+stant a = 3.77 ˚A.6 From ﬁrst principles calculations,
+both Ni4N and Ni8N were predicted to have non-
+zero magnetization,20,21,24–26 similar to the neighboring
+transition-metal nitrides M4N (M = Mn, Fe, Co), which
+have been studied by various authors.26–30
+The nickel nitrides with a higher nitrogen concentra-
+tion were even less studied than the Ni-rich nitrides.
+Ni2N assumes a simple tetragonal structure with lattice
+parameters a = 2.80 ˚A and c = 3.66 ˚A and space group
+P4/mmm.11 The magnetic properties of Ni2N are still un-
+clear. While measurements on thin layers as well as ﬁrst
+principles calculations using the generalized-gradient ap-
+proximation (GGA) of density functional theory (DFT)
+did not show any magnetic order, more recent experi-
+ments indicated spin-glass like behavior and proximity
+of a magnetic instability at increased volume.14,15,31
+Finally, like CuN nickel mononitride seems not to
+have been investigated experimentally so far.32 However,
+ﬁrst principles calculations using the local density ap-
+proximation (LDA) or the GGA showed that NiN as-
+sumes a metallic, non-magnetic ground state within the
+zincblende structure like the neighboring mononitrides
+CoN and CuN.32,33 In contrast, CrN showed antiferro-
+magnetic ordering in an orthorhombic structure.34
+The present work, which is part of a broader
+set of investigations on magnetic transition-metal
+nitrides,29,35–39 focuses on the thermodynamic stability
+as well as the electronic and magnetic properties of NiN
+and Ni2N. To this end we apply electronic structure cal-
+culations as based on density functional theory within the
+generalized-gradient approximation (GGA). However, in
+the course of our work it became obvious that a successful
+description of both compounds requires to go beyond and
+to apply the GGA+U approach in order to take proper
+account of the local electronic correlations impacting the
+electronic and magnetic properties. In order to be con-
+sistent and underline the validity of our approach, we
+complement the calculations for the above N-rich com-
+pounds by computations for Ni3N.
+The paper is organized as follows: After describing the
+theoretical methods and computational details in Sec. II,
+we present the calculated results obtained for all three
+compounds in Sec. III before concluding in Sec. IV.
+II. COMPUTATIONAL METHODS
+The ﬁrst principles calculations were based on density
+functional theory40,41 with exchange-correlation eﬀects
+accounted for by the PBE parametrization of the gen-
+eralized gradient approximation (GGA) as proposed by
+Perdew, Burke, and Ernzerhof.42 Motivated by a large
+amount of studies on the paradigmatic antiferromagnetic
+insulator NiO, for which taking account of local elec-
+tronic correlations via a GGA+U treatment turned out
+to be crucial, we complemented the GGA calculations
+by calculations using the GGA+U method.43,44 Follow-
+ing previous GGA+U investigations on NiO we selected
+U = 6.0 eV and J = 0.95 eV for the Ni 3d orbitals.45–48
+However, to check the sensitivity of the results to the
+choice of these parameters, we also performed some calcu-
+lations with U = 4.0 eV and J = 0.64 eV. For each set of
+U and J we ﬁrst performed a structure relaxation, which
+was then followed by a calculation of the electronic and
+magnetic properties. In doing so we even distinguished
+spin-degenerate and spin-polarized situations, i.e. both
+structure relaxation and calculation of the electronic and
+magnetic properties were performed separately for these
+two cases. As a consequence, there is an intimate connec-
+tion between U and J, the crystal structure parameters,
+and the electronic structure. For the double counting
+correction the fully localized limit was used.44,49–51
+Two complementary ﬁrst principles methods were em-
+ployed: In a ﬁrst step, the Vienna Ab initio Simulation
+Program (VASP) as implemented in the MedeA R© com-
+putational environment of Materials Design was used to
+perform total-energy and force calculations aiming at a
+relaxation of the structures.52,53 The single-particle equa-
+tions were solved using the projector-augmented wave
+(PAW) method with a plane-wave basis and a cutoﬀ of
+520 eV.54,55 All calculations were converged until the
+total-energy diﬀerence between two consecutive itera-
+tions was lower than 10−5 eV and the forces on the atoms
+were converged to 0.02 eV/˚A. The Brillouin zone of NiN
+was sampled using a Monkhorst-Pack mesh with a spac-
+ing below 0.2 ˚A−1 leading to 15×15×15 k-points for the
+rocksalt structure, 13×13×13 k-points for the zincblende
+and cesium chloride structures, and 13 × 13 × 7 k-points
+for the wurtzite structure.56 For Ni2N and Ni3N this
+spacing led to 13 × 13 × 9 and 9 × 9 × 9 k-points, re-
+spectively.
+Once the equilibrium structures were known, analy-
+sis of the electronic structure, magnetic ordering, and
+chemical bonding was carried out using the full-potential
+augmented spherical wave (ASW) method in its scalar-
+relativistic implementation.57,58 In the ASW method,
+the wave function is expanded in atom-centered aug-
+mented spherical waves, which are Hankel functions and
+numerical solutions of Schr¨odinger’s equation, respec-
+tively, outside and inside the so-called augmentation
+spheres. In order to optimize the basis set and enhance
+the variational freedom, additional augmented spherical
+waves were placed at carefully selected interstitial sites.
+The choice of these sites as well as the augmentation
+radii were automatically determined using the sphere-
+geometry optimization algorithm.59 Self-consistency was
+achieved by a highly eﬃcient algorithm for convergence
+acceleration60 until the variation of the atomic charges
+3
+was smaller than 10−8 electrons and the variation of the
+total energy was smaller than 10−8 Ryd. Brillouin zone
+integrations were performed using the linear tetrahedron
+method61 with up to 26×26×26 k-points for the rocksalt
+structure, 24 × 24 × 24 k-points for the zincblende and
+cesium chloride structures, and 23 × 23 × 12 k-points for
+the wurtzite structure of NiN. In contrast, for Ni2N and
+Ni3N up to 22×22×17 and 16×16×15 k-points, respec-
+tively, were used. Increasing the number of k-points in
+several steps up to the just mentioned maximum settings
+allowed to control convergence of the results with respect
+to the density of the Brillouin-zone mesh.
+III. RESULTS AND DISCUSSIONS
+A. Ni3N
+In order to obtain a ﬁrst impression of the thermo-
+dynamic stability and electronic structure of the nickel
+nitrides and to lay ground for the subsequent discussion
+of the nitrogen-rich class members we start out consid-
+ering Ni3N. From structure relaxations using VASP to-
+gether with both GGA and GGA+U lattice parameters
+of a = 4.617 ˚A, c = 4.306 ˚A and a = 4.512 ˚A, c = 4.193 ˚A,
+respectively, were obtained. As expected, the GGA+U
+results are slightly smaller than the GGA values due to
+the stronger localization of the Ni 3d orbitals. The in-
+ternal parameter ﬁxing the position of the Ni atoms was
+calculated as xM = 0.330 and xM = 0.333 using the GGA
+and GGA+U method, respectively. Both sets are close
+to the experimental data of a = 4.622 ˚A, c = 4.306 ˚A, and
+xM = 0.3279.9 The enthalpy of formation as compared
+to the elements in their standard state (ferromagnetic
+face-centered cubic Ni and N2 molecule) was calculated
+to +0.10 eV and −0.08 eV per formula unit from GGA
+and GGA+U, respectively. Hence, while both values are
+close to each other, the negative value obtained from the
+GGA+U method conﬁrms the necessity to go beyond the
+GGA. Finally, we point out that neither of these ap-
+proaches led to magnetic order, in agreement with the
+experimental ﬁndings.
+The electronic densities of states as obtained from
+spin-degenerate ASW calculations using the GGA+U ap-
+proach, which turned out to be very similar to those
+resulting from the GGA calculations, are displayed in
+Fig. 1. We distinguish the in-plane Ni 3dxy,x2−y2, out-
+of-plane Ni 3d3z2−r2, and the mixed Ni 3dxz,yz orbitals.
+Since the out-of-plane orbitals mediate weak overlap per-
+pendicular to the basal plane of the hexagonal unit cell
+with like orbitals of Ni sites neighboring along the c axis,
+their partial densities of states are essentially conﬁned to
+the central energy interval from −5 eV to the Fermi en-
+ergy, where N 2p contributions are small. In contrast, the
+in-plane and mixed orbitals, in addition to dominating in
+the central energy interval, also contribute to the energy
+intervals from about −9.5 eV to −6.5 eV and from the
+Fermi energy to about +2 eV, where they complement
+ 0
+ 2
+ 4
+ 6
+ 8
+ 10
+ 12
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni 3dxy,x2-y2
+Ni 3dxz,yz
+Ni 3d3z2-r2
+N 2p
+FIG. 1: Partial densities of states of Ni3N as arising from the
+GGA+U calculations. In all ﬁgures a Gaussian broadening of
+50 meV was used.
+the strong N 2p partial densities of states. This com-
+plementarity results from the strong spatial overlap of
+these orbitals, which leads to bonding and antibonding
+manifolds in the lower and upper part of the spectrum.
+B. Ni2N
+According to recent measurements, Ni2N assumes a
+simple tetragonal structure with space group P4/mmm
+and lattice parameters a = 2.815 ˚A and c = 3.665˚A.31,62
+The structure is displayed in Fig. 2. The Ni atoms oc-
+FIG. 2: Crystal structure of Ni2N. Nickel and nitrogen atoms
+are given in green and blue, respectively.
+cupy the Wyckoﬀ positions (1a) and (1d) and thus are
+located at the corner (labeled Ni1 below) and the center
+(Ni2), respectively, of the unit cell, whereas the nitrogen
+atoms occupy the Wyckoﬀ position (1c) at the center
+of the basal plane. Hence, the two Ni atoms are not
+4
+equivalent by symmetry but would be and form a body-
+centered tetragonal lattice were it not for the nitrogen
+atoms. As well known, in the tetragonal crystal system
+the body-centered lattice is identical to a face-centered
+lattice with the conventional-cell vectors rotated by 45◦
+about the tetragonal c axis, the lattice parameter a in-
+creased by a factor of
+√
+2, and the c/a ratio reduced by
+the same factor.63 In the present case, this would give rise
+to a face-centered tetragonal lattice with one nickel atom
+per primitive cell and lattice parameters a = 3.981 ˚A and
+c = 3.665 ˚A, i.e. c/a = 0.921. These numbers have to be
+contrasted with the lattice parameter a = 3.524 ˚A found
+for face-centered cubic Ni. Starting from that lattice,
+the nitrogen atoms are inserted into part of the octa-
+hedral voids, speciﬁcally at the centers of eight out of
+twelve edges of the cubic cell and, hence, give rise to a
+planar arrangement. As a consequence, strong elonga-
+tion by about 13% of the corresponding in-plane lattice
+parameters of the original face-centered cubic lattice of
+elemental Ni is found, whereas elongation along the third
+axis amounts to only 4%. Obviously, even without the
+insertion of nitrogen such geometric changes would have
+a strong impact on the ferromagnetic ordering. In partic-
+ular, the lattice expansion would cause narrowing of the
+electronic bands, hence, overall increase of the density of
+states, and via the Stoner criterion strengthening of the
+ferromagnetic order. Indeed, as calculations for elemen-
+tal nickel within the face-centered cubic and tetragonal
+lattices reveal, the lattice expansion leads to increase of
+the ferromagnetic moment from 0.63µB to 0.82µB per
+atom.
+As was also mentioned above, measurements on thin
+ﬁlms gave no hint at long-range magnetic order.14,15,64
+While this ﬁnding was supported by ﬁrst principles calcu-
+lations as based on the GGA,14,15,31 magnetization mea-
+surements on bulk samples revealed spin-glass like behav-
+ior and initiated calculations, which showed onset of fer-
+romagnetic order for an isotropically expanded lattice.31
+Again, in a ﬁrst step we performed structure re-
+laxations using VASP together with both GGA and
+GGA+U. From the former, lattice parameters of a =
+2.815 ˚A and c = 3.644 ˚A were obtained. In contrast,
+the latter led to a = 2.817 ˚A and c = 3.589 ˚A, which
+as expected are smaller than the GGA values due to the
+stronger localization of the Ni 3d orbitals. Both results
+are in very good agreement with the measured values.
+The enthalpy of formation as compared to the elements
+in their standard state was calculated as +0.46 eV and
++0.03 eV per formula unit from GGA and GGA+U, re-
+spectively. Again, the diﬀerence between these values
+underlines the necessity to use the GGA+U approach,
+while the fact that the latter value is still slightly posi-
+tive reﬂects the conﬂicting reports about the ground state
+of this material. Finally, we point out that while from
+the GGA calculations no magnetic order could be ob-
+tained, the GGA+U calculations gave rise to a ferrimag-
+netic ground state. Our results are thus in line with
+the indications of a magnetic instability found by Nishi-
+hara and coworkers.31 The ferrimagnetic ordering found
+from the GGA+U calculations also explains the larger
+diﬀerence between the GGA and GGA+U values of the
+enthalpy of formation as compared to the corresponding
+results for Ni3N.
+The electronic densities of states as obtained from spin-
+polarized ASW calculations using the GGA+U approach
+are displayed in Figs. 3, 4, and 5. In Fig. 3, we distin-
+-4
+-3
+-2
+-1
+ 0
+ 1
+ 2
+ 3
+ 4
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni1 3d
+Ni2 3d
+N 2px,y
+N 2pz
+FIG. 3: Partial densities of states of Ni2N as arising from the
+GGA+U calculations.
+-2
+-1.5
+-1
+-0.5
+ 0
+ 0.5
+ 1
+ 1.5
+ 2
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni1 3dxy
+Ni1 3dxz,yz
+Ni1 3d3z2-r2
+Ni1 3dx2-y2
+FIG. 4: Partial Ni1 densities of states of Ni2N as arising from
+the GGA+U calculations.
+guish the partial densities of states due to the N 2px,y
+and 2pz orbitals, which form σ-type bonds with the Ni1
+3dxy and Ni2 3d3z2−r2 orbitals, respectively. In case
+of Ni1 this overlap gives rise to distinct spin-up bond-
+ing and spin-down antibonding peaks at about −6.5 and
++3 eV, respectively, which are also clearly observed in
+Fig. 4. In addition, it causes antiparallel alignment of
+the local magnetic moments of +0.50µB and −0.26µB,
+which are carried exclusively by the Ni1 3dxy and the N
+2px,y orbitals, respectively. In contrast, the local mag-
+netic moments of −0.97µB at the Ni2 sites are due to the
+5
+-2
+-1.5
+-1
+-0.5
+ 0
+ 0.5
+ 1
+ 1.5
+ 2
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni2 3dxy
+Ni2 3dxz,yz
+Ni2 3d3z2-r2
+Ni2 3dx2-y2
+FIG. 5: Partial Ni2 densities of states of Ni2N as arising from
+the GGA+U calculations.
+3d3z2−r2, 3dxz, and 3dyz states but do not polarize the
+N 2pz states. Thus, a rather complex magnetic behav-
+ior is observed, where the magnetic moments at the Ni1
+sites interact only within the tetragonal basal plane via
+σ-type overlap with the in-plane N px,y orbitals. In con-
+trast, the magnetic moments at the Ni2 sites are subject
+to two diﬀerent kinds of exchange interactions, namely,
+via σ-type overlap of the Ni2 3d3z2−r2 with the unpo-
+larized N 2pz states and via π-type overlap of the Ni2
+3dxz,yz and the polarized N 2px,y orbitals. Finally, we
+observe overlap of like-spin 3dxz,yz orbitals of both Ni
+sites. While the Ni1 3dxz,yz orbitals do not carry any
+magnetic moment they could nevertheless give rise to
+ferromagnetic superexchange interaction of neighboring
+Ni2 sites both within the Ni2 planes and across. Taken
+together, the just mentioned diﬀerent kinds of exchange
+interactions establish long-range three-dimensional mag-
+netic order. Note that this complex magnetic behavior
+is a mere consequence of the insertion of nitrogen since
+face-centered tetragonal elemental Ni would show strong
+ferromagnetism as pointed out above. Finally, since the
+interplay of the out-of-plane σ-type and π-type exchange
+interactions may be rather sensitive to the value of the
+tetragonal c axis, thin ﬁlms are likely to show diﬀerent
+magnetic properties than bulk samples as was indeed ob-
+served. In addition, this sensitivity may be responsible
+for the observed spin-glass like behavior. Of course, it
+would be exciting to have our results corroborated by
+new experimental data.
+C. NiN
+As for the other two compounds, in a ﬁrst step the
+structural stability of NiN was probed by performing
+spin-degenerate GGA structure relaxations. Motivated
+by conﬂicting theoretical and experimental results re-
+garding the relative stability of the zincblende and rock-
+salt structures of the transition-metal nitrides,2,32,65–67
+we took diﬀerent crystal structures into account, namely,
+the rocksalt (RS), zincblende (ZB), cesium chloride (CC),
+and wurtzite (WZ) structure. In the rocksalt and ce-
+sium chloride structures both atoms are octahedrally co-
+ordinated by the respective other species, whereas in the
+zincblende and wurtzite structures the coordination by
+the respective other species is tetrahedral. The results
+of the structure relaxations are summarized in Tab. I.
+Again, the enthalpies of formation are calculated with
+TABLE I: Strutural parameters and enthalpies of formation
+as resulting from GGA calculations for NiN in the rocksalt
+(RS), cesium chloride (CC), zincblende (ZB), and wurtzite
+(WZ) structures.
+RS ZB CC WZ
+a/˚A 4.063 4.321 2.542 3.017
+c/˚A 5.129
+u 0.3745
+Ecoh/eV +1.25 +0.86 +2.20 +0.90
+respect to the total energies of the elements in their stan-
+dard states. Note the trend of the enthalpies of formation
+to increase on going from Ni3N to Ni2N and ﬁnally to
+NiN, which nicely explains the observed higher thermo-
+dynamic stability of Ni3N as compared to the N-rich ni-
+trides. In particular, from the GGA calculations for NiN
+all structures listed in Tab. I are found thermodynami-
+cally highly unstable. Nevertheless, according to Tab. I,
+NiN has the lowest total energy in the zinblende structure
+in agreement with previous calculations.32,33 In contrast,
+the wurtzite structure is found at a slightly elevated en-
+ergy, whereas the other two structures are much higher in
+energy. Unfortunately, no experimental structure deter-
+mination is available, which our results could be com-
+pared to. However, since the neighboring transition-
+metal nitrides are found in the rocksalt structure, the
+above ﬁnding of the zincblende structure as the most
+stable one leaves some doubt. In passing, we mention
+that additional spin-polarized ferromagnetic calculations
+led to vanishing magnetic moments for all structures.
+Calculated electronic densities of states as obtained
+from the ASW method for the rocksalt and zincblende
+structure, respectively, are displayed in Figs. 6 and 7. In
+the rocksalt structure, octahedral arrangement of the Ni
+atoms by nitrogen causes strong σ-type overlap of the Ni
+3d eg states with the N 2p orbitals, which leads to bond-
+ing and antibonding manifolds between about −8.5 eV
+and −3 eV and above −0.5 eV, respectively, while the
+rather non-bonding Ni 3d t2g states form sharp peaks in
+between. The situation is quite similar in the zincblende
+structure except for the exchanged roles of the eg and t2g
+orbitals due to the tetrahedral rather than octahedral
+arrangement. For the same reason, the partial densities
+of states obtained for the cesium chloride and wurtzite
+structure are quite similar to those of the rocksalt and
+zincblende structure, respectively.
+6
+ 0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni 3d t2g
+Ni 3d eg
+N 2p
+FIG. 6: Partial densities of states of NiN in the rocksalt struc-
+ture as arising from the GGA calculations.
+ 0
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni 3d t2g
+Ni 3d eg
+N 2p
+FIG. 7: Partial densities of states of NiN in the zincblende
+structure as arising from the GGA calculations.
+Motivated by the controversial discussion regarding the
+ground state structure and the importance of taking into
+account local electronic correlations for a correct descrip-
+tion of the electronic and magnetic properties of NiO,
+we complemented as before the above calculations by
+GGA+U calculations for NiN. Again, all candidate struc-
+tures were initially relaxed with the results summarized
+in Tab. II. Obviously, the changes on including local elec-
+tronic correlations are threefold. While the zincblende,
+cesium chloride, and wurtzite structure experience a vol-
+ume decrease due to the stronger localization of the Ni
+3d states, the rocksalt structure shows a volume increase.
+The latter is related to the emergence of long-range ferro-
+magnetic order arising from the local moments at the Ni
+sites. At the same time, the magnetic order induces a sta-
+bilization of the rocksalt structure, which becomes lowest
+in energy. However, despite this considerable downshift,
+even within the GGA+U approach the enthalpies of for-
+mation are still all positive, which explains the fact that
+TABLE II: Strutural parameters, enthalpies of formation,
+and local magnetic moment at the Ni site as resulting from
+GGA+U calculations for NiN in the rocksalt (RS), cesium
+chloride (CC), zincblende (ZB), and wurtzite (WZ) struc-
+tures.
+RS ZB CC WZ
+a/˚A 4.115 4.241 2.496 2.957
+c/˚A 5.049
+u 0.3742
+Ecoh/eV +0.52 +0.99 +2.22 +1.03
+mNi/µB 1.3 0.0 0.0 0.0
+the late 3d transition-metal nitrides have not yet been in-
+vestigated experimentally. Yet, as already mentioned for
+Ni2N, preparation of samples with reduced dimensional-
+ity or of nanostructures may still be possible.
+These results perfectly complement those obtained
+for MnN, where GGA/LDA calculations led to a spin-
+degenerate zincblende structure as the ground state,65,66
+in contradiction with the antiferromagnetic distorted
+rocksalt structure observed experimentally,68 and the dis-
+crepancy had been resolved by GGA+U calculations,
+which reproduced the experimental ﬁndings.67
+The electronic densities of states as arising from spin-
+degenerate GGA+U calculations for the so relaxed rock-
+salt and zincblende structures closely resemble those
+shown in Figs. 6 and 7 except for an overall downshift of
+the π-type non-bonding states by about 1 eV relative to
+the bonding and antibonding states resulting from the σ-
+type overlap of the Ni 3d and N 2p states. The same holds
+true for the densities of states obtained from GGA+U
+calculations for the cesium chloride and wurtzite struc-
+tures.
+The partial densities of states found from spin-
+polarized ferromagnetic calculations for the rocksalt
+structure are displayed in Fig. 8. There, we recognize
+-2
+-1
+ 0
+ 1
+ 2
+ 3
+ 4
+-10 -8 -6 -4 -2  0  2  4  6
+DOS (1/eV)
+(E - EF) (eV)
+Ni 3d t2g
+Ni 3d eg
+N 2p
+FIG. 8: Partial densities of states of NiN in the rocksalt struc-
+ture as arising from the GGA+U calculations.
+for both spin channels the sequence of bonding and anti-
+7
+bonding Ni 3d eg and N 2p states embracing the weakly
+π-bonding Ni 3d t2g levels as already observed in Fig. 6.
+As a consequence, the latter states are fully occupied and
+the local magnetic moment of 1.3µB is carried exclusively
+by the eg states. The imbalance between the spin-up and
+spin-down eg electrons is connected with the fact that in
+the spin-majority channel the σ-type bonding and anti-
+bonding states are dominated by the Ni 3d eg and N 2p
+states, respectively, whereas in the spin-minority chan-
+nel this is reversed. As a consequence, the nitrogen sites
+carry a small magnetic moment of −0.3µB, which leads to
+a total magnetic moment per formula unit of 1.0µB. Fi-
+nally, crystal-ﬁeld splitting causes opening of a band gap
+of almost 1.2 eV in the spin-minority spectrum, which
+leaves NiN as a half-metallic ferromagnet much like, e.g.
+CrO2, which belongs to the most-investigated materials
+of this exciting class.69–71
+As expected, results obtained from additional GGA+U
+calculations with U = 4.0 eV and J = 0.64 eV are found
+between those arising from the GGA and the above de-
+scribed GGA+U calculations. In particular, the volume
+increase on going from GGA to GGA+U as mentioned
+above is reduced as is the stability of the rocksalt struc-
+ture as compared to the zincblende structure. At the
+same time, the gap in the spin-minority channel is also
+reduced and shifted slightly below the Fermi energy while
+the local magnetic moments carried by Ni and N are re-
+duced to about 1.1µB and −0.1µB, respectively. As a
+deeper analysis revealed, these changes result to a large
+part from the shrinking of the lattice coming with the re-
+duction of the local-correlation parameters. In contrast,
+variation of U and J while keeping the lattice parameter
+at the value given in Tab. II preserves the half-metallic
+behavior to much lower values of these parameters. Nev-
+ertheless, in closing we point out that for U = 6.0 eV
+and J = 0.95 eV as determined and adopted by most re-
+searchers the calculations clearly show the half-metallic
+behavior described above.
+Finally, we mention spin-polarized GGA and GGA+U
+calculations starting from antiferromagnetic order with
+a spin-propagation vector along either the ⟨001⟩ or the
+⟨111⟩ direction for the cubic structures and along the
+⟨0001⟩ direction in case of the wurtzite structure, nei-
+ther of which converged to a stable antiferromagnetic
+state. In addition, we were not able to stabilize antifer-
+romagnetic order in the tetragonally distorted rocksalt
+and zincblende structures, contrary to the antiferromag-
+netic alignment found for CrN and MnN, respectively,
+with orthorhombically and tetragonally distorted rock-
+salt structure.34,67
+IV. CONCLUSION
+The nickel nitrides Ni3N, Ni2N, and NiN have been
+investigated by means of ﬁrst principles electronic struc-
+ture calculations as based on density functional theory.
+Both the generalized gradient approximation (GGA) and
+the GGA+U approach were used. While for Ni3N the re-
+sults obtained from both schemes are very similar, taking
+into account local electronic correlations via the GGA+U
+approach turned out critical especially for the correct de-
+scription of the magnetic properties of the N-rich com-
+pounds.
+For NiN, a structural phase study including the rock-
+salt, zincblende, cesium chloride, and wurtzite structures
+led to diverse results. Whereas from GGA calculations
+the zinblende structure was found most stable with a non-
+magnetic metallic ground state, GGA+U calculations led
+to a half-metallic ferromagnet crystallizing in the rock-
+salt structure as the lowest-energy state. This result is in
+line with both experimental and theoretical ﬁndings for
+the neighboring transition-metal nitrides and calls for ex-
+perimental conﬁrmation, in particular in view of possible
+exciting applications of this material in spin-ﬁltering de-
+vices.
+For Ni2N, which crystallizes in a simple tetragonal
+lattice, GGA calculations again found a non-magnetic
+metallic state contrasting experimental observations,
+whereas from GGA+U calculations ferrimagnetic order
+with antiparallel alignment of the moments at the two Ni
+sites and substantial polarization of the N p states was
+obtained. Coupling of the Ni magnetic moments is via
+complex interplay of three-dimensional exchange inter-
+actions, which fact may explain the reported sensitivity
+of the magnetic order to details of the crystal structure.
+Again, reﬁned experiments are called for to conﬁrm our
+predictions.
+Acknowledgments
+A.H. gratefully acknowledges ﬁnancial support of Be-
+jaia University.
+∗ corresponding author:abdeslam.houari@univ-bejaia.dz
+† s.matar@lgu.edu.lb
+‡ veyert@materialsdesign.com
+1 L. E. Toth, Transition Metal Carbides and Nitrides, (Aca-
+demic Press, New York 1971).
+2 H. Shimizu, M. Shirai, and N. Suzuki, J. Phys. Soc. Japan
+66, 3147 (1997).
+3 N. S. Gajbhiye, R. S. Ningthoujam, and J. Weissm¨uller,
+phys. stat. sol. (a) 189, 691 (2002).
+4 A. Fern´andez Guillermet and K. Frisk, J. Alloys Com-
+pounds 203, 77 (1994).
+5 A. Fern´andez Guillermet and K. Frisk, Inter. J. Thermo-
+phys. 12, 417 (1991).
+6 I. M. Neklyudov and A. N. Morozov, Physica B 350, 325
+8
+(2004).
+7 R. Juza and W. Sachsze, Z. Anorg. Allg. Chem 251, 201
+(1943).
+8 A. Leineweber, H. Jacobs, W. Kockelmann, and S. Hull,
+Physica B 276, 266 (2000).
+9 A. Leineweber, H. Jacobs, and S. Hull, Inorg. Chem. 40,
+5818 (2001).
+10 A. Leineweber, H. Jacobs, W. Kockelmann, S. Hull, and
+D. Hinz-H¨ubner, J. Alloys Compounds 384, 1 (2004).
+11 G. Dorman and M. Sikkens, Thin Solid Films 105, 251
+(1983).
+12 D. Vempaire, S. Miraglia, A. Sulpice, L. Ortega and E. K.
+Hill, D. Fruchart, and J. Pelletier, J. Magn. Magn. Mat.
+272-276, e843 (2004).
+13 C. Guillaume, J. P. Morniroli, D. J. Frost, and G. Serghiou,
+J. Phys.: Condens. Matter 18, 8651 (2006).
+14 D. Vempaire, S. Miraglia, J. Pelletier, D. Fruchart, E. K.
+Hlil, L. Ortega, A. Sulpice, and F. Fettar, J. Alloys Com-
+pounds 480, 225 (2009).
+15 D. Vempaire, F. Fettar, L. Ortega, F. Pierre S. Miraglia,
+A. Sulpice, J. Pelletier, E. K. Hlil, and D. Fruchart, J.
+Appl. Phys. 106, 073911 (2009).
+16 E. Lindahl, M. Ottosson, and J.-O. Carlsson, ECS Trans.
+25, 365 (2009).
+17 N. Popovic, Z. Bogdanov, B. Goncic, S. Strbac, and Z.
+Rakocevie, App. Surf. Science 255, 4027 (2009).
+18 A. Leineweber, F. Liebert, S. L. Shang, Z.-K. Liu, and E.
+J. Mittemeijer, J. Mater. Res. 27, 1531 (2012).
+19 L. Maya, J. Vac. Sci. Techn. 11, 604 (1993).
+20 C. M. Fang, M. H. F. Sluiter, M. A. van Huis, and H. W.
+Zandbergen, Phys. Rev. B 86, 134114 (2012).
+21 Y. Imai, M. Sohma, and T. Suemasu, J. Alloys Compounds
+611, 440 (2014).
+22 P. N. Terao, J. Phys. Soc. Japan 15, 227 (1960).
+23 S. Nagakura, N. Otsuka, and Y. Hirotsu, J. Phys. Soc.
+Japan 35, 1492 (1973).
+24 Y. Kong and F. Li, Phys Rev. B 57, 970 (1998).
+25 P. Hemzalova, M. Friak, M. Sob, D. Ma, A. Udyansky,
+D. Raabe, and J. Neugebauer, Phys. Rev. B 88, 174103
+(2013).
+26 M. Meinert, J. Phys. Condens. Matter 28, 056006 (2016).
+27 S. Matar, P. Mohn, G. Demazeau, and B. Siberchicot, J.
+Phys. France 49, 1761 (1988)
+28 P. Mohn, K. Schwarz, S. Matar, and G. Demazeau, Phys.
+Rev. B 45, 4000 (1992).
+29 A. Houari, S. F. Matar, and M. A. Belkhir, J. Magn. Magn.
+Mat. 312, 298 (2007).
+30 P. Monachesi, T. Bj¨orkman, T. Gasche, and O. Eriksson,
+Phys. Rev. B 88, 054420 (2013).
+31 H. Nishihara, K. Suzuki, R. Umetsu, T. Kanomata, T.
+Kaneko, M. Zhou, M. Tsujikawa, M. Shirai, T. Sakon, T.
+Wada, K. Terashima, and S. Imada, Physica B 449, 85
+(2014).
+32 H. Wang and D. S. Xue , Chin. Phys. Lett. 21, 1612 (2004).
+33 C. Paduani, Solid State Commun. 148, 297 (2008).
+34 A. Mavromaras, S. Matar, B. Siberchicot, and G. De-
+mazeau, J. Magn. Magn. Mater. 134, 34 (1994).
+35 S. F. Matar, A. Houari, and M. A. Belkhir, Phys. Rev. B
+75, 245109 (2007).
+36 A. Houari, S. F. Matar, M. A. Belkhir, and M. Nakhl,
+Phys. Rev. B 75, 064420 (2007).
+37 A. Houari, S. F. Matar, and M. A. Belkhir, Comp. Mat.
+Sci. 43, 392 (2008).
+38 A. Houari, S. F. Matar, and V. Eyert, Phys. Rev. B 82,
+241201 (2010).
+39 A. Houari, S. F. Matar, and M. A. Belkhir, J. Magn. Magn.
+Mat. 322, 658 (2010).
+40 P. Hohenberg and W. Kohn, Phys. Rev. 136, B864 (1964).
+41 W. Kohn and L. J. Sham, Phys. Rev. 140, A1133 (1965).
+42 J. P. Perdew, K. Burke, and M. Ernzerhof, Phys. Rev. Lett.
+77, 3865 (1996); Phys. Rev. Lett. 78, 1396(E) (1997).
+43 V. I. Anisimov, J. Zaanen, and O. K. Andersen, Phys. Rev.
+B 44, 943 (1991).
+44 A. I. Liechtenstein, V. I. Anisimov, and J. Zaanen, Phys.
+Rev. B 52, R5467 (1995).
+45 F. Zhou, M. Cococcioni, C. A. Marianetti, D. Morgan, and
+G. Ceder, Phys. Rev. B 70, 235121 (2004).
+46 A. Jain, G. Hautier, S. P. Ong, C. J. Moore, C. C. Fischer,
+K. A. Persson, and G. Ceder, Phys. Rev. B 84, 045115
+(2011).
+47 P. Seth, P. Hansmann, A. van Roekeghem, L. Vaugier, and
+S. Biermann, Phys. Rev. Lett. 119, 056401 (2017).
+48 S. Ryee and M. J. Han, Sci. Rep. 8, 9559 (2018).
+49 V. I. Anisimov, I. V. Solovyev, M. A. Korotin, M. T.
+Czy˙zyk, and G. A. Sawatzky, Phys. Rev. B 48, 16929
+(1993).
+50 M. T. Czy˙zyk and G. A. Sawatzky, Phys. Rev. B 49, 14211
+(1994).
+51 I. V. Solovyev, P. H. Dederichs, and V. I. Anisimov, Phys.
+Rev. B 50, 16861 (1994).
+52 G. Kresse and J. Furthm¨uller, Phys. Rev. B 54, 11169
+(1996); Comput. Mater. Sci. 6, 15 (1996).
+53 MedeA R© 2.22, Materials Design, Inc. (2018).
+54 P. E. Bl¨ochl, Phys. Rev. B 50, 17953 (1994).
+55 G. Kresse and D. Joubert, Phys. Rev. B 59, 1758 (1999).
+56 H. J. Monkhorst and J. D. Pack, Phys. Rev. B 13, 5188
+(1976).
+57 V. Eyert, Int. J. Quantum Chem. 77, 1007 (2000).
+58 V. Eyert, The Augmented Spherical Wave Method, Lect.
+Notes Phys. 849 (Springer, Berlin Heidelberg 2013).
+59 V. Eyert and K.-H. H¨ock, Phys. Rev. B 57, 12727 (1998).
+60 V. Eyert, J. Comput. Phys. 124, 271 (1996).
+61 P. E. Bl¨ochl, O. Jepsen, and O. K. Andersen, Phys. Rev.
+B 49, 16223 (1994).
+62 Z. Ma, H. Zhang, X. Sun, J. Guo, and Z. Li, Appl. Surf.
+Science 420, 196 (2017).
+63 N. W. Ashcroft and N. D. Mermin, Solid State Physics
+(Holt-Saunders, Philadelphia 1976)
+64 A. I. Linnik, A. M. Prudnikov, R. V. Shalaev, T. A. Linnik,
+V. N. Varyukhin, S. A. Kostyrya, and V. V. Burkhovetskii,
+Techn. Phys. Lett. 39, 143 (2013).
+65 H. M. Hong, Y. J. Kang, J. Kang, E. C. Lee, Y. H. Kim,
+and K. J. Chang, Phys. Rev. B 72, 144408 (2005).
+66 M. S. Miao and W. R. L. Lambrecht, Phys. Rev. B 76,
+195209 (2007)
+67 J. A. Chan, J. Z. Liu, H. Raebiger, S. Lany, and A. Zunger,
+Phys. Rev. B 78, 184109 (2008).
+68 K. Suzuki, T. Kaneko, H. Yoshida, Y. Obi, H. Fujimori,
+and H. Morita, J. Alloys Compounds 306, 66 (2000).
+69 S. Matar, G. Demazeau, J. Sticht, V. Eyert, and J. K¨ubler,
+J. Phys. I France 2, 315 (1992); J. Phys. I France 4, 1259
+(1994).
+70 S. Matar, V. Eyert, J. Sticht, J. K¨ubler, and G. Demazeau,
+J. Phys. I France. 4, 1199 (1994).
+71 F. Bisti, V. A. Rogalev, M. Karolak, S. Paul, A. Gupta,
+T. Schmitt, G. G¨untherodt, V. Eyert, G. Sangiovanni, G.
+Profeta, and V. N. Strocov, Phys. Rev. X 7, 041067 (2017).

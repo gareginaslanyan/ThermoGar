@@ -290,10 +290,12 @@ class DensityOverride:
     # отсутствующего в PDB). Флаг обязателен: без него имя, которого нет в
     # базе, остаётся ошибкой файла поправок.
     adds_new_function: bool = False
-    # 25-В (BL-50): правка вида ``density_parameter`` добавляет конечный член
-    # ``PARAMETER DP(фаза, ...)``, которого в базе нет. Оценкой он помечается
-    # флагом ``estimate``: тогда фаза на экране получает статус «оценка
-    # эндмемберов модели», а не «прямая модель».
+    # 25-В (BL-50) и 26-А (BL-82): правка вида ``density_parameter`` дописывает
+    # конечный член ``PARAMETER DP(фаза, ...)``, которого в базе нет: у 25-В это
+    # ``NI:MO``/``SI:MO`` фазы Лавеса, у 26-А — шесть членов ``HCP_A3``. Поля
+    # ``phase``, ``constituents`` и ``order`` описывают, какой именно член
+    # дописывается. Флаг ``estimate`` помечает дописанное как оценку: фаза на
+    # экране получает статус «оценка эндмемберов модели», а не «прямая модель».
     phase: str = ""
     constituents: tuple[tuple[str, ...], ...] = ()
     order: int = 0
@@ -527,6 +529,7 @@ class PhysicalDensityDatabase:
         self.overrides: PhysicalOverrideSet | None = self._resolve_overrides(overrides)
         self.applied_overrides: tuple[DensityOverride, ...] = ()
         self.pending_overrides: tuple[DensityOverride, ...] = ()
+        # 26-А (BL-82): фазы, у которых конечный член достроен оценкой проекта.
         self.estimated_phases: set[str] = set()
         if self.overrides is None:
             return
@@ -585,12 +588,14 @@ class PhysicalDensityDatabase:
         self._function_value_cache.clear()
 
     def _add_density_parameter(self, entry: DensityOverride) -> None:
-        """Добавить конечный член ``PARAMETER DP(фаза, ...)``, которого нет в базе.
+        """Дописать конечный член ``PARAMETER DP(фаза, ...)``, которого нет в базе.
 
         25-В (BL-50): у ``LAVES_PHASE`` есть модель, но её конечные члены
-        ``NI:MO`` и ``SI:MO`` в базе не покрыты. Правка дописывает их поверх,
-        ничего в базе не меняя. Границы температуры — как у DP-параметров
-        базы, 298,15…6000 K.
+        ``NI:MO`` и ``SI:MO`` в базе не покрыты. 26-А (BL-82): у ``HCP_A3``
+        есть модель, но её конечные члены ``FE:C``, ``FE:N``, ``CR:C``,
+        ``MO:N``, ``NI:C``, ``NI:N`` в базе не покрыты. Правка дописывает их
+        поверх, ничего в базе не меняя. Границы температуры — как у
+        DP-параметров базы, 298,15…6000 K.
         """
 
         phase = entry.phase.upper()
@@ -604,7 +609,8 @@ class PhysicalDensityDatabase:
                 "у которой нет модели плотности в физической базе."
             )
         n_sublattices = _phase_sublattice_count(
-            phase, self.parameters_by_phase[phase])
+            phase, self.parameters_by_phase[phase]
+        )
         if len(entry.constituents) != n_sublattices:
             raise UserValueError(
                 f"Перекрытие {entry.identifier}: у фазы {phase} "
@@ -614,7 +620,8 @@ class PhysicalDensityDatabase:
         parameter = DensityParameter(
             phase=phase,
             constituent_array=tuple(
-                tuple(group) for group in entry.constituents),
+                tuple(group) for group in entry.constituents
+            ),
             order=int(entry.order),
             lower_temperature=REFERENCE_TEMPERATURE_K,
             expression=_normalize_expression(str(entry.expression)),
@@ -629,7 +636,8 @@ class PhysicalDensityDatabase:
         """Тексты для пользователя обо всех применённых правках.
 
         Если правки выключены пользователем, вместо них — одна строка о том,
-        что именно не применено.
+        что именно не применено. Одинаковые тексты (шесть конечных членов одной
+        фазы называют один источник) показываются один раз.
         """
 
         if self.suppressed_overrides and not self.applied_overrides:
@@ -641,7 +649,7 @@ class PhysicalDensityDatabase:
                     )
                 )
             ]
-        return [
+        notes = [
             entry.user_message
             or (
                 f"Величина {entry.name} заменена поправкой проекта ThermoGar "
@@ -649,6 +657,7 @@ class PhysicalDensityDatabase:
             )
             for entry in self.applied_overrides
         ]
+        return list(dict.fromkeys(notes))
 
     @property
     def phases(self) -> set[str]:
@@ -1049,9 +1058,10 @@ class PhysicalDensityDatabase:
         phase_name = str(phase_name).upper()
         if phase_name in self.phases:
             if phase_name in getattr(self, "estimated_phases", ()):
-                # 25-В (BL-50): у фазы есть модель базы, но часть конечных
-                # членов дописана оценкой по формуле базы. Прятать это нельзя:
-                # статус на экране говорит «оценка», а не «прямая модель».
+                # 25-В (BL-50) и 26-А (BL-82): у фазы есть модель базы, но часть
+                # конечных членов дописана оценкой по формуле базы. Прятать это
+                # нельзя: статус на экране говорит «оценка», а не «прямая модель»,
+                # и посчитанная по оценке доля учитывается отдельно.
                 return PhaseModelResolution(
                     requested_phase=phase_name,
                     physical_phase=phase_name,
@@ -1492,6 +1502,11 @@ def calculate_physical_properties(
         )
         aggregate["qualities"].add(resolution.quality)
         aggregate["notes"].add(resolution.note)
+        # 26-А (BL-82): конечный член достроен оценкой проекта, а не измерен.
+        if resolution.physical_phase in getattr(
+            physical_db, "estimated_phases", ()
+        ):
+            aggregate["qualities"].add("estimated")
 
         if resolution.physical_phase is None:
             # Своей DP-модели нет. Молчать нельзя: на контрольном никелевом
