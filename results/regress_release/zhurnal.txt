@@ -87,7 +87,7 @@ test_phase_description_order_words.py	slow	5	0.8 с	11 deselected in 0.08s
 test_phase_description_stub_keys.py	slow	5	0.8 с	9 deselected in 0.09s
 test_phase_preset.py	slow	5	5.5 с	8 deselected in 4.31s
 test_phase_presets.py	slow	0	459.2 с	6 passed, 15 deselected in 456.59s (0:07:36)
-test_phase_presets_control.py	slow	1	13195.2 с	
+test_phase_presets_control.py	slow	0	1518.0 с	1 passed in 1514.34s (0:25:14)
 test_physical_overrides_toggle.py	slow	5	4.5 с	11 deselected in 3.31s
 test_precipitation_bl35.py	slow	5	19.1 с	11 deselected in 17.36s
 test_precipitation_grid.py	slow	5	9.3 с	32 deselected in 6.37s
@@ -96,5 +96,38 @@ test_style_21z.py	slow	5	0.8 с	11 deselected in 0.08s
 test_switch_21i.py	slow	5	0.8 с	13 deselected in 0.11s
 test_tab_snapshot_compare.py	slow	5	0.8 с	8 deselected in 0.09s
 test_ui_databases.py	slow	5	1.5 с	3 deselected in 0.71s
+test_user_database.py	slow	5	2.0 с	8 deselected in 0.12s
+test_user_errors_21zh.py	slow	5	2.0 с	47 deselected in 0.29s
+test_verified_manifest.py	slow	5	2.0 с	3 deselected in 0.18s
+test_version_consistency.py	slow	5	2.0 с	106 deselected in 0.27s
+test_wave15_z.py	slow	5	10.1 с	15 deselected in 6.99s
+test_wave21_ch.py	slow	5	8.1 с	5 deselected in 5.85s
+test_wave21_m.py	slow	5	2.0 с	22 deselected in 0.20s
+test_wave21_o.py	slow	0	169.0 с	2 passed, 11 deselected in 167.12s (0:02:47)
+test_wave21_shch.py	slow	5	8.1 с	16 deselected in 5.81s
+test_wave21_ts.py	slow	5	8.1 с	9 deselected in 5.99s
+test_wave21_u.py	slow	5	4.0 с	9 deselected in 2.11s
+test_wave21_x.py	slow	5	8.1 с	6 deselected in 6.16s
+test_wave21_ya.py	slow	5	2.0 с	31 deselected in 0.13s
+test_wave21_yu.py	slow	5	8.1 с	7 deselected in 5.81s
+thermogar_active_state_io_test.py	slow	5	12.1 с	5 deselected in 8.74s
+thermogar_converter_patch_test.py	slow	5	2.0 с	no tests ran in 0.08s
+thermogar_db_cache_test.py	slow	5	2.0 с	10 deselected in 0.10s
+thermogar_diffusion_test.py	slow	5	4.0 с	no tests ran in 1.25s
+thermogar_fe_database_test.py	slow	5	8.1 с	no tests ran in 5.10s
+thermogar_fe_internal_smoke_test.py	slow	5	2.0 с	15 deselected in 0.41s
+thermogar_paths_test.py	slow	5	2.0 с	6 deselected in 0.12s
+thermogar_physical_test.py	slow	5	2.0 с	no tests ran in 0.07s
+thermogar_precipitation_test.py	slow	5	2.0 с	no tests ran in 0.07s
+thermogar_properties_test.py	slow	5	2.0 с	no tests ran in 0.30s
+thermogar_restricted_fe_core_test.py	slow	5	8.1 с	15 deselected in 6.10s
+thermogar_secure_io_test.py	slow	5	2.0 с	19 deselected in 0.13s
+thermogar_self_test.py	slow	5	8.1 с	no tests ran in 4.97s
+thermogar_state_migration_test.py	slow	5	2.0 с	9 deselected in 0.14s
+thermogar_verified_equilibrium_test.py	slow	5	8.1 с	18 deselected in 5.64s
+thermogar_verified_loaders_test.py	slow	5	2.0 с	18 deselected in 0.22s
+thermogar_verified_physical_test.py	slow	5	4.0 с	24 deselected in 1.31s
+thermogar_verified_properties_test.py	slow	5	10.1 с	39 deselected in 6.90s
+thermogar_verified_state_test.py	slow	5	2.0 с	25 deselected in 0.26s
 test_ui_g.py	slow	0	452.9 с	3 passed, 29 deselected, 3 warnings in 449.42s (0:07:29) — отсоединённый прогон, лог test_ui_g.py__slow.log
 test_ui_h.py	slow	0	189.0 с	2 passed, 24 deselected in 186.24s (0:03:06) — отсоединённый прогон, лог test_ui_h.py__slow.log
