@@ -1,0 +1,236 @@
+==============================================================================
+VOLNA 25-B, ShAG 1. INVENTAR': chto konwerter izmenil w bazah
+==============================================================================
+Metod: postroenie spiska aktivnyh TDB-komand (do '!', '$'-stroki
+propuskaütsq), sopostawlenie po klüchu komandy, srawnenie chisel.
+Dlä PHASE otsekaetsq hwost opisanija fazy ot pervogo '>'.
+
+------------------------------------------------------------------------------
+BAZA: mc_fe 2.062 (Fe)
+------------------------------------------------------------------------------
+  original databases/original/fe/mc_fe_v2062.tdb
+             489296 B  sha256 aa02077eac3f602dd7479cbeafb09b450e282716752b3ae2b1fc3a57d9c64865
+  clean    databases/converted/fe/mc_fe_v2062.thermogar.tdb
+             483426 B  sha256 def6c6862458e879b75cabb32e3bfc93a674f981df7c89e5f0e6e40c246620ed
+  merged   databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb
+             568690 B  sha256 236ec4d9b0540de04e4e6305faa208672f31fbdf45b2ae84e92f80bd98053612
+
+  Prawila s chislami: skol'ko strok ishodnika oni zahwatywaüt
+    duplicated_temperature_tokens_repaired: 2   (snqt token '273' posle nizhnej granicy temperatury; znachenie: DA, esli token byl chlenaü wyrazheniq (sm. shag 2))
+        stroka 8232: PARAMETER G(PDMN_B2,MN:PD;0) 273.00 273 +46000-23*T
+        stroka 8236: PARAMETER G(PDMN_B2,PD:MN;0) 273.00 273 +46000-23*T
+    duplicated_decimal_temperatures_repaired: 2   (snqt lishnüü drobnüü chast' '6000.00.00' -> '6000.00'; znachenie: net: granica ostaetsq 6000.00)
+        stroka 7764: +4*GHSERCR#+18*GHSERFE#; 6000.00.00  N
+        stroka 7767: +4*GHSERCR#+18*GMNBCC#; 6000.00.00  N
+    duplicated_function_tails_repaired: 2   (snqt powtor hwosta '; 6000.00 N'; znachenie: net: powtor toj zhe granicy)
+        stroka 8234: -5*T*LN(T)+0.5*GHSERPD#; 6000.00  N ; 6000.00  N
+        stroka 8238: -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00  N ; 6000.00  N
+    mnb4_constituent_relics_repaired: 1   (snqt ostatok opisanija fazy '> >> 1'; znachenie: net: äto ne parametr)
+        stroka 11305: CONSTITUENT MNB4  : MN : B :  > >> 1 !
+    g_phase_parameter_separator_repaired: 1   (zamenil ';' na ',' posle imeni fazy; znachenie: net: chisel ne tronut)
+        stroka 5645: PARAMETER G(G_PHASE;FE:CU:SI;0) 273.00 +16*GHSERFE#+6*GHSERCU#
+    missing_terminal_bangs_repaired: 1   (dopisal ' !' w konce komandy; znachenie: net: chisel ne tronut)
+        stroka 6530: PARAMETER L(LAVES_PHASE,MN,TI:NI;0) 273.00 +70000; 6000.00  N
+
+  Pasport konwersii (nesowpadaüschie s nulöm klüchi 'changes'):
+    attach_contribution_translated = 1
+    composition_sets_disabled = 12
+    duplicated_decimal_temperatures_repaired = 2
+    duplicated_function_tails_repaired = 2
+    duplicated_temperature_tokens_repaired = 2
+    g_phase_parameter_separator_repaired = 1
+    hmva_parameters_disabled = 21
+    known_compatibility_parameters_disabled = 1
+    missing_terminal_bangs_repaired = 1
+    mnb4_constituent_relics_repaired = 1
+    phase_descriptions_preserved_as_comments = 130
+    phase_type_characters_added = 2
+    reference_element_disabled = 1
+    reference_keys_normalized = 5
+    reference_list_marker_added = 1
+    sequence_type_definition_added = 1
+
+  Komand: ishodnik 4554, chistyj 4520
+  IZMENENIYA CHISEL: ishodnik -> chistyj
+    [CONSTITUENT MNB4]  stroki 11305-11305 -> 11342-11342
+      bylo : CONSTITUENT MNB4 : MN : B : > >> 1 !
+      stalo: CONSTITUENT MNB4 : MN : B : !
+      ubrano ['1'], dobawleno []
+      prawila: ['mnb4_constituent_relics_repaired']
+    [PARAMETER G(PDMN_B2,MN:PD;0)]  stroki 8232-8235 -> 8261-8264
+      bylo : PARAMETER G(PDMN_B2,MN:PD;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !
+      stalo: PARAMETER G(PDMN_B2,MN:PD;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N REF:pov14 !
+      ubrano ['273', '6000.00'], dobawleno []
+      prawila: ['duplicated_temperature_tokens_repaired', 'duplicated_function_tails_repaired']
+    [PARAMETER G(PDMN_B2,PD:MN;0)]  stroki 8236-8239 -> 8265-8268
+      bylo : PARAMETER G(PDMN_B2,PD:MN;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !
+      stalo: PARAMETER G(PDMN_B2,PD:MN;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N REF:pov14 !
+      ubrano ['273', '6000.00'], dobawleno []
+      prawila: ['duplicated_temperature_tokens_repaired', 'duplicated_function_tails_repaired']
+    [PARAMETER G(SIGMA,FE:CR:FE;0)]  stroki 7763-7765 -> 7786-7788
+      bylo : PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00.00 N REF:62 !
+      stalo: PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00 N REF:62 !
+      ubrano ['6000.00.00'], dobawleno ['6000.00']
+      prawila: ['duplicated_decimal_temperatures_repaired']
+    [PARAMETER G(SIGMA,FE:CR:MN;0)]  stroki 7766-7768 -> 7789-7791
+      bylo : PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00.00 N REF:22 !
+      stalo: PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00 N REF:22 !
+      ubrano ['6000.00.00'], dobawleno ['6000.00']
+      prawila: ['duplicated_decimal_temperatures_repaired']
+    Komand, est' tol'ko w ishodnike: 37
+      stroka 12046: A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, No. 4, pp 317-425, 1991. A00042-11
+      stroka 200: ADD_COMPOSITION_SET BCC_B2 :FE:CO: !
+      stroka 201: ADD_COMPOSITION_SET BCC_B2 :FE,MN:SI: !
+      stroka 202: ADD_COMPOSITION_SET BCC_B2 :MN:NI: !
+      stroka 203: ADD_COMPOSITION_SET BCC_B2 :NI:TI: !
+      stroka 183: ADD_COMPOSITION_SET FCC_A1 :NB,TA,TI,V:C,N: !
+      stroka 184: ADD_COMPOSITION_SET FCC_A1 :CU:VA: !
+      stroka 191: ADD_COMPOSITION_SET HCP_A3 :CR,TA:N: !
+      stroka 192: ADD_COMPOSITION_SET HCP_A3 :MO:C: !
+      stroka 193: ADD_COMPOSITION_SET HCP_A3 :CR,V:C: !
+      stroka 205: ADD_COMPOSITION_SET LAVES_PHASE :CO:MO: !
+      stroka 206: ADD_COMPOSITION_SET LAVES_PHASE :FE:W: !
+      ... i esche 25
+    Komand, est' tol'ko w chistom: 3
+      stroka 12119: LIST_OF_REFERENCES NUMBER SOURCE A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, N
+      stroka 214: TYPE_DEFINITION % SEQ * !
+      stroka 213: TYPE_DEFINITION X GES AMEND_PHASE_DESCRIPTION BCC_B2 DIS_PART BCC_A2 !
+
+  IZMENENIYA CHISEL: chistyj -> slityj
+    NET NI ODNOGO (slijanie chisel ne tronulo).
+    Komand, est' tol'ko w slitom: 369
+
+------------------------------------------------------------------------------
+BAZA: mc_ni 2.036 (Ni)
+------------------------------------------------------------------------------
+  original databases/original/ni/mc_ni_v2036.tdb
+             416720 B  sha256 84ba813156e1f7d8bde495d74420319afec03572b981f6b56103807f305313ab
+  clean    databases/converted/mc_ni_v2036.garcalc.tdb
+             410655 B  sha256 1dc72c5501eb2d9a1778c5a5622728257572a1dcd0ee218c9b4f9a00e0ad08f8
+  merged   databases/converted/mc_ni_v2036_with_mobility.garcalc.tdb
+             466074 B  sha256 1882d841a337063e0585d261c690ae7e565838234e231e21b8541a5cb0dba391
+
+  Prawila s chislami: skol'ko strok ishodnika oni zahwatywaüt
+    duplicated_decimal_temperatures_repaired: 2   (snqt lishnüü drobnüü chast' '6000.00.00' -> '6000.00'; znachenie: net: granica ostaetsq 6000.00)
+        stroka 7676: +4*GHSERCR#+18*GHSERFE#; 6000.00.00  N
+        stroka 7679: +4*GHSERCR#+18*GMNBCC#; 6000.00.00  N
+
+  Pasport konwersii (nesowpadaüschie s nulöm klüchi 'changes'):
+    attach_contribution_translated = 1
+    composition_sets_disabled = 9
+    duplicated_decimal_temperatures_repaired = 2
+    hmva_parameters_disabled = 13
+    phase_descriptions_preserved_as_comments = 99
+    phase_type_characters_added = 2
+    reference_element_disabled = 1
+    reference_list_marker_added = 1
+    sequence_type_definition_added = 1
+
+  Komand: ishodnik 3957, chistyj 3935
+  IZMENENIYA CHISEL: ishodnik -> chistyj
+    [PARAMETER G(SIGMA,FE:CR:FE;0)]  stroki 7675-7677 -> 7701-7703
+      bylo : PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00.00 N REF:62 !
+      stalo: PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00 N REF:62 !
+      ubrano ['6000.00.00'], dobawleno ['6000.00']
+      prawila: ['duplicated_decimal_temperatures_repaired']
+    [PARAMETER G(SIGMA,FE:CR:MN;0)]  stroki 7678-7680 -> 7704-7706
+      bylo : PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00.00 N REF:22 !
+      stalo: PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00 N REF:22 !
+      ubrano ['6000.00.00'], dobawleno ['6000.00']
+      prawila: ['duplicated_decimal_temperatures_repaired']
+    Komand, est' tol'ko w ishodnike: 25
+      stroka 10186: A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, No. 4, pp 317-425, 1991. A00050-10
+      stroka 170: ADD_COMPOSITION_SET BCC_B2 :NI:AL: !
+      stroka 171: ADD_COMPOSITION_SET BCC_B2 :NI:FE: !
+      stroka 176: ADD_COMPOSITION_SET FCC_A1 :TI,NB,V:C,N: !
+      stroka 178: ADD_COMPOSITION_SET FCC_A1 :CU:VA: !
+      stroka 185: ADD_COMPOSITION_SET HCP_A3 :CR:N: !
+      stroka 186: ADD_COMPOSITION_SET HCP_A3 :MO:C: !
+      stroka 187: ADD_COMPOSITION_SET HCP_A3 :CR,V:C: !
+      stroka 190: ADD_COMPOSITION_SET MU_PHASE :CO,NI:W:CR,MO: !
+      stroka 173: ADD_COMPOSITION_SET NIAL :TI:NI: !
+      stroka 169: ATTACH_CONTRIBUTION BCC_B2 BCC_A2 ORDER_DISORDER !
+      stroka 219: PARAMETER HMVA(BCC_A2,*;0) 273.00 +163000; 6000.00 N REF:pov10 !
+      ... i esche 13
+    Komand, est' tol'ko w chistom: 3
+      stroka 10255: LIST_OF_REFERENCES NUMBER SOURCE A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, N
+      stroka 177: TYPE_DEFINITION % SEQ * !
+      stroka 176: TYPE_DEFINITION X GES AMEND_PHASE_DESCRIPTION BCC_B2 DIS_PART BCC_A2 !
+
+  IZMENENIYA CHISEL: chistyj -> slityj
+    NET NI ODNOGO (slijanie chisel ne tronulo).
+    Komand, est' tol'ko w slitom: 190
+
+------------------------------------------------------------------------------
+BAZA: mc_al 2.037 (Al)
+------------------------------------------------------------------------------
+  original databases/original/al/mc_al_v2037.tdb
+             308711 B  sha256 87ec595f2caae189227ed11d5598c899b436b866ccfefea91304ca57188817c4
+  clean    databases/converted/al/mc_al_v2037.thermogar.tdb
+             314577 B  sha256 f02bda0e42ff0733e4b647cbc904643a46c46fc996c57383815ade032a750c45
+  merged   databases/converted/al/mc_al_v2037_with_mobility.thermogar.tdb
+             351241 B  sha256 f9bdf21d434fbe78b5ef3f7f2de69763fa40b81335cdc58889907d41c80cd717
+
+  Prawila s chislami: skol'ko strok ishodnika oni zahwatywaüt
+    ni odnogo
+
+  Pasport konwersii (nesowpadaüschie s nulöm klüchi 'changes'):
+    attach_contribution_translated = 1
+    composition_sets_disabled = 3
+    hmva_parameters_disabled = 7
+    phase_descriptions_preserved_as_comments = 195
+    phase_type_characters_added = 2
+    reference_element_disabled = 1
+    se_parameters_disabled = 1
+    sequence_type_definition_added = 1
+
+  Komand: ishodnik 2546, chistyj 2535
+  IZMENENIYA CHISEL: ishodnik -> chistyj
+    NET NI ODNOGO.
+    Komand, est' tol'ko w ishodnike: 13
+      stroka 336: ADD_COMPOSITION_SET CL_SPL :MG: !
+      stroka 338: ADD_COMPOSITION_SET CL_SPL :SI: !
+      stroka 333: ADD_COMPOSITION_SET TH_DP_GPB :MG:MG:AL:CU:CU: !
+      stroka 330: ATTACH_CONTRIBUTION GP_MAT FCC_A1 ORDER_DISORDER !
+      stroka 349: PARAMETER HMVA(FCC_A1,*;0) 273.00 +64200; 6000.00 N REF:pov10 !
+      stroka 352: PARAMETER HMVA(FCC_A1,AL:*;0) 273.00 +64200; 6000.00 N REF:pov10 !
+      stroka 354: PARAMETER HMVA(FCC_A1,CU:*;0) 273.00 +125000; 6000.00 N REF:pov10 !
+      stroka 356: PARAMETER HMVA(FCC_A1,FE:*;0) 273.00 +135000; 6000.00 N REF:75 !
+      stroka 358: PARAMETER HMVA(FCC_A1,MG:*;0) 273.00 +64200; 6000.00 N REF:pov11 !
+      stroka 360: PARAMETER HMVA(FCC_A1,NI:*;0) 273.00 +170000; 6000.00 N REF:pov10 !
+      stroka 362: PARAMETER HMVA(FCC_A1,SI:*;0) 273.00 +64200; 6000.00 N REF:pov11 !
+      stroka 4629: PARAMETER SE(GP_MAT) 273.00 +0.1; 6000.00 N REF:koze12 !
+      ... i esche 1
+    Komand, est' tol'ko w chistom: 2
+      stroka 338: TYPE_DEFINITION % SEQ * !
+      stroka 337: TYPE_DEFINITION X GES AMEND_PHASE_DESCRIPTION GP_MAT DIS_PART FCC_A1 !
+
+  IZMENENIYA CHISEL: chistyj -> slityj
+    NET NI ODNOGO (slijanie chisel ne tronulo).
+    Komand, est' tol'ko w slitom: 159
+
+==============================================================================
+BLOK PDMN_B2: aktiwnaq komanda celikom, po wsem fajlam
+==============================================================================
+  mc_fe:G(PDMN_B2,MN:PD;0)
+    original: PARAMETER G(PDMN_B2,MN:PD;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !
+    clean   : PARAMETER G(PDMN_B2,MN:PD;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N REF:pov14 !
+    merged  : PARAMETER G(PDMN_B2,MN:PD;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N REF:pov14 !
+  mc_fe:G(PDMN_B2,PD:MN;0)
+    original: PARAMETER G(PDMN_B2,PD:MN;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !
+    clean   : PARAMETER G(PDMN_B2,PD:MN;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N REF:pov14 !
+    merged  : PARAMETER G(PDMN_B2,PD:MN;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N REF:pov14 !
+
+==============================================================================
+PRAWILO '273.00 273': gde wstrechaetsq wo WSEH ishodnikah
+==============================================================================
+  mc_fe : 2
+  mc_ni : 0
+  mc_al : 0
+
+==============================================================================
+SWODKA: skol'ko strok s IZMENENIEM CHISEL po bazam
+==============================================================================
+  mc_fe : ishodnik->chistyj 5, chistyj->slityj 0
+  mc_ni : ishodnik->chistyj 2, chistyj->slityj 0
+  mc_al : ishodnik->chistyj 0, chistyj->slityj 0

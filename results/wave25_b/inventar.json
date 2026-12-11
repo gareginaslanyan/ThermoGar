@@ -1,0 +1,4614 @@
+{
+  "schema": "wave25_b_inventar/2",
+  "bases": {
+    "mc_fe": {
+      "title": "mc_fe 2.062 (Fe)",
+      "files": {
+        "original": {
+          "path": "databases/original/fe/mc_fe_v2062.tdb",
+          "size": 489296,
+          "sha256": "aa02077eac3f602dd7479cbeafb09b450e282716752b3ae2b1fc3a57d9c64865"
+        },
+        "clean": {
+          "path": "databases/converted/fe/mc_fe_v2062.thermogar.tdb",
+          "size": 483426,
+          "sha256": "def6c6862458e879b75cabb32e3bfc93a674f981df7c89e5f0e6e40c246620ed"
+        },
+        "merged": {
+          "path": "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb",
+          "size": 568690,
+          "sha256": "236ec4d9b0540de04e4e6305faa208672f31fbdf45b2ae84e92f80bd98053612"
+        }
+      },
+      "rule_hits": {
+        "original": {
+          "duplicated_temperature_tokens_repaired": [
+            {
+              "line": 8232,
+              "text": "PARAMETER G(PDMN_B2,MN:PD;0) 273.00 273 +46000-23*T"
+            },
+            {
+              "line": 8236,
+              "text": "PARAMETER G(PDMN_B2,PD:MN;0) 273.00 273 +46000-23*T"
+            }
+          ],
+          "duplicated_decimal_temperatures_repaired": [
+            {
+              "line": 7764,
+              "text": "+4*GHSERCR#+18*GHSERFE#; 6000.00.00  N"
+            },
+            {
+              "line": 7767,
+              "text": "+4*GHSERCR#+18*GMNBCC#; 6000.00.00  N"
+            }
+          ],
+          "duplicated_function_tails_repaired": [
+            {
+              "line": 8234,
+              "text": "-5*T*LN(T)+0.5*GHSERPD#; 6000.00  N ; 6000.00  N"
+            },
+            {
+              "line": 8238,
+              "text": "-5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00  N ; 6000.00  N"
+            }
+          ],
+          "mnb4_constituent_relics_repaired": [
+            {
+              "line": 11305,
+              "text": "CONSTITUENT MNB4  : MN : B :  > >> 1 !"
+            }
+          ],
+          "g_phase_parameter_separator_repaired": [
+            {
+              "line": 5645,
+              "text": "PARAMETER G(G_PHASE;FE:CU:SI;0) 273.00 +16*GHSERFE#+6*GHSERCU#"
+            }
+          ],
+          "missing_terminal_bangs_repaired": [
+            {
+              "line": 6530,
+              "text": "PARAMETER L(LAVES_PHASE,MN,TI:NI;0) 273.00 +70000; 6000.00  N"
+            }
+          ]
+        },
+        "clean": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [
+            {
+              "line": 11342,
+              "text": "CONSTITUENT MNB4  : MN : B : !"
+            }
+          ],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": [
+            {
+              "line": 6558,
+              "text": "PARAMETER L(LAVES_PHASE,MN,TI:NI;0) 273.00 +70000; 6000.00  N !"
+            }
+          ]
+        },
+        "merged": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [
+            {
+              "line": 11342,
+              "text": "CONSTITUENT MNB4  : MN : B : !"
+            }
+          ],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": [
+            {
+              "line": 6558,
+              "text": "PARAMETER L(LAVES_PHASE,MN,TI:NI;0) 273.00 +70000; 6000.00  N !"
+            }
+          ]
+        }
+      },
+      "passport_changes": {
+        "known_compatibility_parameters_disabled": 1,
+        "phase_descriptions_preserved_as_comments": 130,
+        "attach_contribution_translated": 1,
+        "sequence_type_definition_added": 1,
+        "phase_type_characters_added": 2,
+        "reference_element_disabled": 1,
+        "composition_sets_disabled": 12,
+        "hmva_parameters_disabled": 21,
+        "duplicated_decimal_temperatures_repaired": 2,
+        "reference_keys_normalized": 5,
+        "g_phase_parameter_separator_repaired": 1,
+        "missing_terminal_bangs_repaired": 1,
+        "duplicated_temperature_tokens_repaired": 2,
+        "duplicated_function_tails_repaired": 2,
+        "mnb4_constituent_relics_repaired": 1,
+        "reference_list_marker_added": 1
+      },
+      "passport_profile": "thermogar",
+      "passport_source_sha256": "AA02077EAC3F602DD7479CBEAFB09B450E282716752B3AE2B1FC3A57D9C64865",
+      "original_vs_clean": {
+        "commands_original": 4554,
+        "commands_converted": 4520,
+        "numeric_diffs": [
+          {
+            "key": "CONSTITUENT MNB4",
+            "original_line": 11305,
+            "original_line_end": 11305,
+            "converted_line": 11342,
+            "converted_line_end": 11342,
+            "original_text": "CONSTITUENT MNB4 : MN : B : > >> 1 !",
+            "converted_text": "CONSTITUENT MNB4 : MN : B : !",
+            "numbers_original": [
+              "1"
+            ],
+            "numbers_converted": [],
+            "numbers_removed": [
+              "1"
+            ],
+            "numbers_added": [],
+            "rules_matched": [
+              "mnb4_constituent_relics_repaired"
+            ]
+          },
+          {
+            "key": "PARAMETER G(PDMN_B2,MN:PD;0)",
+            "original_line": 8232,
+            "original_line_end": 8235,
+            "converted_line": 8261,
+            "converted_line_end": 8264,
+            "original_text": "PARAMETER G(PDMN_B2,MN:PD;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !",
+            "converted_text": "PARAMETER G(PDMN_B2,MN:PD;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N REF:pov14 !",
+            "numbers_original": [
+              "0",
+              "273.00",
+              "273",
+              "+46000",
+              "23",
+              "+0.05",
+              "+2",
+              "-1e-05",
+              "+3",
+              "+1000000",
+              "-1",
+              "+0.5",
+              "-5",
+              "+0.5",
+              "6000.00",
+              "6000.00"
+            ],
+            "numbers_converted": [
+              "0",
+              "273.00",
+              "+46000",
+              "23",
+              "+0.05",
+              "+2",
+              "-1e-05",
+              "+3",
+              "+1000000",
+              "-1",
+              "+0.5",
+              "-5",
+              "+0.5",
+              "6000.00"
+            ],
+            "numbers_removed": [
+              "273",
+              "6000.00"
+            ],
+            "numbers_added": [],
+            "rules_matched": [
+              "duplicated_temperature_tokens_repaired",
+              "duplicated_function_tails_repaired"
+            ]
+          },
+          {
+            "key": "PARAMETER G(PDMN_B2,PD:MN;0)",
+            "original_line": 8236,
+            "original_line_end": 8239,
+            "converted_line": 8265,
+            "converted_line_end": 8268,
+            "original_text": "PARAMETER G(PDMN_B2,PD:MN;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !",
+            "converted_text": "PARAMETER G(PDMN_B2,PD:MN;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N REF:pov14 !",
+            "numbers_original": [
+              "0",
+              "273.00",
+              "273",
+              "+46000",
+              "23",
+              "+0.05",
+              "+2",
+              "-1e-05",
+              "+3",
+              "+1000000",
+              "-1",
+              "-5",
+              "+0.5",
+              "+0.5",
+              "6000.00",
+              "6000.00"
+            ],
+            "numbers_converted": [
+              "0",
+              "273.00",
+              "+46000",
+              "23",
+              "+0.05",
+              "+2",
+              "-1e-05",
+              "+3",
+              "+1000000",
+              "-1",
+              "-5",
+              "+0.5",
+              "+0.5",
+              "6000.00"
+            ],
+            "numbers_removed": [
+              "273",
+              "6000.00"
+            ],
+            "numbers_added": [],
+            "rules_matched": [
+              "duplicated_temperature_tokens_repaired",
+              "duplicated_function_tails_repaired"
+            ]
+          },
+          {
+            "key": "PARAMETER G(SIGMA,FE:CR:FE;0)",
+            "original_line": 7763,
+            "original_line_end": 7765,
+            "converted_line": 7786,
+            "converted_line_end": 7788,
+            "original_text": "PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00.00 N REF:62 !",
+            "converted_text": "PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00 N REF:62 !",
+            "numbers_original": [
+              "0",
+              "273.00",
+              "+117300",
+              "95.96",
+              "8",
+              "+4",
+              "+18",
+              "6000.00.00",
+              "62"
+            ],
+            "numbers_converted": [
+              "0",
+              "273.00",
+              "+117300",
+              "95.96",
+              "8",
+              "+4",
+              "+18",
+              "6000.00",
+              "62"
+            ],
+            "numbers_removed": [
+              "6000.00.00"
+            ],
+            "numbers_added": [
+              "6000.00"
+            ],
+            "rules_matched": [
+              "duplicated_decimal_temperatures_repaired"
+            ]
+          },
+          {
+            "key": "PARAMETER G(SIGMA,FE:CR:MN;0)",
+            "original_line": 7766,
+            "original_line_end": 7768,
+            "converted_line": 7789,
+            "converted_line_end": 7791,
+            "original_text": "PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00.00 N REF:22 !",
+            "converted_text": "PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00 N REF:22 !",
+            "numbers_original": [
+              "0",
+              "273.00",
+              "-83639.5",
+              "18.26",
+              "8",
+              "+4",
+              "+18",
+              "6000.00.00",
+              "22"
+            ],
+            "numbers_converted": [
+              "0",
+              "273.00",
+              "-83639.5",
+              "18.26",
+              "8",
+              "+4",
+              "+18",
+              "6000.00",
+              "22"
+            ],
+            "numbers_removed": [
+              "6000.00.00"
+            ],
+            "numbers_added": [
+              "6000.00"
+            ],
+            "rules_matched": [
+              "duplicated_decimal_temperatures_repaired"
+            ]
+          }
+        ],
+        "only_in_original": [
+          {
+            "key": "A00201-0",
+            "line": 12046,
+            "text": "A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, No. 4, pp 317-425, 1991. A00042-11 C-Cr-Fe-Ni-V-W B.J. Lee, On the stability of Cr-C"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET BCC_B2",
+            "line": 200,
+            "text": "ADD_COMPOSITION_SET BCC_B2 :FE:CO: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET BCC_B2",
+            "line": 201,
+            "text": "ADD_COMPOSITION_SET BCC_B2 :FE,MN:SI: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET BCC_B2",
+            "line": 202,
+            "text": "ADD_COMPOSITION_SET BCC_B2 :MN:NI: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET BCC_B2",
+            "line": 203,
+            "text": "ADD_COMPOSITION_SET BCC_B2 :NI:TI: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET FCC_A1",
+            "line": 183,
+            "text": "ADD_COMPOSITION_SET FCC_A1 :NB,TA,TI,V:C,N: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET FCC_A1",
+            "line": 184,
+            "text": "ADD_COMPOSITION_SET FCC_A1 :CU:VA: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET HCP_A3",
+            "line": 191,
+            "text": "ADD_COMPOSITION_SET HCP_A3 :CR,TA:N: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET HCP_A3",
+            "line": 192,
+            "text": "ADD_COMPOSITION_SET HCP_A3 :MO:C: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET HCP_A3",
+            "line": 193,
+            "text": "ADD_COMPOSITION_SET HCP_A3 :CR,V:C: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET LAVES_PHASE",
+            "line": 205,
+            "text": "ADD_COMPOSITION_SET LAVES_PHASE :CO:MO: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET LAVES_PHASE",
+            "line": 206,
+            "text": "ADD_COMPOSITION_SET LAVES_PHASE :FE:W: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET M6C",
+            "line": 196,
+            "text": "ADD_COMPOSITION_SET M6C :CR:NI:SI:C,N: !"
+          },
+          {
+            "key": "ATTACH_CONTRIBUTION",
+            "line": 199,
+            "text": "ATTACH_CONTRIBUTION BCC_B2 BCC_A2 ORDER_DISORDER !"
+          },
+          {
+            "key": "PARAMETER G(C15_LAVES,FE,NI:MN,SI;0)",
+            "line": 5744,
+            "text": "PARAMETER G(C15_LAVES,FE,NI:MN,SI;0) 273.00 -9e6; 6000.00 N REF:287 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,*;0)",
+            "line": 263,
+            "text": "PARAMETER HMVA(BCC_A2,*;0) 273.00 +163000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,CR:*;0)",
+            "line": 267,
+            "text": "PARAMETER HMVA(BCC_A2,CR:*;0) 273.00 +203000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,FE:*;0)",
+            "line": 270,
+            "text": "PARAMETER HMVA(BCC_A2,FE:*;0) 273.00 +163000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,MN:*;0)",
+            "line": 273,
+            "text": "PARAMETER HMVA(BCC_A2,MN:*;0) 273.00 +101000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,MO:*;0)",
+            "line": 276,
+            "text": "PARAMETER HMVA(BCC_A2,MO:*;0) 273.00 +286000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,NB:*;0)",
+            "line": 279,
+            "text": "PARAMETER HMVA(BCC_A2,NB:*;0) 273.00 +290000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,V:*;0)",
+            "line": 282,
+            "text": "PARAMETER HMVA(BCC_A2,V:*;0) 273.00 +204000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,W:*;0)",
+            "line": 285,
+            "text": "PARAMETER HMVA(BCC_A2,W:*;0) 273.00 +378000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,*;0)",
+            "line": 217,
+            "text": "PARAMETER HMVA(FCC_A1,*;0) 273.00 +175000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,AL:*;0)",
+            "line": 221,
+            "text": "PARAMETER HMVA(FCC_A1,AL:*;0) 273.00 +64200; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,CO:*;0)",
+            "line": 224,
+            "text": "PARAMETER HMVA(FCC_A1,CO:*;0) 273.00 +165000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,CU:*;0)",
+            "line": 227,
+            "text": "PARAMETER HMVA(FCC_A1,CU:*;0) 273.00 +125000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,FE:*;0)",
+            "line": 230,
+            "text": "PARAMETER HMVA(FCC_A1,FE:*;0) 273.00 +175000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,HF:*;0)",
+            "line": 233,
+            "text": "PARAMETER HMVA(FCC_A1,HF:*;0) 273.00 +200000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,LA:*;0)",
+            "line": 236,
+            "text": "PARAMETER HMVA(FCC_A1,LA:*;0) 273.00 +140000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,MN:*;0)",
+            "line": 239,
+            "text": "PARAMETER HMVA(FCC_A1,MN:*;0) 273.00 +230000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,NI:*;0)",
+            "line": 242,
+            "text": "PARAMETER HMVA(FCC_A1,NI:*;0) 273.00 +134000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,PD:*;0)",
+            "line": 245,
+            "text": "PARAMETER HMVA(FCC_A1,PD:*;0) 273.00 +178000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,TI:*;0)",
+            "line": 248,
+            "text": "PARAMETER HMVA(FCC_A1,TI:*;0) 273.00 +188000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,W:*;0)",
+            "line": 251,
+            "text": "PARAMETER HMVA(FCC_A1,W:*;0) 273.00 +160000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,ZR:*;0)",
+            "line": 254,
+            "text": "PARAMETER HMVA(FCC_A1,ZR:*;0) 273.00 +195000; 6000.00 N REF:pov15 !"
+          },
+          {
+            "key": "REFERENCE_ELEMENT",
+            "line": 180,
+            "text": "REFERENCE_ELEMENT FE !"
+          }
+        ],
+        "only_in_converted": [
+          {
+            "key": "LIST_OF_REFERENCES NUMBER",
+            "line": 12119,
+            "text": "LIST_OF_REFERENCES NUMBER SOURCE A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, No. 4, pp 317-425, 1991. A00042-11 C-Cr-Fe-Ni-V-W B"
+          },
+          {
+            "key": "TYPE_DEFINITION % SEQ",
+            "line": 214,
+            "text": "TYPE_DEFINITION % SEQ * !"
+          },
+          {
+            "key": "TYPE_DEFINITION X GES",
+            "line": 213,
+            "text": "TYPE_DEFINITION X GES AMEND_PHASE_DESCRIPTION BCC_B2 DIS_PART BCC_A2 !"
+          }
+        ]
+      },
+      "clean_vs_merged": {
+        "commands_original": 4520,
+        "commands_converted": 4889,
+        "numeric_diffs": [],
+        "only_in_original": [],
+        "only_in_converted": [
+          {
+            "key": "DIFFUSION",
+            "line": 12130,
+            "text": "DIFFUSION MAGNETIC BCC_A2 ALPHA=0.3 ALPHA2&C=1.8 ALPHA2&N=0.6 REF:15_16 !"
+          },
+          {
+            "key": "FUNCTION D0CU_FCC",
+            "line": 12141,
+            "text": "FUNCTION D0CU_FCC 273.00 +6.0E-5-4.7E-8*T+2.5e-11*T**2; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION D0FE_BCC",
+            "line": 12153,
+            "text": "FUNCTION D0FE_BCC 273.00 +4.6E-5; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "FUNCTION D0FE_FCC",
+            "line": 12147,
+            "text": "FUNCTION D0FE_FCC 273.00 +7.0E-5; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION DHFE",
+            "line": 12159,
+            "text": "FUNCTION DHFE 273.00 +7.5E-8; 6000.00 N REF:50 !"
+          },
+          {
+            "key": "FUNCTION DHFEG",
+            "line": 12165,
+            "text": "FUNCTION DHFEG 273.00 +7E-7; 6000.00 N REF:pov18 !"
+          },
+          {
+            "key": "FUNCTION QCU_FCC",
+            "line": 12138,
+            "text": "FUNCTION QCU_FCC 273.00 +204670; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION QFE_BCC",
+            "line": 12150,
+            "text": "FUNCTION QFE_BCC 273.00 +218000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "FUNCTION QFE_FCC",
+            "line": 12144,
+            "text": "FUNCTION QFE_FCC 273.00 +286000; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION QHFE",
+            "line": 12156,
+            "text": "FUNCTION QHFE 273.00 +10130; 6000.00 N REF:50 !"
+          },
+          {
+            "key": "FUNCTION QHFEG",
+            "line": 12162,
+            "text": "FUNCTION QHFEG 273.00 +50000; 6000.00 N REF:pov18 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&AL,*)",
+            "line": 12748,
+            "text": "PARAMETER MF(BCC_A2&AL,*) 273.00 +R*T*LN(40*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&AL,AL:*)",
+            "line": 12754,
+            "text": "PARAMETER MF(BCC_A2&AL,AL:*) 273.00 +R*T*LN(6.5E-5); 6000.00 N REF:23 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&B,*)",
+            "line": 12760,
+            "text": "PARAMETER MF(BCC_A2&B,*) 273.00 +R*T*LN(0.00000019); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&C,*)",
+            "line": 12766,
+            "text": "PARAMETER MF(BCC_A2&C,*) 273.00 -120*T; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&C,CR:*)",
+            "line": 12772,
+            "text": "PARAMETER MF(BCC_A2&C,CR:*) 273.00 -120*T; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CO,*)",
+            "line": 12778,
+            "text": "PARAMETER MF(BCC_A2&CO,*) 273.00 +R*T*LN(0.5*D0FE_BCC); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,*)",
+            "line": 12784,
+            "text": "PARAMETER MF(BCC_A2&CR,*) 273.00 +R*T*LN(8.5E-5); 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR,FE,NI:*;0)",
+            "line": 12844,
+            "text": "PARAMETER MF(BCC_A2&CR,CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR,FE,NI:*;1)",
+            "line": 12850,
+            "text": "PARAMETER MF(BCC_A2&CR,CR,FE,NI:*;1) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR,FE,NI:*;2)",
+            "line": 12856,
+            "text": "PARAMETER MF(BCC_A2&CR,CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR,FE:*;0)",
+            "line": 12808,
+            "text": "PARAMETER MF(BCC_A2&CR,CR,FE:*;0) 273.00 -116*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR,FE:*;1)",
+            "line": 12814,
+            "text": "PARAMETER MF(BCC_A2&CR,CR,FE:*;1) 273.00 +37.5*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR,NI:*;0)",
+            "line": 12820,
+            "text": "PARAMETER MF(BCC_A2&CR,CR,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,CR:*)",
+            "line": 12790,
+            "text": "PARAMETER MF(BCC_A2&CR,CR:*) 273.00 -35.6*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,FE,NI:*;0)",
+            "line": 12826,
+            "text": "PARAMETER MF(BCC_A2&CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,FE,NI:*;1)",
+            "line": 12832,
+            "text": "PARAMETER MF(BCC_A2&CR,FE,NI:*;1) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,FE,NI:*;2)",
+            "line": 12838,
+            "text": "PARAMETER MF(BCC_A2&CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,MO:*)",
+            "line": 12796,
+            "text": "PARAMETER MF(BCC_A2&CR,MO:*) 273.00 -107.8*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CR,V:*)",
+            "line": 12802,
+            "text": "PARAMETER MF(BCC_A2&CR,V:*) 273.00 -115.26*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CU,*)",
+            "line": 12862,
+            "text": "PARAMETER MF(BCC_A2&CU,*) 273.00 +R*T*LN(2.0*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CU,CU,FE:*;0)",
+            "line": 12874,
+            "text": "PARAMETER MF(BCC_A2&CU,CU,FE:*;0) 273.00 +1e-8; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CU,CU:*)",
+            "line": 12868,
+            "text": "PARAMETER MF(BCC_A2&CU,CU:*) 273.00 -79*T; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,*)",
+            "line": 12880,
+            "text": "PARAMETER MF(BCC_A2&FE,*) 273.00 +R*T*LN(4.6E-5); 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR,FE,NI:*;0)",
+            "line": 12976,
+            "text": "PARAMETER MF(BCC_A2&FE,CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR,FE,NI:*;1)",
+            "line": 12982,
+            "text": "PARAMETER MF(BCC_A2&FE,CR,FE,NI:*;1) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR,FE,NI:*;2)",
+            "line": 12988,
+            "text": "PARAMETER MF(BCC_A2&FE,CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR,FE:*;0)",
+            "line": 12922,
+            "text": "PARAMETER MF(BCC_A2&FE,CR,FE:*;0) 273.00 -117*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR,FE:*;1)",
+            "line": 12928,
+            "text": "PARAMETER MF(BCC_A2&FE,CR,FE:*;1) 273.00 +348*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR,NI:*;0)",
+            "line": 12934,
+            "text": "PARAMETER MF(BCC_A2&FE,CR,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CR:*)",
+            "line": 12886,
+            "text": "PARAMETER MF(BCC_A2&FE,CR:*) 273.00 -17.2*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,CU:*)",
+            "line": 12892,
+            "text": "PARAMETER MF(BCC_A2&FE,CU:*) 273.00 -79*T; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,FE,MO:*;0)",
+            "line": 12940,
+            "text": "PARAMETER MF(BCC_A2&FE,FE,MO:*;0) 273.00 +37.942*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,FE,NI:*;0)",
+            "line": 12946,
+            "text": "PARAMETER MF(BCC_A2&FE,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,FE,SI:*;0)",
+            "line": 12952,
+            "text": "PARAMETER MF(BCC_A2&FE,FE,SI:*;0) 273.00 +81.18*T; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,FE,TI:*;0)",
+            "line": 12958,
+            "text": "PARAMETER MF(BCC_A2&FE,FE,TI:*;0) 273.00 +159.56*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,FE,TI:*;1)",
+            "line": 12964,
+            "text": "PARAMETER MF(BCC_A2&FE,FE,TI:*;1) 273.00 -415.49*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,MO:*)",
+            "line": 12898,
+            "text": "PARAMETER MF(BCC_A2&FE,MO:*) 273.00 -91.614*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,SI:*)",
+            "line": 12904,
+            "text": "PARAMETER MF(BCC_A2&FE,SI:*) 273.00 -91.82*T; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,TI:*)",
+            "line": 12910,
+            "text": "PARAMETER MF(BCC_A2&FE,TI:*) 273.00 -116.82*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,V,FE:*;0)",
+            "line": 12970,
+            "text": "PARAMETER MF(BCC_A2&FE,V,FE:*;0) 273.00 +1e-8; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&FE,V:*)",
+            "line": 12916,
+            "text": "PARAMETER MF(BCC_A2&FE,V:*) 273.00 -70.343*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&H,*)",
+            "line": 12994,
+            "text": "PARAMETER MF(BCC_A2&H,*) 273.00 +R*T*LN(DHFE); 6000.00 N REF:50 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&HF,*)",
+            "line": 13000,
+            "text": "PARAMETER MF(BCC_A2&HF,*) 273.00 +R*T*LN(0.01); 6000.00 N REF:pov22 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&LA,*)",
+            "line": 13006,
+            "text": "PARAMETER MF(BCC_A2&LA,*) 273.00 +R*T*LN(5e-6); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&MN,*)",
+            "line": 13012,
+            "text": "PARAMETER MF(BCC_A2&MN,*) 273.00 +R*T*LN(2.0*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&MO,*)",
+            "line": 13018,
+            "text": "PARAMETER MF(BCC_A2&MO,*) 273.00 +R*T*LN(1.5*D0FE_BCC); 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&MO,CR,FE:*;0)",
+            "line": 13036,
+            "text": "PARAMETER MF(BCC_A2&MO,CR,FE:*;0) 273.00 +1e-8; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&MO,CR:*)",
+            "line": 13024,
+            "text": "PARAMETER MF(BCC_A2&MO,CR:*) 273.00 -125.8*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&MO,FE,MO:*;0)",
+            "line": 13042,
+            "text": "PARAMETER MF(BCC_A2&MO,FE,MO:*;0) 273.00 -306.487*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&MO,MO:*)",
+            "line": 13030,
+            "text": "PARAMETER MF(BCC_A2&MO,MO:*) 273.00 -58.707*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&N,*)",
+            "line": 13048,
+            "text": "PARAMETER MF(BCC_A2&N,*) 273.00 -122*T; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&N,CR:*)",
+            "line": 13054,
+            "text": "PARAMETER MF(BCC_A2&N,CR:*) 273.00 -120*T; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NB,*)",
+            "line": 13060,
+            "text": "PARAMETER MF(BCC_A2&NB,*) 273.00 +R*T*LN(2.0*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,*)",
+            "line": 13066,
+            "text": "PARAMETER MF(BCC_A2&NI,*) 273.00 +R*T*LN(1.8E-5); 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,CR,FE,NI:*;0)",
+            "line": 13096,
+            "text": "PARAMETER MF(BCC_A2&NI,CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,CR,FE,NI:*;1)",
+            "line": 13102,
+            "text": "PARAMETER MF(BCC_A2&NI,CR,FE,NI:*;1) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,CR,FE,NI:*;2)",
+            "line": 13108,
+            "text": "PARAMETER MF(BCC_A2&NI,CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,CR,FE:*;0)",
+            "line": 13078,
+            "text": "PARAMETER MF(BCC_A2&NI,CR,FE:*;0) 273.00 +10*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,CR,NI:*;0)",
+            "line": 13084,
+            "text": "PARAMETER MF(BCC_A2&NI,CR,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,CR:*)",
+            "line": 13072,
+            "text": "PARAMETER MF(BCC_A2&NI,CR:*) 273.00 -17.2*T; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,FE,NI:*;0)",
+            "line": 13090,
+            "text": "PARAMETER MF(BCC_A2&NI,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&O,*)",
+            "line": 13114,
+            "text": "PARAMETER MF(BCC_A2&O,*) 273.00 +R*T*LN(3.5E-4); 6000.00 N REF:pov23 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&O,CR:*)",
+            "line": 13120,
+            "text": "PARAMETER MF(BCC_A2&O,CR:*) 273.00 +R*T*LN(5e-8); 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&O,MO:*)",
+            "line": 13126,
+            "text": "PARAMETER MF(BCC_A2&O,MO:*) 273.00 +R*T*LN(3e-6); 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&O,NB:*)",
+            "line": 13132,
+            "text": "PARAMETER MF(BCC_A2&O,NB:*) 273.00 +R*T*LN(5.7e-7); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&O,V:*)",
+            "line": 13138,
+            "text": "PARAMETER MF(BCC_A2&O,V:*) 273.00 +R*T*LN(2.6e-6); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&O,W:*)",
+            "line": 13144,
+            "text": "PARAMETER MF(BCC_A2&O,W:*) 273.00 +R*T*LN(1.3e-8); 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&P,*)",
+            "line": 13150,
+            "text": "PARAMETER MF(BCC_A2&P,*) 273.00 +R*T*LN(2.5e-5); 6000.00 N REF:koz16 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&PD,*)",
+            "line": 13156,
+            "text": "PARAMETER MF(BCC_A2&PD,*) 273.00 +R*T*LN(1*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&S,*)",
+            "line": 13162,
+            "text": "PARAMETER MF(BCC_A2&S,*) 273.00 +R*T*LN(40*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&SI,*)",
+            "line": 13168,
+            "text": "PARAMETER MF(BCC_A2&SI,*) 273.00 +R*T*LN(7.0*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&SI,FE,SI:*;0)",
+            "line": 13180,
+            "text": "PARAMETER MF(BCC_A2&SI,FE,SI:*;0) 273.00 +125.7*T; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&SI,SI:*)",
+            "line": 13174,
+            "text": "PARAMETER MF(BCC_A2&SI,SI:*) 273.00 -91.82*T; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&TA,*)",
+            "line": 13186,
+            "text": "PARAMETER MF(BCC_A2&TA,*) 273.00 +R*T*LN(3.0*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&TI,*)",
+            "line": 13192,
+            "text": "PARAMETER MF(BCC_A2&TI,*) 273.00 +R*T*LN(6.0*D0FE_BCC); 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&TI,FE,TI:*;0)",
+            "line": 13204,
+            "text": "PARAMETER MF(BCC_A2&TI,FE,TI:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&TI,TI:*)",
+            "line": 13198,
+            "text": "PARAMETER MF(BCC_A2&TI,TI:*) 273.00 -151*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&V,*)",
+            "line": 13210,
+            "text": "PARAMETER MF(BCC_A2&V,*) 273.00 +R*T*LN(3.0*D0FE_BCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&V,CR,FE:*;0)",
+            "line": 13228,
+            "text": "PARAMETER MF(BCC_A2&V,CR,FE:*;0) 273.00 -117.559*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&V,CR:*)",
+            "line": 13216,
+            "text": "PARAMETER MF(BCC_A2&V,CR:*) 273.00 -27.246*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&V,V,FE:*;0)",
+            "line": 13234,
+            "text": "PARAMETER MF(BCC_A2&V,V,FE:*;0) 273.00 +1e-8; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&V,V:*)",
+            "line": 13222,
+            "text": "PARAMETER MF(BCC_A2&V,V:*) 273.00 -87.386*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&W,*)",
+            "line": 13240,
+            "text": "PARAMETER MF(BCC_A2&W,*) 273.00 +R*T*LN(1.0*D0FE_BCC); 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&Y,*)",
+            "line": 13246,
+            "text": "PARAMETER MF(BCC_A2&Y,*) 273.00 +R*T*LN(2e-6); 6000.00 N REF:pov24 !"
+          },
+          {
+            "key": "PARAMETER MF(H_BCC&FE,*)",
+            "line": 13252,
+            "text": "PARAMETER MF(H_BCC&FE,*) 273.00 +R*T*LN(4.6E-5); 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MF(H_BCC&H,*)",
+            "line": 13258,
+            "text": "PARAMETER MF(H_BCC&H,*) 273.00 +R*T*LN(DHFE); 6000.00 N REF:50 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&AL,*)",
+            "line": 12745,
+            "text": "PARAMETER MQ(BCC_A2&AL,*) 273.00 -218000; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&AL,AL:*)",
+            "line": 12751,
+            "text": "PARAMETER MQ(BCC_A2&AL,AL:*) 273.00 -215000; 6000.00 N REF:23 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&B,*)",
+            "line": 12757,
+            "text": "PARAMETER MQ(BCC_A2&B,*) 273.00 -91000; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&C,*)",
+            "line": 12763,
+            "text": "PARAMETER MQ(BCC_A2&C,*) 273.00 -63400; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&C,CR:*)",
+            "line": 12769,
+            "text": "PARAMETER MQ(BCC_A2&C,CR:*) 273.00 -110000; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CO,*)",
+            "line": 12775,
+            "text": "PARAMETER MQ(BCC_A2&CO,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,*)",
+            "line": 12781,
+            "text": "PARAMETER MQ(BCC_A2&CR,*) 273.00 -218000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR,FE,NI:*;0)",
+            "line": 12841,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR,FE,NI:*;1)",
+            "line": 12847,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR,FE,NI:*;1) 273.00 -2400000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR,FE,NI:*;2)",
+            "line": 12853,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR,FE:*;0)",
+            "line": 12805,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR,FE:*;0) 273.00 +361000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR,FE:*;1)",
+            "line": 12811,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR,FE:*;1) 273.00 +2820; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR,NI:*;0)",
+            "line": 12817,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR,NI:*;0) 273.00 +350000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,CR:*)",
+            "line": 12787,
+            "text": "PARAMETER MQ(BCC_A2&CR,CR:*) 273.00 -407000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,FE,NI:*;0)",
+            "line": 12823,
+            "text": "PARAMETER MQ(BCC_A2&CR,FE,NI:*;0) 273.00 +150000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,FE,NI:*;1)",
+            "line": 12829,
+            "text": "PARAMETER MQ(BCC_A2&CR,FE,NI:*;1) 273.00 +150000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,FE,NI:*;2)",
+            "line": 12835,
+            "text": "PARAMETER MQ(BCC_A2&CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,MO:*)",
+            "line": 12793,
+            "text": "PARAMETER MQ(BCC_A2&CR,MO:*) 273.00 -289338; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CR,V:*)",
+            "line": 12799,
+            "text": "PARAMETER MQ(BCC_A2&CR,V:*) 273.00 -270500; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CU,*)",
+            "line": 12859,
+            "text": "PARAMETER MQ(BCC_A2&CU,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CU,CU,FE:*;0)",
+            "line": 12871,
+            "text": "PARAMETER MQ(BCC_A2&CU,CU,FE:*;0) 273.00 -191623.11; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CU,CU:*)",
+            "line": 12865,
+            "text": "PARAMETER MQ(BCC_A2&CU,CU:*) 273.00 -151800; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,*)",
+            "line": 12877,
+            "text": "PARAMETER MQ(BCC_A2&FE,*) 273.00 -218000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR,FE,NI:*;0)",
+            "line": 12973,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR,FE,NI:*;1)",
+            "line": 12979,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR,FE,NI:*;1) 273.00 +1400000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR,FE,NI:*;2)",
+            "line": 12985,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR,FE:*;0)",
+            "line": 12919,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR,FE:*;0) 273.00 +267000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR,FE:*;1)",
+            "line": 12925,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR,FE:*;1) 273.00 -416000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR,NI:*;0)",
+            "line": 12931,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR,NI:*;0) 273.00 +350000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CR:*)",
+            "line": 12883,
+            "text": "PARAMETER MQ(BCC_A2&FE,CR:*) 273.00 -407000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,CU:*)",
+            "line": 12889,
+            "text": "PARAMETER MQ(BCC_A2&FE,CU:*) 273.00 -151800; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,FE,MO:*;0)",
+            "line": 12937,
+            "text": "PARAMETER MQ(BCC_A2&FE,FE,MO:*;0) 273.00 +112767; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,FE,NI:*;0)",
+            "line": 12943,
+            "text": "PARAMETER MQ(BCC_A2&FE,FE,NI:*;0) 273.00 +150000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,FE,SI:*;0)",
+            "line": 12949,
+            "text": "PARAMETER MQ(BCC_A2&FE,FE,SI:*;0) 273.00 -104880.52; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,FE,TI:*;0)",
+            "line": 12955,
+            "text": "PARAMETER MQ(BCC_A2&FE,FE,TI:*;0) 273.00 -146360; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,FE,TI:*;1)",
+            "line": 12961,
+            "text": "PARAMETER MQ(BCC_A2&FE,FE,TI:*;1) 273.00 +713717; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,MO:*)",
+            "line": 12895,
+            "text": "PARAMETER MQ(BCC_A2&FE,MO:*) 273.00 -347797; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,SI:*)",
+            "line": 12901,
+            "text": "PARAMETER MQ(BCC_A2&FE,SI:*) 273.00 -67735.82; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,TI:*)",
+            "line": 12907,
+            "text": "PARAMETER MQ(BCC_A2&FE,TI:*) 273.00 -132758; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,V,FE:*;0)",
+            "line": 12967,
+            "text": "PARAMETER MQ(BCC_A2&FE,V,FE:*;0) 273.00 +112059; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&FE,V:*)",
+            "line": 12913,
+            "text": "PARAMETER MQ(BCC_A2&FE,V:*) 273.00 -315361; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&H,*)",
+            "line": 12991,
+            "text": "PARAMETER MQ(BCC_A2&H,*) 273.00 -QHFE; 6000.00 N REF:50 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&HF,*)",
+            "line": 12997,
+            "text": "PARAMETER MQ(BCC_A2&HF,*) 273.00 -290000; 6000.00 N REF:pov22 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&LA,*)",
+            "line": 13003,
+            "text": "PARAMETER MQ(BCC_A2&LA,*) 273.00 -265000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&MN,*)",
+            "line": 13009,
+            "text": "PARAMETER MQ(BCC_A2&MN,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&MO,*)",
+            "line": 13015,
+            "text": "PARAMETER MQ(BCC_A2&MO,*) 273.00 -QFE_BCC; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&MO,CR,FE:*;0)",
+            "line": 13033,
+            "text": "PARAMETER MQ(BCC_A2&MO,CR,FE:*;0) 273.00 +161371; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&MO,CR:*)",
+            "line": 13021,
+            "text": "PARAMETER MQ(BCC_A2&MO,CR:*) 273.00 -242625; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&MO,FE,MO:*;0)",
+            "line": 13039,
+            "text": "PARAMETER MQ(BCC_A2&MO,FE,MO:*;0) 273.00 +272835; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&MO,MO:*)",
+            "line": 13027,
+            "text": "PARAMETER MQ(BCC_A2&MO,MO:*) 273.00 -491311; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&N,*)",
+            "line": 13045,
+            "text": "PARAMETER MQ(BCC_A2&N,*) 273.00 -70300; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&N,CR:*)",
+            "line": 13051,
+            "text": "PARAMETER MQ(BCC_A2&N,CR:*) 273.00 -111000; 6000.00 N REF:15 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NB,*)",
+            "line": 13057,
+            "text": "PARAMETER MQ(BCC_A2&NB,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,*)",
+            "line": 13063,
+            "text": "PARAMETER MQ(BCC_A2&NI,*) 273.00 -204000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,CR,FE,NI:*;0)",
+            "line": 13093,
+            "text": "PARAMETER MQ(BCC_A2&NI,CR,FE,NI:*;0) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,CR,FE,NI:*;1)",
+            "line": 13099,
+            "text": "PARAMETER MQ(BCC_A2&NI,CR,FE,NI:*;1) 273.00 -500000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,CR,FE,NI:*;2)",
+            "line": 13105,
+            "text": "PARAMETER MQ(BCC_A2&NI,CR,FE,NI:*;2) 273.00 +1e-8; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,CR,FE:*;0)",
+            "line": 13075,
+            "text": "PARAMETER MQ(BCC_A2&NI,CR,FE:*;0) 273.00 +88000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,CR,NI:*;0)",
+            "line": 13081,
+            "text": "PARAMETER MQ(BCC_A2&NI,CR,NI:*;0) 273.00 +350000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,CR:*)",
+            "line": 13069,
+            "text": "PARAMETER MQ(BCC_A2&NI,CR:*) 273.00 -407000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,FE,NI:*;0)",
+            "line": 13087,
+            "text": "PARAMETER MQ(BCC_A2&NI,FE,NI:*;0) 273.00 +150000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&O,*)",
+            "line": 13111,
+            "text": "PARAMETER MQ(BCC_A2&O,*) 273.00 -167500; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&O,CR:*)",
+            "line": 13117,
+            "text": "PARAMETER MQ(BCC_A2&O,CR:*) 273.00 -155000; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&O,MO:*)",
+            "line": 13123,
+            "text": "PARAMETER MQ(BCC_A2&O,MO:*) 273.00 -130000; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&O,NB:*)",
+            "line": 13129,
+            "text": "PARAMETER MQ(BCC_A2&O,NB:*) 273.00 -109000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&O,V:*)",
+            "line": 13135,
+            "text": "PARAMETER MQ(BCC_A2&O,V:*) 273.00 -124000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&O,W:*)",
+            "line": 13141,
+            "text": "PARAMETER MQ(BCC_A2&O,W:*) 273.00 -100500; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&P,*)",
+            "line": 13147,
+            "text": "PARAMETER MQ(BCC_A2&P,*) 273.00 -200000; 6000.00 N REF:koz16 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&PD,*)",
+            "line": 13153,
+            "text": "PARAMETER MQ(BCC_A2&PD,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&S,*)",
+            "line": 13159,
+            "text": "PARAMETER MQ(BCC_A2&S,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&SI,*)",
+            "line": 13165,
+            "text": "PARAMETER MQ(BCC_A2&SI,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&SI,FE,SI:*;0)",
+            "line": 13177,
+            "text": "PARAMETER MQ(BCC_A2&SI,FE,SI:*;0) 273.00 -387744.92; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&SI,SI:*)",
+            "line": 13171,
+            "text": "PARAMETER MQ(BCC_A2&SI,SI:*) 273.00 -67735.82; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&TA,*)",
+            "line": 13183,
+            "text": "PARAMETER MQ(BCC_A2&TA,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&TI,*)",
+            "line": 13189,
+            "text": "PARAMETER MQ(BCC_A2&TI,*) 273.00 -QFE_BCC; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&TI,FE,TI:*;0)",
+            "line": 13201,
+            "text": "PARAMETER MQ(BCC_A2&TI,FE,TI:*;0) 273.00 -250000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&TI,TI:*)",
+            "line": 13195,
+            "text": "PARAMETER MQ(BCC_A2&TI,TI:*) 273.00 -147686+22.28*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&V,*)",
+            "line": 13207,
+            "text": "PARAMETER MQ(BCC_A2&V,*) 273.00 -QFE_BCC; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&V,CR,FE:*;0)",
+            "line": 13225,
+            "text": "PARAMETER MQ(BCC_A2&V,CR,FE:*;0) 273.00 +262769; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&V,CR:*)",
+            "line": 13213,
+            "text": "PARAMETER MQ(BCC_A2&V,CR:*) 273.00 -418826; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&V,V,FE:*;0)",
+            "line": 13231,
+            "text": "PARAMETER MQ(BCC_A2&V,V,FE:*;0) 273.00 +74193; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&V,V:*)",
+            "line": 13219,
+            "text": "PARAMETER MQ(BCC_A2&V,V:*) 273.00 -308051; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&W,*)",
+            "line": 13237,
+            "text": "PARAMETER MQ(BCC_A2&W,*) 273.00 -QFE_BCC; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&Y,*)",
+            "line": 13243,
+            "text": "PARAMETER MQ(BCC_A2&Y,*) 273.00 -210000; 6000.00 N REF:pov24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,*)",
+            "line": 12170,
+            "text": "PARAMETER MQ(FCC_A1&AL,*) 273.00 -QFE_FCC+R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,CR:*;0)",
+            "line": 12192,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,CR:*;0) 273.00 +335000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,CU:*;0)",
+            "line": 12195,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,CU:*;0) 273.00 -183094.3+159.01*T; 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,NI:*;0)",
+            "line": 12198,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,NI:*;0) 273.00 -41300-91.2*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,TI:*;0)",
+            "line": 12201,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,TI:*;0) 273.00 +335000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL:*)",
+            "line": 12173,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL:*) 273.00 -142000+R*T*LN(1.71E-4); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CR,NI:*;0)",
+            "line": 12204,
+            "text": "PARAMETER MQ(FCC_A1&AL,CR,NI:*;0) 273.00 -53200; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CR:*)",
+            "line": 12176,
+            "text": "PARAMETER MQ(FCC_A1&AL,CR:*) 273.00 -235000-82*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CU,FE:*;0)",
+            "line": 12207,
+            "text": "PARAMETER MQ(FCC_A1&AL,CU,FE:*;0) 273.00 -92388.59; 6000.00 N REF:6 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CU:*)",
+            "line": 12179,
+            "text": "PARAMETER MQ(FCC_A1&AL,CU:*) 273.00 -181583.4-99.8*T; 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,FE:*)",
+            "line": 12182,
+            "text": "PARAMETER MQ(FCC_A1&AL,FE:*) 273.00 -QFE_FCC +R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,NI,TI:*;0)",
+            "line": 12210,
+            "text": "PARAMETER MQ(FCC_A1&AL,NI,TI:*;0) 273.00 -53200; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,NI:*)",
+            "line": 12186,
+            "text": "PARAMETER MQ(FCC_A1&AL,NI:*) 273.00 -284000+R*T*LN(7.5E-4); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,TI:*)",
+            "line": 12189,
+            "text": "PARAMETER MQ(FCC_A1&AL,TI:*) 273.00 -284000-59.8*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&B,*)",
+            "line": 12213,
+            "text": "PARAMETER MQ(FCC_A1&B,*) 273.00 -110929+R*T*LN(2.6E-7); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&B,FE:*)",
+            "line": 12216,
+            "text": "PARAMETER MQ(FCC_A1&B,FE:*) 273.00 -110929+R*T*LN(2.6E-7); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&B,NI:*)",
+            "line": 12219,
+            "text": "PARAMETER MQ(FCC_A1&B,NI:*) 273.00 -96287+R*T*LN(6.6E-7); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,*)",
+            "line": 12222,
+            "text": "PARAMETER MQ(FCC_A1&C,*) 273.00 -147724+32.809*T +R*T*LN(4.529E-7); 6000.00 N REF:22 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,FE:C;0)",
+            "line": 12258,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,FE:C;0) 273.00 -240000+170*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,FE:VA;0)",
+            "line": 12243,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,FE:VA;0) 273.00 -240000+170*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,NI:C;0)",
+            "line": 12261,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,NI:C;0) 273.00 -74000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,NI:VA;0)",
+            "line": 12246,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,NI:VA;0) 273.00 -74000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR:VA)",
+            "line": 12226,
+            "text": "PARAMETER MQ(FCC_A1&C,CR:VA) 273.00 -150000-90*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:C;0)",
+            "line": 12264,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:C;0) 273.00 +5000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:C;1)",
+            "line": 12267,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:C;1) 273.00 +15000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:C;2)",
+            "line": 12270,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:C;2) 273.00 +1e-8; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;0)",
+            "line": 12249,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;0) 273.00 +5000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;1)",
+            "line": 12252,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;1) 273.00 +15000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;2)",
+            "line": 12255,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;2) 273.00 +1e-8; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE:C)",
+            "line": 12236,
+            "text": "PARAMETER MQ(FCC_A1&C,FE:C) 273.00 +72078-16.009*T +R*T*LN(4.529E-7); 6000.00 N REF:22 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE:VA)",
+            "line": 12229,
+            "text": "PARAMETER MQ(FCC_A1&C,FE:VA) 273.00 -147724+32.809*T +R*T*LN(4.529E-7); 6000.00 N REF:22 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,NI:C)",
+            "line": 12240,
+            "text": "PARAMETER MQ(FCC_A1&C,NI:C) 273.00 -154700-31*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,NI:VA)",
+            "line": 12233,
+            "text": "PARAMETER MQ(FCC_A1&C,NI:VA) 273.00 -154700-81.7*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,*)",
+            "line": 12273,
+            "text": "PARAMETER MQ(FCC_A1&CO,*) 273.00 -QFE_FCC+R*T*LN(0.5*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;0)",
+            "line": 12292,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;0) 273.00 -826550; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;1)",
+            "line": 12295,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;1) 273.00 +319460; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;2)",
+            "line": 12298,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;2) 273.00 +494820; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE:*;0)",
+            "line": 12286,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE:*;0) 273.00 +305495-201.71*T; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,NI:*;0)",
+            "line": 12289,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,NI:*;0) 273.00 -5000; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO:*)",
+            "line": 12276,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO:*) 273.00 -301654-70.10*T; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,FE:*)",
+            "line": 12279,
+            "text": "PARAMETER MQ(FCC_A1&CO,FE:*) 273.00 -QFE_FCC +R*T*LN(0.5*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,NI:*)",
+            "line": 12283,
+            "text": "PARAMETER MQ(FCC_A1&CO,NI:*) 273.00 -287000+R*T*LN(0.00032); 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,*)",
+            "line": 12301,
+            "text": "PARAMETER MQ(FCC_A1&CR,*) 273.00 -286000-71.9*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL,CR:*;0)",
+            "line": 12316,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL,CR:*;0) 273.00 +487000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL,NI:*;0)",
+            "line": 12319,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL,NI:*;0) 273.00 -118000; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL:*)",
+            "line": 12304,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL:*) 273.00 -261700-3.71*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,MN:*;0)",
+            "line": 12346,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,MN:*;0) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,MN:*;1)",
+            "line": 12349,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,MN:*;1) 273.00 +1000000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,MN:*;2)",
+            "line": 12352,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,MN:*;2) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;0)",
+            "line": 12331,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;0) 273.00 +310000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;1)",
+            "line": 12334,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;1) 273.00 +320000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;2)",
+            "line": 12337,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;2) 273.00 +120000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE:*;0)",
+            "line": 12322,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE:*;0) 273.00 -105000; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,NI:*;0)",
+            "line": 12325,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,NI:*;0) 273.00 -68000; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR:*)",
+            "line": 12307,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,FE,MN:*;0)",
+            "line": 12340,
+            "text": "PARAMETER MQ(FCC_A1&CR,FE,MN:*;0) 273.00 +150000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,FE,MN:*;1)",
+            "line": 12343,
+            "text": "PARAMETER MQ(FCC_A1&CR,FE,MN:*;1) 273.00 -150000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,FE,NI:*;0)",
+            "line": 12328,
+            "text": "PARAMETER MQ(FCC_A1&CR,FE,NI:*;0) 273.00 +16100; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,FE:*)",
+            "line": 12310,
+            "text": "PARAMETER MQ(FCC_A1&CR,FE:*) 273.00 -286000-71.9*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,NI:*)",
+            "line": 12313,
+            "text": "PARAMETER MQ(FCC_A1&CR,NI:*) 273.00 -287000-64.4*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,*)",
+            "line": 12355,
+            "text": "PARAMETER MQ(FCC_A1&CU,*) 273.00 -QFE_FCC+R*T*LN(1.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,CU:*;0)",
+            "line": 12372,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,CU:*;0) 273.00 -31461.4+78.91*T; 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL:*)",
+            "line": 12358,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL:*) 273.00 -133900+R*T*LN(4.44E-5); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,FE:*;0)",
+            "line": 12375,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,FE:*;0) 273.00 -4930.84-24.75*T; 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU:*)",
+            "line": 12361,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU:*) 273.00 -QCU_FCC +R*T*LN(1.0*D0CU_FCC); 6000.00 N REF:10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,FE:*)",
+            "line": 12365,
+            "text": "PARAMETER MQ(FCC_A1&CU,FE:*) 273.00 -QFE_FCC +R*T*LN(1.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,NI:*)",
+            "line": 12369,
+            "text": "PARAMETER MQ(FCC_A1&CU,NI:*) 273.00 -255000+R*T*LN(0.61E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,*)",
+            "line": 12378,
+            "text": "PARAMETER MQ(FCC_A1&FE,*) 273.00 -QFE_FCC+R*T*LN(1.0*D0FE_FCC); 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,AL,CU:*;0)",
+            "line": 12402,
+            "text": "PARAMETER MQ(FCC_A1&FE,AL,CU:*;0) 273.00 +214878.6; 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,AL:*)",
+            "line": 12381,
+            "text": "PARAMETER MQ(FCC_A1&FE,AL:*) 273.00 -214000+R*T*LN(3.62E-1); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;0)",
+            "line": 12438,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;0) 273.00 +8688; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;1)",
+            "line": 12441,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;1) 273.00 +514100; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;2)",
+            "line": 12444,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;2) 273.00 -265830; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE:*;0)",
+            "line": 12405,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE:*;0) 273.00 -63300+48.68*T; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO:*)",
+            "line": 12384,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO:*) 273.00 -253301-97.97*T; 6000.00 N REF:38 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,MN:*;0)",
+            "line": 12456,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,MN:*;0) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,MN:*;1)",
+            "line": 12459,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,MN:*;1) 273.00 +1000000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,MN:*;2)",
+            "line": 12462,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,MN:*;2) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;0)",
+            "line": 12447,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;0) 273.00 -740000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;1)",
+            "line": 12450,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;1) 273.00 -540000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;2)",
+            "line": 12453,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;2) 273.00 +750000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE:*;0)",
+            "line": 12408,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE:*;0) 273.00 +15900; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,NI:*;0)",
+            "line": 12411,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,NI:*;0) 273.00 -77500; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR:*)",
+            "line": 12390,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;0)",
+            "line": 12414,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;0) 273.00 -100000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;1)",
+            "line": 12417,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;1) 273.00 -125000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;2)",
+            "line": 12420,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;2) 273.00 -50000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU:*)",
+            "line": 12387,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU:*) 273.00 -207421-81.91*T; 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,MN:*;0)",
+            "line": 12423,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,MN:*;0) 273.00 -10711.05-26.32*T; 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,MN:*;1)",
+            "line": 12426,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,MN:*;1) 273.00 +16312.22; 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;0)",
+            "line": 12429,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;0) 273.00 -115000+104*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;1)",
+            "line": 12432,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;1) 273.00 +78800-73.3*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,PD:*;0)",
+            "line": 12435,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,PD:*;0) 273.00 +58558.77+27.47*T; 6000.00 N REF:49 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,MN:*)",
+            "line": 12393,
+            "text": "PARAMETER MQ(FCC_A1&FE,MN:*) 273.00 -212755.85-98.07*T; 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,NI:*)",
+            "line": 12396,
+            "text": "PARAMETER MQ(FCC_A1&FE,NI:*) 273.00 -287000-67.5*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,PD:*)",
+            "line": 12399,
+            "text": "PARAMETER MQ(FCC_A1&FE,PD:*) 273.00 -272534.28-82.4*T; 6000.00 N REF:49 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&H,*)",
+            "line": 12465,
+            "text": "PARAMETER MQ(FCC_A1&H,*) 273.00 -QHFEG +R*T*LN(DHFEG); 6000.00 N REF:pov18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&H,FE:VA)",
+            "line": 12469,
+            "text": "PARAMETER MQ(FCC_A1&H,FE:VA) 273.00 -QHFEG +R*T*LN(DHFEG); 6000.00 N REF:pov18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&H,NI:VA)",
+            "line": 12473,
+            "text": "PARAMETER MQ(FCC_A1&H,NI:VA) 273.00 -41400 +R*T*LN(9.2E-7); 6000.00 N REF:pov18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&HF,*)",
+            "line": 12477,
+            "text": "PARAMETER MQ(FCC_A1&HF,*) 273.00 -350000+R*T*LN(0.01); 6000.00 N REF:pov22 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&HF,NI:*)",
+            "line": 12480,
+            "text": "PARAMETER MQ(FCC_A1&HF,NI:*) 273.00 -251956-71.2*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&LA,*)",
+            "line": 12483,
+            "text": "PARAMETER MQ(FCC_A1&LA,*) 273.00 -350000+R*T*LN(D0FE_FCC); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,*)",
+            "line": 12486,
+            "text": "PARAMETER MQ(FCC_A1&MN,*) 273.00 -QFE_FCC+R*T*LN(2.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,AL:*)",
+            "line": 12489,
+            "text": "PARAMETER MQ(FCC_A1&MN,AL:*) 273.00 -211500+R*T*LN(1.35E-2); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CR,FE,MN:*;0)",
+            "line": 12514,
+            "text": "PARAMETER MQ(FCC_A1&MN,CR,FE,MN:*;0) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CR,FE,MN:*;1)",
+            "line": 12517,
+            "text": "PARAMETER MQ(FCC_A1&MN,CR,FE,MN:*;1) 273.00 +1000000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CR,FE,MN:*;2)",
+            "line": 12520,
+            "text": "PARAMETER MQ(FCC_A1&MN,CR,FE,MN:*;2) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CR,FE:*;0)",
+            "line": 12505,
+            "text": "PARAMETER MQ(FCC_A1&MN,CR,FE:*;0) 273.00 +50000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CR,FE:*;1)",
+            "line": 12508,
+            "text": "PARAMETER MQ(FCC_A1&MN,CR,FE:*;1) 273.00 -50000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CR,FE:*;2)",
+            "line": 12511,
+            "text": "PARAMETER MQ(FCC_A1&MN,CR,FE:*;2) 273.00 +1e-8; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,FE,MN:*;0)",
+            "line": 12499,
+            "text": "PARAMETER MQ(FCC_A1&MN,FE,MN:*;0) 273.00 -24655.58+25.32*T; 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,FE,MN:*;1)",
+            "line": 12502,
+            "text": "PARAMETER MQ(FCC_A1&MN,FE,MN:*;1) 273.00 -32017.56; 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,FE:*)",
+            "line": 12492,
+            "text": "PARAMETER MQ(FCC_A1&MN,FE:*) 273.00 -QFE_FCC +R*T*LN(2.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,MN:*)",
+            "line": 12496,
+            "text": "PARAMETER MQ(FCC_A1&MN,MN:*) 273.00 -212755.85-98.07*T; 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,*)",
+            "line": 12523,
+            "text": "PARAMETER MQ(FCC_A1&MO,*) 273.00 -QFE_FCC+R*T*LN(3.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,CO:*)",
+            "line": 12526,
+            "text": "PARAMETER MQ(FCC_A1&MO,CO:*) 273.00 -256943+R*T*LN(1.2061e-5); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,CR:*)",
+            "line": 12529,
+            "text": "PARAMETER MQ(FCC_A1&MO,CR:*) 273.00 -242800+R*T*LN(2.7E-7); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,FE:*)",
+            "line": 12532,
+            "text": "PARAMETER MQ(FCC_A1&MO,FE:*) 273.00 -QFE_FCC +R*T*LN(3.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,MO:*)",
+            "line": 12536,
+            "text": "PARAMETER MQ(FCC_A1&MO,MO:*) 273.00 -254975-81.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,NI:*)",
+            "line": 12539,
+            "text": "PARAMETER MQ(FCC_A1&MO,NI:*) 273.00 -267585-79.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&N,*)",
+            "line": 12542,
+            "text": "PARAMETER MQ(FCC_A1&N,*) 273.00 -168560+R*T*LN(0.91E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&N,FE:*)",
+            "line": 12545,
+            "text": "PARAMETER MQ(FCC_A1&N,FE:*) 273.00 -168560+R*T*LN(0.91E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&N,NI:*)",
+            "line": 12548,
+            "text": "PARAMETER MQ(FCC_A1&N,NI:*) 273.00 -95600+R*T*LN(+3e-010); 6000.00 N REF:48 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,*)",
+            "line": 12551,
+            "text": "PARAMETER MQ(FCC_A1&NB,*) 273.00 -QFE_FCC+R*T*LN(6.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,FE:*)",
+            "line": 12554,
+            "text": "PARAMETER MQ(FCC_A1&NB,FE:*) 273.00 -QFE_FCC +R*T*LN(6.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,NB:*)",
+            "line": 12558,
+            "text": "PARAMETER MQ(FCC_A1&NB,NB:*) 273.00 -438400+R*T*LN(3.7E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,NI:*)",
+            "line": 12561,
+            "text": "PARAMETER MQ(FCC_A1&NB,NI:*) 273.00 -215000+R*T*LN(+2e-006); 6000.00 N REF:21 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,*)",
+            "line": 12564,
+            "text": "PARAMETER MQ(FCC_A1&NI,*) 273.00 -286000-86.0*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,CR:*;0)",
+            "line": 12588,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,CR:*;0) 273.00 -211000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,NI:*;0)",
+            "line": 12591,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,NI:*;0) 273.00 -113000+65.5*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,TI:*;0)",
+            "line": 12594,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,TI:*;0) 273.00 -211000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL:*)",
+            "line": 12567,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL:*) 273.00 -145900-64.3*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;0)",
+            "line": 12618,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;0) 273.00 -185730; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;1)",
+            "line": 12621,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;1) 273.00 -6610; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;2)",
+            "line": 12624,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;2) 273.00 -38480; 6000.00 N REF:39 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,NI:*;0)",
+            "line": 12597,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,NI:*;0) 273.00 +9335; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO:*)",
+            "line": 12570,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO:*) 273.00 -315816-57.16*T; 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;0)",
+            "line": 12627,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;0) 273.00 +1840000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;1)",
+            "line": 12630,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;1) 273.00 +670000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;2)",
+            "line": 12633,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;2) 273.00 -1120000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE:*;0)",
+            "line": 12600,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE:*;0) 273.00 -119000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,NI:*;0)",
+            "line": 12603,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,NI:*;0) 273.00 -81000; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR:*)",
+            "line": 12573,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;0)",
+            "line": 12606,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;0) 273.00 +124000-51.4*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;1)",
+            "line": 12609,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;1) 273.00 -300000+213*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE:*)",
+            "line": 12576,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE:*) 273.00 -286000-86.0*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI,TI:*;0)",
+            "line": 12612,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI,TI:*;0) 273.00 -81000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI,W:*;0)",
+            "line": 12615,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI,W:*;0) 273.00 +175736; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI:*)",
+            "line": 12579,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI:*) 273.00 -287000-69.8*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,TI:*)",
+            "line": 12582,
+            "text": "PARAMETER MQ(FCC_A1&NI,TI:*) 273.00 -287000-69.8*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,W:*)",
+            "line": 12585,
+            "text": "PARAMETER MQ(FCC_A1&NI,W:*) 273.00 -628250-63.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&O,*)",
+            "line": 12636,
+            "text": "PARAMETER MQ(FCC_A1&O,*) 273.00 -167500+R*T*LN(3.5E-4); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&O,CU:*)",
+            "line": 12639,
+            "text": "PARAMETER MQ(FCC_A1&O,CU:*) 273.00 -68000+R*T*LN(1.5e-6); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&O,NI:*)",
+            "line": 12642,
+            "text": "PARAMETER MQ(FCC_A1&O,NI:*) 273.00 -260000+R*T*LN(3); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&P,*)",
+            "line": 12645,
+            "text": "PARAMETER MQ(FCC_A1&P,*) 273.00 -QFE_FCC+R*T*LN(30*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&PD,*)",
+            "line": 12648,
+            "text": "PARAMETER MQ(FCC_A1&PD,*) 273.00 -QFE_FCC+R*T*LN(2*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&PD,FE,PD:*;0)",
+            "line": 12654,
+            "text": "PARAMETER MQ(FCC_A1&PD,FE,PD:*;0) 273.00 -11021.81+63.55*T; 6000.00 N REF:49 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&PD,PD:*)",
+            "line": 12651,
+            "text": "PARAMETER MQ(FCC_A1&PD,PD:*) 273.00 -279931.89-79.51*T; 6000.00 N REF:49 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&S,*)",
+            "line": 12657,
+            "text": "PARAMETER MQ(FCC_A1&S,*) 273.00 -QFE_FCC+R*T*LN(150*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&S,CU:*)",
+            "line": 12660,
+            "text": "PARAMETER MQ(FCC_A1&S,CU:*) 273.00 -QCU_FCC+R*T*LN(0.0018); 6000.00 N REF:33 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,*)",
+            "line": 12663,
+            "text": "PARAMETER MQ(FCC_A1&SI,*) 273.00 -QFE_FCC+R*T*LN(10.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL:*)",
+            "line": 12666,
+            "text": "PARAMETER MQ(FCC_A1&SI,AL:*) 273.00 -117600+R*T*LN(1.38E-5); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,FE:*)",
+            "line": 12669,
+            "text": "PARAMETER MQ(FCC_A1&SI,FE:*) 273.00 -QFE_FCC +R*T*LN(10.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,SI:*)",
+            "line": 12673,
+            "text": "PARAMETER MQ(FCC_A1&SI,SI:*) 273.00 -448400+R*T*LN(154E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TA,*)",
+            "line": 12676,
+            "text": "PARAMETER MQ(FCC_A1&TA,*) 273.00 -QFE_FCC+R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,*)",
+            "line": 12679,
+            "text": "PARAMETER MQ(FCC_A1&TI,*) 273.00 -QFE_FCC+R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL,NI:*;0)",
+            "line": 12695,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL,NI:*;0) 273.00 -175000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL,TI:*;0)",
+            "line": 12698,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL,TI:*;0) 273.00 +275000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL:*)",
+            "line": 12682,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL:*) 273.00 -260000+R*T*LN(1.12e-1); 6000.00 N REF:47 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,FE:*)",
+            "line": 12685,
+            "text": "PARAMETER MQ(FCC_A1&TI,FE:*) 273.00 -QFE_FCC +R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,NI,TI:*;0)",
+            "line": 12701,
+            "text": "PARAMETER MQ(FCC_A1&TI,NI,TI:*;0) 273.00 -68000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,NI:*)",
+            "line": 12689,
+            "text": "PARAMETER MQ(FCC_A1&TI,NI:*) 273.00 -256900-77.4*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,TI:*)",
+            "line": 12692,
+            "text": "PARAMETER MQ(FCC_A1&TI,TI:*) 273.00 -256900+R*T*LN(8.6e-5); 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,*)",
+            "line": 12704,
+            "text": "PARAMETER MQ(FCC_A1&V,*) 273.00 -QFE_FCC+R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,AL:*)",
+            "line": 12707,
+            "text": "PARAMETER MQ(FCC_A1&V,AL:*) 273.00 -302500+R*T*LN(1.6E0); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,CR:*)",
+            "line": 12710,
+            "text": "PARAMETER MQ(FCC_A1&V,CR:*) 273.00 -419000+R*T*LN(381E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,FE:*)",
+            "line": 12713,
+            "text": "PARAMETER MQ(FCC_A1&V,FE:*) 273.00 -QFE_FCC +R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,NI:*)",
+            "line": 12717,
+            "text": "PARAMETER MQ(FCC_A1&V,NI:*) 273.00 -278400+R*T*LN(0.87E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,V:*)",
+            "line": 12720,
+            "text": "PARAMETER MQ(FCC_A1&V,V:*) 273.00 -334680+R*T*LN(0.288E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,*)",
+            "line": 12723,
+            "text": "PARAMETER MQ(FCC_A1&W,*) 273.00 -QFE_FCC+R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,FE:*)",
+            "line": 12726,
+            "text": "PARAMETER MQ(FCC_A1&W,FE:*) 273.00 -QFE_FCC +R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,NI,W:*)",
+            "line": 12736,
+            "text": "PARAMETER MQ(FCC_A1&W,NI,W:*) 273.00 -97025; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,NI:*)",
+            "line": 12730,
+            "text": "PARAMETER MQ(FCC_A1&W,NI:*) 273.00 -282130-87.2*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,W:*)",
+            "line": 12733,
+            "text": "PARAMETER MQ(FCC_A1&W,W:*) 273.00 -311423-70.05*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&Y,*)",
+            "line": 12739,
+            "text": "PARAMETER MQ(FCC_A1&Y,*) 273.00 -350000+R*T*LN(D0FE_FCC); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&Y,*)",
+            "line": 12742,
+            "text": "PARAMETER MQ(FCC_A1&Y,*) 273.00 -125000+R*T*LN(+1e-11); 6000.00 N REF:pov24 !"
+          },
+          {
+            "key": "PARAMETER MQ(H_BCC&FE,*)",
+            "line": 13249,
+            "text": "PARAMETER MQ(H_BCC&FE,*) 273.00 -218000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "PARAMETER MQ(H_BCC&H,*)",
+            "line": 13255,
+            "text": "PARAMETER MQ(H_BCC&H,*) 273.00 -QHFE; 6000.00 N REF:50 !"
+          }
+        ]
+      }
+    },
+    "mc_ni": {
+      "title": "mc_ni 2.036 (Ni)",
+      "files": {
+        "original": {
+          "path": "databases/original/ni/mc_ni_v2036.tdb",
+          "size": 416720,
+          "sha256": "84ba813156e1f7d8bde495d74420319afec03572b981f6b56103807f305313ab"
+        },
+        "clean": {
+          "path": "databases/converted/mc_ni_v2036.garcalc.tdb",
+          "size": 410655,
+          "sha256": "1dc72c5501eb2d9a1778c5a5622728257572a1dcd0ee218c9b4f9a00e0ad08f8"
+        },
+        "merged": {
+          "path": "databases/converted/mc_ni_v2036_with_mobility.garcalc.tdb",
+          "size": 466074,
+          "sha256": "1882d841a337063e0585d261c690ae7e565838234e231e21b8541a5cb0dba391"
+        }
+      },
+      "rule_hits": {
+        "original": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [
+            {
+              "line": 7676,
+              "text": "+4*GHSERCR#+18*GHSERFE#; 6000.00.00  N"
+            },
+            {
+              "line": 7679,
+              "text": "+4*GHSERCR#+18*GMNBCC#; 6000.00.00  N"
+            }
+          ],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": []
+        },
+        "clean": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": []
+        },
+        "merged": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": []
+        }
+      },
+      "passport_changes": {
+        "phase_descriptions_preserved_as_comments": 99,
+        "attach_contribution_translated": 1,
+        "sequence_type_definition_added": 1,
+        "phase_type_characters_added": 2,
+        "reference_element_disabled": 1,
+        "composition_sets_disabled": 9,
+        "hmva_parameters_disabled": 13,
+        "duplicated_decimal_temperatures_repaired": 2,
+        "reference_list_marker_added": 1
+      },
+      "passport_profile": null,
+      "passport_source_sha256": "84BA813156E1F7D8BDE495D74420319AFEC03572B981F6B56103807F305313AB",
+      "original_vs_clean": {
+        "commands_original": 3957,
+        "commands_converted": 3935,
+        "numeric_diffs": [
+          {
+            "key": "PARAMETER G(SIGMA,FE:CR:FE;0)",
+            "original_line": 7675,
+            "original_line_end": 7677,
+            "converted_line": 7701,
+            "converted_line_end": 7703,
+            "original_text": "PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00.00 N REF:62 !",
+            "converted_text": "PARAMETER G(SIGMA,FE:CR:FE;0) 273.00 +117300-95.96*T+8*GFEFCC# +4*GHSERCR#+18*GHSERFE#; 6000.00 N REF:62 !",
+            "numbers_original": [
+              "0",
+              "273.00",
+              "+117300",
+              "95.96",
+              "8",
+              "+4",
+              "+18",
+              "6000.00.00",
+              "62"
+            ],
+            "numbers_converted": [
+              "0",
+              "273.00",
+              "+117300",
+              "95.96",
+              "8",
+              "+4",
+              "+18",
+              "6000.00",
+              "62"
+            ],
+            "numbers_removed": [
+              "6000.00.00"
+            ],
+            "numbers_added": [
+              "6000.00"
+            ],
+            "rules_matched": [
+              "duplicated_decimal_temperatures_repaired"
+            ]
+          },
+          {
+            "key": "PARAMETER G(SIGMA,FE:CR:MN;0)",
+            "original_line": 7678,
+            "original_line_end": 7680,
+            "converted_line": 7704,
+            "converted_line_end": 7706,
+            "original_text": "PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00.00 N REF:22 !",
+            "converted_text": "PARAMETER G(SIGMA,FE:CR:MN;0) 273.00 -83639.5+18.26*T+8*GFEFCC# +4*GHSERCR#+18*GMNBCC#; 6000.00 N REF:22 !",
+            "numbers_original": [
+              "0",
+              "273.00",
+              "-83639.5",
+              "18.26",
+              "8",
+              "+4",
+              "+18",
+              "6000.00.00",
+              "22"
+            ],
+            "numbers_converted": [
+              "0",
+              "273.00",
+              "-83639.5",
+              "18.26",
+              "8",
+              "+4",
+              "+18",
+              "6000.00",
+              "22"
+            ],
+            "numbers_removed": [
+              "6000.00.00"
+            ],
+            "numbers_added": [
+              "6000.00"
+            ],
+            "rules_matched": [
+              "duplicated_decimal_temperatures_repaired"
+            ]
+          }
+        ],
+        "only_in_original": [
+          {
+            "key": "A00201-0",
+            "line": 10186,
+            "text": "A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, No. 4, pp 317-425, 1991. A00050-10 Al-C-Fe K.C.H. Kumar, V. Raghavan, A thermodynami"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET BCC_B2",
+            "line": 170,
+            "text": "ADD_COMPOSITION_SET BCC_B2 :NI:AL: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET BCC_B2",
+            "line": 171,
+            "text": "ADD_COMPOSITION_SET BCC_B2 :NI:FE: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET FCC_A1",
+            "line": 176,
+            "text": "ADD_COMPOSITION_SET FCC_A1 :TI,NB,V:C,N: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET FCC_A1",
+            "line": 178,
+            "text": "ADD_COMPOSITION_SET FCC_A1 :CU:VA: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET HCP_A3",
+            "line": 185,
+            "text": "ADD_COMPOSITION_SET HCP_A3 :CR:N: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET HCP_A3",
+            "line": 186,
+            "text": "ADD_COMPOSITION_SET HCP_A3 :MO:C: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET HCP_A3",
+            "line": 187,
+            "text": "ADD_COMPOSITION_SET HCP_A3 :CR,V:C: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET MU_PHASE",
+            "line": 190,
+            "text": "ADD_COMPOSITION_SET MU_PHASE :CO,NI:W:CR,MO: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET NIAL",
+            "line": 173,
+            "text": "ADD_COMPOSITION_SET NIAL :TI:NI: !"
+          },
+          {
+            "key": "ATTACH_CONTRIBUTION",
+            "line": 169,
+            "text": "ATTACH_CONTRIBUTION BCC_B2 BCC_A2 ORDER_DISORDER !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,*;0)",
+            "line": 219,
+            "text": "PARAMETER HMVA(BCC_A2,*;0) 273.00 +163000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,CR:*;0)",
+            "line": 223,
+            "text": "PARAMETER HMVA(BCC_A2,CR:*;0) 273.00 +203000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,FE:*;0)",
+            "line": 226,
+            "text": "PARAMETER HMVA(BCC_A2,FE:*;0) 273.00 +163000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,MN:*;0)",
+            "line": 229,
+            "text": "PARAMETER HMVA(BCC_A2,MN:*;0) 273.00 +101000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,MO:*;0)",
+            "line": 232,
+            "text": "PARAMETER HMVA(BCC_A2,MO:*;0) 273.00 +286000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,NB:*;0)",
+            "line": 235,
+            "text": "PARAMETER HMVA(BCC_A2,NB:*;0) 273.00 +290000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,V:*;0)",
+            "line": 238,
+            "text": "PARAMETER HMVA(BCC_A2,V:*;0) 273.00 +204000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(BCC_A2,W:*;0)",
+            "line": 241,
+            "text": "PARAMETER HMVA(BCC_A2,W:*;0) 273.00 +378000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,*;0)",
+            "line": 197,
+            "text": "PARAMETER HMVA(FCC_A1,*;0) 273.00 +170000; 6000.00 N REF:151 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,AL:*;0)",
+            "line": 201,
+            "text": "PARAMETER HMVA(FCC_A1,AL:*;0) 273.00 +64200; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,CU:*;0)",
+            "line": 204,
+            "text": "PARAMETER HMVA(FCC_A1,CU:*;0) 273.00 +125000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,FE:*;0)",
+            "line": 207,
+            "text": "PARAMETER HMVA(FCC_A1,FE:*;0) 273.00 +175000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,NI:*;0)",
+            "line": 210,
+            "text": "PARAMETER HMVA(FCC_A1,NI:*;0) 273.00 +170000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "REFERENCE_ELEMENT",
+            "line": 167,
+            "text": "REFERENCE_ELEMENT NI !"
+          }
+        ],
+        "only_in_converted": [
+          {
+            "key": "LIST_OF_REFERENCES NUMBER",
+            "line": 10255,
+            "text": "LIST_OF_REFERENCES NUMBER SOURCE A00201-0 unary A.T. Dinsdale, SGTE Data of pure elements, CALPHAD, Vol. 15, No. 4, pp 317-425, 1991. A00050-10 Al-C-Fe K.C.H. K"
+          },
+          {
+            "key": "TYPE_DEFINITION % SEQ",
+            "line": 177,
+            "text": "TYPE_DEFINITION % SEQ * !"
+          },
+          {
+            "key": "TYPE_DEFINITION X GES",
+            "line": 176,
+            "text": "TYPE_DEFINITION X GES AMEND_PHASE_DESCRIPTION BCC_B2 DIS_PART BCC_A2 !"
+          }
+        ]
+      },
+      "clean_vs_merged": {
+        "commands_original": 3935,
+        "commands_converted": 4125,
+        "numeric_diffs": [],
+        "only_in_original": [],
+        "only_in_converted": [
+          {
+            "key": "DIFFUSION",
+            "line": 10266,
+            "text": "DIFFUSION MAGNETIC BCC_A2 ALPHA=0.3 ALPHA2&C=1.8 ALPHA2&N=0.6 REF:15_16 !"
+          },
+          {
+            "key": "FUNCTION D0CU_FCC",
+            "line": 10277,
+            "text": "FUNCTION D0CU_FCC 273.00 +6.0E-5-4.7E-8*T+2.5e-11*T**2; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION D0FE_BCC",
+            "line": 10295,
+            "text": "FUNCTION D0FE_BCC 273.00 +4.6E-5; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "FUNCTION D0FE_FCC",
+            "line": 10283,
+            "text": "FUNCTION D0FE_FCC 273.00 +7.0E-5; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION D0NI_FCC",
+            "line": 10289,
+            "text": "FUNCTION D0NI_FCC 273.00 +0.000226; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION QCU_FCC",
+            "line": 10274,
+            "text": "FUNCTION QCU_FCC 273.00 +204670; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION QFE_BCC",
+            "line": 10292,
+            "text": "FUNCTION QFE_BCC 273.00 +218000; 6000.00 N REF:14 !"
+          },
+          {
+            "key": "FUNCTION QFE_FCC",
+            "line": 10280,
+            "text": "FUNCTION QFE_FCC 273.00 +286000; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION QNI_FCC",
+            "line": 10286,
+            "text": "FUNCTION QNI_FCC 273.00 +287000; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&CU,*)",
+            "line": 10774,
+            "text": "PARAMETER MF(BCC_A2&CU,*) 250.00 +R*T*LN(9.2e-5); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&NI,*)",
+            "line": 10780,
+            "text": "PARAMETER MF(BCC_A2&NI,*) 273.00 +R*T*LN(1E-6); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&TI,*)",
+            "line": 10786,
+            "text": "PARAMETER MF(BCC_A2&TI,*) 273.00 +R*T*LN(8E-5); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MF(BCC_A2&TI,TI:*)",
+            "line": 10792,
+            "text": "PARAMETER MF(BCC_A2&TI,TI:*) 273.00 -151*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&CU,*)",
+            "line": 10771,
+            "text": "PARAMETER MQ(BCC_A2&CU,*) 250.00 -218000; 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&NI,*)",
+            "line": 10777,
+            "text": "PARAMETER MQ(BCC_A2&NI,*) 273.00 -140000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&TI,*)",
+            "line": 10783,
+            "text": "PARAMETER MQ(BCC_A2&TI,*) 273.00 -190000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_A2&TI,TI:*)",
+            "line": 10789,
+            "text": "PARAMETER MQ(BCC_A2&TI,TI:*) 273.00 -147686+22.28*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_B2&NI,NI:TI:*;0)",
+            "line": 10795,
+            "text": "PARAMETER MQ(BCC_B2&NI,NI:TI:*;0) 273.00 -110000; 6000.00 N REF:pov22 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_B2&NI,TI:NI:*;0)",
+            "line": 10798,
+            "text": "PARAMETER MQ(BCC_B2&NI,TI:NI:*;0) 273.00 -110000; 6000.00 N REF:pov22 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_B2&TI,NI:TI:*;0)",
+            "line": 10801,
+            "text": "PARAMETER MQ(BCC_B2&TI,NI:TI:*;0) 273.00 -125000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(BCC_B2&TI,TI:NI:*;0)",
+            "line": 10804,
+            "text": "PARAMETER MQ(BCC_B2&TI,TI:NI:*;0) 273.00 -125000; 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,*)",
+            "line": 10300,
+            "text": "PARAMETER MQ(FCC_A1&AL,*) 273.00 -284000+R*T*LN(7.5E-4); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,CR:*;0)",
+            "line": 10316,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,CR:*;0) 273.00 +335000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,NI:*;0)",
+            "line": 10319,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,NI:*;0) 273.00 -41300-91.2*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,TI:*;0)",
+            "line": 10322,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,TI:*;0) 273.00 +335000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL:*)",
+            "line": 10303,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL:*) 273.00 -142000+R*T*LN(1.71E-4); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CO:*)",
+            "line": 10306,
+            "text": "PARAMETER MQ(FCC_A1&AL,CO:*) 273.00 -286000+R*T*LN(3.5E-4); 6000.00 N REF:38 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CR,NI:*;0)",
+            "line": 10325,
+            "text": "PARAMETER MQ(FCC_A1&AL,CR,NI:*;0) 273.00 -53200; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CR:*)",
+            "line": 10309,
+            "text": "PARAMETER MQ(FCC_A1&AL,CR:*) 273.00 -235000-82*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,FE:*)",
+            "line": 10312,
+            "text": "PARAMETER MQ(FCC_A1&AL,FE:*) 273.00 -QFE_FCC +R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,NI,TI:*;0)",
+            "line": 10328,
+            "text": "PARAMETER MQ(FCC_A1&AL,NI,TI:*;0) 273.00 -53200; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&B,*)",
+            "line": 10331,
+            "text": "PARAMETER MQ(FCC_A1&B,*) 273.00 -96287+R*T*LN(6.6E-7); 6000.00 N REF:33 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&B,FE:*)",
+            "line": 10334,
+            "text": "PARAMETER MQ(FCC_A1&B,FE:*) 273.00 -110929+R*T*LN(2.6E-7); 6000.00 N REF:33 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&B,NI:*)",
+            "line": 10337,
+            "text": "PARAMETER MQ(FCC_A1&B,NI:*) 273.00 -96287+R*T*LN(6.6E-7); 6000.00 N REF:33 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,*)",
+            "line": 10340,
+            "text": "PARAMETER MQ(FCC_A1&C,*) 273.00 -154700-81.7*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,FE:C;0)",
+            "line": 10375,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,FE:C;0) 273.00 -240000+170*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,FE:VA;0)",
+            "line": 10360,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,FE:VA;0) 273.00 -240000+170*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,NI:C;0)",
+            "line": 10378,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,NI:C;0) 273.00 -74000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR,NI:VA;0)",
+            "line": 10363,
+            "text": "PARAMETER MQ(FCC_A1&C,CR,NI:VA;0) 273.00 -74000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,CR:VA)",
+            "line": 10343,
+            "text": "PARAMETER MQ(FCC_A1&C,CR:VA) 273.00 -150000-90*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:C;0)",
+            "line": 10381,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:C;0) 273.00 +5000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:C;1)",
+            "line": 10384,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:C;1) 273.00 +15000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:C;2)",
+            "line": 10387,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:C;2) 273.00 +1e-8; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;0)",
+            "line": 10366,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;0) 273.00 +5000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;1)",
+            "line": 10369,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;1) 273.00 +15000; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;2)",
+            "line": 10372,
+            "text": "PARAMETER MQ(FCC_A1&C,FE,NI:VA;2) 273.00 +1e-8; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE:C)",
+            "line": 10353,
+            "text": "PARAMETER MQ(FCC_A1&C,FE:C) 273.00 +72078-16.009*T +R*T*LN(4.529E-7); 6000.00 N REF:22 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,FE:VA)",
+            "line": 10346,
+            "text": "PARAMETER MQ(FCC_A1&C,FE:VA) 273.00 -147724+32.809*T +R*T*LN(4.529E-7); 6000.00 N REF:22 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,NI:C)",
+            "line": 10357,
+            "text": "PARAMETER MQ(FCC_A1&C,NI:C) 273.00 -154700-31*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&C,NI:VA)",
+            "line": 10350,
+            "text": "PARAMETER MQ(FCC_A1&C,NI:VA) 273.00 -154700-81.7*T; 6000.00 N REF:13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,*)",
+            "line": 10390,
+            "text": "PARAMETER MQ(FCC_A1&CO,*) 273.00 -284724-69.23*T; 6000.00 N REF:34 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,AL:*)",
+            "line": 10393,
+            "text": "PARAMETER MQ(FCC_A1&CO,AL:*) 273.00 -261700+R*T*LN(0.64); 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;0)",
+            "line": 10411,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;0) 273.00 -826550; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;1)",
+            "line": 10414,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;1) 273.00 +319460; 6000.00 N REF:34 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;2)",
+            "line": 10417,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE,NI:*;2) 273.00 +494820; 6000.00 N REF:34 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,FE:*;0)",
+            "line": 10405,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,FE:*;0) 273.00 +305495-201.71*T; 6000.00 N REF:34 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO,NI:*;0)",
+            "line": 10408,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO,NI:*;0) 273.00 +10787-11.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,CO:*)",
+            "line": 10396,
+            "text": "PARAMETER MQ(FCC_A1&CO,CO:*) 273.00 -286175-76*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,FE:*)",
+            "line": 10399,
+            "text": "PARAMETER MQ(FCC_A1&CO,FE:*) 273.00 -301900-76.58*T; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CO,NI:*)",
+            "line": 10402,
+            "text": "PARAMETER MQ(FCC_A1&CO,NI:*) 273.00 -284169-67.6*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,*)",
+            "line": 10420,
+            "text": "PARAMETER MQ(FCC_A1&CR,*) 273.00 -287000-64.4*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL,CR:*;0)",
+            "line": 10441,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL,CR:*;0) 273.00 +487000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL,NI:*;0)",
+            "line": 10444,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL,NI:*;0) 273.00 -118000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL:*)",
+            "line": 10423,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL:*) 273.00 -261700+R*T*LN(0.64); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CO:*)",
+            "line": 10426,
+            "text": "PARAMETER MQ(FCC_A1&CR,CO:*) 273.00 -253301-97.97*T; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;0)",
+            "line": 10456,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;0) 273.00 +310000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;1)",
+            "line": 10459,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;1) 273.00 +320000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;2)",
+            "line": 10462,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE,NI:*;2) 273.00 +120000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,FE:*;0)",
+            "line": 10447,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,FE:*;0) 273.00 -105000; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,NI:*;0)",
+            "line": 10450,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,NI:*;0) 273.00 -68000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR:*)",
+            "line": 10432,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CU:*)",
+            "line": 10429,
+            "text": "PARAMETER MQ(FCC_A1&CR,CU:*) 273.00 -195000-85.62*T; 6000.00 N REF:50 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,FE,NI:*;0)",
+            "line": 10453,
+            "text": "PARAMETER MQ(FCC_A1&CR,FE,NI:*;0) 273.00 +16100; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,FE:*)",
+            "line": 10435,
+            "text": "PARAMETER MQ(FCC_A1&CR,FE:*) 273.00 -286000-71.9*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,NI:*)",
+            "line": 10438,
+            "text": "PARAMETER MQ(FCC_A1&CR,NI:*) 273.00 -287000-64.4*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,*)",
+            "line": 10465,
+            "text": "PARAMETER MQ(FCC_A1&CU,*) 273.00 -287000+R*T*LN(0.003); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL:*)",
+            "line": 10468,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL:*) 273.00 -133900 +R*T*LN(4.44E-5); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU:*)",
+            "line": 10472,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU:*) 273.00 -QCU_FCC +R*T*LN(1.0*D0CU_FCC); 6000.00 N REF:10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,FE:*)",
+            "line": 10476,
+            "text": "PARAMETER MQ(FCC_A1&CU,FE:*) 273.00 -QFE_FCC +R*T*LN(1.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,NI:*)",
+            "line": 10480,
+            "text": "PARAMETER MQ(FCC_A1&CU,NI:*) 273.00 -287000+R*T*LN(0.003); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,*)",
+            "line": 10483,
+            "text": "PARAMETER MQ(FCC_A1&FE,*) 273.00 -287000-67.5*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,AL:*)",
+            "line": 10486,
+            "text": "PARAMETER MQ(FCC_A1&FE,AL:*) 273.00 -214000+R*T*LN(3.62E-1); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;0)",
+            "line": 10517,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;0) 273.00 +8688; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;1)",
+            "line": 10520,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;1) 273.00 +514100; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;2)",
+            "line": 10523,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE,NI:*;2) 273.00 -265830; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO,FE:*;0)",
+            "line": 10502,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO,FE:*;0) 273.00 -63300+48.68*T; 6000.00 N REF:34 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CO:*)",
+            "line": 10489,
+            "text": "PARAMETER MQ(FCC_A1&FE,CO:*) 273.00 -253301-97.97*T; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;0)",
+            "line": 10526,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;0) 273.00 -740000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;1)",
+            "line": 10529,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;1) 273.00 -540000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;2)",
+            "line": 10532,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;2) 273.00 +750000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE:*;0)",
+            "line": 10505,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE:*;0) 273.00 +15900; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,NI:*;0)",
+            "line": 10508,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,NI:*;0) 273.00 -77500; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR:*)",
+            "line": 10492,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;0)",
+            "line": 10511,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;0) 273.00 -115000+104*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;1)",
+            "line": 10514,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;1) 273.00 +78800-73.3*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE:*)",
+            "line": 10495,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE:*) 273.00 -QFE_FCC +R*T*LN(D0FE_FCC); 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,NI:*)",
+            "line": 10499,
+            "text": "PARAMETER MQ(FCC_A1&FE,NI:*) 273.00 -287000-67.5*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&HF,*)",
+            "line": 10535,
+            "text": "PARAMETER MQ(FCC_A1&HF,*) 273.00 -251956-71.2*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&HF,HF:*)",
+            "line": 10538,
+            "text": "PARAMETER MQ(FCC_A1&HF,HF:*) 273.00 -235350-123*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&LA,*)",
+            "line": 10541,
+            "text": "PARAMETER MQ(FCC_A1&LA,*) 273.00 -252500+R*T*LN(0.55E-4); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,*)",
+            "line": 10544,
+            "text": "PARAMETER MQ(FCC_A1&MN,*) 273.00 -QNI_FCC+R*T*LN(2.0*D0NI_FCC); 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,AL:*)",
+            "line": 10547,
+            "text": "PARAMETER MQ(FCC_A1&MN,AL:*) 273.00 -211500+R*T*LN(1.35E-2); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,FE:*)",
+            "line": 10550,
+            "text": "PARAMETER MQ(FCC_A1&MN,FE:*) 273.00 -QFE_FCC +R*T*LN(2.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,NI:*)",
+            "line": 10554,
+            "text": "PARAMETER MQ(FCC_A1&MN,NI:*) 273.00 -QNI_FCC +R*T*LN(2.0*D0NI_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,*)",
+            "line": 10558,
+            "text": "PARAMETER MQ(FCC_A1&MO,*) 273.00 -267585-79.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,CO:*)",
+            "line": 10561,
+            "text": "PARAMETER MQ(FCC_A1&MO,CO:*) 273.00 -256943+R*T*LN(1.2061e-5); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,FE:*)",
+            "line": 10564,
+            "text": "PARAMETER MQ(FCC_A1&MO,FE:*) 273.00 -QFE_FCC +R*T*LN(3.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,MO:*)",
+            "line": 10568,
+            "text": "PARAMETER MQ(FCC_A1&MO,MO:*) 273.00 -254975+R*T*LN(5.5301e-5); 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MO,NI:*)",
+            "line": 10571,
+            "text": "PARAMETER MQ(FCC_A1&MO,NI:*) 273.00 -267585-79.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&N,*)",
+            "line": 10574,
+            "text": "PARAMETER MQ(FCC_A1&N,*) 273.00 -95600+R*T*LN(+3e-010); 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&N,FE:*)",
+            "line": 10577,
+            "text": "PARAMETER MQ(FCC_A1&N,FE:*) 273.00 -168560+R*T*LN(0.91E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,*)",
+            "line": 10580,
+            "text": "PARAMETER MQ(FCC_A1&NB,*) 273.00 -215000+R*T*LN(+2e-006); 6000.00 N REF:21 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,FE:*)",
+            "line": 10586,
+            "text": "PARAMETER MQ(FCC_A1&NB,FE:*) 273.00 -QFE_FCC +R*T*LN(6.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NB,NB:*)",
+            "line": 10583,
+            "text": "PARAMETER MQ(FCC_A1&NB,NB:*) 273.00 -350000+R*T*LN(1,00E-4); 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,*)",
+            "line": 10590,
+            "text": "PARAMETER MQ(FCC_A1&NI,*) 273.00 -287000-69.8*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,CR:*;0)",
+            "line": 10623,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,CR:*;0) 273.00 -211000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,NI:*;0)",
+            "line": 10626,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,NI:*;0) 273.00 -113000+65.5*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,TI:*;0)",
+            "line": 10629,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,TI:*;0) 273.00 -211000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL:*)",
+            "line": 10593,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL:*) 273.00 -145900+R*T*LN(0.00044); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;0)",
+            "line": 10653,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;0) 273.00 -185730; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;1)",
+            "line": 10656,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;1) 273.00 -6610; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;2)",
+            "line": 10659,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,FE,NI:*;2) 273.00 -38480; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO,NI:*;0)",
+            "line": 10632,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO,NI:*;0) 273.00 +7866+7.65*T; 6000.00 N REF:48 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CO:*)",
+            "line": 10596,
+            "text": "PARAMETER MQ(FCC_A1&NI,CO:*) 273.00 -270348-87.3*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;0)",
+            "line": 10662,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;0) 273.00 +1840000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;1)",
+            "line": 10665,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;1) 273.00 +670000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;2)",
+            "line": 10668,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;2) 273.00 -1120000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE:*;0)",
+            "line": 10635,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE:*;0) 273.00 -119000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,NI:*;0)",
+            "line": 10638,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,NI:*;0) 273.00 -81000; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR:*)",
+            "line": 10599,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;0)",
+            "line": 10641,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;0) 273.00 +124000-51.4*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;1)",
+            "line": 10644,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;1) 273.00 -300000+213*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE:*)",
+            "line": 10602,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE:*) 273.00 -286000-86.0*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,HF:*)",
+            "line": 10605,
+            "text": "PARAMETER MQ(FCC_A1&NI,HF:*) 273.00 -286182-84.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,MO:*)",
+            "line": 10608,
+            "text": "PARAMETER MQ(FCC_A1&NI,MO:*) 273.00 -286000-86.0*T; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI,TI:*;0)",
+            "line": 10647,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI,TI:*;0) 273.00 -81000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI,W:*;0)",
+            "line": 10650,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI,W:*;0) 273.00 +175736; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI:*)",
+            "line": 10611,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI:*) 273.00 -287000-69.8*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,SI:*)",
+            "line": 10614,
+            "text": "PARAMETER MQ(FCC_A1&NI,SI:*) 273.00 -123900+R*T*LN(0.35E-4); 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,TI:*)",
+            "line": 10617,
+            "text": "PARAMETER MQ(FCC_A1&NI,TI:*) 273.00 -287000-69.8*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,W:*)",
+            "line": 10620,
+            "text": "PARAMETER MQ(FCC_A1&NI,W:*) 273.00 -628250+R*T*LN(0.00047835); 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&O,*)",
+            "line": 10671,
+            "text": "PARAMETER MQ(FCC_A1&O,*) 273.00 -260000+R*T*LN(3); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&O,FE:*)",
+            "line": 10674,
+            "text": "PARAMETER MQ(FCC_A1&O,FE:*) 273.00 -167500+R*T*LN(3.5E-4); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&S,*)",
+            "line": 10677,
+            "text": "PARAMETER MQ(FCC_A1&S,*) 273.00 -219000+R*T*LN(1.4E-4); 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&S,CU:*)",
+            "line": 10680,
+            "text": "PARAMETER MQ(FCC_A1&S,CU:*) 273.00 -QCU_FCC+R*T*LN(0.0018); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&S,FE:*)",
+            "line": 10683,
+            "text": "PARAMETER MQ(FCC_A1&S,FE:*) 273.00 -222350+R*T*LN(0.0002); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,*)",
+            "line": 10686,
+            "text": "PARAMETER MQ(FCC_A1&SI,*) 273.00 -250000+R*T*LN(3E-5); 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL,SI:*;0)",
+            "line": 10702,
+            "text": "PARAMETER MQ(FCC_A1&SI,AL,SI:*;0) 273.00 -178508.9; 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL:*)",
+            "line": 10689,
+            "text": "PARAMETER MQ(FCC_A1&SI,AL:*) 273.00 -123900+R*T*LN(0.35E-4); 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,FE:*)",
+            "line": 10692,
+            "text": "PARAMETER MQ(FCC_A1&SI,FE:*) 273.00 -QFE_FCC +R*T*LN(10.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,NI:*)",
+            "line": 10696,
+            "text": "PARAMETER MQ(FCC_A1&SI,NI:*) 273.00 -250000+R*T*LN(3E-5); 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,SI:*)",
+            "line": 10699,
+            "text": "PARAMETER MQ(FCC_A1&SI,SI:*) 273.00 -123900+R*T*LN(0.35E-4); 6000.00 N REF:45 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,*)",
+            "line": 10705,
+            "text": "PARAMETER MQ(FCC_A1&TI,*) 273.00 -256900+R*T*LN(8.6e-5); 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL,NI:*;0)",
+            "line": 10718,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL,NI:*;0) 273.00 -175000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL,TI:*;0)",
+            "line": 10721,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL,TI:*;0) 273.00 +275000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL:*)",
+            "line": 10708,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL:*) 273.00 -260000+R*T*LN(1.12e-1); 6000.00 N REF:47 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,FE:*)",
+            "line": 10711,
+            "text": "PARAMETER MQ(FCC_A1&TI,FE:*) 273.00 -QFE_FCC +R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,NI,TI:*;0)",
+            "line": 10724,
+            "text": "PARAMETER MQ(FCC_A1&TI,NI,TI:*;0) 273.00 -68000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,TI:*)",
+            "line": 10715,
+            "text": "PARAMETER MQ(FCC_A1&TI,TI:*) 273.00 -256900-77.8*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,*)",
+            "line": 10727,
+            "text": "PARAMETER MQ(FCC_A1&V,*) 273.00 -QNI_FCC+R*T*LN(0.00025); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,AL:*)",
+            "line": 10730,
+            "text": "PARAMETER MQ(FCC_A1&V,AL:*) 273.00 -302500+R*T*LN(1.6E0); 6000.00 N REF:24 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,CR:*)",
+            "line": 10733,
+            "text": "PARAMETER MQ(FCC_A1&V,CR:*) 273.00 -419000+R*T*LN(381E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,FE:*)",
+            "line": 10736,
+            "text": "PARAMETER MQ(FCC_A1&V,FE:*) 273.00 -QFE_FCC +R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,NI:*)",
+            "line": 10740,
+            "text": "PARAMETER MQ(FCC_A1&V,NI:*) 273.00 -QNI_FCC+R*T*LN(0.00025); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&V,V:*)",
+            "line": 10743,
+            "text": "PARAMETER MQ(FCC_A1&V,V:*) 273.00 -334680+R*T*LN(0.288E-4); 6000.00 N REF:11 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,*)",
+            "line": 10746,
+            "text": "PARAMETER MQ(FCC_A1&W,*) 273.00 -282130-87.2*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,FE:*)",
+            "line": 10749,
+            "text": "PARAMETER MQ(FCC_A1&W,FE:*) 273.00 -QFE_FCC +R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,NI,W:*)",
+            "line": 10759,
+            "text": "PARAMETER MQ(FCC_A1&W,NI,W:*) 273.00 -97025; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,NI:*)",
+            "line": 10753,
+            "text": "PARAMETER MQ(FCC_A1&W,NI:*) 273.00 -282130-87.2*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&W,W:*)",
+            "line": 10756,
+            "text": "PARAMETER MQ(FCC_A1&W,W:*) 273.00 -311423+R*T*LN(0.00021866); 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&Y,*)",
+            "line": 10762,
+            "text": "PARAMETER MQ(FCC_A1&Y,*) 273.00 -252500+R*T*LN(0.55E-4); 6000.00 N REF:pov12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZR,*)",
+            "line": 10765,
+            "text": "PARAMETER MQ(FCC_A1&ZR,*) 273.00 -255690+R*T*LN(4.69E-4); 6000.00 N REF:51 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZR,CU:*)",
+            "line": 10768,
+            "text": "PARAMETER MQ(FCC_A1&ZR,CU:*) 273.00 -150000-45*T; 6000.00 N REF:pov23 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&AL,CO:*:*;0)",
+            "line": 10834,
+            "text": "PARAMETER MQ(NIAL&AL,CO:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&AL,CR:*:*;0)",
+            "line": 10846,
+            "text": "PARAMETER MQ(NIAL&AL,CR:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&AL,NI:*:*;0)",
+            "line": 10807,
+            "text": "PARAMETER MQ(NIAL&AL,NI:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&CO,AL:*:*;0)",
+            "line": 10822,
+            "text": "PARAMETER MQ(NIAL&CO,AL:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&CO,CR:*:*;0)",
+            "line": 10849,
+            "text": "PARAMETER MQ(NIAL&CO,CR:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&CO,NI:*:*;0)",
+            "line": 10810,
+            "text": "PARAMETER MQ(NIAL&CO,NI:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&CR,AL:*:*;0)",
+            "line": 10825,
+            "text": "PARAMETER MQ(NIAL&CR,AL:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&CR,CO:*:*;0)",
+            "line": 10837,
+            "text": "PARAMETER MQ(NIAL&CR,CO:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&CR,NI:*:*;0)",
+            "line": 10813,
+            "text": "PARAMETER MQ(NIAL&CR,NI:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&NI,AL:*:*;0)",
+            "line": 10828,
+            "text": "PARAMETER MQ(NIAL&NI,AL:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&NI,CO:*:*;0)",
+            "line": 10840,
+            "text": "PARAMETER MQ(NIAL&NI,CO:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&NI,CR:*:*;0)",
+            "line": 10852,
+            "text": "PARAMETER MQ(NIAL&NI,CR:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&NI,NI:*:*;0)",
+            "line": 10816,
+            "text": "PARAMETER MQ(NIAL&NI,NI:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&TI,AL:*:*;0)",
+            "line": 10831,
+            "text": "PARAMETER MQ(NIAL&TI,AL:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&TI,CO:*:*;0)",
+            "line": 10843,
+            "text": "PARAMETER MQ(NIAL&TI,CO:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&TI,CR:*:*;0)",
+            "line": 10855,
+            "text": "PARAMETER MQ(NIAL&TI,CR:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          },
+          {
+            "key": "PARAMETER MQ(NIAL&TI,NI:*:*;0)",
+            "line": 10819,
+            "text": "PARAMETER MQ(NIAL&TI,NI:*:*;0) 273.00 -350000-69.8*T; 6000.00 N REF:pov25 !"
+          }
+        ]
+      }
+    },
+    "mc_al": {
+      "title": "mc_al 2.037 (Al)",
+      "files": {
+        "original": {
+          "path": "databases/original/al/mc_al_v2037.tdb",
+          "size": 308711,
+          "sha256": "87ec595f2caae189227ed11d5598c899b436b866ccfefea91304ca57188817c4"
+        },
+        "clean": {
+          "path": "databases/converted/al/mc_al_v2037.thermogar.tdb",
+          "size": 314577,
+          "sha256": "f02bda0e42ff0733e4b647cbc904643a46c46fc996c57383815ade032a750c45"
+        },
+        "merged": {
+          "path": "databases/converted/al/mc_al_v2037_with_mobility.thermogar.tdb",
+          "size": 351241,
+          "sha256": "f9bdf21d434fbe78b5ef3f7f2de69763fa40b81335cdc58889907d41c80cd717"
+        }
+      },
+      "rule_hits": {
+        "original": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": []
+        },
+        "clean": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": []
+        },
+        "merged": {
+          "duplicated_temperature_tokens_repaired": [],
+          "duplicated_decimal_temperatures_repaired": [],
+          "duplicated_function_tails_repaired": [],
+          "mnb4_constituent_relics_repaired": [],
+          "g_phase_parameter_separator_repaired": [],
+          "missing_terminal_bangs_repaired": []
+        }
+      },
+      "passport_changes": {
+        "phase_descriptions_preserved_as_comments": 195,
+        "attach_contribution_translated": 1,
+        "sequence_type_definition_added": 1,
+        "phase_type_characters_added": 2,
+        "reference_element_disabled": 1,
+        "composition_sets_disabled": 3,
+        "hmva_parameters_disabled": 7,
+        "se_parameters_disabled": 1
+      },
+      "passport_profile": null,
+      "passport_source_sha256": "87EC595F2CAAE189227ED11D5598C899B436B866CCFEFEA91304CA57188817C4",
+      "original_vs_clean": {
+        "commands_original": 2546,
+        "commands_converted": 2535,
+        "numeric_diffs": [],
+        "only_in_original": [
+          {
+            "key": "ADD_COMPOSITION_SET CL_SPL",
+            "line": 336,
+            "text": "ADD_COMPOSITION_SET CL_SPL :MG: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET CL_SPL",
+            "line": 338,
+            "text": "ADD_COMPOSITION_SET CL_SPL :SI: !"
+          },
+          {
+            "key": "ADD_COMPOSITION_SET TH_DP_GPB",
+            "line": 333,
+            "text": "ADD_COMPOSITION_SET TH_DP_GPB :MG:MG:AL:CU:CU: !"
+          },
+          {
+            "key": "ATTACH_CONTRIBUTION",
+            "line": 330,
+            "text": "ATTACH_CONTRIBUTION GP_MAT FCC_A1 ORDER_DISORDER !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,*;0)",
+            "line": 349,
+            "text": "PARAMETER HMVA(FCC_A1,*;0) 273.00 +64200; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,AL:*;0)",
+            "line": 352,
+            "text": "PARAMETER HMVA(FCC_A1,AL:*;0) 273.00 +64200; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,CU:*;0)",
+            "line": 354,
+            "text": "PARAMETER HMVA(FCC_A1,CU:*;0) 273.00 +125000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,FE:*;0)",
+            "line": 356,
+            "text": "PARAMETER HMVA(FCC_A1,FE:*;0) 273.00 +135000; 6000.00 N REF:75 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,MG:*;0)",
+            "line": 358,
+            "text": "PARAMETER HMVA(FCC_A1,MG:*;0) 273.00 +64200; 6000.00 N REF:pov11 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,NI:*;0)",
+            "line": 360,
+            "text": "PARAMETER HMVA(FCC_A1,NI:*;0) 273.00 +170000; 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER HMVA(FCC_A1,SI:*;0)",
+            "line": 362,
+            "text": "PARAMETER HMVA(FCC_A1,SI:*;0) 273.00 +64200; 6000.00 N REF:pov11 !"
+          },
+          {
+            "key": "PARAMETER SE(GP_MAT)",
+            "line": 4629,
+            "text": "PARAMETER SE(GP_MAT) 273.00 +0.1; 6000.00 N REF:koze12 !"
+          },
+          {
+            "key": "REFERENCE_ELEMENT",
+            "line": 327,
+            "text": "REFERENCE_ELEMENT AL !"
+          }
+        ],
+        "only_in_converted": [
+          {
+            "key": "TYPE_DEFINITION % SEQ",
+            "line": 338,
+            "text": "TYPE_DEFINITION % SEQ * !"
+          },
+          {
+            "key": "TYPE_DEFINITION X GES",
+            "line": 337,
+            "text": "TYPE_DEFINITION X GES AMEND_PHASE_DESCRIPTION GP_MAT DIS_PART FCC_A1 !"
+          }
+        ]
+      },
+      "clean_vs_merged": {
+        "commands_original": 2535,
+        "commands_converted": 2694,
+        "numeric_diffs": [],
+        "only_in_original": [],
+        "only_in_converted": [
+          {
+            "key": "FUNCTION D0AL_FCC",
+            "line": 7523,
+            "text": "FUNCTION D0AL_FCC 273.00 +1.39e-5; 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "FUNCTION D0CR_FCC",
+            "line": 7529,
+            "text": "FUNCTION D0CR_FCC 273.00 +5.2e-5; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "FUNCTION D0CU_FCC",
+            "line": 7535,
+            "text": "FUNCTION D0CU_FCC 273.00 +6.0E-5-4.7E-8*T+2.5e-11*T**2; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION D0FE_FCC",
+            "line": 7553,
+            "text": "FUNCTION D0FE_FCC 273.00 +7.0E-5; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION D0MG_HCP",
+            "line": 7541,
+            "text": "FUNCTION D0MG_HCP 273.00 +5.7E-5; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "FUNCTION D0ZN_HCP",
+            "line": 7547,
+            "text": "FUNCTION D0ZN_HCP 273.00 +3.14E-5; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "FUNCTION QAL_FCC",
+            "line": 7520,
+            "text": "FUNCTION QAL_FCC 273.00 +127200; 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "FUNCTION QCR_FCC",
+            "line": 7526,
+            "text": "FUNCTION QCR_FCC 273.00 +235000; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION QCU_FCC",
+            "line": 7532,
+            "text": "FUNCTION QCU_FCC 273.00 +204670; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION QFE_FCC",
+            "line": 7550,
+            "text": "FUNCTION QFE_FCC 273.00 +286000; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "FUNCTION QMG_HCP",
+            "line": 7538,
+            "text": "FUNCTION QMG_HCP 273.00 +112499; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "FUNCTION QZN_HCP",
+            "line": 7544,
+            "text": "FUNCTION QZN_HCP 273.00 +76569; 6000.00 N REF:10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,*)",
+            "line": 7558,
+            "text": "PARAMETER MQ(FCC_A1&AL,*) 273.00 -QAL_FCC+R*T*LN(D0AL_FCC); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,CR:*;0)",
+            "line": 7592,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,CR:*;0) 273.00 +335000; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,CU:*;0)",
+            "line": 7595,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,CU:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,NI:*;0)",
+            "line": 7598,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,NI:*;0) 273.00 -41300-91.2*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,SI:*;0)",
+            "line": 7601,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,SI:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,TI:*;0)",
+            "line": 7604,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,TI:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,ZN:*;0)",
+            "line": 7622,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,ZN:*;0) 273.00 +30169+R*T*LN(1.44e-6); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL,ZN:*;1)",
+            "line": 7625,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL,ZN:*;1) 273.00 +11835+R*T*LN(108.95); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,AL:*)",
+            "line": 7561,
+            "text": "PARAMETER MQ(FCC_A1&AL,AL:*) 273.00 -QAL_FCC+R*T*LN(D0AL_FCC); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CR,NI:*;0)",
+            "line": 7607,
+            "text": "PARAMETER MQ(FCC_A1&AL,CR,NI:*;0) 273.00 -53200; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CR:*)",
+            "line": 7564,
+            "text": "PARAMETER MQ(FCC_A1&AL,CR:*) 273.00 -235000-82*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CU,FE:*;0)",
+            "line": 7610,
+            "text": "PARAMETER MQ(FCC_A1&AL,CU,FE:*;0) 273.00 -92388.59; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CU,MN:*;0)",
+            "line": 7613,
+            "text": "PARAMETER MQ(FCC_A1&AL,CU,MN:*;0) 273.00 +81540.1; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CU,SI:*;0)",
+            "line": 7616,
+            "text": "PARAMETER MQ(FCC_A1&AL,CU,SI:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,CU:*)",
+            "line": 7567,
+            "text": "PARAMETER MQ(FCC_A1&AL,CU:*) 273.00 -181583.4-99.8*T; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,FE:*)",
+            "line": 7570,
+            "text": "PARAMETER MQ(FCC_A1&AL,FE:*) 273.00 -QFE_FCC +R*T*LN(5.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,MG:*)",
+            "line": 7574,
+            "text": "PARAMETER MQ(FCC_A1&AL,MG:*) 273.00 -QAL_FCC+R*T*LN(D0AL_FCC); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,MN:*)",
+            "line": 7577,
+            "text": "PARAMETER MQ(FCC_A1&AL,MN:*) 273.00 -212755.85-98.07*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,NI,TI:*;0)",
+            "line": 7619,
+            "text": "PARAMETER MQ(FCC_A1&AL,NI,TI:*;0) 273.00 -53200; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,NI:*)",
+            "line": 7580,
+            "text": "PARAMETER MQ(FCC_A1&AL,NI:*) 273.00 -284000+R*T*LN(6.41E-4); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,SI:*)",
+            "line": 7583,
+            "text": "PARAMETER MQ(FCC_A1&AL,SI:*) 273.00 -286000+60.4*T; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,TI:*)",
+            "line": 7586,
+            "text": "PARAMETER MQ(FCC_A1&AL,TI:*) 273.00 -284000+R*T*LN(6.41E-4); 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&AL,ZN:*)",
+            "line": 7589,
+            "text": "PARAMETER MQ(FCC_A1&AL,ZN:*) 273.00 -83255+R*T*LN(1.4E-5); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,*)",
+            "line": 7628,
+            "text": "PARAMETER MQ(FCC_A1&CR,*) 273.00 -261000+R*T*LN(6.4e-1); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL,CR:*;0)",
+            "line": 7637,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL,CR:*;0) 273.00 +487000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,AL,NI:*;0)",
+            "line": 7640,
+            "text": "PARAMETER MQ(FCC_A1&CR,AL,NI:*;0) 273.00 -118000; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR,NI:*;0)",
+            "line": 7643,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR,NI:*;0) 273.00 -168000; 6000.00 N REF:35 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,CR:*)",
+            "line": 7631,
+            "text": "PARAMETER MQ(FCC_A1&CR,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CR,NI:*)",
+            "line": 7634,
+            "text": "PARAMETER MQ(FCC_A1&CR,NI:*) 273.00 -287000-64.4*T; 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,*)",
+            "line": 7646,
+            "text": "PARAMETER MQ(FCC_A1&CU,*) 273.00 -131000+R*T*LN(5.6e-5); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,CU:*;0)",
+            "line": 7675,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,CU:*;0) 273.00 -31461.4+78.91*T; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,MG:*;0)",
+            "line": 7687,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,MG:*;0) 273.00 +175000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,MN:*;0)",
+            "line": 7678,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,MN:*;0) 273.00 +500000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,MN:*;1)",
+            "line": 7681,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,MN:*;1) 273.00 +500000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,MN:*;2)",
+            "line": 7684,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,MN:*;2) 273.00 +500000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,SI:*;0)",
+            "line": 7690,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,SI:*;0) 273.00 -300000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL,ZN:*;0)",
+            "line": 7693,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL,ZN:*;0) 273.00 -250000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,AL:*)",
+            "line": 7649,
+            "text": "PARAMETER MQ(FCC_A1&CU,AL:*) 273.00 -131000+R*T*LN(5.6e-5); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,FE:*;0)",
+            "line": 7702,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,FE:*;0) 273.00 -4930.84-24.75*T; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,MN:*;0)",
+            "line": 7705,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,MN:*;0) 273.00 -2905.01-11.91*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,NI:*;0)",
+            "line": 7696,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,NI:*;0) 273.00 +14204.2-4.98*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,SI:*;0)",
+            "line": 7708,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,SI:*;0) 273.00 +75000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,SI:*;1)",
+            "line": 7711,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,SI:*;1) 273.00 +25000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,SI:*;2)",
+            "line": 7714,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,SI:*;2) 273.00 +25000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU,ZN:*;0)",
+            "line": 7699,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU,ZN:*;0) 273.00 -4930.8-24.75*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,CU:*)",
+            "line": 7652,
+            "text": "PARAMETER MQ(FCC_A1&CU,CU:*) 273.00 -QCU_FCC +R*T*LN(1.0*D0CU_FCC); 6000.00 N REF:10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,FE:*)",
+            "line": 7656,
+            "text": "PARAMETER MQ(FCC_A1&CU,FE:*) 273.00 -QFE_FCC +R*T*LN(1.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,MG:*)",
+            "line": 7660,
+            "text": "PARAMETER MQ(FCC_A1&CU,MG:*) 273.00 -112499-81.26*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,MN:*)",
+            "line": 7663,
+            "text": "PARAMETER MQ(FCC_A1&CU,MN:*) 273.00 -212755.85-98.07*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,NI,ZN:*;0)",
+            "line": 7717,
+            "text": "PARAMETER MQ(FCC_A1&CU,NI,ZN:*;0) 273.00 -157292.73; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,NI:*)",
+            "line": 7669,
+            "text": "PARAMETER MQ(FCC_A1&CU,NI:*) 273.00 -263689.7-77.04*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,SI:*)",
+            "line": 7666,
+            "text": "PARAMETER MQ(FCC_A1&CU,SI:*) 273.00 -286000+60.4*T; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&CU,ZN:*)",
+            "line": 7672,
+            "text": "PARAMETER MQ(FCC_A1&CU,ZN:*) 273.00 -91608.6-82.63*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,*)",
+            "line": 7720,
+            "text": "PARAMETER MQ(FCC_A1&FE,*) 273.00 -199000+R*T*LN(2.6e-1); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,AL,CU:*;0)",
+            "line": 7744,
+            "text": "PARAMETER MQ(FCC_A1&FE,AL,CU:*;0) 273.00 +214878.6; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,AL:*)",
+            "line": 7723,
+            "text": "PARAMETER MQ(FCC_A1&FE,AL:*) 273.00 -199000+R*T*LN(2.6e-1); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;0)",
+            "line": 7762,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;0) 273.00 -740000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;1)",
+            "line": 7765,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;1) 273.00 -540000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;2)",
+            "line": 7768,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE,NI:*;2) 273.00 +750000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,FE:*)",
+            "line": 7738,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,FE:*) 273.00 +15900; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR,NI:*)",
+            "line": 7741,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR,NI:*) 273.00 -77500; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CR:*)",
+            "line": 7726,
+            "text": "PARAMETER MQ(FCC_A1&FE,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;0)",
+            "line": 7747,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;0) 273.00 -100000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;1)",
+            "line": 7750,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;1) 273.00 -125000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;2)",
+            "line": 7753,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU,FE:*;2) 273.00 -50000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,CU:*)",
+            "line": 7729,
+            "text": "PARAMETER MQ(FCC_A1&FE,CU:*) 273.00 -207421-81.91*T; 6000.00 N REF:36 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;0)",
+            "line": 7756,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;0) 273.00 -115000+104*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;1)",
+            "line": 7759,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE,NI:*;1) 273.00 +78800-73.3*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,FE:*)",
+            "line": 7732,
+            "text": "PARAMETER MQ(FCC_A1&FE,FE:*) 273.00 -QFE_FCC+R*T*LN(D0FE_FCC); 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&FE,NI:*)",
+            "line": 7735,
+            "text": "PARAMETER MQ(FCC_A1&FE,NI:*) 273.00 -287000-67.5*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,*)",
+            "line": 7771,
+            "text": "PARAMETER MQ(FCC_A1&MG,*) 273.00 -115000+R*T*LN(7.5e-6); 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL,CU:*;0)",
+            "line": 7798,
+            "text": "PARAMETER MQ(FCC_A1&MG,AL,CU:*;0) 273.00 +200000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL,MG,ZN:*;0)",
+            "line": 7789,
+            "text": "PARAMETER MQ(FCC_A1&MG,AL,MG,ZN:*;0) 273.00 +1e-8; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL,MG,ZN:*;1)",
+            "line": 7792,
+            "text": "PARAMETER MQ(FCC_A1&MG,AL,MG,ZN:*;1) 273.00 +1e-8; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL,MG,ZN:*;2)",
+            "line": 7795,
+            "text": "PARAMETER MQ(FCC_A1&MG,AL,MG,ZN:*;2) 273.00 -2330804; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL,MG:*;0)",
+            "line": 7786,
+            "text": "PARAMETER MQ(FCC_A1&MG,AL,MG:*;0) 273.00 +53551; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL,SI:*;0)",
+            "line": 7801,
+            "text": "PARAMETER MQ(FCC_A1&MG,Al,SI:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,AL:*)",
+            "line": 7774,
+            "text": "PARAMETER MQ(FCC_A1&MG,AL:*) 273.00 -119000+R*T*LN(1e-5); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,CU,MG:*;0)",
+            "line": 7804,
+            "text": "PARAMETER MQ(FCC_A1&MG,CU,MG:*;0) 273.00 +125000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,CU,MG:*;1)",
+            "line": 7807,
+            "text": "PARAMETER MQ(FCC_A1&MG,CU,MG:*;1) 273.00 +50000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,CU,MG:*;2)",
+            "line": 7810,
+            "text": "PARAMETER MQ(FCC_A1&MG,CU,MG:*;2) 273.00 +50000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,CU:*)",
+            "line": 7777,
+            "text": "PARAMETER MQ(FCC_A1&MG,CU:*) 273.00 -170567-98.84*T; 6000.00 N REF:40 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,MG:*)",
+            "line": 7780,
+            "text": "PARAMETER MQ(FCC_A1&MG,MG:*) 273.00 -112499+R*T*LN(5.7e-5); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MG,ZN:*)",
+            "line": 7783,
+            "text": "PARAMETER MQ(FCC_A1&MG,ZN:*) 273.00 -71147+R*T*LN(3.16e-4); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,*)",
+            "line": 7813,
+            "text": "PARAMETER MQ(FCC_A1&MN,*) 273.00 -215000+R*T*LN(2.2e-2); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,AL,CU:*;0)",
+            "line": 7828,
+            "text": "PARAMETER MQ(FCC_A1&MN,AL,CU:*;0) 273.00 +2824.41; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,AL:*)",
+            "line": 7816,
+            "text": "PARAMETER MQ(FCC_A1&MN,AL:*) 273.00 -215000+R*T*LN(2.2e-2); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CU,MN:*;0)",
+            "line": 7825,
+            "text": "PARAMETER MQ(FCC_A1&MN,CU,MN:*;0) 273.00 -16533.17-130.19*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,CU:*)",
+            "line": 7819,
+            "text": "PARAMETER MQ(FCC_A1&MN,CU:*) 273.00 -193085.32-81.86*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&MN,MN:*)",
+            "line": 7822,
+            "text": "PARAMETER MQ(FCC_A1&MN,MN:*) 273.00 -212755.85-98.07*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,*)",
+            "line": 7831,
+            "text": "PARAMETER MQ(FCC_A1&NI,*) 273.00 -145900+R*T*LN(0.00044); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,CR:*;0)",
+            "line": 7855,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,CR:*;0) 273.00 +211000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,NI:*;0)",
+            "line": 7858,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,NI:*;0) 273.00 -11300+65.5*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL,TI:*;0)",
+            "line": 7861,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL,TI:*;0) 273.00 -211000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,AL:*)",
+            "line": 7834,
+            "text": "PARAMETER MQ(FCC_A1&NI,AL:*) 273.00 -145900+R*T*LN(0.00044); 6000.00 N REF:12 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;0)",
+            "line": 7888,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;0) 273.00 +1840000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;1)",
+            "line": 7891,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;1) 273.00 +670000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;2)",
+            "line": 7894,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE,NI:*;2) 273.00 -1120000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,FE:*;0)",
+            "line": 7864,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,FE:*;0) 273.00 -119000; 6000.00 N REF:17 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR,NI:*;0)",
+            "line": 7867,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR,NI:*;0) 273.00 -81000; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CR:*)",
+            "line": 7837,
+            "text": "PARAMETER MQ(FCC_A1&NI,CR:*) 273.00 -235000-82.0*T; 6000.00 N REF:19 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CU,NI,ZN:*;0)",
+            "line": 7897,
+            "text": "PARAMETER MQ(FCC_A1&NI,CU,NI,ZN:*;0) 273.00 -1233849; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CU,NI:*;0)",
+            "line": 7870,
+            "text": "PARAMETER MQ(FCC_A1&NI,CU,NI:*;0) 273.00 +39620.8-24.19*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CU,ZN:*;0)",
+            "line": 7873,
+            "text": "PARAMETER MQ(FCC_A1&NI,CU,ZN:*;0) 273.00 -55863; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,CU:*)",
+            "line": 7840,
+            "text": "PARAMETER MQ(FCC_A1&NI,CU:*) 273.00 -229936.8-72.83*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;0)",
+            "line": 7876,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;0) 273.00 +124000-51.4*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;1)",
+            "line": 7879,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE,NI:*;1) 273.00 -300000+213*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,FE:*)",
+            "line": 7843,
+            "text": "PARAMETER MQ(FCC_A1&NI,FE:*) 273.00 -286000-86.0*T; 6000.00 N REF:18 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI,TI:*;0)",
+            "line": 7882,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI,TI:*;0) 273.00 -81000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI,ZN:*;0)",
+            "line": 7885,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI,ZN:*;0) 273.00 -7648.5; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,NI:*)",
+            "line": 7846,
+            "text": "PARAMETER MQ(FCC_A1&NI,NI:*) 273.00 -271377.6-81.79*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,TI:*)",
+            "line": 7849,
+            "text": "PARAMETER MQ(FCC_A1&NI,TI:*) 273.00 -287000-69.8*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&NI,ZN:*)",
+            "line": 7852,
+            "text": "PARAMETER MQ(FCC_A1&NI,ZN:*) 273.00 -74404.5-97.66*T; 6000.00 N REF:42 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,*)",
+            "line": 7900,
+            "text": "PARAMETER MQ(FCC_A1&SI,*) 273.00 -123900+R*T*LN(0.35e-4); 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL,CU:*;0)",
+            "line": 7916,
+            "text": "PARAMETER MQ(FCC_A1&SI,AL,CU:*;0) 273.00 -400000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL,MG:*;0)",
+            "line": 7919,
+            "text": "PARAMETER MQ(FCC_A1&SI,Al,MG:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL,SI:*;0)",
+            "line": 7922,
+            "text": "PARAMETER MQ(FCC_A1&SI,AL,SI:*;0) 273.00 +1e-8; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,AL:*)",
+            "line": 7903,
+            "text": "PARAMETER MQ(FCC_A1&SI,AL:*) 273.00 -123900+R*T*LN(0.35e-4); 6000.00 N REF:44 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,CU,SI:*;0)",
+            "line": 7925,
+            "text": "PARAMETER MQ(FCC_A1&SI,CU,SI:*;0) 273.00 +75000; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,CU,SI:*;1)",
+            "line": 7928,
+            "text": "PARAMETER MQ(FCC_A1&SI,CU,SI:*;1) 273.00 +25000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,CU,SI:*;2)",
+            "line": 7931,
+            "text": "PARAMETER MQ(FCC_A1&SI,CU,SI:*;2) 273.00 +25000; 6000.00 N REF:pov14 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,CU:*)",
+            "line": 7906,
+            "text": "PARAMETER MQ(FCC_A1&SI,CU:*) 273.00 -181426.12-101.6*T; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,FE:*)",
+            "line": 7909,
+            "text": "PARAMETER MQ(FCC_A1&SI,FE:*) 273.00 -QFE_FCC +R*T*LN(10.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&SI,SI:*)",
+            "line": 7913,
+            "text": "PARAMETER MQ(FCC_A1&SI,SI:*) 273.00 -286000+60.4*T; 6000.00 N REF:41 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,*)",
+            "line": 7934,
+            "text": "PARAMETER MQ(FCC_A1&TI,*) 273.00 -260000+R*T*LN(1.12e-1); 6000.00 N REF:46 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL,NI:*;0)",
+            "line": 7944,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL,NI:*;0) 273.00 -175000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,AL,TI:*;0)",
+            "line": 7947,
+            "text": "PARAMETER MQ(FCC_A1&TI,AL,TI:*;0) 273.00 +275000; 6000.00 N REF:pov13 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,FE:*)",
+            "line": 7937,
+            "text": "PARAMETER MQ(FCC_A1&TI,FE:*) 273.00 -QFE_FCC +R*T*LN(4.0*D0FE_FCC); 6000.00 N REF:31 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,NI,TI:*;0)",
+            "line": 7950,
+            "text": "PARAMETER MQ(FCC_A1&TI,NI,TI:*;0) 273.00 -68000; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&TI,NI:*)",
+            "line": 7941,
+            "text": "PARAMETER MQ(FCC_A1&TI,NI:*) 273.00 -256900-77.4*T; 6000.00 N REF:20 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,*)",
+            "line": 7953,
+            "text": "PARAMETER MQ(FCC_A1&ZN,*) 273.00 -120000+R*T*LN(2.4e-5); 6000.00 N REF:pov10 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,AL,MG,ZN:*;0)",
+            "line": 7977,
+            "text": "PARAMETER MQ(FCC_A1&ZN,AL,MG,ZN:*;0) 273.00 -3696070; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,AL,ZN:*;0)",
+            "line": 7971,
+            "text": "PARAMETER MQ(FCC_A1&ZN,AL,ZN:*;0) 273.00 -40720+31.7*T; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,AL,ZN:*;1)",
+            "line": 7974,
+            "text": "PARAMETER MQ(FCC_A1&ZN,AL,ZN:*;1) 273.00 +147763-133.7*T; 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,AL:*)",
+            "line": 7956,
+            "text": "PARAMETER MQ(FCC_A1&ZN,AL:*) 273.00 -120000+R*T*LN(2.4e-5); 6000.00 N REF:pov09 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,CU,NI:*;0)",
+            "line": 7980,
+            "text": "PARAMETER MQ(FCC_A1&ZN,CU,NI:*;0) 273.00 -17883; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,CU,ZN:*;0)",
+            "line": 7983,
+            "text": "PARAMETER MQ(FCC_A1&ZN,CU,ZN:*;0) 273.00 -68455.6+36*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,CU:*)",
+            "line": 7959,
+            "text": "PARAMETER MQ(FCC_A1&ZN,CU:*) 273.00 -190832.4-86.10*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,MG:*)",
+            "line": 7968,
+            "text": "PARAMETER MQ(FCC_A1&ZN,MG:*) 273.00 -73706+R*T*LN(3.16e-5); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,NI,ZN:*;0)",
+            "line": 7986,
+            "text": "PARAMETER MQ(FCC_A1&ZN,NI,ZN:*;0) 273.00 +12434.9-52.89*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,NI:*)",
+            "line": 7962,
+            "text": "PARAMETER MQ(FCC_A1&ZN,NI:*) 273.00 -273542.1-70.34*T; 6000.00 N REF:43 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZN,ZN:*)",
+            "line": 7965,
+            "text": "PARAMETER MQ(FCC_A1&ZN,ZN:*) 273.00 -76569+R*T*LN(3.14e-5); 6000.00 N REF:32 !"
+          },
+          {
+            "key": "PARAMETER MQ(FCC_A1&ZR,*)",
+            "line": 7989,
+            "text": "PARAMETER MQ(FCC_A1&ZR,*) 273.00 -242000+R*T*LN(7.28e-2); 6000.00 N REF:37 !"
+          },
+          {
+            "key": "PARAMETER MQ(LIQUID&AL,*)",
+            "line": 7992,
+            "text": "PARAMETER MQ(LIQUID&AL,*) 273.00 -0.6*QAL_FCC#+R*T*LN(+5*D0AL_FCC#); 6000.00 N REF:pov23 !"
+          },
+          {
+            "key": "PARAMETER MQ(LIQUID&FE,*)",
+            "line": 7995,
+            "text": "PARAMETER MQ(LIQUID&FE,*) 273.00 -0.73*QAL_FCC#+R*T*LN(+16*D0AL_FCC#); 6000.00 N REF:pov23 !"
+          },
+          {
+            "key": "PARAMETER MQ(LIQUID&MN,*)",
+            "line": 7998,
+            "text": "PARAMETER MQ(LIQUID&MN,*) 273.00 -0.62*QAL_FCC#+R*T*LN(+4*D0AL_FCC#); 6000.00 N REF:pov23 !"
+          },
+          {
+            "key": "PARAMETER MQ(LIQUID&SI,*)",
+            "line": 8001,
+            "text": "PARAMETER MQ(LIQUID&SI,*) 273.00 -0.7*QAL_FCC#+R*T*LN(+11*D0AL_FCC#); 6000.00 N REF:pov23 !"
+          }
+        ]
+      }
+    }
+  },
+  "rules": {},
+  "pdm_b2_blocks": {
+    "mc_fe:G(PDMN_B2,MN:PD;0)": {
+      "original": "PARAMETER G(PDMN_B2,MN:PD;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !",
+      "clean": "PARAMETER G(PDMN_B2,MN:PD;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N REF:pov14 !",
+      "merged": "PARAMETER G(PDMN_B2,MN:PD;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1)+0.5*GHSERMN# -5*T*LN(T)+0.5*GHSERPD#; 6000.00 N REF:pov14 !"
+    },
+    "mc_fe:G(PDMN_B2,PD:MN;0)": {
+      "original": "PARAMETER G(PDMN_B2,PD:MN;0) 273.00 273 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N ; 6000.00 N REF:pov14 !",
+      "clean": "PARAMETER G(PDMN_B2,PD:MN;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N REF:pov14 !",
+      "merged": "PARAMETER G(PDMN_B2,PD:MN;0) 273.00 +46000-23*T +0.05*T**(+2)-1e-05*T**(+3)+1000000*T**(-1) -5*T*LN(T)+0.5*GHSERMN#+0.5*GHSERPD#; 6000.00 N REF:pov14 !"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+==============================================================================
+VOLNA 25-B, SWODKA: granica oshibki ot tokena '273' (BL-42)
+==============================================================================
+Dwojnaq sistema Pd-Mn, sostaw X(PD) = 0.50, komponenty PD,MN.
+Wypusk: swobodnyj chlen 46000 Dzh/mol'; +273: 46273 Dzh/mol'.
+Rawnowesie pycalphad 0.11.2, faza PDMN_B2, T 600-1200 K shag 10 K
+(uchastok 1190-1300 K — dla urownq 0.99, granica_dopolnenie.json).
+
+GRANICY FAZY PDMN_B2 (temperatura peresecheniq urownq doli):
+  uroven' | wypusk, K | +273, K | sdwig, K | otkuda
+     0.01 |    1002.43 |  1033.84 |   +31.41 | 600-1200 K
+      0.5 |    1099.75 |  1139.36 |   +39.61 | 600-1200 K
+     0.99 |    1187.52 |  1228.42 |   +40.90 | dopolnenie 1190-1300 K
+
+MAKSIMAL'NYE SDWIGI NA RAZWERTKE 600-1200 K:
+  doli fazy: -25.39 proc. punktow pri T = 1180 K (95.96 % -> 70.58 %)
+  |dF| maks: 25.39 proc. punktow
+  mol'naq änergiq Gibbsa: +128.25 Dzh/mol' pri T = 1200 K
+  |dGM| maks: 128.25 Dzh/mol'
+
+Kontrol'nye tochki trojnoj sistemy Pd0.30Mn0.30Fe0.40 (700, 900, 1100 K):
+  f(PDMN_B2) = 0.000000 w obeih bazah, dGM = +0.000 Dzh/mol'.
+  PDMN_B2 w ätih sostawah ne ustojchiwa — sdwig na nih ne wliqet.
+
+OTNOSITEL'NYE WELICHINY:
+  sdwig postonnoj 273 Dzh/mol' ot sformirowannoj 46000 — 0.593 %
+  sdwig GM 128.25 Dzh/mol' ot GM = -95326.01 Dzh/mol' pri 1200 K — 0.135 %
