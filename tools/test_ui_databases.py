@@ -68,6 +68,28 @@ class DatabasesSectionTest(unittest.TestCase):
         self.assertIn("ODC Open Database License (ODbL)", text)
         self.assertIn("Database Contents License (DbCL)", text)
 
+    def test_004_every_failure_kind_has_its_own_phrase(self) -> None:
+        """BL-83: причина отказа выходит на экран своим текстом, а не общей фразой.
+
+        Проверяется связка, а не рендер: у каждой разновидности
+        ``DatabaseCatalogError.kind`` обязана быть своя фраза, и все фразы
+        разные — иначе смысл правки пропадает.
+        """
+
+        sys.path.insert(0, str(APP))
+        import thermogar_database_catalog as catalog
+        import thermogar_tab_databases as section
+
+        self.assertEqual(set(section.REASON_BY_KIND), set(catalog.DatabaseCatalogError.KINDS))
+        phrases = list(section.REASON_BY_KIND.values())
+        self.assertEqual(len(set(phrases)), len(phrases), phrases)
+        for kind in catalog.DatabaseCatalogError.KINDS:
+            error = catalog.DatabaseCatalogError("технический текст", kind=kind)
+            self.assertEqual(error.kind, kind)
+            self.assertEqual(section.REASON_BY_KIND[kind], section.REASON_BY_KIND[error.kind])
+        unknown = catalog.DatabaseCatalogError("технический текст", kind="чужой")
+        self.assertEqual(unknown.kind, "passport")
+
 
 if __name__ == "__main__":
     unittest.main()

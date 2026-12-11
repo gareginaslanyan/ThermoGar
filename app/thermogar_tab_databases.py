@@ -29,6 +29,20 @@ LICENSE_CAPTION = (
 LICENSE_BUTTON = "Открыть текст лицензии"
 LICENSE_BASE_LABEL = "База"
 MISSING_PASSPORT = "Паспорт базы не найден: база не подключена"
+# BL-83: причина отказа по сорту, а не одна общая фраза на всё. Полный текст
+# отказа остаётся техническим и уходит в «Технические сведения» (решение 21-Ж).
+FILE_MISMATCH = "Файл базы не совпадает с паспортом: база не подключена"
+ID_TAKEN = "Идентификатор базы занят поставкой: у своей базы должно быть другое имя"
+NO_LICENSE_TEXT = "У базы нет текста лицензии: база не подключена"
+PATH_OUTSIDE = "Паспорт базы указывает путь вне папки проекта: база не подключена"
+REASON_BY_KIND = {
+    "passport": MISSING_PASSPORT,
+    "file": FILE_MISMATCH,
+    "id": ID_TAKEN,
+    "license": NO_LICENSE_TEXT,
+    "path": PATH_OUTSIDE,
+}
+TECHNICAL_TITLE = "Технические сведения"
 COLUMNS = ("База", "Элементов", "Фаз", "Лицензия", "Происхождение")
 
 
@@ -71,8 +85,11 @@ def render_databases_section(
     st.caption(SECTION_CAPTION)
     try:
         items = catalog.overview(project_root, state_root)
-    except catalog.DatabaseCatalogError:
-        st.error(MISSING_PASSPORT)
+    except catalog.DatabaseCatalogError as error:
+        kind = getattr(error, "kind", "passport")
+        st.error(REASON_BY_KIND.get(kind, MISSING_PASSPORT))
+        with st.expander(TECHNICAL_TITLE, expanded=False):
+            st.caption(str(error))
         return
 
     st.dataframe(

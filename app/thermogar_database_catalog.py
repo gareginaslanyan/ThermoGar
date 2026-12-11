@@ -28,7 +28,24 @@ PASSPORT_SCHEMA: Final = "THERMOGAR-DATABASE-PASSPORT-1"
 
 
 class DatabaseCatalogError(ValueError):
-    """Паспорт базы отсутствует, повреждён или не сходится с файлом."""
+    """Паспорт базы отсутствует, повреждён или не сходится с файлом.
+
+    ``kind`` говорит разделу «Базы», какую фразу показать пользователю; полный
+    текст остаётся техническим и уходит в «Технические сведения». Сегодня
+    значений пять (BL-83):
+
+    * ``passport`` — паспорта нет, он не читается, схема чужая или поля не те;
+    * ``file`` — файл базы не найден или не совпал с паспортом;
+    * ``id`` — идентификатор базы занят поставкой;
+    * ``license`` — у базы нет текста лицензии;
+    * ``path`` — путь к базе ведёт вне папки проекта.
+    """
+
+    KINDS = ("passport", "file", "id", "license", "path")
+
+    def __init__(self, message: str, kind: str = "passport") -> None:
+        super().__init__(message)
+        self.kind = kind if kind in self.KINDS else "passport"
 
 
 @dataclass(frozen=True)
@@ -225,7 +242,8 @@ def merged_catalog(
     if clash:
         raise DatabaseCatalogError(
             "Идентификатор базы уже занят поставкой: " + ", ".join(clash)
-            + ". Дайте пользовательской базе другой идентификатор."
+            + ". Дайте пользовательской базе другой идентификатор.",
+            kind="id",
         )
     combined = dict(shipped)
     combined.update(user)
@@ -239,11 +257,14 @@ def database_path(passport: DatabasePassport, project_root: str | Path) -> Path:
     relative = Path(passport.relative_path)
     if relative.is_absolute() or ".." in relative.parts:
         raise DatabaseCatalogError(
-            f"{passport.id}: путь к базе должен быть относительным и без «..»."
+            f"{passport.id}: путь к базе должен быть относительным и без «..».",
+            kind="path",
         )
     target = (root / relative).resolve()
     if root != target and root not in target.parents:
-        raise DatabaseCatalogError(f"{passport.id}: путь к базе ведёт за пределы проекта.")
+        raise DatabaseCatalogError(
+            f"{passport.id}: путь к базе ведёт за пределы проекта.", kind="path"
+        )
     return target
 
 
@@ -260,17 +281,21 @@ def verify(passport: DatabasePassport, project_root: str | Path) -> Path:
 
     path = database_path(passport, project_root)
     if not path.is_file():
-        raise DatabaseCatalogError(f"Файл базы не найден: {passport.relative_path}.")
+        raise DatabaseCatalogError(
+            f"Файл базы не найден: {passport.relative_path}.", kind="file"
+        )
     actual_size = path.stat().st_size
     if actual_size != passport.size_bytes:
         raise DatabaseCatalogError(
             f"Файл базы изменился: {passport.relative_path} — "
-            f"{actual_size} байт вместо {passport.size_bytes}."
+            f"{actual_size} байт вместо {passport.size_bytes}.",
+            kind="file",
         )
     actual = _file_sha256(path)
     if actual != passport.sha256:
         raise DatabaseCatalogError(
-            f"Файл базы изменился: {passport.relative_path} — сумма не совпала."
+            f"Файл базы изменился: {passport.relative_path} — сумма не совпала.",
+            kind="file",
         )
     return path
 
@@ -284,7 +309,8 @@ def license_paths(passport: DatabasePassport, project_root: str | Path) -> list[
         path = root / relative
         if not path.is_file():
             raise DatabaseCatalogError(
-                f"{passport.id}: нет текста лицензии {name} ({relative})."
+                f"{passport.id}: нет текста лицензии {name} ({relative}).",
+                kind="license",
             )
         result.append(path)
     return result
