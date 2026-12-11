@@ -1,0 +1,83 @@
+Волна 25-А (BL-5): цена исключения C15_LAVES для SEW 410 Nb
+==============================================================================
+Состав, мас.%: C=0.03, CR=25.8, NI=6.3, MO=3.2, CU=3, MN=1.4, SI=0.8, N=0.22, NB=0.51
+Сняты следовые: P=0.03, S=0.01 (их фазы M2P/M3P/MNS_Q роняют сходимость, на C15_LAVES не влияют)
+Источник состава: Cardoso W.S., Baptista R.C. Laves phase precipitation and sigma phase transformation in a duplex stainless steel microalloyed with niobium. Materia (Rio J.) 27(2), 2022, DOI 10.1590/S1517-707620220002.1300, Table 1 (variant 0.51 wt.% Nb)
+
+Конфигурации:
+  release          — как выпускается: патченная база, C15_LAVES снята политикой (databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb)
+  exclusion_lifted — патченная база, C15_LAVES разрешена: цена исключения из кода (databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb)
+  as_database      — непатченный двойник: как в базе, без патча и без исключения (databases/diagnostic/fe/mc_fe_v2062_unpatched_with_mobility.thermogar.tdb)
+Ядро фаз: BCC_B2, C15_LAVES, FCC_A1, GAMMA_PRIME, G_PHASE, LAVES_PHASE, M6C, SIGMA, ZET; вне ядра: M2P, M3P, MNS_Q
+
+   T, K | C15 release |  C15 lifted |  C15 as_db | max|ΔA-B| | max|ΔA-C| |    ΔGM A-B |    ΔGM A-C
+--------------------------------------------------------------------------------------------------
+ 600.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       -0.0 |   +12661.1
+ 625.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12677.5
+ 650.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12690.7
+ 675.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12695.5
+ 700.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.291956 |       -0.0 |   +12680.1
+ 725.00 | — | — |    0.089274 | — | — |          — |          —
+ 750.00 |    0.000000 |    0.000000 | — |  0.000000 | — |       +0.0 |          —
+ 775.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12649.2
+ 800.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12656.5
+ 825.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12663.9
+ 850.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       -0.0 |   +12669.6
+ 875.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12672.5
+ 900.00 |    0.000000 |    0.000000 |    0.089274 |  0.000000 |  0.089274 |       +0.0 |   +12672.0
+
+Доли фаз по конфигурациям, мольные доли:
+  T = 600.00 K
+    release          pdens=300 GM=-24966.579225141686 BCC_B2=0.79882, FCC_A1=0.02655, GAMMA_PRIME=0.05130, G_PHASE=0.01044, LAVES_PHASE=0.05484, M6C=0.04888, ZET=0.00917
+    exclusion_lifted pdens=25 GM=-24966.579220956777 BCC_B2=0.79882, FCC_A1=0.02655, GAMMA_PRIME=0.05130, G_PHASE=0.01044, LAVES_PHASE=0.05484, M6C=0.04888, ZET=0.00917
+    as_database      pdens=25 GM=-37627.72883419106 BCC_B2=0.77063, C15_LAVES=0.08927, FCC_A1=0.05338, M6C=0.00964, SIGMA=0.06744, ZET=0.00964
+  T = 625.00 K
+    release          pdens=300 GM=-26187.461650233934 BCC_B2=0.80096, FCC_A1=0.02664, GAMMA_PRIME=0.04890, G_PHASE=0.01075, LAVES_PHASE=0.05471, M6C=0.04886, ZET=0.00917
+    exclusion_lifted pdens=25 GM=-26187.461679853855 BCC_B2=0.80096, FCC_A1=0.02664, GAMMA_PRIME=0.04890, G_PHASE=0.01075, LAVES_PHASE=0.05471, M6C=0.04886, ZET=0.00917
+    as_database      pdens=25 GM=-38865.00987930116 BCC_B2=0.77090, C15_LAVES=0.08927, FCC_A1=0.05399, M6C=0.00964, SIGMA=0.06649, ZET=0.00969
+  T = 650.00 K
+    release          pdens=25 GM=-27451.636618369495 BCC_B2=0.78917, FCC_A1=0.02672, GAMMA_PRIME=0.04791, G_PHASE=0.01088, LAVES_PHASE=0.05453, M6C=0.04885, SIGMA=0.01277, ZET=0.00918
+    exclusion_lifted pdens=25 GM=-27451.636618369495 BCC_B2=0.78917, FCC_A1=0.02672, GAMMA_PRIME=0.04791, G_PHASE=0.01088, LAVES_PHASE=0.05453, M6C=0.04885, SIGMA=0.01277, ZET=0.00918
+    as_database      pdens=25 GM=-40142.35975180539 BCC_B2=0.77121, C15_LAVES=0.08927, FCC_A1=0.05482, M6C=0.00964, SIGMA=0.06531, ZET=0.00975
+  T = 675.00 K
+    release          pdens=25 GM=-28764.396580360008 BCC_B2=0.70560, FCC_A1=0.02674, GAMMA_PRIME=0.07037, G_PHASE=0.01037, LAVES_PHASE=0.05420, M6C=0.04887, SIGMA=0.07469, ZET=0.00917
+    exclusion_lifted pdens=25 GM=-28764.396580360008 BCC_B2=0.70560, FCC_A1=0.02674, GAMMA_PRIME=0.07037, G_PHASE=0.01037, LAVES_PHASE=0.05420, M6C=0.04887, SIGMA=0.07469, ZET=0.00917
+    as_database      pdens=25 GM=-41459.92248275017 BCC_B2=0.77160, C15_LAVES=0.08927, FCC_A1=0.05584, M6C=0.00964, SIGMA=0.06384, ZET=0.00980
+  T = 700.00 K
+    release          pdens=300 GM=-30137.73985502018 BCC_B2=0.48013, FCC_A1=0.02673, GAMMA_PRIME=0.05598, G_PHASE=0.00376, LAVES_PHASE=0.05345, M6C=0.04891, SIGMA=0.32188, ZET=0.00916
+    exclusion_lifted pdens=25 GM=-30137.739722814964 BCC_B2=0.48013, FCC_A1=0.02673, GAMMA_PRIME=0.05598, G_PHASE=0.00376, LAVES_PHASE=0.05345, M6C=0.04891, SIGMA=0.32188, ZET=0.00916
+    as_database      pdens=100 GM=-42817.853806314124 BCC_B2=0.77209, C15_LAVES=0.08927, FCC_A1=0.05706, M6C=0.00964, SIGMA=0.06209, ZET=0.00985
+  T = 725.00 K
+    release          pdens=None GM=None — (равновесие не сошлось)
+    exclusion_lifted pdens=None GM=None — (равновесие не сошлось)
+    as_database      pdens=100 GM=-44216.28865590878 BCC_B2=0.77270, C15_LAVES=0.08927, FCC_A1=0.05847, M6C=0.00964, SIGMA=0.06002, ZET=0.00990
+  T = 750.00 K
+    release          pdens=25 GM=-33056.716474921726 BCC_B2=0.46292, FCC_A1=0.02702, G_PHASE=0.00281, LAVES_PHASE=0.05160, M6C=0.04882, SIGMA=0.39764, ZET=0.00919
+    exclusion_lifted pdens=25 GM=-33056.716474921726 BCC_B2=0.46292, FCC_A1=0.02702, G_PHASE=0.00281, LAVES_PHASE=0.05160, M6C=0.04882, SIGMA=0.39764, ZET=0.00919
+    as_database      pdens=None GM=None — (равновесие не сошлось)
+  T = 775.00 K
+    release          pdens=25 GM=-34573.80803796068 BCC_B2=0.45383, FCC_A1=0.02708, G_PHASE=0.00074, LAVES_PHASE=0.05062, M6C=0.04876, SIGMA=0.40975, ZET=0.00922
+    exclusion_lifted pdens=25 GM=-34573.80803796068 BCC_B2=0.45383, FCC_A1=0.02708, G_PHASE=0.00074, LAVES_PHASE=0.05062, M6C=0.04876, SIGMA=0.40975, ZET=0.00922
+    as_database      pdens=25 GM=-47222.975123130986 BCC_B2=0.43918, C15_LAVES=0.08927, FCC_A1=0.05948, M6C=0.00964, SIGMA=0.39236, ZET=0.01007
+  T = 800.00 K
+    release          pdens=25 GM=-36125.13180708584 BCC_B2=0.44501, FCC_A1=0.02711, LAVES_PHASE=0.04912, M6C=0.04864, SIGMA=0.42085, ZET=0.00927
+    exclusion_lifted pdens=25 GM=-36125.13180708584 BCC_B2=0.44501, FCC_A1=0.02711, LAVES_PHASE=0.04912, M6C=0.04864, SIGMA=0.42085, ZET=0.00927
+    as_database      pdens=25 GM=-48781.64793185596 BCC_B2=0.43189, C15_LAVES=0.08927, FCC_A1=0.06003, M6C=0.00963, SIGMA=0.39903, ZET=0.01014
+  T = 825.00 K
+    release          pdens=25 GM=-37709.71327137457 BCC_B2=0.43668, FCC_A1=0.02714, LAVES_PHASE=0.04705, M6C=0.04847, SIGMA=0.43132, ZET=0.00935
+    exclusion_lifted pdens=25 GM=-37709.71336144079 BCC_B2=0.43668, FCC_A1=0.02714, LAVES_PHASE=0.04705, M6C=0.04847, SIGMA=0.43132, ZET=0.00935
+    as_database      pdens=100 GM=-50373.59554654663 BCC_B2=0.42291, C15_LAVES=0.08927, FCC_A1=0.06064, M6C=0.00963, SIGMA=0.40734, ZET=0.01020
+  T = 850.00 K
+    release          pdens=25 GM=-39327.18051981118 BCC_B2=0.42901, FCC_A1=0.02716, LAVES_PHASE=0.04448, M6C=0.04828, SIGMA=0.44165, ZET=0.00943
+    exclusion_lifted pdens=25 GM=-39327.18048115173 BCC_B2=0.42901, FCC_A1=0.02716, LAVES_PHASE=0.04448, M6C=0.04828, SIGMA=0.44165, ZET=0.00943
+    as_database      pdens=25 GM=-51996.819728177354 BCC_B2=0.41350, C15_LAVES=0.08927, FCC_A1=0.06149, M6C=0.00962, SIGMA=0.41590, ZET=0.01022
+  T = 875.00 K
+    release          pdens=25 GM=-40977.34571157268 BCC_B2=0.42278, FCC_A1=0.02717, LAVES_PHASE=0.04133, M6C=0.04808, SIGMA=0.45113, ZET=0.00951
+    exclusion_lifted pdens=25 GM=-40977.34574191687 BCC_B2=0.42278, FCC_A1=0.02717, LAVES_PHASE=0.04133, M6C=0.04808, SIGMA=0.45113, ZET=0.00951
+    as_database      pdens=25 GM=-53649.81804760754 BCC_B2=0.40394, C15_LAVES=0.08927, FCC_A1=0.06249, M6C=0.00959, SIGMA=0.42448, ZET=0.01022
+  T = 900.00 K
+    release          pdens=25 GM=-42660.22002003511 BCC_B2=0.41921, FCC_A1=0.02717, LAVES_PHASE=0.03754, M6C=0.04786, SIGMA=0.45861, ZET=0.00960
+    exclusion_lifted pdens=25 GM=-42660.22003988284 BCC_B2=0.41921, FCC_A1=0.02717, LAVES_PHASE=0.03754, M6C=0.04786, SIGMA=0.45861, ZET=0.00960
+    as_database      pdens=25 GM=-55332.22633983772 BCC_B2=0.39505, C15_LAVES=0.08927, FCC_A1=0.06367, M6C=0.00955, SIGMA=0.43223, ZET=0.01023
+
+Время счёта: 0 с

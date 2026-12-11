@@ -33,8 +33,9 @@ GAMMA_PRIME, ZET и (в разрешающих конфигурациях) C15_L
 C15_LAVES следы не влияют. Полный список фаз (с P и S) на 650–700 K не
 сходится и возвращает пустой результат: решатель печатает «(not converged)» и
 выбрасывает набор. Ядро из восьми фаз воспроизводит полный список на 750 и
-873 K по долям. Сетка расчёта — pdens=300; если точка на ней не сходится,
-перебираются 100/50/25, и в таблицу попадают только сошедшиеся точки.
+873 K по долям. Сетка расчёта — pdens=25: на ней сходятся точки, которые не
+берутся на 300; если точка не сходится и на ней, перебираются 100 и 300. В
+таблицу попадают только сошедшиеся точки, сетка каждой записана.
 
 Отдельная сверка ``--full-check`` повторяет точки полным списком фаз там,
 где он сходится (600/750/873 K), и показывает, что ядро не прячет C15_LAVES.
@@ -131,8 +132,8 @@ UNPATCHED_RELATIVE = (
     "databases/diagnostic/fe/mc_fe_v2062_unpatched_with_mobility.thermogar.tdb"
 )
 
-PDENS_PRIMARY = 300
-PDENS_FALLBACKS: tuple[int, ...] = (100, 50, 25)
+PDENS_PRIMARY = 25
+PDENS_FALLBACKS: tuple[int, ...] = (100, 300)
 
 CONFIGS: tuple[dict[str, Any], ...] = (
     {
@@ -316,6 +317,22 @@ def main() -> int:
         }
 
     points: list[dict[str, Any]] = []
+    # Контрольная точка: каждая посчитанная точка сразу пишется в JSONL, чтобы
+    # перезапуск среды не отнимал уже посчитанное. Повторный запуск продолжает
+    # с места обрыва.
+    checkpoint_path = output / "zamer.points.jsonl"
+    known: dict[tuple[str, float], dict[str, Any]] = {}
+    if checkpoint_path.is_file():
+        for line in checkpoint_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            known[(str(record["config"]), float(record["temperature_k"]))] = record
+        if known:
+            print(f"Продолжение: в журнале уже {len(known)} точек", flush=True)
     started_all = time.perf_counter()
     for config in CONFIGS:
         relative = str(config["database"])
@@ -331,6 +348,15 @@ def main() -> int:
             flush=True,
         )
         for temperature in temperatures:
+            key = (config["name"], temperature)
+            if key in known:
+                points.append(known[key])
+                print(
+                    f"  {config['name']:16s} T={temperature:7.2f} K  "
+                    f"(уже в журнале)",
+                    flush=True,
+                )
+                continue
             point = solve(
                 db,
                 components,
@@ -346,23 +372,26 @@ def main() -> int:
                 f"C15={c15:.6f}  GM={point['gm_j_per_mol']}",
                 flush=True,
             )
-            points.append(
-                {
-                    "config": config["name"],
-                    "database": relative,
-                    "temperature_k": temperature,
-                    "phase_list": phases,
-                    "phase_count": len(phases),
-                    "c15_in_list": "C15_LAVES" in phases,
-                    "c15_fraction": c15,
-                    "ok": point["ok"],
-                    "pdens": point["pdens"],
-                    "phases": point["phases"],
-                    "phase_sum": float(sum(point["phases"].values())),
-                    "gm_j_per_mol": point["gm_j_per_mol"],
-                    "attempts": point["attempts"],
-                }
-            )
+            record = {
+                "config": config["name"],
+                "database": relative,
+                "temperature_k": temperature,
+                "phase_list": phases,
+                "phase_count": len(phases),
+                "c15_in_list": "C15_LAVES" in phases,
+                "c15_fraction": c15,
+                "ok": point["ok"],
+                "pdens": point["pdens"],
+                "phases": point["phases"],
+                "phase_sum": float(sum(point["phases"].values())),
+                "gm_j_per_mol": point["gm_j_per_mol"],
+                "attempts": point["attempts"],
+            }
+            points.append(record)
+            with checkpoint_path.open("a", encoding="utf-8") as handle:
+                handle.write(
+                    json.dumps(record, ensure_ascii=False, default=str) + "\n"
+                )
 
     full_points: list[dict[str, Any]] = []
     if args.full_check:
@@ -418,8 +447,8 @@ def main() -> int:
             "fallbacks": list(PDENS_FALLBACKS),
             "note": (
                 "сетка pycalphad; на непатченной базе с параметром -9e6 "
-                "равновесие при pdens=100 не сходится, поэтому у as_database "
-                "может быть другая сетка — она записана в каждой точке"
+                "равновесие на pdens=100/300 может не сходиться, поэтому у "
+                "точки бывает другая сетка — она записана в каждой точке"
             ),
         },
         "configs": [dict(config) for config in CONFIGS],
@@ -469,9 +498,23 @@ def main() -> int:
     for point in points:
         by_key[(point["config"], point["temperature_k"])] = point
 
-    def diff(left: dict[str, float], right: dict[str, float]) -> float:
-        names = set(left) | set(right)
-        return max((abs(left.get(name, 0.0) - right.get(name, 0.0)) for name in names), default=0.0)
+    def diff(left: dict[str, Any], right: dict[str, Any]) -> str:
+        if not (left["ok"] and right["ok"]):
+            return "—"
+        names = set(left["phases"]) | set(right["phases"])
+        value = max(
+            (
+                abs(left["phases"].get(name, 0.0) - right["phases"].get(name, 0.0))
+                for name in names
+            ),
+            default=0.0,
+        )
+        return f"{value:9.6f}"
+
+    def c15_cell(point: dict[str, Any]) -> str:
+        if not point["ok"]:
+            return "—"
+        return f"{point['c15_fraction']:11.6f}"
 
     for temperature in temperatures:
         release = by_key[("release", temperature)]
@@ -484,10 +527,9 @@ def main() -> int:
             return f"{left['gm_j_per_mol'] - right['gm_j_per_mol']:+.1f}"
 
         lines.append(
-            f"{temperature:7.2f} | {release['c15_fraction']:11.6f} | "
-            f"{lifted['c15_fraction']:11.6f} | {raw['c15_fraction']:10.6f} | "
-            f"{diff(release['phases'], lifted['phases']):9.6f} | "
-            f"{diff(release['phases'], raw['phases']):9.6f} | "
+            f"{temperature:7.2f} | {c15_cell(release)} | "
+            f"{c15_cell(lifted)} | {c15_cell(raw)} | "
+            f"{diff(release, lifted)} | {diff(release, raw)} | "
             f"{gm_delta(release, lifted):>10} | {gm_delta(release, raw):>10}"
         )
 

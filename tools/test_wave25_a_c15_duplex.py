@@ -205,7 +205,7 @@ def test_measurement_reproduces(measurement: dict[str, Any]) -> None:
             conditions,
             phases,
             REPRODUCE_TEMPERATURE_K,
-            (zamer.PDENS_PRIMARY, *zamer.PDENS_FALLBACKS),
+            (int(point["pdens"]), *zamer.PDENS_FALLBACKS),
         )
         assert recomputed["ok"], recomputed
         delta = _phase_delta(point["phases"], recomputed["phases"])
