@@ -3,8 +3,8 @@
 
 Считает 316L при 400-600 C полным набором фаз mc_fe 2.062, pdens 50, и печатает
 покрытие, плотность сплава, плотность HCP_A3 и вклад фазы. Дополнительно —
-чувствительность плотности сплава к плотности HCP_A3: сколько даёт ошибка
-вдвое и сколько даст замена D0_MO2C (9180) на D0_CR2N (6510, как у Cr2N).
+чувствительность плотности сплава к плотности HCP_A3 (ошибка ±30 % и замена
+D0_MO2C = 9180 на D0_CR2N = 6510).
 
 Запуск (из корня дерева):
     .venv-windows\\Scripts\\python.exe -B -X utf8 results/wave26_a/scripts/probe_posle.py
@@ -27,7 +27,6 @@ from pycalphad.core.utils import filter_phases, unpack_species  # noqa: E402
 import thermogar_database_repair as repair  # noqa: E402
 from thermogar_physical import (  # noqa: E402
     PhysicalDensityDatabase,
-    _ATOMIC_MASSES,
     _average_molar_mass_kg_mol,
     _normalized_phase_composition,
     _site_fractions_from_equilibrium,
@@ -88,7 +87,6 @@ def hcp_details(result, components, temperature_k, pdb):
     density, coverage, warnings = pdb.density_from_site_fractions(
         "HCP_A3", site_fractions, temperature_k
     )
-    # Масса 1 моль атомов сплава — как её считает приложение.
     phase_x = {
         str(c).upper(): np.asarray(
             result.X.sel(component=c).values, dtype=float
@@ -117,36 +115,16 @@ def hcp_details(result, components, temperature_k, pdb):
     }
 
 
-def alloy_density_with_phase_density(
-    total_mass: float,
-    amounts: list[float],
-    phase_masses: list[float],
-    phase_densities: list[float | None],
-) -> float | None:
-    """Пересчитать плотность сплава, подменив плотность одной фазы.
-
-    Нужна только для оценки чувствительности: остальные фазы остаются как в
-    расчёте приложения.
-    """
-
-    volume = 0.0
-    for amount, mass, density in zip(amounts, phase_masses, phase_densities):
-        if density is None or density <= 0:
-            return None
-        volume += mass / density
-    return total_mass / volume
-
-
 def main() -> int:
     pdb_before = PhysicalDensityDatabase(PDB_PATH, overrides=None)
     pdb_after = PhysicalDensityDatabase(PDB_PATH)
+    elements = list(ALLOY["elements"])
     report = {"points": []}
     lines = []
     lines.append("Волна 26-А (BL-82). 316L при 400-600 C: числа до/после")
-    lines.append("=" * 100)
+    lines.append("=" * 108)
     lines.append(
-        "Физическая база: physical_data_v103.pdb, sha256 "
-        + pdb_after.sha256
+        "Физическая база: physical_data_v103.pdb, sha256 " + pdb_after.sha256
     )
     lines.append(
         "Термодинамическая база: mc_fe_v2062_with_mobility.thermogar.tdb, "
@@ -165,7 +143,6 @@ def main() -> int:
     for temperature_c in TEMPERATURES_C:
         temperature_k = temperature_c + 273.15
         result = equilibrium_at(temperature_k)
-        elements = list(ALLOY["elements"])
         before = calculate_physical_properties(
             database(), result, elements, temperature_k, pdb_before
         )
@@ -205,6 +182,8 @@ def main() -> int:
                 "diagnostics": row["Диагностика"],
                 "site_fractions": details["site_fractions"],
             },
+            "_mass": details["phase_mass_kg_per_mol"],
+            "_total": details["total_mass_per_mol"],
         }
         report["points"].append(point)
         lines.append(
@@ -217,8 +196,8 @@ def main() -> int:
             f"{(details['density'] or 0):>10.1f} "
             f"{100.0 * details['coverage']:>15.4f}"
         )
+        print(lines[-1], flush=True)
 
-    # Чувствительность плотности сплава к плотности HCP_A3.
     lines.append("")
     lines.append("Чувствительность плотности сплава к плотности фазы HCP_A3")
     lines.append(
@@ -227,39 +206,33 @@ def main() -> int:
     )
     for point in report["points"]:
         temperature_k = point["temperature_k"]
-        details = {}
-        result = equilibrium_at(temperature_k)
-        elements = list(ALLOY["elements"])
-        details = hcp_details(result, elements, temperature_k, pdb_after)
-        base_density = details["density"]
-        amount = details["mol_fraction"]
-        mass = details["phase_mass_kg_per_mol"]
-        total = details["total_mass_per_mol"]
-        # Остальные фазы: их суммарный объём = V_сплава - V_HCP.
+        base_density = point["hcp_a3"]["density_kg_m3"]
         alloy = point["after"]["alloy_density_kg_m3"]
         if alloy is None or base_density is None:
             continue
+        mass = point.pop("_mass")
+        total = point.pop("_total")
         volume_other = total / alloy - mass / base_density
         variants = {
             "как есть": base_density,
-            "x0.7 (ближе к Cr2N)": base_density * 0.7,
-            "x1.5": base_density * 1.5,
-            "D0_CR2N (6510)": 6510.0 + (
-                pdb_after.function_value("DTFEBCC", temperature_k)
-            ),
+            "-30 %": base_density * 0.7,
+            "+30 %": base_density * 1.3,
+            "D0_CR2N (6510)": 6510.0
+            + pdb_after.function_value("DTFEBCC", temperature_k),
         }
-        row = []
-        for name, value in variants.items():
-            rho = total / (volume_other + mass / value)
-            row.append(f"{name}: ρ_сплава {rho:.1f} кг/м3")
+        values = {
+            name: total / (volume_other + mass / value)
+            for name, value in variants.items()
+        }
         point["sensitivity"] = {
             "base_density_kg_m3": base_density,
-            "variants": {
-                name: total / (volume_other + mass / value)
-                for name, value in variants.items()
-            },
+            "variants": values,
         }
-        lines.append(f"  T={point['temperature_c']}C: " + "; ".join(row))
+        lines.append(
+            f"  T={point['temperature_c']}C: "
+            + "; ".join(f"{name}: ρ_сплава {rho:.1f} кг/м3"
+                        for name, rho in values.items())
+        )
 
     (OUT / "posle.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -267,9 +240,11 @@ def main() -> int:
     (OUT / "posle.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     for point in report["points"]:
+        print(f"T={point['temperature_c']}C:", point["after"]["warnings"])
         print(
-            f"T={point['temperature_c']}C warnings:",
-            point["after"]["warnings"],
+            "   HCP_A3 статус:", point["hcp_a3"]["status"],
+            "| примечание:", point["hcp_a3"]["note"],
+            "| диагностика:", point["hcp_a3"]["diagnostics"],
         )
     return 0
 

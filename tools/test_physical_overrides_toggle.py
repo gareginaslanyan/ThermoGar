@@ -49,6 +49,29 @@ USER_OFF_PREFIX = "Поправки проекта ThermoGar к физическ
 CR_OVERRIDE_PREFIX = "Плотность хрома посчитана по поправке проекта ThermoGar"
 
 
+def _is_override_note(text: str) -> bool:
+    """Строка предупреждения о поправке проекта (или о её выключении)."""
+
+    return (
+        text.startswith(CR_OVERRIDE_PREFIX)
+        or text.startswith(USER_OFF_PREFIX)
+        or "поправкой проекта ThermoGar" in text
+        or "поправки проекта ThermoGar" in text
+    )
+
+
+def _without_override_notes(warnings: list[str]) -> list[str]:
+    """Предупреждения без строк о поправках проекта.
+
+    26-А: поправок стало больше одной — кроме хрома в файле шесть конечных
+    членов ``HCP_A3``, и их строка появляется только при включённой галочке.
+    Сравнивать «остальное от галочки не зависит» надо без всех строк поправок,
+    иначе проверка ловит не зависимость плотности, а число поправок.
+    """
+
+    return [text for text in warnings if not _is_override_note(text)]
+
+
 @pytest.fixture(autouse=True)
 def _private_state_root(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("THERMOGAR_STATE_ROOT", str(tmp_path / "state"))
@@ -77,12 +100,24 @@ def test_user_switch_matches_plain_database_and_names_the_override() -> None:
     assert user_off.functions == plain.functions
     assert user_off.functions != corrected.functions
     assert not user_off.applied_overrides
-    assert [entry.name for entry in user_off.suppressed_overrides] == ["DTCRBCC"]
+    suppressed_names = [entry.name for entry in user_off.suppressed_overrides]
+    # 26-А: кроме хрома гасятся шесть конечных членов HCP_A3 — все они
+    # перечисляются в подсказке, и первым идёт прежний хром.
+    assert suppressed_names[0] == "DTCRBCC"
+    assert sorted(suppressed_names[1:]) == [
+        "DP(HCP_A3,CR:C)",
+        "DP(HCP_A3,FE:C)",
+        "DP(HCP_A3,FE:N)",
+        "DP(HCP_A3,MO:N)",
+        "DP(HCP_A3,NI:C)",
+        "DP(HCP_A3,NI:N)",
+    ]
 
     notes = user_off.override_notes
     assert len(notes) == 1
     assert notes[0].startswith(USER_OFF_PREFIX)
     assert "DTCRBCC" in notes[0]
+    assert "HCP_A3" in notes[0]
     assert plain.override_notes == []
 
     # Хром без поправки при 700 °C легче: наклон ρ(T) базы завышен.
@@ -169,7 +204,7 @@ def test_switching_off_changes_density_and_result_note() -> None:
     assert off_state["physical_overrides"] is False
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
     assert not any(CR_OVERRIDE_PREFIX in text for text in off["warnings"])
-    assert off["warnings"][1:] == on["warnings"][1:]
+    assert _without_override_notes(off["warnings"]) == _without_override_notes(on["warnings"])
     shown = [element.value for element in at.warning]
     assert any(text.startswith(USER_OFF_PREFIX) for text in shown), shown
 
@@ -389,7 +424,7 @@ def test_elastic_single_phase_weight_is_one_with_and_without_corrections(
     off = off_state["projection"]
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
     assert not any(CR_OVERRIDE_PREFIX in text for text in off["warnings"])
-    assert off["warnings"][1:] == on["warnings"][1:]
+    assert _without_override_notes(off["warnings"]) == _without_override_notes(on["warnings"])
     off_row = off["phase_rows"][0]
     assert off_row["volume_fraction"] == 1.0
     assert off_row["mole_fraction"] == row["mole_fraction"]
@@ -469,7 +504,7 @@ def test_elastic_weights_without_chromium_ignore_the_toggle(elastic_capture) -> 
     assert off_state["physical_overrides"] is False
     assert off["phase_rows"] == on["phase_rows"]
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
-    assert off["warnings"][1:] == on["warnings"][1:]
+    assert _without_override_notes(off["warnings"]) == _without_override_notes(on["warnings"])
     # GRAPHITE в физической базе своей модели не имеет: оценка по смеси
     # элементов названа в warnings.
     assert any("GRAPHITE" in text and "правилу смеси" in text for text in on["warnings"])
@@ -489,10 +524,20 @@ def test_elastic_prepare_drops_unbuildable_order_disorder_pair(elastic_capture) 
 
     warnings = projection["warnings"]
     assert warnings[0].startswith(CR_OVERRIDE_PREFIX)
-    assert warnings[1].startswith(EXCLUDED_PREFIX)
-    assert "BCC_B2 (связана с BCC_A2" in warnings[1]
+    # 26-А: поправок несколько, поэтому «снятая фаза» ищется по подписи, а
+    # проверяется её место — сразу после строк поправок.
+    excluded_index = next(
+        index
+        for index, text in enumerate(warnings)
+        if text.startswith(EXCLUDED_PREFIX)
+    )
+    assert all(
+        _is_override_note(text) for text in warnings[:excluded_index]
+    ), warnings
+    excluded_note = warnings[excluded_index]
+    assert "BCC_B2 (связана с BCC_A2" in excluded_note
     assert sum(text.startswith(EXCLUDED_PREFIX) for text in warnings) == 1
-    assert warnings[1] in [element.value for element in at.warning]
+    assert excluded_note in [element.value for element in at.warning]
 
     at.button(key="b4b2_elastic_vrh_calculate").click().run()
     _assert_clean(at)
@@ -505,4 +550,4 @@ def test_elastic_prepare_drops_unbuildable_order_disorder_pair(elastic_capture) 
     _toggle(at).uncheck().run()
     off = _prepare(at)["projection"]
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
-    assert off["warnings"][1] == warnings[1]
+    assert off["warnings"][1] == excluded_note

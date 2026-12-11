@@ -1019,11 +1019,19 @@ class PhysicalDensityDatabase:
     def resolve_phase(self, thermodynamic_db: Any, phase_name: str) -> PhaseModelResolution:
         phase_name = str(phase_name).upper()
         if phase_name in self.phases:
+            note = "Прямая модель плотности из физической базы."
+            # 26-А (BL-82): часть конечных членов достроена оценкой проекта —
+            # «прямая модель» без этой оговорки читалась бы как «всё измерено».
+            if phase_name in getattr(self, "estimated_phases", ()):
+                note += (
+                    " Часть конечных членов достроена оценкой проекта ThermoGar "
+                    "из параметров решётки, а не измерена."
+                )
             return PhaseModelResolution(
                 requested_phase=phase_name,
                 physical_phase=phase_name,
                 quality="direct",
-                note="Прямая модель плотности из физической базы.",
+                note=note,
             )
 
         phase_obj = getattr(thermodynamic_db, "phases", {}).get(phase_name)
