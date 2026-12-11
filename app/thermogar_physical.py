@@ -285,6 +285,11 @@ class DensityOverride:
     wave: str
     user_message: str
     status: str
+    # 25-В (BL-50): правка может не только заменить существующую FUNCTION
+    # базы, но и завести новую, которой в базе нет (плотность элемента,
+    # отсутствующего в PDB). Флаг обязателен: без него имя, которого нет в
+    # базе, остаётся ошибкой файла поправок.
+    adds_new_function: bool = False
 
     @property
     def is_filled(self) -> bool:
@@ -367,6 +372,7 @@ def load_physical_overrides(path: str | Path) -> PhysicalOverrideSet:
                 wave=_override_text(item, "wave"),
                 user_message=_override_text(item, "user_message"),
                 status=_override_text(item, "status") or "filled",
+                adds_new_function=bool(item.get("adds_new_function", False)),
             )
         )
     return PhysicalOverrideSet(
@@ -525,10 +531,22 @@ class PhysicalDensityDatabase:
             key = entry.name.upper()
             definition = self.functions.get(key)
             if definition is None:
-                raise UserValueError(
-                    f"Перекрытие {entry.identifier} ссылается на функцию "
-                    f"{entry.name}, которой нет в физической базе."
+                if not entry.adds_new_function:
+                    raise UserValueError(
+                        f"Перекрытие {entry.identifier} ссылается на функцию "
+                        f"{entry.name}, которой нет в физической базе."
+                    )
+                # 25-В (BL-50): в базе нет ни одной функции для этого элемента
+                # (азот). Правка заводит функцию целиком; границы температуры —
+                # общие для DP-параметров базы, 298,15…6000 K.
+                self.functions[key] = FunctionDefinition(
+                    name=key,
+                    lower_temperature=REFERENCE_TEMPERATURE_K,
+                    expression=_normalize_expression(str(entry.expression)),
+                    upper_temperature=6000.0,
                 )
+                applied.append(entry)
+                continue
             self.functions[key] = replace(
                 definition,
                 expression=_normalize_expression(str(entry.expression)),
@@ -816,6 +834,16 @@ class PhysicalDensityDatabase:
         _value, kind, label = model
         if kind in {"matrix", "reference"}:
             return None
+        # 25-В (BL-50): функция-поправка проекта, которой в базе нет вовсе.
+        # Называть её «данными базы» нельзя, поэтому у неё своя строка.
+        if kind == "function" and label.split("+")[0] in {
+            entry.name.upper() for entry in self.applied_overrides
+        }:
+            return (
+                f"Плотность элемента {element_symbol(element)} в правиле смеси "
+                f"взята по поправке проекта ThermoGar ({label}), а не по данным "
+                "физической базы; источник назван в предупреждении о поправке."
+            )
         if element == "C" and label.startswith("DP(DIAMOND_A4,"):
             return (
                 "Объём углерода — по алмазной модели базы "

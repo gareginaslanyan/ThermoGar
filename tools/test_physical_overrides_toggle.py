@@ -47,6 +47,17 @@ SINGLE_STATE = "_thermogar_vlb_b4b_result_property_density_single"
 SCAN_STATE = "_thermogar_vlb_b4b_result_property_density_temperature"
 USER_OFF_PREFIX = "Поправки проекта ThermoGar к физической базе выключены: плотность посчитана строго по данным базы"
 CR_OVERRIDE_PREFIX = "Плотность хрома посчитана по поправке проекта ThermoGar"
+# Волна 25-В: заполненных поправок проекта стало две (хром и азот), поэтому
+# перед прочими строками результата идёт два текста поправок, а не один.
+# Проверки «остальное от галочки не зависит» сравнивают warnings без них.
+N_OVERRIDE_PREFIX = "Плотность азота в твёрдом растворе — поправка проекта ThermoGar"
+
+
+def _without_override_notes(warnings: list[str]) -> list[str]:
+    """Строки результата без текстов поправок проекта и отметки «выключены»."""
+
+    prefixes = (CR_OVERRIDE_PREFIX, N_OVERRIDE_PREFIX, USER_OFF_PREFIX)
+    return [text for text in warnings if not text.startswith(prefixes)]
 
 
 @pytest.fixture(autouse=True)
@@ -169,7 +180,8 @@ def test_switching_off_changes_density_and_result_note() -> None:
     assert off_state["physical_overrides"] is False
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
     assert not any(CR_OVERRIDE_PREFIX in text for text in off["warnings"])
-    assert off["warnings"][1:] == on["warnings"][1:]
+    assert _without_override_notes(off["warnings"]) == _without_override_notes(
+        on["warnings"])
     shown = [element.value for element in at.warning]
     assert any(text.startswith(USER_OFF_PREFIX) for text in shown), shown
 
@@ -389,7 +401,8 @@ def test_elastic_single_phase_weight_is_one_with_and_without_corrections(
     off = off_state["projection"]
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
     assert not any(CR_OVERRIDE_PREFIX in text for text in off["warnings"])
-    assert off["warnings"][1:] == on["warnings"][1:]
+    assert _without_override_notes(off["warnings"]) == _without_override_notes(
+        on["warnings"])
     off_row = off["phase_rows"][0]
     assert off_row["volume_fraction"] == 1.0
     assert off_row["mole_fraction"] == row["mole_fraction"]
@@ -469,7 +482,8 @@ def test_elastic_weights_without_chromium_ignore_the_toggle(elastic_capture) -> 
     assert off_state["physical_overrides"] is False
     assert off["phase_rows"] == on["phase_rows"]
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
-    assert off["warnings"][1:] == on["warnings"][1:]
+    assert _without_override_notes(off["warnings"]) == _without_override_notes(
+        on["warnings"])
     # GRAPHITE в физической базе своей модели не имеет: оценка по смеси
     # элементов названа в warnings.
     assert any("GRAPHITE" in text and "правилу смеси" in text for text in on["warnings"])
@@ -489,10 +503,11 @@ def test_elastic_prepare_drops_unbuildable_order_disorder_pair(elastic_capture) 
 
     warnings = projection["warnings"]
     assert warnings[0].startswith(CR_OVERRIDE_PREFIX)
-    assert warnings[1].startswith(EXCLUDED_PREFIX)
-    assert "BCC_B2 (связана с BCC_A2" in warnings[1]
+    excluded = next(
+        text for text in warnings if text.startswith(EXCLUDED_PREFIX))
+    assert "BCC_B2 (связана с BCC_A2" in excluded
     assert sum(text.startswith(EXCLUDED_PREFIX) for text in warnings) == 1
-    assert warnings[1] in [element.value for element in at.warning]
+    assert excluded in [element.value for element in at.warning]
 
     at.button(key="b4b2_elastic_vrh_calculate").click().run()
     _assert_clean(at)
@@ -501,8 +516,9 @@ def test_elastic_prepare_drops_unbuildable_order_disorder_pair(elastic_capture) 
     summary = vrh["summary"]
     assert summary["E_Reuss_GPa"] < summary["E_Hill_GPa"] < summary["E_Voigt_GPa"]
 
-    # Без поправок отметка «выключены пользователем» первая, снятая фаза — вторая.
+    # Без поправок отметка «выключены пользователем» первая, снятая фаза —
+    # следующая за ней.
     _toggle(at).uncheck().run()
     off = _prepare(at)["projection"]
     assert off["warnings"][0].startswith(USER_OFF_PREFIX)
-    assert off["warnings"][1] == warnings[1]
+    assert off["warnings"][1] == excluded
