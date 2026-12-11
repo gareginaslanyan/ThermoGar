@@ -1,0 +1,684 @@
+Journal of Physics:
+Conference Series
+      
+PAPER • OPEN ACCESS
+Structural, elastic and thermal properties of Laves phase Fe2Mo from
+first principles
+To cite this article: Dmitry Vasilyev 2021 J. Phys.: Conf. Ser. 1942 012017
+ 
+View the article online for updates and enhancements.
+This content was downloaded from IP address 178.238.113.130 on 11/12/2026 at 10:09
+Content from this work may be used under the terms of the Creative Commons Attribution 3.0 licence. Any further distribution
+of this work must maintain attribution to the author(s) and the title of the work, journal citation and DOI.
+Published under licence by IOP Publishing Ltd
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+1
+Structural, elastic and thermal properties of Laves phase 
+Fe2Mo from first principles 
+Dmitry Vasilyev 
+Baikov Institute of Metallurgy and Material Science of RAS, Moscow, 119334, 
+Leninsky Prospect, 49, Russia.   
+ 
+e-mail: dvasilyev@imet.ac.ru, vasilyev-d@yandex.ru 
+ 
+Abstract. In this work, structural, elastic and thermal properties of the Laves phase Fe2Mo (λ-) 
+with the C14-type structure existing in the Fe – Mo system have been investigated using the 
+quantum mechanical calculations within the frame of the density functional theory (DFT). The 
+equilibrium lattice parameters, atoms position coordinates and average magnetic moment of 
+atoms were calculated. The five independent elastic constants of the strain tensor were calculated 
+by imposing small strains on the crystal lattice. Polycrystalline elastic parameters: bulk modulus 
+(B), shear modulus (G), Young’s modulus (E), and Poisson’s ratio (ν) were obtained by using 
+the Voigt-Reuss-Hill (VRH) approximation. An assessment of anisotropy of elastic properties 
+was carried out. The Debye temperature and anisotropic sound velocities were predicted. The 
+calculated results were analyzed. The obtained results are useful to improve the understanding 
+of the physical and chemical nature of the Fe2Mo phase. 
+1. Introduction 
+Ferritic steels are both fundamental and industrial interest, and considered as promising for use as fuel 
+element cladding of the new generation reactors IV, as well as the first wall of future fusion reactors. 
+This is due to their low creep, good corrosion resistance and low swelling at elevated temperatures [1, 
+2]. Long duration of the material exploitation under irradiation and elevated temperatures is responsible 
+for kinetic processes, due to diffusion, which lead to the changes of its structural and physical properties 
+that in turn can lead to cracking and fracture of the material.  
+The Fe-Mo system is a base for development of ferritic steels, it possesses the Laves phase Fe2Mo 
+(λ-), µ-, R-, σ- and γ- phases. These phases essentially limit the stabile area of bcc solid solutions. 
+Knowledge of the location of these phase boundaries on the Fe-Mo phase diagram is necessary for the 
+successful design of materials used in industry. In construction steels, the Laves phase is a hardening 
+phase, which precipitated during heating or operation of a product for a long time at high temperature. 
+A characteristic feature of the Laves phase is their slow precipitation from solid solution and the slow 
+growth of particle sizes, which favourably affects the stabilization of the mechanical properties that 
+occur during long isothermal exposures [3]. Knowledge of the thermodynamic properties for the Fe2Mo 
+phase is important not only for constructing phase diagrams of binary and ternary (for example, Fe-Cr-
+Mo) systems, as well as for understanding the kinetic processes taking place in these materials. The 
+experimental obtaining of thermodynamic properties depending on the temperature of the phase presents 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+2
+significant difficulties. These difficulties are connected with the fact that this phase is in the low-
+temperature part of the phase diagram where diffusion processes are slow, as well as the presence of 
+other phases, such as µ-, R- and σ-. For understanding the diffusion processes taking place in these 
+materials is expedient to conduct the computer simulations and obtain Gibbs potentials. 
+The use of quantum mechanical calculations is important for calculating the energy (and enthalpy) 
+of the formation of the Fe2Mo in the ground state (at T = 0 K), as well as for obtaining the temperature 
+dependence of the Gibbs potential. To calculate them, it is necessary to calculate the equilibrium 
+parameters of the crystal lattice, the elastic constants (Cij) of the strain tensor, and the Debye temperature 
+of the Laves phase Fe2Mo. 
+Several studies on the structural properties and lattice stabilities of Fe2Mo have been conducted over 
+the past years. Rajkumar et al. [5] reported the lattice parameters, the formation enthalpy and 
+thermodynamic functions of Fe-Mo alloys, using CALPHAD approach and Density Functional Theory 
+(DFT). Lejeaghere et al. [6] obtained lattice parameters, optimized atoms positions of Fe2Mo and total 
+magnetic moments with the help of the DFT calculations. Pavlu et al. [7] predicted the lattice parameters 
+and Bulk modulus of Fe2Mo by DFT. From above, one could see that these studies are mainly focusing 
+on structure properties of Fe2Mo. However, despite a great importance of developing the ferrite steels, 
+the elastic and thermal properties of Fe2Mo are not well compared and reported at the same time. Since 
+these data are important for constructing Gibbs energy and calculating the physical and chemical 
+properties of Fe-Mo alloys, their absence was a motivation prompted to study them.  
+In this paper, first principles theoretical calculations were carried out to investigate the structure, 
+elastic and thermal properties of the Fe2Mo compound. The structure was optimized by full relaxation 
+and the lattice parameters were obtained. The heat of formation energy was calculated. The elastic 
+constants, Cij, were obtained by implying small strains on the lattice and calculating the corresponding 
+total energies. Then, the bulk modulus B and shear modulus G, Young’s modulus E, and Poisson’s ratio 
+ν were obtained by using the Voigt-Reuss-Hill (VRH) approximation. After, the Debye temperature, 
+sound velocities in different directions and anisotropy parameters were derived. The ductility, plasticity 
+and other mechanical properties of this compound were discussed. The presented results were obtained 
+from first principles, which mean that only atomic numbers of elements were used as input parameters. 
+The results give a valuable estimation for the properties which very difficult to obtain in experiments. 
+2. Computational methods 
+The calculations were performed by the first principles calculations implemented in the WIEN2k 
+package [8], which employs the Full Potential-Linear Augmented Plane Wave (FP-LAPW) Method [8] 
+based on the density functional theory (DFT) [9, 10]. The exchange and correlation terms were described 
+by the generalized gradient approximation (GGA) with the Perdew-Bruke-Eruzerhof (PBE) functional 
+[11]. The parameters RKmax (the minimum radius times the maximum plane-wave coefficient) and 
+muffin-tin radius (RMT) were set as RMT = 2.05 for Fe, RMT = 2.15 for Mo and RKmax = 9. To model the 
+Fe2Mo compound the cell of 12 atoms was used with a 13 x 13 x 6 k-point mesh in the first irreducible 
+Brillouin zone using Monkhorst-Pack scheme [12]. To confirm the convergence of the calculations, a 
+careful investigation of the dependence of the total energy on the size of the grid for the k-point mesh 
+was carried out. The structure optimizations were performed by full relaxation until the maximum force 
+on the atom was below 0.005 eV/Å and the maximum stress was below 0.02 GPa. The calculations of 
+total energy and electronic structure are followed by cell optimization with self-consistent field (SCF) 
+tolerance of 5x10-6 eV/atom.  
+3. Results and discussion 
+3.1. Crystal structure and lattice constants 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+3
+The Fe2Mo phase is a stoichiometric compound with the fixed composition and possess the hexagonal 
+MgZn2 structure, with space group P63/mmc (No. 194) and Pearson symbol is hP12, as shown in figure 
+1. It contains 8 Fe atoms and 4 Mo atoms in the unit cell, where the Fe atoms occupy the 2a Wyckoff 
+site (0, 0, 0) and 6h site (0.830, 0.660, 0.250), Mo atoms occupy the 4f site (0.333, 0.667, 0.063). 
+In order to investigate the ground-state properties of Fe2Mo, the spin-polarized calculations with the 
+geometry optimizations and the full structural relaxation optimization have been performed from the 
+above configuration. The optimized lattice parameters are listed in table 1, together with the available 
+experimental values [7, 13, 14] and other theoretical results [5, 6, 7, 15, 16] for comparison. Note that 
+the obtained equilibrium lattice parameters are all in agreement with the experimental results with 1.5%, 
+suggesting that the calculations in the present work are reasonable. The calculated enthalpy formation 
+of the Fe2Mo phase is negative meanings that the compound is stable, the obtained value is shown in 
+table 1 together with the other theoretical values. The obtained optimized atomic coordinates are given 
+in table 2. Their comparison with the theoretical results [6] is showing a satisfactory agreement within 
+1 %. Spin magnetic moments are reported as well in table 2. Details about the enthalpy formation 
+calculations of Fe2Mo see the next section.  
+Table 1. Calculated lattice constants (in Å), equilibrium volume V (in Å3), formation 
+enthalpies ∆H (kJ/mol) of Laves phase Fe2Mo, together with available experimental and 
+other theoretical values. 
+Phase Method a c c/a V ∆H 
+Fe2Mo This work 4.672 7.775 1.664 147.004 -2.210 
+ Exp. [14] 4.73 7.72 1.632 149.579  
+ Exp. [7] 4.745 7.734 1.630 150.802   
+ Exp. [13]* 4.731 7.768 1.642 150.573  
+ Calc. [7] 4.682 7.560 1.615 143.551  
+ Calc.  [6] 4.659 7.743 1.662 145.585  
+ Asses. [16] 4.744 7.725 1.628 150.563  
+ Calc. [5] 4.669 7.793 1.669 147.124 -0.714 
+ Calc. [15]     -1.534 
+* Obtained at T = 1073 K after 1500 hours of annealing. 
+   
+Table 2. Calculated atomic coordinates of Fe2Mo. Spin magnetic moments per atom are given 
+within spheres with radius RMT. The total magnetic moment in cell (including the interstitial space) 
+is 4.451 (µB) for Laves phase Fe2Mo. 
+Element Site x y z Moment (µB) 
+Fe 2a 0.00000 0.00000 0.00000 -1.241 
+Fe 6h 0.17050 0.34100 0.75000 +1.195 
+Mo 4f 0.33333 0.66667 0.06978 -0.034 
+ 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+4
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1. Crystal structure of C14- type Laves 
+phase Fe2Mo, Fe atoms occupy 2a and 6h 
+Wyckoff sites are shown in blue and green 
+respectively, Mo atoms occupy 4f sites are shown 
+in gray. Structure figures prepared with VESTA 
+[4]. 
+ 
+3.2. Heat of formation 
+In order to have a measure about the relative phase stability of Fe2Mo the formation enthalpy (∆H) was 
+calculated by performing spin-polarized calculations. Negative formation enthalpy means an exothermic 
+process, and the lower energy indicates the stability with respect to the decomposition to elemental 
+constituents. The formation enthalpy of Fe2Mo can be calculated by the following expression [17]: 
+ ∆𝐻𝐻𝐴𝐴𝐴𝐴 = 𝐸𝐸𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡 𝐴𝐴𝐴𝐴 − �𝑥𝑥𝐸𝐸𝑠𝑠𝑡𝑡𝑡𝑡𝑠𝑠 𝑠𝑠 𝐴𝐴 + (1 − 𝑥𝑥)𝐸𝐸𝑠𝑠𝑡𝑡𝑡𝑡𝑠𝑠 𝑠𝑠 𝐴𝐴 � (1) 
+where EABtotal is the total energy of the unit cell of the considered compound, EAsolid and EBsolid denote the 
+energies of Fe and Mo atoms in the solid state (i.e. in the body centred cubic (bcc) lattice), respectively; 
+x is the concentration of Mo atoms (x = 0.333). The calculated formation enthalpy of Fe2Mo is reported 
+in table 1 together with the other theoretical values obtained by different authors. It is shown that the 
+formation enthalpies of Fe2Mo compound is negative, implying that the phase is stable from the 
+energetic point of view.     
+3.3. Elastic properties 
+The elastic constants, Cij, determine the response of the crystal to extra forces, as characterized by bulk 
+modulus B, shear modulus G, Young’s modulus E, and Poisson’s ratio ν. So Cij play an important part 
+in the mechanical properties of material science. 
+To calculate the elastic constants Cij, external small stress needed to be applied to the equilibrium 
+lattice and the corresponding variation in the total energy needed to be determined. The elastic strain 
+energy was given as follows [18]: 
+ 𝑈𝑈 =
+∆𝐸𝐸
+𝑉𝑉0
+=
+1
+2 ∑ ∑ 𝐶𝐶𝑠𝑠𝑖𝑖𝑒𝑒𝑠𝑠𝑒𝑒𝑖𝑖 6 𝑖𝑖 6 𝑠𝑠  (2) 
+where ∆E = Etotal(V, δ) - Etotal(V0, 0) is the total energy difference between deformed cell and the initial 
+cell, V0 is the volume of equilibrium cell and Cij are the elastic constants; ei and ej are strains, δ is the 
+deformation added to the equilibrium cell. The elastic constants are identified as proportional to the 
+second order coefficient in a polynomial fit of the total energy as a function of the distortion parameter 
+δ [18]. 
+The Fe2Mo phase can be described by a hexagonal crystal lattice which has two parameters a and c 
+with Bravais lattice vectors of matrix form:  
+
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+5
+ 𝑅𝑅 =
+⎝
+⎜
+⎛
+√3
+2 𝑎𝑎 −
+1
+2 𝑎𝑎 0
+− √3 2 𝑎𝑎 1 2 𝑎𝑎 0
+0 0
+𝑐𝑐
+𝑡𝑡⎠
+⎟
+⎞ (3) 
+The linear combinations of elastic constants, Cij, were determined by straining the lattice vectors R 
+according to the relation R’ = RD, where R’ is the deformed matrix with distorted lattice vectors and D 
+is the symmetric distortion matrix, which contains the strain components δ. Since, for a hexagonal 
+structure, there are five independent elastic constants (C11, C12, C13, C33, C44) and one dependent constant 
+which is calculated as C66 = (C11-C12)/2 [19], we need five different strains to determine them. The five 
+distortion matrices, Di, used in the present calculations are given in table 3 with the corresponding 
+formulas of changes in the energy as a function of applied strain. The feature of the D2, D3 and D5 
+matrices is when they are used to distort the lattice, the volume remains constant. The method utilizing 
+these distortion matrices for calculating the elastic constants, Cij, have been described by Ravindran et 
+al. [20].  
+ 
+ 
+Table 3. Distortion matrices for calculation the elastic constants for the Fe2Mo compound. The 
+constants Cij, were evaluated from the energy changes corresponding to applied strains. 
+Distortion matrix Energy change due to applied strain 
+`𝐷𝐷1 = �
+1 + 𝛿𝛿 0 0
+0 1 0
+0 0 1
+� ∆𝐸𝐸 = 𝑉𝑉0(𝜏𝜏1𝛿𝛿 + 𝐶𝐶11 2 𝛿𝛿2) 
+𝐷𝐷2 =
+⎝
+⎜⎜⎜
+⎛
+1 + 𝛿𝛿
+(1 − 𝛿𝛿2)1/3 0 0
+0 1 − 𝛿𝛿 (1 − 𝛿𝛿2)1/3 0
+0 0 1 (1 − 𝛿𝛿2)1/3⎠ ⎟⎟⎟
+⎞
+ 
+ 
+ 
+ 
+∆𝐸𝐸 = 𝑉𝑉0 �(𝜏𝜏1 − 𝜏𝜏2)𝛿𝛿 + 1 2 (𝐶𝐶11 + 𝐶𝐶22 − 2𝐶𝐶12)𝛿𝛿2� 
+𝐷𝐷3 =
+⎝
+⎜⎜⎜
+⎛
+1 + 𝛿𝛿
+(1 − 𝛿𝛿2)1/3 0 0
+0 1 (1 − 𝛿𝛿2)1/3 0
+0 0 1 − 𝛿𝛿 (1 − 𝛿𝛿2)1/3⎠ ⎟⎟⎟
+⎞
+ 
+ 
+ 
+ 
+∆𝐸𝐸 = 𝑉𝑉0 �(𝜏𝜏1 − 𝜏𝜏3)𝛿𝛿 + 1 2 (𝐶𝐶11 + 𝐶𝐶33 − 2𝐶𝐶13)𝛿𝛿2� 
+𝐷𝐷4 = �
+1 0 0
+0 1 0
+0 0 1 + 𝛿𝛿
+� ∆𝐸𝐸 = 𝑉𝑉0(𝜏𝜏3𝛿𝛿 + 𝐶𝐶33 2 𝛿𝛿2) 
+𝐷𝐷5 =
+⎝
+⎜⎜⎜
+⎛
+1
+(1 − 𝛿𝛿2)1/3 0 0
+0 1 (1 − 𝛿𝛿2)1/3 𝛿𝛿 (1 − 𝛿𝛿2)1/3
+0 𝛿𝛿 (1 − 𝛿𝛿2)1/3 1 (1 − 𝛿𝛿2)1/3⎠ ⎟⎟⎟
+⎞
+ 
+ 
+ 
+ 
+∆𝐸𝐸 = 𝑉𝑉0(2𝜏𝜏4𝛿𝛿 + 2𝐶𝐶44𝛿𝛿2) 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+6
+So, the five distortion matrices, Di, were applied to deform the lattice of Fe2Mo, and the relevant 
+energy dependencies necessary to calculate the required elastic constants were obtained. For each kind 
+of lattice deformation, the total energy has been calculated for different strains δ = ±0.01n. The changes 
+in total energy (ΔE) versus strain δ for Fe2Mo for the five different types of distortions which listed in 
+table 3 are plotted in figure 2. The five values of the second order coefficients, which were corresponding 
+to C11/2, (C11+C22-2C12)/2, (C11+C33-2C13)/2, C33/2 and 2C44, were extracted respectively. By resolving 
+the corresponding linear equations, the five elastic constants were obtained. The calculated results of 
+the elastic constants for Fe2Mo compound are listed in table 4. However, as far as is known, in literature, 
+there aren’t any available experimental or theoretical values of the elastic constants for Fe2Mo. 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2. Changes in the strain energy (ΔE= Etot(V, 
+δi)-Etot(V0,0), Ry/cell) as a function of strain (δ) for 
+Laves phase Fe2Mo. The blue circles represent the 
+calculated values and the dotted line is the 
+polynomial fit. 
+ 
+0,000
+0,005
+0,010
+0,015
+0,020
+0,025
+0,030
+-0,04 -0,02 0 0,02 0,04
+ΔE, Ry/cell
+δ
+D1
+0,000
+0,005
+0,010
+0,015
+0,020
+0,025
+0,030
+0,035
+-0,04 -0,02 0 0,02 0,04
+ΔE, Ry/cell
+δ
+D2
+0,000
+0,005
+0,010
+0,015
+0,020
+0,025
+0,030
+0,035
+-0,04 -0,02 0 0,02 0,04
+ΔE, Ry/cell
+δ
+D3
+0,000
+0,005
+0,010
+0,015
+0,020
+0,025
+-0,04 -0,02 0 0,02 0,04
+ΔE, Ry/cell
+δ
+D4
+0,000
+0,005
+0,010
+0,015
+0,020
+0,025
+0,030
+-0,04 -0,02 0 0,02 0,04
+ΔE, Ry/cell
+δ
+D5
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+7
+The generalized mechanical stability criteria for hexagonal crystals at zero pressure apply the following 
+restrictions on the elastic constants [19]: 
+ C11 > 0, C11 - |C12| > 0, (C11 + C12) C33 - 2C132 > 0, C44 > 0 (4) 
+Table 4. The calculated elastic constants Cij (in GPa) of single crystal of Laves phase Fe2Mo. 
+Compound Elastic constants 
+ C11 C12 C13 C33 C44 C66 
+Fe2Mo  459.27 170.38 105.49 379.00 113.73 144.44 
+As one could see in table 4, that the obtained elastic constants for Fe2Mo satisfy that criteria and as 
+follow this compound is mechanically stable at zero pressure. The values of elastic constants C11 and 
+C33 reflect the stiffness against principal strains change, the value of C66 describes the resistance to shear 
+in the {100} plane in the <110> direction, while C44 is a value of the resistance to shear in the {010} or 
+{100} plane in the <001> direction. The large values of C11 and C33 for this compound can reflect a fact 
+that its compression under the uniaxial stress along a- (ε11) or c- (ε33) axis may be hard. 
+However, in practice engineering, the polycrystalline elastic properties as bulk modulus B, shear 
+modulus G, Young’s modulus E and Poisson’s ratio ν are very valuable for determining the mechanical 
+properties of materials. These polycrystalline elastic properties can be estimated directly from the single-
+crystal elastic constants, by using the Voigt-Reuss-Hill (VRH) approximation [21]: 
+ 𝐵𝐵 =
+1
+2 (𝐵𝐵𝑉𝑉 + 𝐵𝐵𝑅𝑅), 𝐺𝐺 = 1 2 (𝐺𝐺𝑉𝑉 + 𝐺𝐺𝑅𝑅) (5) 
+ 𝐸𝐸 =
+9𝐺𝐺𝐴𝐴
+3𝐴𝐴+𝐺𝐺 , 𝜈𝜈 =
+3𝐴𝐴−𝐸𝐸
+6𝐴𝐴 =
+𝐸𝐸−2𝐺𝐺
+2𝐺𝐺  (6) 
+In formulas, the V and R indicate the model of Voigt and Reuss, respectively. The Voigt formulas 
+provide the upper assessments of values of mechanical modulus while the Reuss formulas provide their 
+lower assessments. The moduli of hexagonal crystals are described as follow [22]: 
+ BV =
+1
+9 (2(C11 + C12) + 4C13 + C33) (7) 
+ BR =
+�C11+C12)C33−2C132 �
+C11+C12+2C33−4C13
+ (8) 
+ GV =
+1
+30 (C11 + C12 + 2C33 − 4C13 + 12C44 + 12C66) (9) 
+ GR = 15/(14S11 + 4S33 − 8S13 − 10S12 + 6S44) (10) 
+Where Cij are elastic constants and Sij are components of the compliances tensor, which is the inverse 
+matrix of Cij. The obtained elastic compliances of single crystal of Laves phase Fe2Mo are listed in table 
+5.  
+Table 5. Elastic compliances Sij (in TPa-1) of single crystal of Laves phase Fe2Mo. 
+Compound Elastic compliances 
+ S11 S12 S13 S33 S44 S66 
+Fe2Mo  2.724 -0.737 -1.191 7.107 8.793 6.923 
+The moduli of polycrystalline aggregate of Fe2Mo calculated by VRH approximation are listed in table 
+6. The bulk modulus B is a measure of resistance to volume change by applied pressure, and shear 
+modulus G is a measure of resistance to reversible deformations upon shear stress [23].  
+Table 6. The calculated elastic modulus (in GPa) and Poisson’s ratio ν of polycrystalline aggregate 
+of Laves phase Fe2Mo. 
+Compound BV BR B GV GR G E ν B/G 
+Fe2Mo  228.9 224.1 226.5 135.5 110.1 122.8 312.0 0.27 1.84 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+8
+In material science there is a concept of material plasticity it includes among other brittleness and 
+ductility. In order to have an estimation of brittle or ductile behaviour of materials Pugh [23] have 
+proposed the ratio of bulk modulus to shear modulus (B/G). A high value of B/G ratio reflects the ductile 
+behaviour of materials, whereas a low value associated with the brittle behaviour. The critical value 
+which separate ductile and brittle material was suggested as 1.75. Levandovski et al. [24] proposed, that 
+Poison’s ratio can represent such separation as well with the critical value of ν = 0.26, so a material with 
+ν > 0.26 is referred to as having a ductile nature. Polycrystalline aggregate of Fe2Mo was suggested to 
+be ductile because it meets both these criteria, table 6.    
+Thus, calculated values of B/G ratio and Poison’s ratio predict that Laves phase Fe2Mo is a material 
+with ductile behaviour. This ductile nature of Laves phase Fe2Mo precipitating in a ferritic matrix of 
+steel is one of the reasons why this phase is considered as a useful hardening phase.     
+3.4. Elastic anisotropy 
+In material science an ability to predict micro-cracks development in materials has an important 
+application, and knowledge of elastic anisotropy of crystals during a material design is essential for 
+preventing materials failure working under high load and high temperature [26]. Indications of the 
+elastic anisotropy among other are the shear anisotropy factors (A), anisotropy in linear bulk modulus 
+(Ba and Bc), the percentage of anisotropy in the compression (AB) and shear (AG), the elastic anisotropy 
+index (AU) and the anisotropic elastic waves velocities.  
+The shear anisotropy factors: A{100} – between <011> and <010> directions for the {100} shear plane;  
+and A{001} – between <110> and <010> directions for the {001} plane were given in the work [20]. 
+ 𝐴𝐴{100} =
+4𝐶𝐶44
+𝐶𝐶11+𝐶𝐶33−2𝐶𝐶13
+ (11) 
+ 𝐴𝐴{001} =
+4𝐶𝐶66
+𝐶𝐶11+𝐶𝐶22−2𝐶𝐶12
+ (12) 
+The calculated results of A{100} and A{001} for Fe2Mo are listed in table 7. The A value of 1 (or 100%) 
+indicates that a crystal is fully isotropic, while the value of 0 reflects its maximum anisotropy [23]. From 
+these calculated values one can see that on {100} plane the Fe2Mo has high anisotropy and isotropy on 
+{001} plane. 
+The linear bulk modulus along the a- axis and c- axis were given by [20] 
+ 𝐵𝐵𝑡𝑡 = 𝑎𝑎
+𝑠𝑠𝑑𝑑
+𝑠𝑠𝑡𝑡 =
+𝛬𝛬
+2+𝛽𝛽 (13) 
+ 𝐵𝐵𝑐𝑐 = 𝑐𝑐
+𝑠𝑠𝑑𝑑
+𝑠𝑠𝑐𝑐 =
+𝐴𝐴𝑎𝑎
+𝛽𝛽  (14) 
+ Λ = 2𝐶𝐶11 + 2𝐶𝐶12 + 4𝐶𝐶13𝛽𝛽 + 𝐶𝐶33𝛽𝛽2 (15) 
+ 
+𝐴𝐴𝑐𝑐
+𝐴𝐴𝑎𝑎
+=
+𝐶𝐶33−𝐶𝐶13
+𝐶𝐶11+𝐶𝐶12−2𝐶𝐶13
+ (16) 
+Where β is defined as the relative change of the c-axis as a function of the deformation of the a-axis.   
+The value of Bc/Ba ratio reflects the anisotropy of linear compressibility along the c-axis with respect 
+to the a-axis. The calculated values of linear bulk modulus Ba and Bc listed in table 7 show the ratios of 
+Bc/Ba for Fe2Mo, which indicate that the elastic anisotropy of that compound is in the middle range. 
+Table 7. The calculated shear anisotropic factors A in the {100} and {001} directions, linear bulk 
+modulus Ba and Bc (in GPa), and percentage of anisotropy AB and AG (in %) of Fe2Mo. 
+Compound A{100} A{001} Ba Bc AB AG Bc/Ba  
+Fe2Mo 0.725 1.000 791.13 516.83 1.070 10.322 0.653 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+9
+The percentage of anisotropy in the compression AB and shear AG are another indication of anisotropy, 
+and defined [20] 
+ 𝐴𝐴𝐴𝐴 =
+𝐴𝐴𝑉𝑉−𝐴𝐴𝑅𝑅
+𝐴𝐴𝑉𝑉+𝐴𝐴𝑅𝑅
+ (17) 
+ 𝐴𝐴𝐺𝐺 =
+𝐺𝐺𝑉𝑉−𝐺𝐺𝑅𝑅
+𝐺𝐺𝑉𝑉+𝐺𝐺𝑅𝑅
+ (18) 
+Where B and G are bulk and shear modulus, for these two expressions, a value of zero represents elastic 
+isotropy and a value of 1 (or 100%) is the largest possible anisotropy. The calculated values of AB and 
+AG are listed in table 7 show that Fe2Mo is a material with isotropy elastic properties.  
+The elastic anisotropy index AU was proposed as a numerical index to represent the degree of elastic 
+anisotropy of single crystal and is calculating as follow [25]   
+ 𝐴𝐴𝑈𝑈 = 5
+𝐺𝐺𝑉𝑉
+𝐺𝐺𝑅𝑅
++
+𝐴𝐴𝑉𝑉
+𝐴𝐴𝑅𝑅
+− 6 (19) 
+The calculated elastic anisotropy index of Fe2Mo is 1.173. 
+About the anisotropic elastic waves velocities see the next section. 
+3.5 Thermal properties   
+The Debye temperature, θD, is a fundamental parameter of thermodynamic, and is found in equations 
+describing physical properties such as specific heat, thermal expansion, elastic constants, vibration 
+entropy and melting temperature, which arise from theories involving atomic vibrations. 
+The value of the Debye temperature can be calculated from elastic constants since it proportional to 
+the averaged sound velocity by the equation [27] 
+ 𝜃𝜃𝐷𝐷 =
+ℎ
+𝑘𝑘𝐵𝐵
+�
+3𝑛𝑛
+4𝜋𝜋 �
+𝑁𝑁𝐴𝐴𝜌𝜌
+𝑀𝑀 ��
+1/3
+𝑉𝑉𝑚𝑚 (20) 
+Where h and kB are the Plank and the Boltzmann constants, NA is Avogadro constant, ρ is the density, n 
+is the number of atoms per formula unit, M is the molecular weight of the solid, Vm is the average velocity 
+of sound in polycrystalline material and can be calculated by  
+ 𝑉𝑉𝑚𝑚 = �
+1
+3 �
+2
+𝑉𝑉𝑠𝑠3 +
+1
+𝑉𝑉𝑙𝑙 3��
+−1/3
+ (21) 
+Where vs and vl are shear and longitudinal elastic wave velocities, respectively, which can be obtained 
+using the polycrystalline bulk modulus B and shear modulus G from Navier’s equation as follows [27] 
+ 𝑉𝑉𝑠𝑠 = �
+𝐺𝐺
+𝜌𝜌�
+1/2
+,  𝑉𝑉𝑡𝑡 = �
+(𝐴𝐴+4𝐺𝐺/3)
+𝜌𝜌 �
+1/2
+ (22) 
+The calculated results of elastic wave velocities (vs, vl, VM) and θD for Fe2Mo are listed in table 8. The 
+obtained density of Fe2Mo compound is 9.38 (g/sm3). According to the empirical rule, the higher the 
+Debye temperature is, the better the thermal conductivity of the material. So, the predicted θD can be a 
+measure of Fe2Mo thermal conductivity. Another important feature of θD is the using in calculations of 
+Gibbs potential depending on temperature in the frame of Debye- Grüneisen approach by taking 
+anharmonic effects into account. As far as is known, there is no experimental or theoretical value of 
+Debye temperature and sound velocities available for the Fe2Mo phase. Thus, these results are of 
+academic interest and may be usable for future works. 
+Table 8. The calculated average (Vm), shear (vs) and longitudinal (vl ) elastic wave velocities (in m/s); 
+predicted Debye temperature θD (in K), and elastic wave velocities along [001] and [100] directions 
+(in m/s) of Laves phase Fe2Mo. 
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+10
+Compound vs vl Vm θD [001] [100] 
+Vl Vs Vl Vs1 Vs2 
+Fe2Mo 3618 6449 4026 520 6356 3482 6997 3924 3482 
+The single-crystal elastic wave velocities in different directions can be obtained from the calculated 
+elastic constants by solving the Cristoffel equation [28]: 
+ �𝐶𝐶𝑠𝑠𝑖𝑖𝑘𝑘𝑡𝑡𝑛𝑛𝑖𝑖𝑛𝑛𝑡𝑡 − 𝜌𝜌𝑉𝑉2𝛿𝛿𝑠𝑠𝑘𝑘� = 0 (23) 
+where cijkl is the single-crystal elastic constant tensor, n is the propagation direction, ρ is the density, V 
+is the elastic wave velocity, and δik is the Kroenecker delta function. There are two types of solutions of 
+this equation: 1) sound velocity of a longitudinal wave VL and 2) two sound velocities of shear waves 
+VS1 and VS2. For hexagonal crystal, the velocities of elastic waves propagating along [001] direction 
+defined as following [29]: 
+ 𝑉𝑉𝐿𝐿 = �
+𝐶𝐶33
+𝜌𝜌 �
+1/2
+,  𝑉𝑉𝑆𝑆1 = 𝑉𝑉𝑆𝑆2 = �
+𝐶𝐶44
+𝜌𝜌 �
+1/2
+ (24) 
+And the velocities of elastic waves propagating along [100] direction are given as: 
+ 𝑉𝑉𝐿𝐿 = �
+𝐶𝐶11
+𝜌𝜌 �
+1/2
+,  𝑉𝑉𝑆𝑆1 = �
+𝐶𝐶66
+𝜌𝜌 �
+1/2
+,  𝑉𝑉𝑆𝑆2 = �
+𝐶𝐶44
+𝜌𝜌 �
+1/2
+ (25) 
+The calculated results of anisotropic elastic waves velocities are shown in table 8. The fastest 
+propagation of elastic waves was found along the [100] direction by longitudinal waves. Prediction of 
+elastic wave velocities in different directions of the crystal can be useful for experimental studies. 
+4. Conclusions 
+In summary, the first-principles calculations were carried out to study the structural, elastic and thermal 
+properties of the Laves phases Fe2Mo. The calculated equilibrium lattice parameters, atoms position 
+coordinates and its average magnetic moments for this compound are in a good agreement with available 
+experimental and other theoretical values. The calculated formation enthalpy is negative and showing 
+its structural stability. The strain energies for five different distortions of Fe2Mo were calculated by 
+using DFT in the theoretically optimized crystal structure in order to calculate elastic constants. The 
+independent elastic constants were obtained from the set of lattice distortions and showing that Fe2Mo 
+is mechanically stable. The polycrystalline elastic parameters: bulk, shear and Young’s modules and 
+Poisson’s ratio were determined from the single-crystal constants using the scheme of Voigt-Reuss-Hill 
+approximation. Analysis of these data shows that the Fe2Mo displays ductile behavior. The calculated 
+elastic anisotropy shows that Fe2Mo has isotropy elastic properties. Then, the Debye temperature and 
+the anisotropic sound velocities of Fe2Mo were calculated. The obtained results may also help to 
+constrain future semi-empirical modeling or potentials for Fe2Mo. Some results are reported for the first 
+time and can be useful for further studies. 
+Acknowledgments 
+The research was financially supported by the Russian Foundation for Basic Research as a part of 
+scientific project № 19-03-00530. The author would like to thank Professor A.L. Udovsky at Baikov 
+Institute of Metallurgy and Material Science of RAS for many useful discussions. 
+References 
+[1]  Cortie M B and Pollak H 1995 Mater. Sci. Eng. A 199 153-163.  
+[2] Garner F A, Toloczko M B, Sencer B H 2000 J. Nucl. Mater. 276 123.  
+NMAT 2020
+Journal of Physics: Conference Series 1942 (2021) 012017
+IOP Publishing
+doi:10.1088/1742-6596/1942/1/012017
+11
+[3] Beskorovainyi N M, Kalin B A, Platonov P A and Chernov I I 1995 Konstruktsionnye 
+materialy yadernykh reaktorov (Constructional Materials of Nuclear Reactors), Moscow: 
+Energoatomizdat, chapter 6.6 pp. 325-369. (in Russian). 
+[4] Momma K, Izumi F 2011 J. Appl. Crystallogr. 44 1272. 
+[5] Rajkumar V B, Hari Kumar K C 2014 Journal of Alloys and Compounds 611 303-312. 
+[6] Lejaeghere K, Cottenier S, Claessens S, Waroquier M and Speybroeck V 2011 Phys. Rev. B 83 
+184201.  
+[7] Pavlůa J, Šob M 2012 J . Min. Metall. Sect. B-Metall. 48(3) B 395 - 401. 
+[8] Blaha P, Schwarz K, Tran F, Laskowski R, Madsen G K H and Marks L D 2020 J. Chem. 
+Phys. 152, 074101. 
+[9] Hohenberg P and Kohn W, 1964, Phys. Rev. 136.B B864. 
+[10] Kohn W and Sham L J 1965 Phys. Rev. A 140 A1133. 
+[11] Perdew J P, Burke K and Ernzerhof M 1996 Phys. Rev. Lett. 77 3865. 
+[12] Monkhorst H J and Pack J D 1976 Phys. Rev. B 13 5188. 
+[13] Eumann M, Sauthoff G, Palm M 2008 Intermetallic 16 706-716. 
+[14] Wang X M, Liu E L, Yin F C, Ouyang X M, Hu J X, Li Z, Qiu W 2019 J. Phase Equilib. and 
+Diffus. 40 413-422. 
+[15] Mihlakovoc W, Widom M, Alloy database URL http://alloy.phys.cmu.edu/. 
+[16] Guillerment A F 1982 Bulletin of Alloy Phase Diagrams 3(3) 359-367; Guillermet A F 1982 
+Calphad 6(2) 127-140. 
+[17] Sahu B R 1997 Materials Science and Engineering B 49 74-78. 
+[18] Wallace D C 1972 Thermodynamics of Crystals, Wiley, New York. 
+[19] Nye J F 1964 Physical Properties of Crystals, Clarendron Press, Oxford. 
+[20] Ravindran P, Fast L, Korzhavyi A and Johansson B 1998 J. Appl. Phys. 84 4891. 
+[21] Hill R 1952 Proc. Phys. Soc. A 65 349-354. 
+[22] Tromans D 2011 IJRRAS 6(4) 462-183. 
+[23] Pugh S F 1954 Philos. Mag. Ser. 7(45) 823-843. 
+[24] Lewandowski J J, Wang W H, Greer A L 2005 Philos. Mag. Lett. 85 77-87. 
+[25] Ranganathan S I, Ostoja-Starzewski M 2008 Phys. Rev. Lett. 101 055504. 
+[26] Tvergaard V, Hutchinson J.W 1988 J. Am. Ceram. Soc. 71 157. 
+[27] Anderson O L 1963 J. Phys. Chem. Solids 24 909-917.  
+[28] Karki B B, Stixrude L, Clark S J, Warren M C, Ackland G J and Crain J 1997 Am. Mineral. 82 
+51.  
+[29] Hu W.-C, Liu Y., Li D. –J, Zen X.-Q, Xu C.-S 2014 Comput. Mater. Sci. 83 27-34. 
+ 
+ 
