@@ -290,10 +290,24 @@ class DensityOverride:
     # отсутствующего в PDB). Флаг обязателен: без него имя, которого нет в
     # базе, остаётся ошибкой файла поправок.
     adds_new_function: bool = False
+    # 25-В (BL-50): правка вида ``density_parameter`` добавляет конечный член
+    # ``PARAMETER DP(фаза, ...)``, которого в базе нет. Оценкой он помечается
+    # флагом ``estimate``: тогда фаза на экране получает статус «оценка
+    # эндмемберов модели», а не «прямая модель».
+    phase: str = ""
+    constituents: tuple[tuple[str, ...], ...] = ()
+    order: int = 0
+    estimate: bool = False
 
     @property
     def is_filled(self) -> bool:
         return bool(self.expression) and bool(self.source)
+
+    @property
+    def adds_new(self) -> bool:
+        """Правка что-то заводит, а не подменяет существующее выражение базы."""
+
+        return self.adds_new_function or self.kind == "density_parameter"
 
 
 @dataclass(frozen=True)
@@ -373,6 +387,13 @@ def load_physical_overrides(path: str | Path) -> PhysicalOverrideSet:
                 user_message=_override_text(item, "user_message"),
                 status=_override_text(item, "status") or "filled",
                 adds_new_function=bool(item.get("adds_new_function", False)),
+                phase=_override_text(item, "phase").upper(),
+                constituents=tuple(
+                    tuple(str(species).upper() for species in group)
+                    for group in item.get("constituents", ()) or ()
+                ),
+                order=int(item.get("order", 0) or 0),
+                estimate=bool(item.get("estimate", False)),
             )
         )
     return PhysicalOverrideSet(
@@ -506,6 +527,7 @@ class PhysicalDensityDatabase:
         self.overrides: PhysicalOverrideSet | None = self._resolve_overrides(overrides)
         self.applied_overrides: tuple[DensityOverride, ...] = ()
         self.pending_overrides: tuple[DensityOverride, ...] = ()
+        self.estimated_phases: set[str] = set()
         if self.overrides is None:
             return
 
@@ -523,6 +545,12 @@ class PhysicalDensityDatabase:
 
         applied: list[DensityOverride] = []
         for entry in self.overrides.filled:
+            if entry.kind == "density_parameter":
+                self._add_density_parameter(entry)
+                applied.append(entry)
+                if entry.estimate:
+                    self.estimated_phases.add(entry.phase.upper())
+                continue
             if entry.kind != "function":
                 raise UserValueError(
                     "Файл поправок проекта к физической базе повреждён. "
@@ -556,6 +584,46 @@ class PhysicalDensityDatabase:
         self.applied_overrides = tuple(applied)
         self._function_value_cache.clear()
 
+    def _add_density_parameter(self, entry: DensityOverride) -> None:
+        """Добавить конечный член ``PARAMETER DP(фаза, ...)``, которого нет в базе.
+
+        25-В (BL-50): у ``LAVES_PHASE`` есть модель, но её конечные члены
+        ``NI:MO`` и ``SI:MO`` в базе не покрыты. Правка дописывает их поверх,
+        ничего в базе не меняя. Границы температуры — как у DP-параметров
+        базы, 298,15…6000 K.
+        """
+
+        phase = entry.phase.upper()
+        if not phase or not entry.constituents:
+            raise UserValueError(
+                f"Перекрытие {entry.identifier} не называет фазу и конечный член."
+            )
+        if phase not in self.parameters_by_phase:
+            raise UserValueError(
+                f"Перекрытие {entry.identifier} ссылается на фазу {phase}, "
+                "у которой нет модели плотности в физической базе."
+            )
+        n_sublattices = _phase_sublattice_count(
+            phase, self.parameters_by_phase[phase])
+        if len(entry.constituents) != n_sublattices:
+            raise UserValueError(
+                f"Перекрытие {entry.identifier}: у фазы {phase} "
+                f"{n_sublattices} подрешёток, а в записи "
+                f"{len(entry.constituents)}."
+            )
+        parameter = DensityParameter(
+            phase=phase,
+            constituent_array=tuple(
+                tuple(group) for group in entry.constituents),
+            order=int(entry.order),
+            lower_temperature=REFERENCE_TEMPERATURE_K,
+            expression=_normalize_expression(str(entry.expression)),
+            upper_temperature=6000.0,
+            raw_command=f"OVERRIDE {entry.identifier}",
+        )
+        self.parameters.append(parameter)
+        self.parameters_by_phase[phase].append(parameter)
+
     @property
     def override_notes(self) -> list[str]:
         """Тексты для пользователя обо всех применённых правках.
@@ -568,7 +636,8 @@ class PhysicalDensityDatabase:
             return [
                 OVERRIDES_OFF_BY_USER_NOTE.format(
                     names=", ".join(
-                        entry.name for entry in self.suppressed_overrides
+                        entry.name or entry.identifier
+                        for entry in self.suppressed_overrides
                     )
                 )
             ]
@@ -979,6 +1048,19 @@ class PhysicalDensityDatabase:
     def resolve_phase(self, thermodynamic_db: Any, phase_name: str) -> PhaseModelResolution:
         phase_name = str(phase_name).upper()
         if phase_name in self.phases:
+            if phase_name in getattr(self, "estimated_phases", ()):
+                # 25-В (BL-50): у фазы есть модель базы, но часть конечных
+                # членов дописана оценкой по формуле базы. Прятать это нельзя:
+                # статус на экране говорит «оценка», а не «прямая модель».
+                return PhaseModelResolution(
+                    requested_phase=phase_name,
+                    physical_phase=phase_name,
+                    quality="estimated",
+                    note=(
+                        "Плотность части конечных членов модели — оценка по "
+                        "формуле физической базы (поправка проекта ThermoGar)."
+                    ),
+                )
             return PhaseModelResolution(
                 requested_phase=phase_name,
                 physical_phase=phase_name,
@@ -1348,6 +1430,7 @@ def calculate_physical_properties(
             "direct_amount": 0.0,
             "inherited_amount": 0.0,
             "estimated_amount": 0.0,
+            "estimated_model_amount": 0.0,
             "physical_phases": set(),
             "qualities": set(),
             "notes": set(),
@@ -1362,6 +1445,7 @@ def calculate_physical_properties(
     direct_phase_amount = 0.0
     inherited_phase_amount = 0.0
     estimated_phase_amount = 0.0
+    estimated_model_phase_amount = 0.0
     covered_mass = 0.0
     covered_volume = 0.0
     # BL-39: какие модели плотности элементов взяты в правиле смеси и какие
@@ -1457,7 +1541,8 @@ def calculate_physical_properties(
         aggregate["physical_phases"].add(resolution.physical_phase)
 
         site_fractions: list[dict[str, float]] | None = None
-        if resolution.quality == "direct" and resolution.physical_phase == phase_name:
+        if resolution.quality in {"direct", "estimated"} \
+                and resolution.physical_phase == phase_name:
             try:
                 site_fractions = _site_fractions_from_equilibrium(
                     thermodynamic_db,
@@ -1516,6 +1601,11 @@ def calculate_physical_properties(
         if resolution.quality == "direct":
             aggregate["direct_amount"] += phase_amount
             direct_phase_amount += phase_amount
+        elif resolution.quality == "estimated":
+            # 25-В (BL-50): модель фазы своя, но часть конечных членов —
+            # оценка по формуле базы. Считаем отдельно: это не измерение.
+            aggregate["estimated_model_amount"] += phase_amount
+            estimated_model_phase_amount += phase_amount
         else:
             aggregate["inherited_amount"] += phase_amount
             inherited_phase_amount += phase_amount
@@ -1571,6 +1661,8 @@ def calculate_physical_properties(
             status = "нет данных"
         elif qualities == {"direct"}:
             status = "прямая модель"
+        elif "estimated" in qualities:
+            status = "оценка эндмемберов модели"
         elif "mixture" in qualities:
             status = "оценка по правилу смеси"
         elif "inherited" in qualities or "structural" in qualities:
@@ -1656,6 +1748,12 @@ def calculate_physical_properties(
                 "с оценкой по правилу смеси для "
                 f"{estimated_share:.2f} % мольной доли фаз"
             )
+        elif estimated_model_phase_amount > 1e-8:
+            quality_label = (
+                "с оценкой эндмемберов модели плотности для "
+                f"{100.0 * estimated_model_phase_amount / total_phase_amount:.2f} %"
+                " мольной доли фаз"
+            )
         elif inherited_phase_amount > 1e-8:
             quality_label = "оценочная: есть плотности связанных фаз"
         else:
@@ -1693,6 +1791,22 @@ def calculate_physical_properties(
     for note in element_notes:
         if note not in warnings:
             warnings.append(note)
+    if estimated_model_phase_amount > 1e-8:
+        # 25-В (BL-50): часть конечных членов модели дописана оценкой по
+        # формуле самой базы. Молчать нельзя: это не измерение.
+        estimated_model_names = sorted(
+            name
+            for name, values in aggregates.items()
+            if float(values["estimated_model_amount"]) > 1e-12
+        )
+        warnings.append(
+            "Плотность фаз " + ", ".join(estimated_model_names)
+            + " достроена оценкой по формуле физической базы (поправка проекта "
+            "ThermoGar), а не измерена: для гипотетических конечных членов "
+            "измеренной плотности не существует, погрешность — проценты. "
+            f"Суммарная мольная доля таких фаз "
+            f"{100.0 * estimated_model_phase_amount / total_phase_amount:.2f} %."
+        )
     if not missing_table.empty:
         warnings.append(
             "Для части равновесных фаз нет физической модели; общая плотность "

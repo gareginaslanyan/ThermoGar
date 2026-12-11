@@ -743,7 +743,7 @@ def test_override_file_is_honest_about_itself() -> None:
         assert entry.quantity, f"{entry.identifier}: не названа перекрываемая величина"
         assert entry.reason, f"{entry.identifier}: не названа причина правки"
         assert entry.date, f"{entry.identifier}: нет даты"
-        assert entry.original_expression or entry.adds_new_function, (
+        assert entry.original_expression or entry.adds_new, (
             f"{entry.identifier}: не сохранено исходное выражение базы"
         )
         if entry.is_filled:

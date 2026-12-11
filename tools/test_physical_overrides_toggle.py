@@ -47,16 +47,27 @@ SINGLE_STATE = "_thermogar_vlb_b4b_result_property_density_single"
 SCAN_STATE = "_thermogar_vlb_b4b_result_property_density_temperature"
 USER_OFF_PREFIX = "Поправки проекта ThermoGar к физической базе выключены: плотность посчитана строго по данным базы"
 CR_OVERRIDE_PREFIX = "Плотность хрома посчитана по поправке проекта ThermoGar"
-# Волна 25-В: заполненных поправок проекта стало две (хром и азот), поэтому
-# перед прочими строками результата идёт два текста поправок, а не один.
-# Проверки «остальное от галочки не зависит» сравнивают warnings без них.
+# Волна 25-В: заполненных поправок проекта стало четыре (хром, азот и два
+# конечных члена LAVES_PHASE), поэтому перед прочими строками результата идёт
+# четыре текста поправок. Проверки «остальное от галочки не зависит» сравнивают
+# warnings без них — тексты берутся у самого разбора файла поправок, чтобы
+# список не пришлось править при каждой новой записи.
 N_OVERRIDE_PREFIX = "Плотность азота в твёрдом растворе — поправка проекта ThermoGar"
+_OVERRIDE_NOTES: tuple[str, ...] | None = None
+
+
+def _override_notes() -> tuple[str, ...]:
+    global _OVERRIDE_NOTES
+    if _OVERRIDE_NOTES is None:
+        _OVERRIDE_NOTES = tuple(
+            physical.PhysicalDensityDatabase(PDB_PATH).override_notes)
+    return _OVERRIDE_NOTES
 
 
 def _without_override_notes(warnings: list[str]) -> list[str]:
     """Строки результата без текстов поправок проекта и отметки «выключены»."""
 
-    prefixes = (CR_OVERRIDE_PREFIX, N_OVERRIDE_PREFIX, USER_OFF_PREFIX)
+    prefixes = (USER_OFF_PREFIX,) + _override_notes()
     return [text for text in warnings if not text.startswith(prefixes)]
 
 
@@ -88,7 +99,12 @@ def test_user_switch_matches_plain_database_and_names_the_override() -> None:
     assert user_off.functions == plain.functions
     assert user_off.functions != corrected.functions
     assert not user_off.applied_overrides
-    assert [entry.name for entry in user_off.suppressed_overrides] == ["DTCRBCC"]
+    # Волна 25-В добавила три записи: плотность азота и два конечных члена
+    # LAVES_PHASE. Порядок — как в файле поправок.
+    suppressed = [entry.name for entry in user_off.suppressed_overrides]
+    assert suppressed[:2] == ["DTCRBCC", "D0BCC_N"], suppressed
+    assert suppressed[2:] == [
+        "DP(LAVES_PHASE,NI:MO)", "DP(LAVES_PHASE,SI:MO)"], suppressed
 
     notes = user_off.override_notes
     assert len(notes) == 1

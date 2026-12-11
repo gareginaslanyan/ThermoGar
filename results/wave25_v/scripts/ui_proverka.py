@@ -1,19 +1,16 @@
-"""Волна 25-В (BL-50), шаг 3: поведение интерфейса в текущем состоянии ветки.
+"""Волна 25-В (BL-50): проверка поправок в живом интерфейсе.
 
-Решением мастера поправка по азоту снята до сверки таблицы 3 статьи по PDF,
-поэтому сейчас на экране должно быть **прежнее** поведение:
+Что проверяется:
 
-1. с включённой галочкой плотность 316L при 25 °C не выводится, на экране
-   отказ «Без данных остались: BCC_DISL», в предупреждениях — «нет плотности
-   элемента N», и текста поправки по азоту нет (её нет в файле поправок);
-2. со снятой галочкой — то же плюс отметка «выключены пользователем», в которой
-   назван только `DTCRBCC`;
-3. с `THERMOGAR_PHYSICAL_OVERRIDES=off` — то же, но без отметки «выключено
+1. 316L при 25 °C — плотность выводится (7925,32 кг/м³), покрытие 100 %, в
+   предупреждениях названы поправки по хрому, по азоту (со ссылкой на с. 4155)
+   и по конечным членам фазы Лавеса;
+2. 18Ni300 при 25 °C — плотность выводится (8213,6 кг/м³), покрытие 100 %,
+   в предупреждениях строка «…достроена оценкой по формуле физической базы»;
+3. снятая галочка — прежнее поведение: у обоих составов плотности нет, причины
+   названы, в отметке перечислены все четыре поправки;
+4. `THERMOGAR_PHYSICAL_OVERRIDES=off` — то же, но без отметки «выключено
    пользователем».
-
-Состояние «с возвращённой поправкой» снято раньше и лежит рядом:
-`results/wave25_v/ui_proverka_s_popravkoy.txt` (плотность 7925,32 кг/м³,
-покрытие 100 %, обе строки поправок).
 
 Запуск:
     PYTHONHASHSEED=0 python -B -X utf8 results/wave25_v/scripts/ui_proverka.py
@@ -32,21 +29,25 @@ if str(ROOT / "app") not in sys.path:
 
 OUT = ROOT / "results" / "wave25_v" / "ui_proverka.txt"
 
-COMPOSITION = "C=0.015,CR=18,MO=2.625,N=0.05,NI=14"
+COMPOSITIONS = {
+    "316L": "C=0.015,CR=18,MO=2.625,N=0.05,NI=14",
+    "18Ni300": "AL=0.1,C=0.015,CO=9,MN=0.05,MO=4.95,NI=18.5,SI=0.05,TI=0.65",
+}
 SINGLE_STATE = "_thermogar_vlb_b4b_result_property_density_single"
 TOGGLE = "physical_overrides_enabled"
 CR_PREFIX = "Плотность хрома посчитана по поправке проекта ThermoGar"
 N_PREFIX = "Плотность азота в твёрдом растворе — поправка проекта ThermoGar"
+LAVES_PREFIX = "Плотность фазы Лавеса у 18Ni300 достроена ОЦЕНКОЙ"
 OFF_PREFIX = "Поправки проекта ThermoGar к физической базе выключены"
 
 
-def start(extra: dict | None = None):
+def start(composition: str, extra: dict | None = None):
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(APP), default_timeout=1800)
     state = {
         "thermogar_database_key": "fe",
-        "thermogar_composition_fe": COMPOSITION,
+        "thermogar_composition_fe": composition,
         "thermogar_units_fe": "массовые %",
         "thermogar_balance_fe": "FE",
         "physical_temperature_fe": 25.0,
@@ -68,10 +69,6 @@ def calculate(at) -> dict:
     return at.session_state[SINGLE_STATE]["projections"][0]
 
 
-def errors(at) -> list[str]:
-    return [element.value for element in at.error]
-
-
 def dump(lines: list[str], label: str, state: dict, error_text: list[str]) -> None:
     lines.append(f"--- {label}")
     for text in error_text:
@@ -82,47 +79,62 @@ def dump(lines: list[str], label: str, state: dict, error_text: list[str]) -> No
     lines.append(f"    покрытие масс, %: {state.get('mass_coverage_pct')}")
     lines.append(f"    качество: {state.get('quality_label')}")
     for note in state.get("warnings", []):
-        lines.append(f"    предупреждение: {note[:240]}")
+        lines.append(f"    предупреждение: {note[:260]}")
 
 
 def main() -> int:
     lines: list[str] = []
-    lines.append("Волна 25-В (BL-50). Интерфейс в текущем состоянии ветки")
-    lines.append("Поправка по азоту снята до сверки PDF (решение мастера).")
-    lines.append(f"Состав 316L, масс.%: {COMPOSITION}, баланс FE; 25 °C")
+    lines.append("Волна 25-В (BL-50). Поправки в интерфейсе, 25 °C, база mc_fe")
     lines.append("")
 
-    at = start()
-    on = calculate(at)
-    dump(lines, "по умолчанию (поправки проекта включены)", on, errors(at))
+    at = start(COMPOSITIONS["316L"])
+    steel = calculate(at)
+    dump(lines, "316L, по умолчанию (поправки включены)", steel, [])
     lines.append("")
-    assert on["alloy_density_kg_m3"] is None, (
-        "без поправки по азоту плотности 316L быть не должно")
-    assert any(note.startswith(CR_PREFIX) for note in on["warnings"]), on["warnings"]
-    assert not any(note.startswith(N_PREFIX) for note in on["warnings"]), (
-        "текста поправки по азоту в ветке быть не должно")
-    assert any("нет плотности элемента N" in note for note in on["warnings"])
-    assert any("BCC_DISL" in text for text in errors(at)), errors(at)
+    assert steel["alloy_density_kg_m3"] is not None
+    assert steel["alloy_density_kg_m3"] == pytest_approx(7925.32, 0.5)
+    notes = steel["warnings"]
+    assert any(note.startswith(CR_PREFIX) for note in notes), notes
+    nitrogen = next(note for note in notes if note.startswith(N_PREFIX))
+    assert "с. 4155" in nitrogen and "5,12" in nitrogen and "1983" in nitrogen
+    assert any(note.startswith(LAVES_PREFIX) for note in notes), notes
 
-    at.checkbox(key=TOGGLE).uncheck().run()
-    assert not at.exception, [str(e.value) for e in at.exception]
-    off = calculate(at)
-    dump(lines, "галочка снята", off, errors(at))
+    at = start(COMPOSITIONS["18Ni300"])
+    maraging = calculate(at)
+    dump(lines, "18Ni300, по умолчанию (поправки включены)", maraging, [])
     lines.append("")
-    assert off["alloy_density_kg_m3"] is None
-    assert any(note.startswith(OFF_PREFIX) for note in off["warnings"]), off["warnings"]
-    assert any("Не применены: DTCRBCC." in note for note in off["warnings"]), (
-        off["warnings"])
+    assert maraging["alloy_density_kg_m3"] is not None
+    assert maraging["alloy_density_kg_m3"] == pytest_approx(8213.57, 1.0)
+    assert any("LAVES_PHASE" in note and "оценкой по формуле физической базы" in note
+               for note in maraging["warnings"]), maraging["warnings"]
+
+    at = start(COMPOSITIONS["316L"], {TOGGLE: False})
+    off_steel = calculate(at)
+    dump(lines, "316L, галочка снята", off_steel, [])
+    lines.append("")
+    assert off_steel["alloy_density_kg_m3"] is None
+    off_note = next(note for note in off_steel["warnings"]
+                    if note.startswith(OFF_PREFIX))
+    for name in ("DTCRBCC", "D0BCC_N", "DP(LAVES_PHASE,NI:MO)",
+                 "DP(LAVES_PHASE,SI:MO)"):
+        assert name in off_note, (name, off_note)
+
+    at = start(COMPOSITIONS["18Ni300"], {TOGGLE: False})
+    off_maraging = calculate(at)
+    dump(lines, "18Ni300, галочка снята", off_maraging, [])
+    lines.append("")
+    assert off_maraging["alloy_density_kg_m3"] is None
+    assert any("не покрыты эндмемберы" in note.lower() or "LAVES_PHASE" in note
+               for note in off_maraging["warnings"]), off_maraging["warnings"]
 
     os.environ["THERMOGAR_PHYSICAL_OVERRIDES"] = "off"
     try:
         import thermogar_verified_loaders as verified_loaders
 
         verified_loaders.invalidate_binding_generation()
-        at = start()
+        at = start(COMPOSITIONS["316L"])
         env_off = calculate(at)
-        dump(lines, "переменная окружения THERMOGAR_PHYSICAL_OVERRIDES=off", env_off,
-             errors(at))
+        dump(lines, "316L, переменная окружения off", env_off, [])
         lines.append("")
         assert env_off["alloy_density_kg_m3"] is None
         assert not any(note.startswith(OFF_PREFIX) for note in env_off["warnings"])
@@ -130,10 +142,21 @@ def main() -> int:
     finally:
         os.environ.pop("THERMOGAR_PHYSICAL_OVERRIDES", None)
 
-    lines.append("ИТОГ: поведение ветки прежнее — 316L без плотности, причина названа")
+    lines.append("ИТОГ: все проверки шага 3 пройдены")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0
+
+
+def pytest_approx(value: float, tolerance: float):
+    class _Approx:
+        def __eq__(self, other):
+            return abs(float(other) - value) <= tolerance
+
+        def __repr__(self) -> str:
+            return f"≈{value}±{tolerance}"
+
+    return _Approx()
 
 
 if __name__ == "__main__":
