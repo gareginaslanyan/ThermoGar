@@ -1,0 +1,98 @@
+test_backend_calculations.py	notslow	0	801.6 с	43 passed, 14 deselected, 4 warnings in 798.79s (0:13:18)
+test_chart_celsius_ticks.py	notslow	0	18.7 с	17 passed in 15.95s
+test_chart_legend_theme.py	notslow	0	15.5 с	12 passed in 13.00s
+test_chart_theme_21e.py	notslow	0	83.8 с	73 passed in 81.66s (0:01:21)
+test_database_catalog.py	notslow	0	46.0 с	12 passed in 44.22s
+test_database_issues.py	notslow	0	91.5 с	5 passed in 89.81s (0:01:29)
+test_database_repair.py	notslow	0	660.4 с	44 passed in 657.07s (0:10:57)
+test_density.py	notslow	0	430.3 с	77 passed in 427.69s (0:07:07)
+test_density_below_pdb.py	notslow	0	199.7 с	5 passed in 198.31s (0:03:18)
+test_density_thermal_expansion.py	notslow	0	1.8 с	10 passed, 2 deselected in 0.94s
+test_dropped_phases_text.py	notslow	0	0.8 с	2 passed in 0.09s
+test_equilibrium_solidus_fallback.py	notslow	0	31.8 с	17 passed, 2 deselected in 30.53s
+test_error_log_worker_21z.py	notslow	0	15.6 с	4 passed in 14.39s
+test_installer_shortcut_bl62.py	notslow	0	0.8 с	5 passed in 0.09s
+test_kwn_step_cap_22b.py	notslow	0	25.0 с	9 passed, 1 warning in 23.73s
+test_liquidus_bisection.py	notslow	5	1.0 с	2 deselected in 0.25s
+test_parallel_engine.py	notslow	0	110.2 с	15 passed in 109.09s (0:01:49)
+test_parallel_integration.py	notslow	0	136.5 с	6 passed in 134.97s (0:02:14)
+test_phase_description_order_words.py	notslow	0	6.4 с	11 passed in 5.24s
+test_phase_description_stub_keys.py	notslow	0	6.3 с	9 passed in 5.18s
+test_phase_preset.py	notslow	0	40.5 с	8 passed in 38.83s
+test_phase_presets.py	notslow	0	69.4 с	15 passed, 6 deselected in 68.08s (0:01:08)
+test_phase_presets_control.py	notslow	5	5.2 с	1 deselected in 4.13s
+test_physical_overrides_toggle.py	notslow	0	608.0 с	11 passed in 606.23s (0:10:06)
+test_precipitation_bl35.py	notslow	0	45.5 с	11 passed, 1 warning in 44.11s
+test_precipitation_grid.py	notslow	0	262.1 с	32 passed, 12 warnings in 260.22s (0:04:20)
+test_sidebar_composition_error.py	notslow	0	66.2 с	9 passed in 64.69s (0:01:04)
+test_style_21z.py	notslow	0	7.6 с	11 passed in 6.38s
+test_switch_21i.py	notslow	0	49.0 с	13 passed in 47.60s
+test_tab_snapshot_compare.py	notslow	0	2.6 с	8 passed in 1.82s
+test_ui_databases.py	notslow	0	34.3 с	3 passed in 33.09s
+test_ui_f.py	notslow	0	2156.4 с	38 passed, 21 deselected in 2154.45s (0:35:54)
+test_ui_g.py	notslow	0	395.2 с	29 passed, 3 deselected, 2 warnings in 393.45s (0:06:33)
+test_ui_h.py	notslow	0	1321.3 с	24 passed, 2 deselected in 1319.65s (0:21:59)
+test_user_database.py	notslow	0	42.5 с	8 passed in 41.31s
+test_user_errors_21zh.py	notslow	0	9.8 с	47 passed in 8.61s
+test_verified_manifest.py	notslow	0	0.9 с	3 passed in 0.14s
+test_version_consistency.py	notslow	0	2.1 с	105 passed in 1.34s
+test_wave15_z.py	notslow	0	35.0 с	15 passed, 2 warnings in 33.71s
+test_wave21_ch.py	notslow	0	6.5 с	5 passed in 5.30s
+test_wave21_m.py	notslow	0	106.2 с	22 passed in 104.55s (0:01:44)
+test_wave21_o.py	notslow	0	448.3 с	11 passed, 2 deselected, 1 warning in 445.86s (0:07:25)
+test_wave21_shch.py	notslow	0	199.7 с	16 passed in 197.61s (0:03:17)
+test_wave21_ts.py	notslow	0	8.5 с	9 passed in 6.76s
+test_wave21_u.py	notslow	1	366.6 с	1 failed, 7 passed in 364.56s (0:06:04)
+test_wave21_x.py	notslow	0	48.8 с	6 passed, 1 warning in 47.38s
+test_wave21_ya.py	notslow	0	2.8 с	31 passed in 1.94s
+test_wave21_yu.py	notslow	0	6.4 с	7 passed in 5.09s
+thermogar_active_state_io_test.py	notslow	0	8.3 с	5 passed in 7.00s
+thermogar_converter_patch_test.py	notslow	5	0.9 с	no tests ran in 0.06s
+thermogar_db_cache_test.py	notslow	0	1.3 с	10 passed, 3 subtests passed in 0.47s
+thermogar_diffusion_test.py	notslow	5	2.0 с	no tests ran in 1.12s
+thermogar_fe_database_test.py	notslow	5	5.1 с	no tests ran in 3.98s
+thermogar_fe_internal_smoke_test.py	notslow	0	1.1 с	15 passed in 0.35s
+thermogar_paths_test.py	notslow	0	1.0 с	6 passed in 0.19s
+thermogar_physical_test.py	notslow	5	0.8 с	no tests ran in 0.06s
+thermogar_precipitation_test.py	notslow	5	0.8 с	no tests ran in 0.06s
+thermogar_properties_test.py	notslow	5	1.0 с	no tests ran in 0.23s
+thermogar_restricted_fe_core_test.py	notslow	0	6.4 с	15 passed, 17 subtests passed in 5.27s
+thermogar_secure_io_test.py	notslow	0	1.6 с	19 passed in 0.79s
+thermogar_self_test.py	notslow	5	5.1 с	no tests ran in 4.02s
+thermogar_state_migration_test.py	notslow	0	3.7 с	9 passed in 2.95s
+thermogar_verified_equilibrium_test.py	notslow	0	6.3 с	18 passed, 34 subtests passed in 5.10s
+thermogar_verified_loaders_test.py	notslow	0	1.2 с	18 passed in 0.42s
+thermogar_verified_physical_test.py	notslow	0	2.5 с	24 passed in 1.63s
+thermogar_verified_properties_test.py	notslow	0	8.1 с	39 passed, 5 subtests passed in 6.92s
+thermogar_verified_state_test.py	notslow	0	2.3 с	25 passed, 2 subtests passed in 1.46s
+test_backend_calculations.py	slow	0	1376.8 с	14 passed, 43 deselected, 2 warnings in 1375.23s (0:22:55)
+test_chart_celsius_ticks.py	slow	5	1.9 с	17 deselected in 0.99s
+test_chart_legend_theme.py	slow	5	5.8 с	12 deselected in 4.72s
+test_chart_theme_21e.py	slow	5	6.0 с	73 deselected in 4.89s
+test_database_catalog.py	slow	5	0.8 с	12 deselected in 0.08s
+test_database_issues.py	slow	5	4.9 с	5 deselected in 3.81s
+test_database_repair.py	slow	5	5.0 с	44 deselected in 3.97s
+test_density.py	slow	5	5.3 с	77 deselected in 4.20s
+test_density_below_pdb.py	slow	5	2.0 с	5 deselected in 1.15s
+test_density_thermal_expansion.py	slow	0	60.8 с	1 passed, 10 deselected, 1 xfailed in 59.55s
+test_dropped_phases_text.py	slow	5	0.8 с	2 deselected in 0.09s
+test_equilibrium_solidus_fallback.py	slow	0	944.0 с	2 passed, 17 deselected in 942.31s (0:15:42)
+test_error_log_worker_21z.py	slow	5	6.0 с	4 deselected in 4.80s
+test_installer_shortcut_bl62.py	slow	5	0.8 с	5 deselected in 0.08s
+test_kwn_step_cap_22b.py	slow	5	5.9 с	9 deselected in 4.74s
+test_liquidus_bisection.py	slow	0	390.4 с	2 passed in 389.17s (0:06:29)
+test_parallel_engine.py	slow	5	1.5 с	15 deselected in 0.21s
+test_parallel_integration.py	slow	5	13.6 с	6 deselected in 12.22s
+test_phase_description_order_words.py	slow	5	0.8 с	11 deselected in 0.08s
+test_phase_description_stub_keys.py	slow	5	0.8 с	9 deselected in 0.09s
+test_phase_preset.py	slow	5	5.5 с	8 deselected in 4.31s
+test_phase_presets.py	slow	0	459.2 с	6 passed, 15 deselected in 456.59s (0:07:36)
+test_phase_presets_control.py	slow	1	13195.2 с	
+test_physical_overrides_toggle.py	slow	5	4.5 с	11 deselected in 3.31s
+test_precipitation_bl35.py	slow	5	19.1 с	11 deselected in 17.36s
+test_precipitation_grid.py	slow	5	9.3 с	32 deselected in 6.37s
+test_sidebar_composition_error.py	slow	5	1.8 с	9 deselected in 1.04s
+test_style_21z.py	slow	5	0.8 с	11 deselected in 0.08s
+test_switch_21i.py	slow	5	0.8 с	13 deselected in 0.11s
+test_tab_snapshot_compare.py	slow	5	0.8 с	8 deselected in 0.09s
+test_ui_databases.py	slow	5	1.5 с	3 deselected in 0.71s

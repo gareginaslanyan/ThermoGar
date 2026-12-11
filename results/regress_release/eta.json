@@ -1,0 +1,238 @@
+{
+  "marker": "slow",
+  "fajlov": 67,
+  "projdeno": 22,
+  "projdeno_sekund": 3298.6,
+  "ostalos": [
+    {
+      "fajl": "test_phase_presets_control.py",
+      "sekund": 1102.6,
+      "istochnik": "11-Р ×1,33"
+    },
+    {
+      "fajl": "test_physical_overrides_toggle.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_precipitation_bl35.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_precipitation_grid.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_sidebar_composition_error.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_style_21z.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_switch_21i.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_tab_snapshot_compare.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_ui_databases.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_ui_f.py",
+      "sekund": 3909.5,
+      "istochnik": "11-Р ×2,85"
+    },
+    {
+      "fajl": "test_ui_g.py",
+      "sekund": 7176.3,
+      "istochnik": "11-Р ×2,85"
+    },
+    {
+      "fajl": "test_ui_h.py",
+      "sekund": 142.5,
+      "istochnik": "11-Р ×2,85"
+    },
+    {
+      "fajl": "test_user_database.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_user_errors_21zh.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_verified_manifest.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_version_consistency.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave15_z.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_ch.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_m.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_o.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_shch.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_ts.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_u.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_x.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_ya.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "test_wave21_yu.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_active_state_io_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_converter_patch_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_db_cache_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_diffusion_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_fe_database_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_fe_internal_smoke_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_paths_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_physical_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_precipitation_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_properties_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_restricted_fe_core_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_secure_io_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_self_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_state_migration_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_verified_equilibrium_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_verified_loaders_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_verified_physical_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_verified_properties_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    },
+    {
+      "fajl": "thermogar_verified_state_test.py",
+      "sekund": 5.0,
+      "istochnik": "пусто"
+    }
+  ],
+  "ostalos_sekund": 12535.9,
+  "polosa_sekund": [
+    7521.5,
+    21311.0
+  ]
+}

@@ -1,0 +1,691 @@
+{
+  "root": "D:\\Pets\\ThermoGar",
+  "rows": [
+    {
+      "file": "test_backend_calculations.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 801.6,
+      "verdict": "43 passed, 14 deselected, 4 warnings in 798.79s (0:13:18)"
+    },
+    {
+      "file": "test_chart_celsius_ticks.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 18.7,
+      "verdict": "17 passed in 15.95s"
+    },
+    {
+      "file": "test_chart_legend_theme.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 15.5,
+      "verdict": "12 passed in 13.00s"
+    },
+    {
+      "file": "test_chart_theme_21e.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 83.8,
+      "verdict": "73 passed in 81.66s (0:01:21)"
+    },
+    {
+      "file": "test_database_catalog.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 46.0,
+      "verdict": "12 passed in 44.22s"
+    },
+    {
+      "file": "test_database_issues.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 91.5,
+      "verdict": "5 passed in 89.81s (0:01:29)"
+    },
+    {
+      "file": "test_database_repair.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 660.4,
+      "verdict": "44 passed in 657.07s (0:10:57)"
+    },
+    {
+      "file": "test_density.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 430.3,
+      "verdict": "77 passed in 427.69s (0:07:07)"
+    },
+    {
+      "file": "test_density_below_pdb.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 199.7,
+      "verdict": "5 passed in 198.31s (0:03:18)"
+    },
+    {
+      "file": "test_density_thermal_expansion.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1.8,
+      "verdict": "10 passed, 2 deselected in 0.94s"
+    },
+    {
+      "file": "test_dropped_phases_text.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 0.8,
+      "verdict": "2 passed in 0.09s"
+    },
+    {
+      "file": "test_equilibrium_solidus_fallback.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 31.8,
+      "verdict": "17 passed, 2 deselected in 30.53s"
+    },
+    {
+      "file": "test_error_log_worker_21z.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 15.6,
+      "verdict": "4 passed in 14.39s"
+    },
+    {
+      "file": "test_installer_shortcut_bl62.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 0.8,
+      "verdict": "5 passed in 0.09s"
+    },
+    {
+      "file": "test_kwn_step_cap_22b.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 25.0,
+      "verdict": "9 passed, 1 warning in 23.73s"
+    },
+    {
+      "file": "test_liquidus_bisection.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 1.0,
+      "verdict": "2 deselected in 0.25s"
+    },
+    {
+      "file": "test_parallel_engine.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 110.2,
+      "verdict": "15 passed in 109.09s (0:01:49)"
+    },
+    {
+      "file": "test_parallel_integration.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 136.5,
+      "verdict": "6 passed in 134.97s (0:02:14)"
+    },
+    {
+      "file": "test_phase_description_order_words.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 6.4,
+      "verdict": "11 passed in 5.24s"
+    },
+    {
+      "file": "test_phase_description_stub_keys.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 6.3,
+      "verdict": "9 passed in 5.18s"
+    },
+    {
+      "file": "test_phase_preset.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 40.5,
+      "verdict": "8 passed in 38.83s"
+    },
+    {
+      "file": "test_phase_presets.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 69.4,
+      "verdict": "15 passed, 6 deselected in 68.08s (0:01:08)"
+    },
+    {
+      "file": "test_phase_presets_control.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 5.2,
+      "verdict": "1 deselected in 4.13s"
+    },
+    {
+      "file": "test_physical_overrides_toggle.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 608.0,
+      "verdict": "11 passed in 606.23s (0:10:06)"
+    },
+    {
+      "file": "test_precipitation_bl35.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 45.5,
+      "verdict": "11 passed, 1 warning in 44.11s"
+    },
+    {
+      "file": "test_precipitation_grid.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 262.1,
+      "verdict": "32 passed, 12 warnings in 260.22s (0:04:20)"
+    },
+    {
+      "file": "test_sidebar_composition_error.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 66.2,
+      "verdict": "9 passed in 64.69s (0:01:04)"
+    },
+    {
+      "file": "test_style_21z.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 7.6,
+      "verdict": "11 passed in 6.38s"
+    },
+    {
+      "file": "test_switch_21i.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 49.0,
+      "verdict": "13 passed in 47.60s"
+    },
+    {
+      "file": "test_tab_snapshot_compare.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 2.6,
+      "verdict": "8 passed in 1.82s"
+    },
+    {
+      "file": "test_ui_databases.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 34.3,
+      "verdict": "3 passed in 33.09s"
+    },
+    {
+      "file": "test_ui_f.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 2156.4,
+      "verdict": "38 passed, 21 deselected in 2154.45s (0:35:54)"
+    },
+    {
+      "file": "test_ui_g.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 395.2,
+      "verdict": "29 passed, 3 deselected, 2 warnings in 393.45s (0:06:33)"
+    },
+    {
+      "file": "test_ui_h.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1321.3,
+      "verdict": "24 passed, 2 deselected in 1319.65s (0:21:59)"
+    },
+    {
+      "file": "test_user_database.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 42.5,
+      "verdict": "8 passed in 41.31s"
+    },
+    {
+      "file": "test_user_errors_21zh.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 9.8,
+      "verdict": "47 passed in 8.61s"
+    },
+    {
+      "file": "test_verified_manifest.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 0.9,
+      "verdict": "3 passed in 0.14s"
+    },
+    {
+      "file": "test_version_consistency.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 2.1,
+      "verdict": "105 passed in 1.34s"
+    },
+    {
+      "file": "test_wave15_z.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 35.0,
+      "verdict": "15 passed, 2 warnings in 33.71s"
+    },
+    {
+      "file": "test_wave21_ch.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 6.5,
+      "verdict": "5 passed in 5.30s"
+    },
+    {
+      "file": "test_wave21_m.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 106.2,
+      "verdict": "22 passed in 104.55s (0:01:44)"
+    },
+    {
+      "file": "test_wave21_o.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 448.3,
+      "verdict": "11 passed, 2 deselected, 1 warning in 445.86s (0:07:25)"
+    },
+    {
+      "file": "test_wave21_shch.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 199.7,
+      "verdict": "16 passed in 197.61s (0:03:17)"
+    },
+    {
+      "file": "test_wave21_ts.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 8.5,
+      "verdict": "9 passed in 6.76s"
+    },
+    {
+      "file": "test_wave21_u.py",
+      "marker": "notslow",
+      "code": "1",
+      "seconds": 366.6,
+      "verdict": "1 failed, 7 passed in 364.56s (0:06:04)"
+    },
+    {
+      "file": "test_wave21_x.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 48.8,
+      "verdict": "6 passed, 1 warning in 47.38s"
+    },
+    {
+      "file": "test_wave21_ya.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 2.8,
+      "verdict": "31 passed in 1.94s"
+    },
+    {
+      "file": "test_wave21_yu.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 6.4,
+      "verdict": "7 passed in 5.09s"
+    },
+    {
+      "file": "thermogar_active_state_io_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 8.3,
+      "verdict": "5 passed in 7.00s"
+    },
+    {
+      "file": "thermogar_converter_patch_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 0.9,
+      "verdict": "no tests ran in 0.06s"
+    },
+    {
+      "file": "thermogar_db_cache_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1.3,
+      "verdict": "10 passed, 3 subtests passed in 0.47s"
+    },
+    {
+      "file": "thermogar_diffusion_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 2.0,
+      "verdict": "no tests ran in 1.12s"
+    },
+    {
+      "file": "thermogar_fe_database_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 5.1,
+      "verdict": "no tests ran in 3.98s"
+    },
+    {
+      "file": "thermogar_fe_internal_smoke_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1.1,
+      "verdict": "15 passed in 0.35s"
+    },
+    {
+      "file": "thermogar_paths_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1.0,
+      "verdict": "6 passed in 0.19s"
+    },
+    {
+      "file": "thermogar_physical_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 0.8,
+      "verdict": "no tests ran in 0.06s"
+    },
+    {
+      "file": "thermogar_precipitation_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 0.8,
+      "verdict": "no tests ran in 0.06s"
+    },
+    {
+      "file": "thermogar_properties_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 1.0,
+      "verdict": "no tests ran in 0.23s"
+    },
+    {
+      "file": "thermogar_restricted_fe_core_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 6.4,
+      "verdict": "15 passed, 17 subtests passed in 5.27s"
+    },
+    {
+      "file": "thermogar_secure_io_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1.6,
+      "verdict": "19 passed in 0.79s"
+    },
+    {
+      "file": "thermogar_self_test.py",
+      "marker": "notslow",
+      "code": "5",
+      "seconds": 5.1,
+      "verdict": "no tests ran in 4.02s"
+    },
+    {
+      "file": "thermogar_state_migration_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 3.7,
+      "verdict": "9 passed in 2.95s"
+    },
+    {
+      "file": "thermogar_verified_equilibrium_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 6.3,
+      "verdict": "18 passed, 34 subtests passed in 5.10s"
+    },
+    {
+      "file": "thermogar_verified_loaders_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 1.2,
+      "verdict": "18 passed in 0.42s"
+    },
+    {
+      "file": "thermogar_verified_physical_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 2.5,
+      "verdict": "24 passed in 1.63s"
+    },
+    {
+      "file": "thermogar_verified_properties_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 8.1,
+      "verdict": "39 passed, 5 subtests passed in 6.92s"
+    },
+    {
+      "file": "thermogar_verified_state_test.py",
+      "marker": "notslow",
+      "code": "0",
+      "seconds": 2.3,
+      "verdict": "25 passed, 2 subtests passed in 1.46s"
+    },
+    {
+      "file": "test_backend_calculations.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 1376.8277709000104,
+      "verdict": "14 passed, 43 deselected, 2 warnings in 1375.23s (0:22:55)"
+    },
+    {
+      "file": "test_chart_celsius_ticks.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 1.8796544000215363,
+      "verdict": "17 deselected in 0.99s"
+    },
+    {
+      "file": "test_chart_legend_theme.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 5.8335733999847434,
+      "verdict": "12 deselected in 4.72s"
+    },
+    {
+      "file": "test_chart_theme_21e.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 6.021931199997198,
+      "verdict": "73 deselected in 4.89s"
+    },
+    {
+      "file": "test_database_catalog.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.839181399991503,
+      "verdict": "12 deselected in 0.08s"
+    },
+    {
+      "file": "test_database_issues.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 4.902602699992713,
+      "verdict": "5 deselected in 3.81s"
+    },
+    {
+      "file": "test_database_repair.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 5.026207899994915,
+      "verdict": "44 deselected in 3.97s"
+    },
+    {
+      "file": "test_density.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 5.266325799981132,
+      "verdict": "77 deselected in 4.20s"
+    },
+    {
+      "file": "test_density_below_pdb.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 2.022994600003585,
+      "verdict": "5 deselected in 1.15s"
+    },
+    {
+      "file": "test_density_thermal_expansion.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 60.79982949999976,
+      "verdict": "1 passed, 10 deselected, 1 xfailed in 59.55s"
+    },
+    {
+      "file": "test_dropped_phases_text.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.8389848000078928,
+      "verdict": "2 deselected in 0.09s"
+    },
+    {
+      "file": "test_equilibrium_solidus_fallback.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 944.0030150999955,
+      "verdict": "2 passed, 17 deselected in 942.31s (0:15:42)"
+    },
+    {
+      "file": "test_error_log_worker_21z.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 5.950430700002471,
+      "verdict": "4 deselected in 4.80s"
+    },
+    {
+      "file": "test_installer_shortcut_bl62.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.8123011999996379,
+      "verdict": "5 deselected in 0.08s"
+    },
+    {
+      "file": "test_kwn_step_cap_22b.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 5.858139199990546,
+      "verdict": "9 deselected in 4.74s"
+    },
+    {
+      "file": "test_liquidus_bisection.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 390.44500530001824,
+      "verdict": "2 passed in 389.17s (0:06:29)"
+    },
+    {
+      "file": "test_parallel_engine.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 1.53327809998882,
+      "verdict": "15 deselected in 0.21s"
+    },
+    {
+      "file": "test_parallel_integration.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 13.57029760000296,
+      "verdict": "6 deselected in 12.22s"
+    },
+    {
+      "file": "test_phase_description_order_words.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.8284379999968223,
+      "verdict": "11 deselected in 0.08s"
+    },
+    {
+      "file": "test_phase_description_stub_keys.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.826438899995992,
+      "verdict": "9 deselected in 0.09s"
+    },
+    {
+      "file": "test_phase_preset.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 5.461008000012953,
+      "verdict": "8 deselected in 4.31s"
+    },
+    {
+      "file": "test_phase_presets.py",
+      "marker": "slow",
+      "code": "0",
+      "seconds": 459.18137679999927,
+      "verdict": "6 passed, 15 deselected in 456.59s (0:07:36)"
+    },
+    {
+      "file": "test_phase_presets_control.py",
+      "marker": "slow",
+      "code": "1",
+      "seconds": 13195.218039400002,
+      "verdict": ""
+    },
+    {
+      "file": "test_physical_overrides_toggle.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 4.531852799991611,
+      "verdict": "11 deselected in 3.31s"
+    },
+    {
+      "file": "test_precipitation_bl35.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 19.05289210000774,
+      "verdict": "11 deselected in 17.36s"
+    },
+    {
+      "file": "test_precipitation_grid.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 9.29566590001923,
+      "verdict": "32 deselected in 6.37s"
+    },
+    {
+      "file": "test_sidebar_composition_error.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 1.8356660999997985,
+      "verdict": "9 deselected in 1.04s"
+    },
+    {
+      "file": "test_style_21z.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.781196900003124,
+      "verdict": "11 deselected in 0.08s"
+    },
+    {
+      "file": "test_switch_21i.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.8198166000074707,
+      "verdict": "13 deselected in 0.11s"
+    },
+    {
+      "file": "test_tab_snapshot_compare.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 0.8005262999795377,
+      "verdict": "8 deselected in 0.09s"
+    },
+    {
+      "file": "test_ui_databases.py",
+      "marker": "slow",
+      "code": "5",
+      "seconds": 1.4751145000045653,
+      "verdict": "3 deselected in 0.71s"
+    }
+  ]
+}

@@ -117,7 +117,34 @@ def kill_tree(pid: int) -> None:
         pass
 
 
-def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
+def cpu_seconds(pid: int) -> float:
+    """Сколько процессорного времени сожгло дерево процессов, секунды.
+
+    Предел считается по этому числу, а не по стенным часам: машина уходит в
+    сон, стенные часы идут, а работа стоит. 11.12.2026 ``test_ui_f -m slow``
+    провисел 11 ч 30 мин, потратив 117 с процессорного времени, — по стенным
+    часам это «очень долго», по делу это «почти не начинал».
+    """
+
+    try:
+        import psutil
+    except ImportError:
+        return 0.0
+    total = 0.0
+    try:
+        root = psutil.Process(pid)
+    except psutil.Error:
+        return 0.0
+    for process in [root, *root.children(recursive=True)]:
+        try:
+            times = process.cpu_times()
+        except psutil.Error:
+            continue
+        total += times.user + times.system
+    return total
+
+
+def run_one(name: str, marker: str, limit: int, wall_limit: int) -> dict[str, object]:
     tag = marker.replace(" ", "_")
     log = LOGS / f"{name}__{tag}.log"
     if marker == "scenario":
@@ -140,13 +167,11 @@ def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
     env["PYTHONHASHSEED"] = "0"
     env["PYTHONIOENCODING"] = "utf-8"
 
-    # Предел по стенным часам, а не по монотонному счётчику: машина уходит в сон,
-    # и тогда process.wait(timeout=...) не срабатывает — 10.12.2026 файл
-    # test_phase_presets_control провисел 2 ч 56 мин при пределе 40 мин и набрал
-    # 8,6 мин процессорного времени. Здесь срок проверяется опросом, поэтому сон
-    # его только приближает.
+    # Два предела. Основной — по процессорному времени: сон машины его не
+    # тратит, поэтому «долго» здесь значит «действительно считал». Второй — по
+    # стенным часам, страховка от настоящего зависания, когда не тратится и ЦП.
     began = time.time()
-    deadline = began + limit
+    wall_deadline = began + wall_limit
     with log.open("wb") as out:
         flags = 0
         if os.name == "nt":
@@ -161,23 +186,33 @@ def run_one(name: str, marker: str, limit: int) -> dict[str, object]:
             if code is not None:
                 break
             now = time.time()
-            if now >= deadline:
+            spent = cpu_seconds(process.pid)
+            if spent >= limit:
                 kill_tree(process.pid)
                 try:
                     process.wait(timeout=120)
                 except subprocess.TimeoutExpired:
                     pass
-                code = "таймаут"
+                code = "предел ЦП"
+                break
+            if now >= wall_deadline:
+                kill_tree(process.pid)
+                try:
+                    process.wait(timeout=120)
+                except subprocess.TimeoutExpired:
+                    pass
+                code = "предел часов"
                 break
             if now >= next_beat:
-                print(f"    … {name}: идёт {now - began:.0f} с", flush=True)
+                print(f"    … {name}: {now - began:.0f} с по часам, "
+                      f"{spent:.0f} с по ЦП", flush=True)
                 next_beat = now + 300
             time.sleep(2)
 
     seconds = time.time() - began
     verdict = last_line(log)
-    if code == "таймаут":
-        verdict = f"предел {limit} с, хвост: {verdict or 'вывода нет'}"
+    if code in ("предел ЦП", "предел часов"):
+        verdict = f"{code} ({limit} с ЦП / {wall_limit} с часов), хвост: {verdict or 'вывода нет'}"
     return {"file": name, "marker": marker, "code": str(code),
             "seconds": seconds, "verdict": verdict}
 
@@ -187,6 +222,8 @@ def main() -> int:
     parser.add_argument("--marker", default="notslow", choices=sorted(MARKERS))
     parser.add_argument("--only", default="", help="имена файлов через запятую")
     parser.add_argument("--limit", type=int, default=2400, help="предел на файл, с")
+    parser.add_argument("--wall-limit", type=int, default=14400,
+                        help="страховка по стенным часам на файл, с")
     parser.add_argument("--heavy-limit", type=int, default=7200,
                         help="предел на тяжёлый файл (UI, backend), с")
     parser.add_argument("--skip-ok", action="store_true",
@@ -215,7 +252,7 @@ def main() -> int:
     began = time.perf_counter()
     for index, name in enumerate(names, start=1):
         limit = args.heavy_limit if name in HEAVY else args.limit
-        row = run_one(name, args.marker, limit)
+        row = run_one(name, args.marker, limit, args.wall_limit)
         rows = [old for old in rows
                 if not (old["file"] == row["file"] and old["marker"] == row["marker"])]
         rows.append(row)
