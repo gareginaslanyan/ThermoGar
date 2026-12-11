@@ -1,0 +1,695 @@
+Full Terms & Conditions of access and use can be found at
+http://www.tandfonline.com/action/journalInformation?journalCode=tphm20
+Download by: [University of California, San Diego] Date: 18 January 2016, At: 09:02
+Philosophical Magazine
+ISSN: 1478-6435 (Print) 1478-6443 (Online) Journal homepage: http://www.tandfonline.com/loi/tphm20
+Dependence of the nitriding rate of ferritic and
+austenitic substrates on the crystallographic
+orientation of surface grains; gaseous nitriding of
+Fe-Cr and Ni-Ti alloys
+M. Akhlaghi, M. Jung, S.R. Meka, M. Fonović, A. Leineweber & E.J. Mittemeijer
+To cite this article: M. Akhlaghi, M. Jung, S.R. Meka, M. Fonović, A. Leineweber & E.J.
+Mittemeijer (2015) Dependence of the nitriding rate of ferritic and austenitic substrates on
+the crystallographic orientation of surface grains; gaseous nitriding of Fe-Cr and Ni-Ti alloys,
+Philosophical Magazine, 95:36, 4143-4160, DOI: 10.1080/14786435.2015.1115906
+To link to this article:  http://dx.doi.org/10.1080/14786435.2015.1115906
+Published online: 15 Dec 2015.
+Submit your article to this journal 
+Article views: 41
+View related articles 
+View Crossmark data
+
+Dependence of the nitriding rate of ferritic and austenitic substrates
+on the crystallographic orientation of surface grains; gaseous
+nitriding of Fe-Cr and Ni-Ti alloys
+M. Akhlaghia*, M. Junga,1, S.R. Mekaa,2, M. Fonovića, A. Leinewebera,3 and
+E.J. Mittemeijera,b
+aMax Planck Institute for Intelligent Systems (formerly MPI for Metals Research),
+Heisenbergstrasse 3, 70569 Stuttgart, Germany; bInstitute for Materials Science, University of
+Stuttgart, Heisenbergstrasse 3, Stuttgart 70569, Germany
+(Received 22 September 2015; accepted 30 October 2015)
+Gaseous nitriding of ferritic Fe–Cr and austenitic Ni–Ti solid solutions reveals
+that the extent of the uptake of dissolved nitrogen depends on the crystallo-
+graphic orientation of the surface grains of the substrate. In both ferritic and
+austenitic substrates, the surface nitrogen concentration and the nitriding depth
+decrease upon increasing the smallest angle between the surface normal and
+the normal of a {1 0 0} plane of the surface grain considered. This phe-
+nomenon could be ascribed to the residual compressive macrostress developed
+during nitriding which varies as a function of crystallographic orientation of
+the (surface) grains due to the elastically anisotropic nature of ferrite and
+austenite solid solutions investigated in this study.
+Keywords: residual stress; anisotropic elasticity; Fe-based alloys; Ni–Ti
+alloys; nitrides; EBSD
+1. Introduction
+Nitriding is a thermochemical surface treatment employed to pronouncedly enhance the
+wear, fatigue and corrosion resistances of metallic, especially steel components [1,2]. To
+arrive at fundamental understanding of the nitriding behaviour of multicomponent ferritic
+(bcc) steels, research has been focused on ferritic model alloys such as iron-based binary
+Fe–Cr alloys [3–9]. Upon nitriding of Fe–Me (Me: Cr, V, Al, Ti, Mo) alloys, the nitrogen
+dissolves interstitially in the matrix and, after surpassing the solubility product of Me-
+nitride, precipitation of nanosized, (semi-) coherent MeN nitride platelets develop in the
+matrix, leading to distinct enhancement of particularly mechanical properties [10–15].
+In the case of austenitic (fcc), stainless steels, the nitriding treatment is usually
+performed at low temperatures (<450 °C) and for relatively short times, in order to
+avoid distinct diffusion of Me and thus formation of MeN precipitates; in this way, a
+*Corresponding author. Email: m.akhlaghi@is.mpg.de
+1Current address: Korea Institute of Industrial Technology, Siheung, Korea.
+2Current address: Metallurgical and Materials Engineering Department, Indian Institute of
+Technology Roorkee, Roorkee-247667, India.
+3Current address: Institute of Materials Science, TU Bergakademie Freiberg, Gustav-Zeuner-Straße
+5, Freiberg, Germany.
+© 2015 Taylor & Francis
+Philosophical Magazine, 2015
+Vol. 95, No. 36, 4143–4160, http://dx.doi.org/10.1080/14786435.2015.1115906
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+high level of N supersaturation can be realized, while preserving Me (in this case, Me
+usually is Cr) in dissolved state. Austenite with such high level of N supersaturation
+is known in the literature as expanded austenite (previously indicated by the unfortu-
+nate name S-phase) [16–27]. The extremely high content of N (i.e. far above the
+amount compatible with equilibrium) absorbed by the alloyed austenitic matrix has
+been attributed to the trapping of N, at octahedral interstitial sites, by alloying
+element atoms dissolved in the matrix with high afﬁnity for N (such as Cr and Ti)
+[18,25,28]. A similar, expanded austenite (fcc) phase was also observed during
+low-temperature nitriding/carburizing of nonferrous Ni-based [29–31] and Co-based
+[32] alloys.
+The surface nitrogen content and the thickness of the case of expanded austenite
+were shown to depend on the crystallographic orientation of the grain considered
+with respect to the specimen surface: the nitrided depth and the surface nitrogen
+content are the larger; the smaller the angle is between the surface normal and the
+normal of the {1 0 0} lattice plane [16,30,33]; the smallest nitrided zone depth and
+the smallest surface nitrogen content occur for the grains with a {1 1 1} plane
+parallel to the surface. The following explanations for this phenomenon have been
+offered:
+(1) Some researchers have attributed this phenomenon to a supposed intrinsic
+anisotropy of the nitrogen diffusivity [16,18]. However, the diffusivity in cubic
+lattices is essentially isotropic [34].
+(2) The rate of the nitriding reaction between a nitriding medium and a solid
+substrate can depend on the crystallographic structure of the solid surface
+exposed to the nitriding medium [35,36]. As a result, the nitrogen ﬂuxes passing
+through the surface adjacent grains of different crystallographic orientations can
+be different.
+(3) Finally, the magnitude of the residual (compressive) macrostress parallel to the
+surface of the heterogeneously nitrided specimens [9,30,37] can depend on the
+crystallographic orientation of the grain adjacent to the surface with respect to
+the surface (note the anisotropy of the intrinsic, single-crystal elastic constants).
+As a consequence, the nitrogen solubility level of the surface [26] and the nitro-
+gen diffusivity [38] can depend on the crystallographic orientation of the surface
+adjacent grains with regard to the surface.
+Against the above background and recognizing that there appears to be no reason
+that the effect discussed should be restricted to austenitic substrates only, in the present
+work, low-temperature gaseous nitriding experiments have been carried out on sub-
+strates of both ferritic Fe–Cr and austenitic Ni–Ti alloys. This study shows, for the ﬁrst
+time, the occurrence of the surface grain, crystallographic orientation-dependent nitrid-
+ing rate of ferritic alloys. A general explanation for the phenomenon discussed is
+offered, which is based on the effect of the residual, nitriding-induced macrostress on
+the nitrogen solubility for differently oriented surface grains of an intrinsically elasti-
+cally anisotropic polycrystalline substrate.
+4144 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+2. Theoretical background
+2.1. Stressed solid-/gas-phase thermodynamic equilibrium
+The chemical potential of the nitrogen dissolved in a stress-free (iron) matrix phase
+(lr¼0 N Þ is related to the chemical potential of nitrogen in the standard state (l /C14 N) and the
+activity of the dissolved nitrogen (ar¼0 N )[39]:
+lr¼0 N ¼ l /C14 N þ RT ln ar¼0 N ¼ l /C14 N þ RT lnðCr¼0 N cr¼0 N Þ (1)
+where R is the gas constant and T is the absolute temperature. The nitrogen activity can
+be written as the product of the corresponding nitrogen concentration (Cr¼0 N ) and the
+nitrogen activity coefﬁcient (cr¼0 N ).
+The chemical potential of nitrogen dissolved in the stressed solid matrix phase
+(lr6¼0 N ) is described as:
+lr6¼0 N ¼ l /C14 N þ RT ln ar6¼0 N ¼ l /C14 N þ RT lnðCr6¼0 N cr6¼0 N Þ (2)
+where ar6¼0 N is the activity of nitrogen in the stressed matrix phase, and Cr6¼0 N and cr6¼0 N
+are the corresponding nitrogen concentration and nitrogen activity coefﬁcient. Equation
+(2) can be rewritten according to [40,41] as:
+lr6¼0 N ¼ l /C14 N þ RT lnðCr6¼0 N cr¼0 N Þ/C0/C22VNrh (3)
+where /C22VN is the partial molar volume of nitrogen in the matrix phase, and rh is the
+hydrostatic component of the state of stress acting on the matrix-phase grain
+considered.
+Once equilibrium has been attained at the surface of a (hydrostatically) stressed
+specimen and of a stress-free specimen with the same nitriding atmosphere of deﬁned
+nitriding potential (at a certain temperature; [1]), the chemical potentials of N in the
+stress-free specimen (lr¼0 N;eq) and of N in the stressed specimen (lr6¼0 N;eq) are necessarily the
+same and equal to the chemical potential of N in the gaseous nitriding medium (lgas N;eq):
+lr¼0 N;eq ¼ lr6¼0 N;eq ¼ lgas N;eq (4)
+Accordingly, it follows from Equations (1) and (3) [41,42]:
+Cr6¼0 N;eq
+Cr¼0 N;eq ¼ exp
+/C22VNrh
+RT
+/C18/C19
+(5)
+where Cr6¼0 N;eq and Cr¼0 N;eq are the equilibrium N solubilities in the matrix phase in the
+presence and in the absence of stress, respectively.
+In the following discussion, it will be argued how different values for the
+(hydrostatic component of the state of) stress can occur for differently oriented surface
+adjacent grains.
+Upon nitriding a residual, biaxial, rotationally symmetric compressive state of stress
+develops due to the volume misﬁt of the nitrided case and the unnitrided core of the
+specimen [43]: rxx ¼ ryy /C17 r== and rzz ¼0 with x, y and z as the principal axes for the
+state of stress (equal to the principal axes for the state of strain for cubic crystals) with
+the x and y axes in the plane of the surface and the z axis perpendicular to the surface.
+Usually, the residual stress σ// is considered to be the same in every surface adjacent
+Philosophical Magazine 4145
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+grain of the loaded specimen. However, for intrinsically elastically anisotropic materials,
+the (state of) stress will actually vary from grain to grain by the elastic interaction of
+each grain with its surroundings: so-called elastic grain interaction [44,45].
+Now, consider hypothetically a set of non-interacting surface adjacent single crystals
+with a (hkl) plane parallel to the surface, of variable rotation around the surface normal,
+called ‘(hkl) set’ in the following. Then, the state of stress as described in the specimen
+frame of reference (x, y, z) is the same for each crystal of the (hkl) set, independent of
+its angle of rotation around the surface normal, as rxx ¼ ryy. For the relationship
+between σ// and ɛ⊥ (=strain in the surface-normal direction), it straightforwardly
+follows:
+r==ðhklÞ¼ 1 2Sxyz 12 ðhklÞ e?ðhklÞ (6)
+with Sxyz 12 as a single-crystal elastic constant in the specimen frame of reference which is
+related to the intrinsic single-crystal elastic constants in the crystal frame of reference
+(for cubic crystalline materials) by [46]:
+Sxyz 12 ðhklÞ¼S12 þ S11 /C0 S12 /C0 1 2 S44
+/C18/C19
+Chkl (7)
+with Chkl as the so-called orientation factor given by [44]:
+Chkl ¼ h2k2 þ h2l2 þ k2l2
+ðh2 þ k2 þ l2Þ2 (8)
+Considering the same set of (hkl) crystals in the real, massive polycrystalline speci-
+men, the elastic interaction occurring in reality of each grain with its speciﬁc surroundings
+will lead to different values for σ// and ɛ⊥ for each grain of the (hkl) set. (e.g. see Refs.
+[47,48]). It will now be assumed that the averaging of the grain interaction in the specimen
+[45,49] brings about that the principal features of the intrinsic elastic anisotropy do prevail
+in the polycrystalline aggregate [50], so that Equation (7) remains valid by interpreting σ//
+and ɛ⊥ as average values for the (hkl) set. Hence, in this article, different (average) states
+of stress are adopted for different (hkl) sets.
+The dependence of 1=ð2Sxyz 12 ðhklÞÞ is shown in Figure 1 as a function of Chkl for
+pure bcc (ferritic) iron and pure fcc Ni. Evidently (note that both σ// (see above) and
+1=2Sxyz 12 ðhklÞ are negative), for the same value of ɛ⊥, the absolute value of the σ// is
+smallest for (hkl)=(100)(Chkl = 0) and largest for (hkl)=(111)(Chkl = 0.33).1
+Finally, it should be recognized that the treatment leading to Equation (5) is valid
+for a hydrostatic state of stress (rh then can be considered as a scalar). At the moment,
+no practically applicable, comprehensive treatment of the thermodynamics of stressed
+solids exists (for a rigorous consideration, based on so-called ‘network solids’,
+incompatible with common practice, see Ref. [51]). It is proposed here, for the case of
+a non-hydrostatic state of stress, to apply Equation (5) by equating with the equivalent
+hydrostatic stress given by the average of the principal components of the stress tensor,
+i.e. rh ¼ðrxx þ ryy þ rzzÞ=3, which here becomes (see above): rh ¼ 2 3 r==.
+Because rh ¼ 2 3 r== will in general be different for different (hkl) sets, it follows that
+different equilibrium nitrogen solubilities occur at the surface for the different (hkl) sets
+(see Equation (5)). Then, also the depths of the nitrided zones of different (hkl) sets
+4146 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+will be different as the diffusional ﬂux increases with increasing nitrogen-concentration
+gradient. The remainder of this article presents experimental validation for these
+conclusions.
+To determine σh for each (hkl) set, the strain ɛ⊥, as caused by the stress parallel to
+the surface as consequence of the macroscopic misﬁt of nitrided case and unnitrided
+core, is measured for each (hkl) set and rh ¼ 2 3 r== then follows by application of
+Equations (6–8). The strain ɛ⊥(hkl) can be determined from (i) the average lattice spac-
+ing of the (hkl) planes parallel to the surface as determined for the (hkl) set of the
+macroscopically stressed specimen (a heterogeneously nitrided specimen), d? hklðÞand
+(ii) the corresponding lattice spacing of a macroscopically nitrided specimen devoid of
+the planar state of stress considered (reference specimen; further see Section 4.2),
+d0 hklðÞ, as follows:
+e? hklðÞ¼d? hklðÞ/C0d0 hklðÞ d0 hklðÞ (9)
+3. Experimental
+3.1. Specimen preparation
+Melts of two alloys of Fe–Cr (Fe-2 at.% Cr and Fe-4.5 at.% Cr) and a melt of Ni–Ti
+alloy (Ni-5 at.% Ti) were prepared in Al2O3 crucibles, under a protective argon gas
+(99.999 vol.%) atmosphere, from pure Fe (99.98 wt.%) and pure Cr (99.999 wt.%), and
+pure Ni (99.98 wt. %) and pure Ti (99.999 wt.%), respectively. Subsequently, casts of
+Fe–Cr (of cylindrical shape with a diameter of 10 mm and a length of 100 mm) and of
+Figure 1. (colour online) The elastic compliance dependent term, 1 2Sxyz 12 ðhklÞ, as a function of orientation factor (Гhkl varies from 0 for (1 0 0) plane parallel to the surface to 0.33 for (1 1 1)
+plane parallel to the surface) for pure ferrite and pure Ni. The elastic compliances are considered
+as follows: for pure ferrite; S11 = 7.57 TPa −1, S12 = –2.82 TPa −1 and S44 = 8.62 TPa −1 and for
+pure Ni; S11 = 7.69 TPa −1, S12 = –2.92 TPa −1, S44 = 8.36 TPa −1 [60].
+Philosophical Magazine 4147
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+Ni–Ti (of rectangular shape with width dimensions of 15 and 30 mm and a length of
+150 mm) were obtained by pouring the melts in appropriate Cu moulds. The results of
+chemical analyses of the produced casts have been presented in Refs. [31,52]. The cast
+Fe–Cr ingots were encapsulated in a quartz tube ﬁlled with argon gas and were
+homogenized at 1000 °C for 1 h. The cast Ni–Ti ingots were homogenized in a hori-
+zontal quartz-tube furnace at 1050 °C for 24 h under a protective ﬂowing (50 ml/min)
+hydrogen atmosphere by placing the ingot in the middle of the furnace together with a
+Zr plate as oxygen getter. Afterwards, the Fe–Cr and Ni–Ti casts were cold-rolled to
+sheets of 1 mm thickness.
+Specimens with lateral dimensions of 10 × 15 and 25 × 20 mm2 were cut from
+these 1-mm-thick sheets of Fe-4.5 at.% Cr and Ni–Ti alloys, respectively. In order to
+obtain relatively large grains (approx. 50 μm), the Fe-4.5 at.% Cr specimens were
+recrystallized at 800 °C for 3 h after encapsulating the specimens in a quartz tube ﬁlled
+with Ar gas and the Ni–Ti specimens were recrystallized at 850 °C for 3 h in a
+hydrogen atmosphere, followed by slow cooling to room temperature for both types of
+specimens. A thin foil of the Fe-2 at.% Cr alloy, to be homogenously nitrided (of
+Section 5), was produced as described in Ref. [52].
+Immediately prior to nitriding, the surfaces of all specimens were ground and pol-
+ished (ﬁnal polishing step: 1 μm diamond suspension) and subsequently cleaned with
+ethanol in an ultrasonic bath.
+3.2. Nitriding experiments
+Controlled gaseous nitriding was performed in a vertical quartz-tube furnace with an
+inner-tube diameter of 28 mm in an ammonia/hydrogen gas ﬂux. The ﬂow rate of each
+gas component was adjusted separately using mass-ﬂow controllers. The Fe–Cr alloy
+specimens were nitrided at 450 °C using a nitriding potential (rN; see Ref. [1]) of
+0.104 atm−1/2 for 216 h (Fe-2 at.% Cr thin foil) and for 1, 3, 6, 15 and 30 h
+(1-mm-thick specimens of Fe-4.5 at.% Cr). The Ni–Ti alloy specimens were nitrided at
+400 °C for 65 h using a nitriding potential of 500 atm−1/2. The nitriding potentials were
+chosen such that no iron or nickel nitrides could develop (i.e. the development of only
+a diffusion zone occurs in all nitrided alloys [1]). Nitriding experiments for the thick
+specimens were ended by quenching the specimens to room temperature which was
+achieved by dropping the specimens into nitrogen-ﬂushed water. To avoid breakage of
+the thin foil of Fe-2 at.% Cr during water quenching, the nitrided thin foil was lifted up
+into the low-temperature zone of the furnace where the foil was allowed to cool slowly
+in the nitriding atmosphere.
+3.3. Specimen characterization
+3.3.1. Light microscopy
+To characterize the nitrided zone of the Ni–Ti and the Fe–Cr specimens, pieces from
+the nitrided specimens were cut normal to the specimen surface and were electroplated
+with a nickel layer using a Watts bath at 70 °C. Purpose of the Ni-plating is to protect
+the nitrided layer during the following specimen preparation process. Subsequently, the
+specimen was embedded in Struers PolyFast. The cross section was then ground and
+4148 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+polished (ﬁnal polishing step using 1 μm diamond suspension) and etched using an
+aqueous solution composed of 1 part of 10 wt.% NaCN in water and 1 part of 10 wt.%
+(NH4)2S2O8 in water for 35 s at room temperature in the case of Ni–Ti specimen, and
+using 1% Nital (1 vol.% HNO3 in ethanol) at room temperature during about 10 s for
+the Fe-2.0 at.% Cr thin foil and for about 30 s for the Fe-4.5 at.% Cr 1-mm-thick
+specimens. Optical micrographs from the etched cross sections were recorded to mea-
+sure the nitrided zone depth on each grain in the cross section using a Zeiss Axiophot
+microscope equipped with an Olympus ColorView IIIu digital camera. An accurate
+determination of nitrided zone depth on various grains in the cross section of nitrided
+Fe–Cr specimens was impossible by light optical micrography due to the unclear inter-
+face between the nitrided and unnitrided regions. Therefore, optical micrographs
+recorded from these specimens are not presented in this article.
+3.3.2. X-ray diffraction
+XRD patterns were recorded from the surface of the 1 h nitrided Fe-4.5 at.% Cr speci-
+men using a PANalytical X’Pert diffractometer in Bragg–Brentano conﬁguration
+equipped with a Co tube and a graphite monochromator in the diffracted beam. XRD
+pattern was recorded from the surface of the 65 h nitrided Ni-5 at.% Ti specimen using
+a PANalytical X’Pert diffractometer in Bragg–Brentano conﬁguration equipped with a
+Cu tube and a Johansson monochromator in the primary beam. The lattice spacings cor-
+responding to the (hkl)reﬂections were calculated from their peak positions determined
+by ﬁtting pseudo-Voigt functions using the software TOPAS (Version 4.2, Bruker
+AXS).
+3.3.3. Electron probe microanalysis
+To determine the elemental (Cr, N and Fe) concentrations of the nitrided zone of the
+Fe–Cr specimens and the elemental (Ti, N and Ni) concentrations of the nitrided zone
+of the Ni–Ti specimens, electron probe microanalysis (EPMA) was performed. To
+obtain the element contents at each measurement point, the intensities of the characteris-
+tic X-ray emission peaks were measured and divided by the corresponding intensities
+obtained from standard samples of pure Fe, Cr, Ti, Ni and γʹ-Fe4 N (for N-Kα).
+Elemental concentrations were calculated from the intensity ratios applying the Ф(ρz)
+approach [53] (note that in the case of nitrided Ni–Ti alloy, due to the overlapping of
+the N-Kα and Ti-L1 emission lines, for the accurate determination of N content, the
+procedure described in Ref. [31] was applied). For these measurements, a Cameca
+SX100 microprobe (acceleration voltage U = 15 kV, current I = 100 nA, spot size about
+1 μm) was used.
+3.3.4. Electron backscatter diffraction
+Electron backscatter diffraction (EBSD) was performed on the polished surface of an
+unnitrided Fe-4.5 at.% Cr (1 mm thick) specimen (ﬁnal polishing step: 0.05 μm
+OPS-suspension) and the cross sections of a nitrided Fe-2 at.% Cr thin foil and the
+nitrided Fe-4.5 at.% Cr and Ni–Ti specimens (ﬁnal polishing step: 0.05 μm
+OPS-suspension) with a Zeiss Leo 438 VP scanning electron microscope equipped with
+Philosophical Magazine 4149
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+an EDAX TSL EBSD measurement system. The data were analyzed using the software
+OIM version 5. For determining the crystallographic orientation adjacent to the surface
+of grains, (i) for EBSD measurements performed on the surface of unnitrided speci-
+mens, the specimen surface-normal direction (ND) was considered as reference direction
+and (ii) for EBSD measurements presented on the cross section of nitrided specimens,
+the specimen rolling direction (RD) was considered as reference direction. In this way,
+it was possible to identify the same grains (adjacent to the surface of specimen) in both
+the surface and the cross section of the same specimen (see also Ref. [30]).
+4. Results and evaluation
+4.1. Dependence of surface nitrogen content and nitrided zone depth on
+crystallographic orientation of surface grains
+4.1.1. Ni–Ti (fcc) specimens
+Formation of an expanded austenite layer has been observed during nitriding of Ni–Ti
+alloy specimen [31]. The thickness of this layer formed in different grains adjacent to
+the surface varies. In order to trace the surface-grain orientation dependence of the
+extent of nitriding, the crystallographic orientation of each surface adjacent grain with
+respect to the surface was determined by EBSD (cf. Section 3.3.4) and expressed by
+the orientation factor, Гhkl with (hkl) being the lattice plane parallel to the surface
+(cf. Equation (8)). The orientation factor provides a measure of how large the deviation
+of the (0 0 1) planes of a particular grain from the surface is. Thus, for example, orienta-
+tion factor values of 0.1, 0.2 and 0.3 represent (1 0 0) planes inclined at angles of 19°,
+30° and 44.5°, respectively, with respect to the specimen surface. As illustrated in
+Figure 2, the nitrided zone depth is distinctly larger for the grain with a (1 0 0) plane
+nearly parallel to the specimen surface (i.e. the grain with a (1 1 7) plane parallel to the
+surface; Г = 0.04) than for the grain with a (1 1 1) plane parallel to the specimen surface
+(Г = 0.33). Moreover, the nitrogen-concentration depth proﬁles measured by EPMA
+across three surface adjacent grains of this specimen, with orientation factors of 0.19,
+0.28 and 0.32, reveal that not only the nitrided depth but also the nitrogen content in
+the solid at the surface depends on the orientation of the surface adjacent grains
+Figure 3: it is concluded that both the surface nitrogen content and the nitrided depth
+Figure 2. (colour online) Light optical macrograph taken from the cross section of nitrided Ni-5
+at.% Ti alloy nitrided at 400 °C for 65 h using rN = 500 atm−1/2. Thickness of the expanded
+austenite layer is different for differently oriented grains. The thickness of the expanded austenite
+layers developed in (3 3 4), (1 1 7) and (1 1 1) oriented grains are 9.8, 13.2 and 9.2 µm,
+respectively.
+4150 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+decrease with increasing orientation factor. It is noted that similar observations have
+been made for austenitic steel (e.g. [26,27]).
+4.1.2. Fe–Cr (bcc) specimens
+EPMA measurements carried out on the surface of a Fe-4.5 at.% Cr specimen (Figure 4)
+nitrided for 3 h indicate that the nitrogen surface content is different for different sur-
+face adjacent grains of this ferritic specimen: The lowest surface nitrogen content is
+observed for surface adjacent grains with a (1 1 1) plane parallel to the surface
+(Г = 0.33).
+The crystallographic orientation of each surface adjacent grain with respect to the
+surface was determined by EBSD from the surface of nitrided specimens and expressed
+by the orientation factor, Гhkl. Thus, the quantitative relationship between the nitrogen
+content in the solid at the surface as a function of the orientation factor was determined
+for specimens nitrided for different times. The results are shown in Figure 5. Evidently,
+the surface nitrogen content decreases with increasing orientation factor. With increasing
+nitriding time, a saturation level of N is approached and, at the same time, the differ-
+ences between the surface nitrogen contents for the differently oriented grains reduce
+(compare also Figure 6(a) and (b); see Section 5 for discussion).
+Several nitrogen-concentration depth proﬁles were determined by EPMA for
+differently oriented grains, on cross sections of Fe-4.5 at.% Cr specimens nitrided for 1
+and 30 h (Figure 6). According to Figure 6(a), the depth of the nitrided zone is larger
+for the grain with a (1 0 0) lattice plane (closely) parallel to the surface (Г = 0.05) as
+compared to the grain with a (1 1 1) lattice plane (closely) parallel to the surface
+Figure 3. (colour online) Nitrogen-depth proﬁles measured by EPMA for differently oriented
+grains (with the different orientation factors (Г)) on a cross section of a Ni-5 at.% Ti specimen
+nitrided for 65 h at 400 °C using rN = 500 atm−1/2. Both the surface N content and the nitrided
+zone depth are different for differently oriented grains.
+Philosophical Magazine 4151
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+Figure 4. (colour online) EPMA and EBSD (with incorporated corresponding [0 0 1] inverse pole
+ﬁgure (IPF)) measurements performed on the surface of a nitrided Fe-4.5 at.% Cr specimen
+(450 °C, rN = 0.1 atm−1/2 for 3 h). The dotted white line shows the line scan of EPMA measure-
+ment. Nitrogen content is low in grains with blue colour (i.e. with the (1 1 1) plane parallel to the
+surface).
+Figure 5. (colour online) Nitrogen content measured on the surface of various grains of Fe-4.5
+at.% Cr as a function of the orientation factor of the corresponding grains, as measured from
+specimen nitrided for different times. Nitriding experiments were performed at 450 °C and
+rN = 0.1 atm−1/2 for 1, 3, 6, 15 and 30 h. Single N content for each grain was obtained by averag-
+ing EPMA data points measured within each grain (measured points on the grain boundaries were
+neglected; nucleation of precipitates is faster at grain boundaries as compared to areas far from
+grain boundaries). To exemplify the error of the measured averaged N content for each grain,
+error bars for two nitriding times (1 and 3 h) have been shown. The polynomial ﬁts have been
+given only to guide the eye. Evidently, the surface N content decreases with increasing orientation
+factor.
+4152 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+(Г = 0.31). As for the (fcc) Ni–Ti specimens, it can be concluded that also for the (bcc)
+Fe–Cr specimens, both the surface N content and the nitrided depth decreases with
+increasing orientation factor. This is the ﬁrst time that this effect has been observed for
+ferritic specimens.
+4.2. Dependence of residual stress on crystallographic orientation of surface grains
+Values of the strains e? hklðÞfor grains with (0 0 1) lattice planes and grains with (1 1 1)
+lattice planes parallel to the surface (i.e. a (1 0 0) set and a (1 1 1) set) of Ni-5 at.% Ti
+specimen nitrided for 65 h and for grains with (0 0 1) lattice planes and grains with (1 1
+2) lattice planes parallel to the surface (i.e. a (1 0 0) set and a (2 1 1) set) of a Fe-4.5
+at.% Cr specimen nitrided for 1 h have been determined from d? hklðÞand d0 hklðÞ
+according to Equation (9). Values of d? hklðÞas measured from the positions of the
+intensity maxima of the (2 0 0) and (1 1 1) surface adjacent expanded austenite
+component reﬂections in the X-ray diffractogram of Ni–Ti specimen nitrided for 65 h
+(see Figure 5(b) in [31]) are also shown in Table 1. Values of d? hklðÞand lattice spac-
+ings as measured from the positions of the intensity maxima of the (2 0 0) and (2 1 1)
+ferrite reﬂections in the X-ray diffractogram of the Fe–Cr specimen nitrided for 1 h are
+also shown in Table 2. Values of d0 hklðÞmust represent a (hypothetical) homogenous
+specimen which is devoid of the planar state of stress. Values of d0 hklðÞhave been
+calculated for the Ni–Ti and Fe–Cr specimens as follows:
+4.2.1. Ni–Ti (fcc) specimens
+Values of d0 hklðÞfor a homogenous, stress-free specimen, containing the same amount
+of dissolved N and dissolved Ti as in the matrix of the nitrided region of the surface
+grains of the heterogeneously nitrided specimen, have been calculated as follows:
+Table 1. Values used for the calculation of ɛ⊥ (strain in the surface-normal direction, Equation
+(9)) for grains with (1 0 0) lattice planes and for grains with (1 1 1) lattice planes parallel to the
+surface of the 65 h nitrided Ni-5 at.% Ti specimen. The error in the lattice-spacing values
+(column 1), obtained by ﬁtting the measured diffractograms, is ± 0.0001 Å.
+(hkl) d⊥ (Å) dpureNi (Å) Dddis/C0N (Å) Dddis/C0Ti (Å) d/C14 (Å)
+100 3.6500 3.5238 0.0744 0.0100 3.6082
+111 2.0817 2.0345 0.0319 0.0058 2.0722
+Table 2. Values used for the calculation of ɛ⊥ (strain in the surface-normal direction, Equation
+(9)) for grains with (1 0 0) lattice planes and for grains with (2 1 1) lattice planes parallel to the
+surface of the 1 h nitrided Fe-4.5 at.% Cr specimen. The error in the lattice-spacing values
+(column 1), obtained by ﬁtting the measured diffractograms, is ±0.0001 Å.
+(hkl) d⊥ (Å) dpureFe (Å) Dddis/C0N (Å) Dddis/C0Cr (Å) Δdh (Å) d/C14 (Å)
+100 2.8884 2.8664 0.0008 0.0016 0.0068 2.8756
+211 1.1755 1.1702 0.0002 0.0008 0.0010 1.1722
+Philosophical Magazine 4153
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+d0 hklðÞ¼dpureNi hklðÞþDddis/C0N hklðÞþDddis/C0Ti hklðÞ (10)
+where dpureNi hklðÞis the lattice spacing of pure Ni [54], and Dddis/C0N hklðÞand
+Dddis/C0Ti hklðÞare the lattice-spacing changes of pure Ni due to dissolved N and
+dissolved Ti, respectively.
+For calculation of Dddis/C0N hklðÞfor the (1 0 0) and (1 1 1) sets, the amounts of dis-
+solved nitrogen atoms in the Ni-rich matrix of these two sets are required. The average
+nitrogen contents measured in the nitrided region (thickness about 6 μm) of a (1 0 0)
+grain and in the nitrided region (thickness about 4 μm) of a (1 1 1) grain of the speci-
+men nitrided for 65 h, as determined by EPMA, are 6.2 and 4.6 at.%, respectively (see
+Figure 3: the red curve corresponds to a (1 0 0) grain and the blue curve corresponds to
+a (1 1 1) grain). The corresponding changes of the Ni-lattice spacing, Dddis/C0N, for the
+(1 0 0) and (1 1 1) sets follow from a lattice parameter increase of + 0.012Å per at.% of
+dissolved N [31].
+The values of Dddis/C0Ti hklðÞfor the (1 0 0) and (1 1 1) sets, for 5 at.% Ti dissolved in
+Ni matrix, follow from a lattice parameter increase of + 0.0020 Å per at.% of dissolved
+Ti [55].
+4.2.2. Fe–Cr (bcc) specimens
+Values of d0 hklðÞfor a homogenous specimen, devoid of the planar state of stress, con-
+taining the same amounts of CrN precipitates, dissolved N and (remaining) dissolved
+Cr as in the matrix of the nitrided region of the surface grains of the heterogeneously
+nitrided specimen, have been calculated as follows:
+d0 hklðÞ¼dpureFe hklðÞþDddis/C0N hklðÞþDddis/C0Cr hklðÞþDdh hklðÞ (11)
+where dpureFe hklðÞis the lattice spacing of pure Fe [54], and Dddis/C0N hklðÞand
+Dddis/C0Cr hklðÞare the lattice-spacing changes of pure Fe due to dissolved N and (remain-
+ing) dissolved Cr in the matrix, respectively. Ddh hklðÞrepresents the lattice-spacing
+change due to a hydrostatic component of stress (see below).
+For calculation of Dddis/C0N hklðÞfor the (1 0 0) and (2 1 1) sets, the amounts of
+dissolved nitrogen atoms in the ferrite matrix of these two sets are required. The maxi-
+mum amount of dissolved nitrogen after complete nitriding of an Fe-4.5 at.% Cr speci-
+men (implying all Cr has precipitated) at 450 °C and rN = 0.1 atm−0.5 is 0.42 at.% (as
+deduced from weight-uptake measurements as described in Ref. [52]). The average nitro-
+gen contents measured in the nitrided region of a (1 0 0) grain and in the nitrided region
+of a (2 1 1) grain of the specimen nitrided for 1 h, as determined by EPMA, are 1.4 at.%
+and 0.7 at.%, respectively (see Figure 6(a): the red curve corresponds to a (1 0 0) grain
+and the green curve corresponds to a (2 1 1) grain). Correspondingly, the amounts of dis-
+solved N in the surface region of the (1 0 0) grain and in the surface region of the (2 1 1)
+grain are now estimated as [(1.4/(4.5 + 0.42))×0.42) at.%]=0.12 at.% and
+[(0.7/(4.5 + 0.42))×0.42) at.%] = 0.06 at.%, respectively. The corresponding changes of
+the ferrite-lattice spacing, Dddis/C0N for the (1 0 0) and (2 1 1) sets, follow from a lattice
+parameter increase of + 0.0079Å per at.% of dissolved N [56].
+For calculation of Dddis/C0Cr hklðÞfor the (1 0 0) and (2 1 1) sets, the amounts of
+remaining dissolved Cr in the ferrite matrix of these two sets are required. These data
+can be obtained by subtracting the Cr content contributing to the CrN precipitation from
+4154 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+the total Cr content of the alloy (4.5 at.%). Thus, the amounts of remaining dissolved
+Cr in the surface regions of the (1 0 0) and the (2 1 1) grains are 3.2 at.% and 3.9 at.%,
+respectively. The corresponding changes of the ferrite-lattice spacing Dddis/C0Cr for the
+(1 0 0) and (2 1 1) sets follow from a lattice parameter increase of + 0.0005Å per at.%
+of dissolved Cr [57].
+The nitrided regions contain tiny, misﬁtting coherent CrN precipitates which evoke
+a (tensile) hydrostatic stress component in the ferrite matrix [52,58], also in the refer-
+ence specimen, which leads to a corresponding change of the lattice spacing, Ddh hklðÞ.
+Therefore, in order to determine the sole effect of the stress parallel to the surface as
+caused by the macroscopic misﬁt of nitrided case and unnitrided core in the actual
+heterogeneously nitrided specimen, Ddh hklðÞhas to be incorporated in the calculation
+of d0 hklðÞ(see Equation (11)). For the current case (coherent precipitates of CrN in the
+ferrite matrix), DdhðhklÞ can be straightforwardly calculated using the model described
+in Ref. [52]. To this end, the average amount of CrN precipitates in the nitrided regions
+of the surface adjacent grains with (1 0 0) and (2 1 1) planes parallel to specimen surface
+must be known. These data follow from the nitrogen content contributing to the CrN
+precipitation (i.e. the total measured nitrogen content minus the amount of dissolved
+nitrogen; see above) in the nitrided regions of the (1 0 0) grains and the (2 1 1) grains:
+1.28 at.% N for the (1 0 0) grains and 0.64 at.% N for the (2 1 1) grains.
+The thus determined values of dpureNi hklðÞ, Dddis/C0N hklðÞ, Dddis/C0Ti hklðÞand ﬁnally
+d0 hklðÞfor the (1 0 0) and (1 1 1) sets of Ni–Ti specimen are shown in Table 1. The
+thus determined values of dpureFe hklðÞ, Dddis/C0N hklðÞ, Dddis/C0Cr hklðÞ, Ddh hklðÞand ﬁnally
+d0 hklðÞfor the (1 0 0) and (2 1 1) sets of Fe–Cr specimen are shown in Table 2.
+The elastic strains e? hklðÞcan now be calculated applying Equation (9). The results
+have been gathered in Table 3, together with the corresponding values of 1=ð2Sxyz 12 ðhklÞÞ
+(calculated for pure nickel and iron according to Equation (7)) and the values of the act-
+ing biaxial stress obtained by use of Equation (6). The ﬁnally resulting values of the
+equilibrium N solubility ratio, Cr6¼0 N ;eq=Cr¼0 N ;eq (calculated by application of Equation (5)),
+for the (1 0 0) and (1 1 1) sets of the Ni–Ti specimen and for the (1 0 0) and (2 1 1) sets
+of Fe–Cr specimen have been given in the last column of Table 3. It is remarked that
+these results should be considered to be of at most semi quantitative in view of the
+assumptions made (see Section 2).
+Table 3. Values used for calculation of equilibrium nitrogen ratio (Equation (5)) for grains with
+(1 0 0) lattice planes and grains with (1 1 1) lattice planes parallel to the surface of the 65 h
+nitrided Ni-5 at.% Ti specimen and for grains with (1 0 0) lattice planes and grains with (2 1 1)
+lattice planes parallel to the surface of the 1 h nitrided Fe-4.5 at.% Cr specimen. For calculation
+of equilibrium N ratio (Equation (5)), the partial molar volume of nitrogen in iron (/C22VN) was
+deduced from the expansion of the ferrite lattice due to nitrogen dissolution [61] as 5.12 cm3/mol
+and the partial molar volume of nitrogen in nickel was deduced from the expansion of the Ni
+lattice due to nitrogen dissolution [31] as 6.73 cm3/mol.
+alloy (hkl) ɛ⊥ 1=ð2Sxyz 12 Þ (GPa) σ// (MPa) Cr6¼0 N;eq
+Cr¼0 N;eq
+Ni-5 at.% Ti (1 0 0)Ni 0.0116 −171 −1984 0.2
+(1 1 1)Ni 0.0046 −626 −2880 0.1
+Fe-4.5 at.% Cr (1 0 0)Fe 0.0045 −177 −797 0.6
+(2 1 1)Fe 0.0028 −384 −1075 0.5
+Philosophical Magazine 4155
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+Figure 6. (colour online) Nitrogen-depth proﬁles measured for differently oriented grains (with
+the different orientation factors (Г)) on the cross section of a Fe-4.5 at.% Cr specimen nitrided
+for a) 1 h and b) 30 h. Both the surface N content and the nitrided zone depth are different for
+differently oriented grains.
+Figure 7. (colour online) N-depth proﬁles measured along two grains with largely different orien-
+tations (with respect to the surface of the specimen; Г = 0.02 and Г = 0.30) on the cross section
+of nitrided Fe- 2at.% Cr thin foil (450 °C, rN = 0.1 atm−1/2 and 216 h). EBSD orientation map
+and [1 0 0] inverse pole ﬁgure (IPF) were also recorded.
+4156 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+It follows that the larger value of equilibrium N solubility is predicted (from the
+determined stress value) to occur for grains with {1 0 0} planes parallel to the surface
+of Ni–Ti and Fe–Cr specimens, as compared to grains with {2 1 1} or {1 1 1} planes
+parallel to the specimens surface. This well agrees with the experimental observations.
+5. General discussion
+The results presented in Sections 4.1 and 4.2 indicate that the stress and the surface
+nitrogen solubility in both nitrided fcc Ni–Ti and nitrided bcc Fe–Cr alloys depend on
+the crystallographic orientation of the surface adjacent grains, such that with increasing
+value of Гhkl, the stress and the surface nitrogen concentration decrease. Thereby, the
+correspondence of stress and equilibrium nitrogen solubility for a (hkl) set, as indicated
+by Equation (5), is experimentally validated. In fact, this last statement requires that
+‘local equilibrium’ prevails at the surface. This may not be true for the stages of nitrid-
+ing considered [1]. However, the correspondence of stress and surface nitrogen concen-
+tration of the surface adjacent grains, as described by Equation (5), will, at least
+qualitatively, not be affected.
+A consequence of the proposed interpretation of the current experimental results is
+that in a homogeneously nitrided specimen, i.e. without a biaxial state of stress imposed
+by the misﬁt of nitrided case and unnitrided core (as in the heterogeneously nitrided
+specimens considered until now), the results for nitrogen surface concentration should
+be the same for the different (hkl) sets.
+This prediction was veriﬁed by the following experiment: a thin foil of Fe-2 at.%
+Cr (of Section 3.1) alloy was homogeneously nitrided (i.e. the same amount of N
+occurs at all depths). A thin foil specimen of modest Cr content shows so-called, ‘weak
+Me-N interaction’ and as a consequence, the specimen is gradually enriched in N simul-
+taneously at all depths [1,59]. The thus obtained homogeneously nitrided thin foil with
+no residual macrostress (as veriﬁed by sin2ψ stress measurement [45] performed in this
+project) indeed showed the absence of surface-grain orientation dependence of the
+surface nitrogen content for two grains crossing the specimen thickness and of largely
+different orientations (Г = 0.02 and Г = 0.30); see EPMA and EBSD results shown in
+Figure 7, thereby providing full support for the interpretation offered above.
+It is noted that the decrease upon continued nitriding of the differences between the
+surface nitrogen contents for the differently oriented surface adjacent grains, as shown
+in Figures 5 and 6(a) and (b), is fully compatible with the present explanation: towards
+specimen homogenization, i.e. for increasing nitriding time, the residual stress in the
+surface region naturally decreases and thereby the difference in stress level of the (hkl)
+sets also decreases.
+6. Conclusions
+ The extent of nitriding (surface nitrogen concentration and nitrided depth)
+depends on the crystallographic orientation of the surface grains of the substrate.
+This effect not only was observed upon nitriding of austenitic (Ni–Ti) solid solu-
+tions but, for the ﬁrst time, also upon nitriding of ferritic (Fe–Cr) solid solutions.
+Philosophical Magazine 4157
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+ The effect could be ascribed to the occurrence of a state of residual planar stress
+invoked in the nitrided surface region:
+The value of this stress parallel to the surface is different for grains of
+crystallographic orientations different with respect to the surface.
+A simple thermodynamic theory relates the values of stress parallel to the surface to
+the change of the equilibrium solubility of nitrogen.
+ In the absence of stress, as holds for homogenously nitrided specimens, no
+differences between the variously oriented surface grains with respect to their
+equilibrium solubility of nitrogen are expected and do not occur indeed.
+Acknowledgements
+The authors thank Dr E. Bischoff for assistance with the EBSD measurements, Mrs S. Haug for
+assistance with the EPMA experiments, Mr P. Kress for assistance with the nitriding experiments
+and T. Steiner for assistance with analyzing the X-ray diffractograms.
+Disclosure statement
+No potential conﬂict of interest was reported by the authors.
+Note
+1. Equation (7) can be rewritten as Sxyz 12 hklðÞ¼S12 /C0 1 2 S44 1 /C0 AðÞChkl, where A = 2 S11 /C0 S12ðÞ=S44 represents Zener ´s anisotropy ratio. In the case of Fe and Ni, A >1,
+S12\0; S44 [ 0, and thus, according to Equation (6), for the same value of ɛ⊥, the absolute
+value of stress is smallest for (hkl)=(100) (Chkl = 0) and largest for (hkl) = (1 1 1)
+(Chkl = 0.33). For the few cubic materials with A < 1 (e.g. Mo) and again with S12\0; S44 [ 0,
+using the same treatment, the absolute value of stress is smallest for (hkl)=(111)(Chkl = 0.33)
+and largest for (hkl)=(100)(Chkl = 0). Cubic materials with A = 1 (e.g. W) are elastically iso-
+tropic and, in that case, the value of stress is hkl-independent.
+ORCID
+A. Leineweber http://orcid.org/0000-0002-8948-8975
+References
+[1] E.J. Mittemeijer, Fundamentals of nitriding and nitrocarburizing, in ASM Handbook. Steel
+Heat Treating Fundamentals and Processes, J. Dossett and G.E. Totten, eds., 2013, p. 619.
+[2] D.H. Jack and K.H. Jack, Mater. Sci. Eng. 11 (1973) p.1.
+[3] B. Mortimer, P. Grieveson and K.H. Jack, Scand. J. Metall. 1 (1972) p.203.
+[4] E.J. Mittemeijer, A.B.P. Vogels and P.J. Vanderschaaf, J. Mater. Sci. 15 (1980) p.3129.
+[5] R.E. Schacherl, P.C.J. Graat and E.J. Mittemeijer, Z. MetaIlkd. 93 (2002) p.468.
+[6] M. Sennour, P.H. Jouneau and C. Esnouf, J. Mater. Sci. 39 (2004) p.4521.
+[7] G. Miyamoto, A. Yonemoto, Y. Tanaka, T. Furuhara and T. Maki, Acta Mater. 54 (2006)
+p.4771.
+[8] S.S. Hosmani, R.E. Schacherl and E.J. Mittemeijer, J. Mater. Sci. 43 (2008) p.2618.
+4158 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+[9] E.J. Mittemeijer and M.A.J. Somers, Thermochemical Surface Engineering of Steels,
+Woodhead Publishing, Cambridge, 2015.
+[10] H.H. Podgurski and H.E. Knechtel, Trans. Metall. Soc. of AIME 245 (1969) p.1595.
+[11] J.H. Driver and J.M. Papazian, Acta Metall. 21 (1973) p.1139.
+[12] H.H. Podgurski and F.N. Davis, Acta Metall. 29 (1981) p.1.
+[13] P.M. Hekker, H.C.F. Rozendaal and E.J. Mittemeijer, J. Mater. Sci. 20 (1985) p.718.
+[14] N.E.V. Diaz, S.S. Hosmani, R.E. Schacherl and E.J. Mittemeijer, Acta Mater. 56 (2008)
+p.4137.
+[15] S.R. Meka, E. Bischoff, S.S. Hosmani and E.J. Mittemeijer, Int. J. Mater. Res. 105 (2014)
+p.1057.
+[16] O. Ozturk and D.L. Williamson, J. Appl. Phys. 77 (1995) p.3839.
+[17] G.A. Collins, R. Hutchings, K.T. Short, J. Tendys, X. Li and M. Samandi, Surf. Coat.
+Technol. 74–75 (1995) p.417.
+[18] D.L. Williamson, J.A. Davis and P.J. Wilbur, Surf. Coat. Technol. 104 (1998) p.178.
+[19] Y. Sun, X.Y. Li and T. Bell, J. Mater. Sci. 34 (1999) p.4793.
+[20] S. Mandl and B. Rauschenbach, Defects Diffus. Metals III 188-1 (2001) p.125.
+[21] T. Christiansen and M.A.J. Somers, Surf. Eng. 21 (2005) p.445.
+[22] T. Czerwiec, H. He, G. Marcos, T. Thiriet, S. Weber and H. Michel, Plasma Processes
+Polym. 6 (2009) p.401.
+[23] A. Martinavicius, G. Abrasonis, W. Moller, C. Templier, J.P. Riviere, A. Declemy and Y.
+Chumlyakov, J. Appl. Phys. 105 (2009) p.093502.
+[24] J.C. Stinville, P. Villechaise, C. Templier, J.P. Riviere and M. Drouet, Acta Mater. 58 (2010)
+p.2814.
+[25] H. Dong, Int. Mater. Rev. 55 (2010) p.65.
+[26] D. Wu, H. Kahn, J.C. Dalton, G.M. Michal, F. Ernst and A.H. Heuer, Acta Mater. 79 (2014)
+p.339.
+[27] H. Kahn, G.M. Michal, F. Ernst and A.H. Heuer, Metall. Mater. Trans. A 40A (2009)
+p.1799.
+[28] T. Christiansen and M.A.J. Somers, Scr. Mater. 50 (2004) p.35.
+[29] C. Leroy, T. Czerwiec, C. Gabet, T. Belmonte and H. Michel, Surf. Coat. Technol. 142
+(2001) p.241.
+[30] H. He, T. Czerwiec, C. Dong and H. Michel, Surf. Coat. Technol. 163 (2003) p.331.
+[31] M. Fonović, A. Leineweber, O. Robach, E.A. Jägle and E.J. Mittemeijer, Metall. Mater.
+Trans. A 46 (2015) p.4115.
+[32] X.Y. Li, N. Habibi, T. Bell and H. Dong, Surf. Eng. 23 (2007) p.45.
+[33] A. Martinavicius, G. Abrasonis and W. Moller, J. Appl. Phys. 110 (2011) p.074907.
+[34] J.F. Nye, Physical Properties of Crystals: Their Representation by Tensors and Matrices,
+Oxford University Press, Oxford, 1985.
+[35] M. Grunze, F. Bozso, G. Ertl and M. Weiss, Appl. Surf. Sci. 1 (1978) p.241.
+[36] J. McAllister and R.S. Hansen, J. Chem. Phys. 59 (1973) p.414.
+[37] T. Christiansen, K.V. Dahl and M.A.J. Somers, Mater. Sci. Technol. 24 (2008) p.159.
+[38] H. He, J.X. Zou, C. Dong, T. Czerwiec and H. Michel, Pricm 5: The Fifth Paciﬁc Rim
+International Conference on Advanced Materials and Processing, Pts 1-5 475–479, 2005,
+p. 3669–3672.
+[39] E.J. Mittemeijer and J.T. Slycke, Surf. Eng. 12 (1996) p.152.
+[40] J.C.M. Li, R.A. Oriani and L.S. Darken, Z. Phys. Chem. 49 (1966) p.271.
+[41] H.A. Wriedt and R.A. Oriani, Acta Metall. 18 (1970) p.753.
+[42] R.A. Swalin, Thermodynamics Solids, 2nd ed., Wiley, New York, 1972.
+[43] N.E. Vives Diaz, R.E. Schacherl, L.F. Zagonel and E.J. Mittemeijer, Acta Mater. 56 (2008)
+p. 1196.
+Philosophical Magazine 4159
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
+[44] I.C. Noyan and J.B. Cohen, Residual Stress Measurement by Diffraction and Interpretation,
+Springer-Verlag, New York, 1987.
+[45] U. Welzel, J. Ligot, P. Lamparter, A.C. Vermeulen and E.J. Mittemeijer, J. Appl. Crystallogr.
+38 (2005) p.1.
+[46] J. Turley and G. Sines, J. Phys. D: Appl. Phys. 4 (1971) p.1731.
+[47] M.K.A. Koker, U. Welzel and E.J. Mittemeijer, Philos. Mag. 93 (2013) p.2967.
+[48] M.K.A. Koker, U. Welzel and E.J. Mittemeijer, J. Appl. Crystallogr. 47 (2014) p.391.
+[49] U. Welzel and E.J. Mittemeijer, J. Appl. Phys. 93 (2003) p.9001.
+[50] T. Gnaupel-Herold, P.C. Brand and H.J. Prask, Adv. X-Ray Anal. 42 (1999) p.464.
+[51] F.C. Larché and J.W. Cahn, J. Res. Nat. Bureau Stand. 89 (1984) p.467.
+[52] M. Akhlaghi, T. Steiner, S.R. Meka, A. Leineweber and E.J. Mittemeijer, Acta Mater. 98
+(2015) p.254.
+[53] J.L. Pouchou and F. Pichoir, Recherche Aerospatiale [Aerospace research], 5 (1984), p.349.
+[54] ICDD Data Base, in PCPDFWIN, 2002.
+[55] W.B. Pearson, An Alphabetical Index of Work on Metals and Alloys, in A Handbook of
+Lattice Spacings and Structures of Metals and Alloys, W. B. Pearson, ed., Pergamon,
+London, 1958, p.634.
+[56] H.A. Wriedt and L. Zwell, Trans. Metall. Soc. of AIME 224 (1962) p.1242.
+[57] A. Sutton and W. Hume-Rothery, Philos. Mag. 46 (1955) p.1295.
+[58] M.A.J. Somers, R.M. Lankreijer and E.J. Mittemeijer, Philos. Mag. A 59 (1989) p.353.
+[59] M.H. Biglari, C.M. Brakman, M.A.J. Somers, W.G. Sloof and E.J. Mittemeijer, Z Metallkd
+84 (1993) p.124.
+[60] C.J. Smithells, Metals Reference Book, 5th ed., Butterworth, London, 1976.
+[61] P. Ferguson and K.H. Jack, Quenched-aging and Strain-aging of Nitrogen–Ferrite, in
+Proceedings of Heat Treatment `81, The Metals Society, London, 1983, p. 158.
+4160 M. Akhlaghi et al.
+Downloaded by [University of California, San Diego] at 09:02 18 January 2016 
