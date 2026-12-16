@@ -157,7 +157,8 @@ def test_override_file_has_six_hcp_estimates_with_sources() -> None:
 
     overrides = load_physical_overrides(default_overrides_path())
     entries = [
-        entry for entry in overrides.entries if entry.kind == "density_parameter"
+        entry for entry in overrides.entries
+        if entry.kind == "density_parameter" and entry.phase == "HCP_A3"
     ]
     assert len(entries) == 6
     for entry in entries:
@@ -296,7 +297,7 @@ def test_316l_hcp_a3_closes_by_estimates() -> None:
         (400, 7820.2),
         (450, 7808.2),
         (500, 7819.6),
-        (550, 7827.8),
+        (550, 7827.8),  # с поправкой по азоту из 25-В (в HCP_A3 есть N)
         (600, 7814.6),
     ],
 )

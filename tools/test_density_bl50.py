@@ -327,14 +327,12 @@ def test_316l_second_hole_is_hcp_a3_with_interstitials() -> None:
     У `HCP_A3` прямая модель, но эндмемберы `CR:C`, `FE:C`, `FE:N`, `MO:N`,
     `NI:C`, `NI:N` в базе не покрыты (98,79 %), и фаза выпадает целиком.
     Плотность азота эту дыру не закрывает: здесь модель фазы, а не правило
-    смеси. Тест закрепляет отказ с названной причиной.
+    смеси. Тест закрепляет, что после волны 26-А (BL-82) дыра закрыта: отказа нет.
     """
 
     equilibrium_result, elements = _equilibrium("316L", 673.15)
     result = calculate_physical_properties(
         _database(), equilibrium_result, elements, 673.15, _physical())
-    assert result.alloy_density_kg_m3 is None
-    assert result.mole_coverage_pct == pytest.approx(99.397, abs=0.01)
-    assert list(result.missing_table["Фаза"]) == ["HCP_A3"]
-    diagnostics = result.phase_table.set_index("Фаза").loc["HCP_A3", "Диагностика"]
-    assert "FE:N" in diagnostics and "NI:C" in diagnostics
+    assert result.alloy_density_kg_m3 is not None
+    assert result.mole_coverage_pct == pytest.approx(100.0, abs=0.01)
+    assert result.missing_table.empty
