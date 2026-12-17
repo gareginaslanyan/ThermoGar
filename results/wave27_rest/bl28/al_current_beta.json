@@ -1,0 +1,1354 @@
+{
+ "tag": "current",
+ "tree": "D:\\Pets\\ThermoGar-wrest",
+ "T_K": 473.15,
+ "x0": [
+  0.017364481967215975,
+  0.01134996267320208
+ ],
+ "elements": [
+  "AL",
+  "CU",
+  "MG",
+  "VA"
+ ],
+ "tracer_D_m2_s": [
+  9.779499100455682e-20,
+  2.4572322642932017e-19,
+  1.6530947722542874e-18
+ ],
+ "tracer_D_other_compositions": {
+  "dilute_1e-6": [
+   1.2610744736936194e-19,
+   1.9338962298796192e-19,
+   7.294486880651898e-19
+  ],
+  "half_composition": [
+   1.1105339819898094e-19,
+   2.1882035003652455e-19,
+   1.1045514287245468e-18
+  ]
+ },
+ "impingementFactor_x0": 1.1717700776078996e-21,
+ "theta_matrix": 2.0,
+ "a_matrix_m": 2.5512503831151153e-10,
+ "first_steps": [
+  {
+   "step": 1,
+   "t_s": 0.01001,
+   "Rcrit_nm": 0.7023830528158623,
+   "beta_1_s": 1.7146993551555092,
+   "Z": 0.02567100697171838,
+   "tau_s": 442.4826133904608,
+   "Gcrit_over_kT": 47.45257710888725,
+   "nucRate_1_m3_s": 0.0
+  },
+  {
+   "step": 2,
+   "t_s": 0.02003001,
+   "Rcrit_nm": 0.7023830528158519,
+   "beta_1_s": 1.7146993551554706,
+   "Z": 0.025671006971719146,
+   "tau_s": 442.4826133904444,
+   "Gcrit_over_kT": 47.45257710888582,
+   "nucRate_1_m3_s": 0.0
+  },
+  {
+   "step": 3,
+   "t_s": 0.03006004001,
+   "Rcrit_nm": 0.702383052815859,
+   "beta_1_s": 1.7146993551554972,
+   "Z": 0.025671006971718625,
+   "tau_s": 442.4826133904554,
+   "Gcrit_over_kT": 47.452577108886786,
+   "nucRate_1_m3_s": 0.0
+  }
+ ],
+ "mq_mf_rows_count": 214,
+ "mq_mf_rows": [
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('CR', 'CR1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('CU', 'CU1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('TI', 'TI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('CR', 'CR1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('CR', 'CR1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('CU', 'CU1'), Species('FE', 'FE1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('CU', 'CU1'), Species('MN', 'MN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('FE', 'FE1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('MG', 'MG1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('MN', 'MN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('NI', 'NI1'), Species('TI', 'TI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('SI', 'SI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('TI', 'TI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('ZN', 'ZN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "AL",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('AL', 'AL1'), Species('CR', 'CR1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('AL', 'AL1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('AL', 'AL1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('CR', 'CR1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('CR', 'CR1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('CU', 'CU1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('FE', 'FE1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('ZN', 'ZN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CR",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('CU', 'CU1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('MN', 'MN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('MN', 'MN1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('MN', 'MN1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('FE', 'FE1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('MN', 'MN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('FE', 'FE1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('MG', 'MG1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('MN', 'MN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('NI', 'NI1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('SI', 'SI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('ZN', 'ZN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "CU",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('AL', 'AL1'), Species('CU', 'CU1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CR', 'CR1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CR', 'CR1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CU', 'CU1'), Species('FE', 'FE1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CU', 'CU1'), Species('FE', 'FE1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CU', 'CU1'), Species('FE', 'FE1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('FE', 'FE1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('ZN', 'ZN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "FE",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'), Species('CU', 'CU1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('CU', 'CU1'), Species('MG', 'MG1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('CU', 'CU1'), Species('MG', 'MG1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('CU', 'CU1'), Species('MG', 'MG1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('FE', 'FE1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('MG', 'MG1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('NI', 'NI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('ZN', 'ZN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MG",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('AL', 'AL1'), Species('CU', 'CU1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('CU', 'CU1'), Species('MN', 'MN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('FE', 'FE1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('MN', 'MN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('NI', 'NI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('ZN', 'ZN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "MN",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('AL', 'AL1'), Species('CR', 'CR1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('AL', 'AL1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('AL', 'AL1'), Species('TI', 'TI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CR', 'CR1'), Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CR', 'CR1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CR', 'CR1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CU', 'CU1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CU', 'CU1'), Species('NI', 'NI1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CU', 'CU1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('FE', 'FE1'), Species('NI', 'NI1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('FE', 'FE1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('NI', 'NI1'), Species('TI', 'TI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('NI', 'NI1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('TI', 'TI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('ZN', 'ZN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "NI",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('AL', 'AL1'), Species('CU', 'CU1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('AL', 'AL1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('CU', 'CU1'), Species('SI', 'SI1')), (Species('*'),))",
+   2
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('FE', 'FE1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('NI', 'NI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('SI', 'SI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('ZN', 'ZN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "SI",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('AL', 'AL1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('AL', 'AL1'), Species('TI', 'TI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('AL', 'AL1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('CU', 'CU1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('FE', 'FE1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('NI', 'NI1'), Species('TI', 'TI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('ZN', 'ZN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "TI",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('AL', 'AL1'), Species('MG', 'MG1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('AL', 'AL1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('AL', 'AL1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   1
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('AL', 'AL1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('CU', 'CU1'), Species('NI', 'NI1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('CU', 'CU1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('CU', 'CU1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('FE', 'FE1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('MG', 'MG1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('NI', 'NI1'), Species('ZN', 'ZN1')), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('NI', 'NI1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('ZN', 'ZN1'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZN",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('AL', 'AL1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('CR', 'CR1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('CU', 'CU1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('FE', 'FE1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('MG', 'MG1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('MN', 'MN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('NI', 'NI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('SC', 'SC1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('SI', 'SI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('TI', 'TI1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('ZN', 'ZN1.0'),), (Species('*'),))",
+   0
+  ],
+  [
+   "MQ",
+   "ZR",
+   "((Species('ZR', 'ZR1.0'),), (Species('*'),))",
+   0
+  ]
+ ]
+}

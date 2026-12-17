@@ -1,0 +1,58 @@
+BL-85. LAVES_PHASE FE:MO: база против JMatPro 7, DFT и кристаллографии
+====================================================================================================
+Источник JMatPro: JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.
+Файл: configs/jmatpro_properties/Molar_Volume.json, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b
+Исходный CDB: sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc; PHASE: 'PHASE LAVES U 2 2 1'
+PAR: {"property": "M_V", "phase": "LAVES", "constituent": "FE:MO", "degree": "0", "raw": {"tlow": "273.15", "expression": "+2*MVLAVFE+MVLAVMO", "thigh": "6000.00", "note": null}, "parsed": {"a0": null, "a1": null, "a2": null, "a3": null, "a4": null, "a_neg1": null, "refs": ["+2*MVLAVFE+MVLAVMO"], "terms": [{"term": "+2*MVLAVFE+MVLAVMO", "kind": "ref", "ref": "+2*MVLAVFE+MVLAVMO"}]}}
+
+Запись M_V JMatPro (phase LAVES, constituents [[FE],[MO]]):
+  raw_expression = +2*MVLAVFE+MVLAVMO
+  polynomial = [[0, 2.20314e-05], [1, 1.0039523e-09], [2, 2.7769999999999998e-14], [3, 8.5658e-18]]
+  совпадает с 2*MVLAVFE+MVLAVMO: True
+  M(Fe2Mo) = 207.640 г/моль → ρ(T) = M/Vm(T)
+
+ T, °C      Vm, м³/моль   JMatPro, кг/м³    база, кг/м³   Δ, кг/м³     Δ, %
+    25 2.2333423973e-05          9297.28        8675.09    +622.19    +7.17
+   100 2.2410336581e-05          9265.37        8652.02    +613.35    +7.09
+   200 2.2513544255e-05          9222.89        8620.24    +602.65    +6.99
+   300 2.2617550503e-05          9180.48        8587.31    +593.17    +6.91
+   400 2.2722406720e-05          9138.12        8553.23    +584.89    +6.84
+   500 2.2828164302e-05          9095.78        8517.99    +577.80    +6.78
+   600 2.2934874642e-05          9053.46        8481.59    +571.87    +6.74
+
+Литература (Vasilyev 2021, DOI 10.1088/1742-6596/1942/1/012017, таблица 1):
+  метод: WIEN2k, FP-LAPW, GGA-PBE, spin-polarized; RMT(Fe)=2.05, RMT(Mo)=2.15, RKmax=9; 12-атомная ячейка C14 (P63/mmc, hP12: 8 Fe + 4 Mo); k-сетка 13x13x6; силы < 0.005 эВ/Å, напряжение < 0.02 ГПа, SCF 5e-6 эВ/атом
+  C14 this work: a=4.672 Å, c=7.775 Å, c/a=1.664, V=147.004 Å³ (по a,c: 146.97); ρ=9381.9 кг/м³ (в статье 9.38 г/см³; по a,c 9383.9)
+  эксперимент [14] Wang X M et al. 2019 J. Phase Equilib. Diffus. 40 413-422: a=4.73, c=7.72, V=149.579 → ρ(V)=9220.4, ρ(a,c)=9220.4 кг/м³
+  эксперимент [7] Pavlu J, Sob M 2012 J. Min. Metall. Sect. B-Metall. 48(3) 395-401: a=4.745, c=7.734, V=150.802 → ρ(V)=9145.6, ρ(a,c)=9145.6 кг/м³
+  эксперимент [13] Eumann M, Sauthoff G, Palm M 2008 Intermetallics 16 706-716 (T=1073 K, 1500 h): a=4.731, c=7.768, V=150.573 → ρ(V)=9159.5, ρ(a,c)=9159.6 кг/м³
+  магнитные моменты (таблица 2): всего 4.451 μB/ячейку; Fe_2a=-1.241, Fe_6h=1.195, Mo_4f=-0.034
+
+Сравнение при 25 °C:
+  база 8675.1 кг/м³: к DFT -7.53 %; к эксп. (комнатная T) -5.53 %
+  JMatPro 9297.3 кг/м³: к DFT -0.90 %; к эксп. (комнатная T) +1.24 %; к базе +7.17 %
+  эквивалентный объём ячейки C14 из M_V JMatPro: 148.34 Å³ (DFT 147.00, эксп. комнатной T [149.579, 150.802])
+
+Разложение разницы (T=298.15 K):
+  D0BCC_FE: 7874.0000
+  D0BCC_MO: 10223.8000
+  DTFEBCC_298K: 2.1554
+  base_0.66_0.34_plus_DTFEBCC: 8675.0874
+  arithmetic_exact_2_3_1_3_plus_DTFEBCC: 8659.4220
+  volume_additive_from_base_D0: 8809.6446
+  Арифметическое правило базы (0.66*D0(Fe)+0.34*D0(Mo)+DTFEBCC) не объёмно-аддитивно; но и объёмно-аддитивная смесь тех же D0 даёт лишь ~8.81 г/см³: главная разница — сами D0 элементов в ОЦК, а не в способе смешения.
+
+Все восемь эндмемберов LAVES_PHASE базы против JMatPro при 25 °C (та же величина M_V):
+    CR:MO: база   8230.2; JMatPro   8510.5; Δ  +3.40 %
+    CR:NB: база   7672.7; JMatPro   7907.4; Δ  +3.06 %
+    CR:TI: база   6283.8; JMatPro   6147.0; Δ  -2.18 %
+     CR:W: база  11303.7; JMatPro  12180.2; Δ  +7.75 %
+    FE:MO: база   8675.1; JMatPro   9297.3; Δ  +7.17 %
+    FE:NB: база   8117.6; JMatPro   8618.1; Δ  +6.17 %
+    FE:TI: база   6728.7; JMatPro   6776.9; Δ  +0.72 %
+     FE:W: база  11748.6; JMatPro  13151.6; Δ +11.94 %
+
+C14/C15: the sequence of structural stability of the Fe2Mo Laves phases is C14-C36-C15 in both cases, in line with the corresponding C14 line compound in the phase diagram
+  Устойчивая фаза Fe2Mo — C14; C15 по DFT-расчётам выше по энергии (C14-C36-C15). И база, и JMatPro, и Vasilyev 2021 относятся к C14, так что разница 7.5 % — не C14/C15.
+
+ВЫВОД: Разница в 7.5 % — не структура (C14/C15), не магнетизм и не метод DFT: JMatPro 7 для того же эндмембера LAVES FE:MO даёт 9297.3 кг/м³ при 25 °C (9138.1 при 400 °C, 9053.5 при 600 °C), что согласуется с DFT 9380 (−0.9 %) и кристаллографией 9.15–9.22 г/см³ (+1 %). Виноват референс DP физической базы: 0.66*D0BCC_FE+0.34*D0BCC_MO+DTFEBCC — линейная комбинация плотностей элементов в ОЦК, не молярный объём соединения; она даёт 8675.1 кг/м³, то есть −7.5 % к DFT и −6.7 % к JMatPro. Проектная поправка — молярный объём JMatPro 7 M_V(LAVES,FE:MO) = 2*MVLAVFE+MVLAVMO: ρ(T)=0.20764/(2.20314e-5+1.0039523e-9·T+2.777e-14·T²+8.5658e-18·T³).

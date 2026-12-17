@@ -1,0 +1,43 @@
+{
+ "tag": "current",
+ "db": "ni",
+ "seed": "0",
+ "tree": "D:\\Pets\\ThermoGar-wrest",
+ "module": "D:\\Pets\\ThermoGar-wrest\\app\\thermogar_precipitation.py",
+ "composition": "AL=9.8, CR=8.3",
+ "pair": "FCC_A1 / GAMMA_PRIME",
+ "T_c": 800.0,
+ "gamma": 0.023,
+ "size_nm": [
+  0.2,
+  5.0
+ ],
+ "bins": 30,
+ "rows": 246,
+ "t_end_s": 1.0,
+ "fraction_pct": 6.599577401641879,
+ "radius_nm": 1.5472593168286772,
+ "density_m3": 3.568947813870025e+24,
+ "psd_bins_end": 37,
+ "dt_first_s": 0.01001,
+ "dt_min_s": 0.00019071398025888656,
+ "dt_max_s": 0.010358111490217148,
+ "quality_ok": true,
+ "wall_s": 20.04755809999915,
+ "rss_gib": 0.2870941162109375,
+ "kinetics_columns": [
+  "Время, с",
+  "Время, ч",
+  "Температура, °C",
+  "Объёмная доля, %",
+  "Средний радиус, нм",
+  "Плотность частиц, 1/м³",
+  "Скорость зарождения, 1/(м³·с)",
+  "Движущая сила, Дж/м³",
+  "Движущая сила, Дж/моль",
+  "Критический радиус, нм",
+  "Радиус зародыша, нм"
+ ],
+ "first_time_s": 0.0,
+ "last_time_s": 1.0
+}

@@ -1,0 +1,387 @@
+{
+  "question": "BL-85: DP(LAVES_PHASE,FE:MO) базы 8675.1 кг/м³ против DFT C14 Fe2Mo 9380 и ~9.2 г/см³ по кристаллографии",
+  "jmatpro_file": "configs/jmatpro_properties/Molar_Volume.json",
+  "jmatpro_json_sha256": "d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b",
+  "jmatpro_source_sha256": "50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+  "jmatpro_attribution": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.",
+  "raw_phase": "PHASE LAVES U 2 2 1",
+  "raw_par": {
+    "property": "M_V",
+    "phase": "LAVES",
+    "constituent": "FE:MO",
+    "degree": "0",
+    "raw": {
+      "tlow": "273.15",
+      "expression": "+2*MVLAVFE+MVLAVMO",
+      "thigh": "6000.00",
+      "note": null
+    },
+    "parsed": {
+      "a0": null,
+      "a1": null,
+      "a2": null,
+      "a3": null,
+      "a4": null,
+      "a_neg1": null,
+      "refs": [
+        "+2*MVLAVFE+MVLAVMO"
+      ],
+      "terms": [
+        {
+          "term": "+2*MVLAVFE+MVLAVMO",
+          "kind": "ref",
+          "ref": "+2*MVLAVFE+MVLAVMO"
+        }
+      ]
+    }
+  },
+  "par": {
+    "phase": "LAVES",
+    "constituents": [
+      [
+        "FE"
+      ],
+      [
+        "MO"
+      ]
+    ],
+    "degree": 0,
+    "tlow": 273.15,
+    "thigh": 6000.0,
+    "raw_expression": "+2*MVLAVFE+MVLAVMO",
+    "expression": "+2*MVLAVFE+MVLAVMO",
+    "polynomial": [
+      [
+        0,
+        2.20314e-05
+      ],
+      [
+        1,
+        1.0039523e-09
+      ],
+      [
+        2,
+        2.7769999999999998e-14
+      ],
+      [
+        3,
+        8.5658e-18
+      ]
+    ]
+  },
+  "formula_mass_kg_per_mol": 0.20764,
+  "formula_note": "M(Fe2Mo)=2*55.845+95.95=207.64 г/моль; LAVES 2:1 → на 1 моль формулы 3 атома",
+  "rebuilt_from_MVLAVFE_MVLAVMO_ok": true,
+  "MVLAVFE_polynomial": [
+    [
+      0,
+      6.5074e-06
+    ],
+    [
+      1,
+      4.400322e-10
+    ],
+    [
+      2,
+      9.76e-15
+    ]
+  ],
+  "MVLAVMO_polynomial": [
+    [
+      0,
+      9.0166e-06
+    ],
+    [
+      1,
+      1.238879e-10
+    ],
+    [
+      2,
+      8.25e-15
+    ],
+    [
+      3,
+      8.5658e-18
+    ]
+  ],
+  "override_present": true,
+  "override_expression": "0.20764/(2.20314e-5+1.0039523e-9*T+2.777e-14*T**2+8.5658e-18*T**3)",
+  "rows": [
+    {
+      "T_C": 25,
+      "T_K": 298.15,
+      "Vm_m3_per_mol": 2.2333423972901296e-05,
+      "rho_jmatpro_kg_m3": 9297.275699952865,
+      "rho_base_kg_m3": 8675.087356110707,
+      "delta_jm_minus_base_kg_m3": 622.1883438421573,
+      "delta_jm_minus_base_pct": 7.1721277066321365,
+      "rho_model_override_kg_m3": 9297.275699952865
+    },
+    {
+      "T_C": 100,
+      "T_K": 373.15,
+      "Vm_m3_per_mol": 2.241033658085975e-05,
+      "rho_jmatpro_kg_m3": 9265.367311678016,
+      "rho_base_kg_m3": 8652.015282212207,
+      "delta_jm_minus_base_kg_m3": 613.3520294658083,
+      "delta_jm_minus_base_pct": 7.089123278905984,
+      "rho_model_override_kg_m3": 9265.367311678016
+    },
+    {
+      "T_C": 200,
+      "T_K": 473.15,
+      "Vm_m3_per_mol": 2.251354425457604e-05,
+      "rho_jmatpro_kg_m3": 9222.892568672107,
+      "rho_base_kg_m3": 8620.241286514207,
+      "delta_jm_minus_base_kg_m3": 602.6512821578999,
+      "delta_jm_minus_base_pct": 6.9911184864478,
+      "rho_model_override_kg_m3": 9222.892568672107
+    },
+    {
+      "T_C": 300,
+      "T_K": 573.15,
+      "Vm_m3_per_mol": 2.2617550502788524e-05,
+      "rho_jmatpro_kg_m3": 9180.481324642118,
+      "rho_base_kg_m3": 8587.311598816208,
+      "delta_jm_minus_base_kg_m3": 593.1697258259101,
+      "delta_jm_minus_base_pct": 6.907513707871971,
+      "rho_model_override_kg_m3": 9180.481324642118
+    },
+    {
+      "T_C": 400,
+      "T_K": 673.15,
+      "Vm_m3_per_mol": 2.272240672029721e-05,
+      "rho_jmatpro_kg_m3": 9138.116510101974,
+      "rho_base_kg_m3": 8553.226219118207,
+      "delta_jm_minus_base_kg_m3": 584.890290983767,
+      "delta_jm_minus_base_pct": 6.838241804904177,
+      "rho_model_override_kg_m3": 9138.116510101974
+    },
+    {
+      "T_C": 500,
+      "T_K": 773.15,
+      "Vm_m3_per_mol": 2.2828164301902093e-05,
+      "rho_jmatpro_kg_m3": 9095.78173934463,
+      "rho_base_kg_m3": 8517.985147420208,
+      "delta_jm_minus_base_kg_m3": 577.7965919244216,
+      "delta_jm_minus_base_pct": 6.783254278148343,
+      "rho_model_override_kg_m3": 9095.78173934463
+    },
+    {
+      "T_C": 600,
+      "T_K": 873.15,
+      "Vm_m3_per_mol": 2.293487464240318e-05,
+      "rho_jmatpro_kg_m3": 9053.461300202813,
+      "rho_base_kg_m3": 8481.588383722206,
+      "delta_jm_minus_base_kg_m3": 571.8729164806064,
+      "delta_jm_minus_base_pct": 6.742521454803674,
+      "rho_model_override_kg_m3": 9053.461300202813
+    }
+  ],
+  "comparisons": {
+    "base_vs_dft_pct": -7.533823523086724,
+    "jmatpro_vs_dft_pct": -0.9020312607226577,
+    "base_vs_exp20_mean_pct": -5.531066751295222,
+    "jmatpro_vs_exp20_mean_pct": 1.2443657843949518,
+    "base_vs_jmatpro_pct": -6.692157616077921,
+    "jmatpro_cell_volume_A3_equiv": 148.34209204303818,
+    "dft_cell_volume_A3": 147.004,
+    "exp20_cell_volume_range_A3": [
+      149.579,
+      150.802
+    ],
+    "exp_all_rho_from_V_range_kg_m3": [
+      9145.616952241417,
+      9220.39409029282
+    ],
+    "exp_all_rho_from_ac_range_kg_m3": [
+      9145.614181141667,
+      9220.402836181456
+    ],
+    "dft_rho_from_V_kg_m3": 9381.903401485062,
+    "dft_rho_from_ac_kg_m3": 9383.900874984689,
+    "dft_volume_from_ac_A3": 146.97270847228128
+  },
+  "decomposition": {
+    "D0BCC_FE": 7874.0,
+    "D0BCC_MO": 10223.8,
+    "DTFEBCC_298K": 2.1553561107064976,
+    "base_0.66_0.34_plus_DTFEBCC": 8675.087356110707,
+    "arithmetic_exact_2_3_1_3_plus_DTFEBCC": 8659.422022777373,
+    "volume_additive_from_base_D0": 8809.644566599629,
+    "volume_additive_minus_base_pct": 1.5510761444279764,
+    "jmatpro_minus_volume_additive_pct": 5.535196450513014,
+    "jmatpro_minus_base_pct": 7.1721277066321365,
+    "note": "Арифметическое правило базы (0.66*D0(Fe)+0.34*D0(Mo)+DTFEBCC) не объёмно-аддитивно; но и объёмно-аддитивная смесь тех же D0 даёт лишь ~8.81 г/см³: главная разница — сами D0 элементов в ОЦК, а не в способе смешения."
+  },
+  "all_laves_endmembers_vs_jmatpro": [
+    {
+      "endmember": "CR:MO",
+      "base_kg_m3": 8230.247356110707,
+      "jmatpro_kg_m3": 8510.482772911093,
+      "delta_pct": 3.4049452546808245,
+      "base_expression": "0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC"
+    },
+    {
+      "endmember": "CR:NB",
+      "base_kg_m3": 7672.715356110707,
+      "jmatpro_kg_m3": 7907.365238987069,
+      "delta_pct": 3.058237820454024,
+      "base_expression": "0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC"
+    },
+    {
+      "endmember": "CR:TI",
+      "base_kg_m3": 6283.8153561107065,
+      "jmatpro_kg_m3": 6147.027678560889,
+      "delta_pct": -2.176825221587675,
+      "base_expression": "0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC"
+    },
+    {
+      "endmember": "CR:W",
+      "base_kg_m3": 11303.711356110707,
+      "jmatpro_kg_m3": 12180.189775005882,
+      "delta_pct": 7.7538995050626225,
+      "base_expression": "0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC"
+    },
+    {
+      "endmember": "FE:MO",
+      "base_kg_m3": 8675.087356110707,
+      "jmatpro_kg_m3": 9297.275699952865,
+      "delta_pct": 7.1721277066321365,
+      "base_expression": "0.66*D0BCC_FE+0.34*D0BCC_MO+DTFEBCC"
+    },
+    {
+      "endmember": "FE:NB",
+      "base_kg_m3": 8117.555356110707,
+      "jmatpro_kg_m3": 8618.054801891374,
+      "delta_pct": 6.165642534287152,
+      "base_expression": "0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC"
+    },
+    {
+      "endmember": "FE:TI",
+      "base_kg_m3": 6728.655356110707,
+      "jmatpro_kg_m3": 6776.893135350594,
+      "delta_pct": 0.7169007281087714,
+      "base_expression": "0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC"
+    },
+    {
+      "endmember": "FE:W",
+      "base_kg_m3": 11748.551356110707,
+      "jmatpro_kg_m3": 13151.63604972738,
+      "delta_pct": 11.942618720280729,
+      "base_expression": "0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC"
+    }
+  ],
+  "vasilyev_2021": {
+    "doi": "10.1088/1742-6596/1942/1/012017",
+    "citation": "Vasilyev D. // J. Phys.: Conf. Ser. 1942 (2021) 012017",
+    "method": "WIEN2k, FP-LAPW, GGA-PBE, spin-polarized; RMT(Fe)=2.05, RMT(Mo)=2.15, RKmax=9; 12-атомная ячейка C14 (P63/mmc, hP12: 8 Fe + 4 Mo); k-сетка 13x13x6; силы < 0.005 эВ/Å, напряжение < 0.02 ГПа, SCF 5e-6 эВ/атом",
+    "phase": "C14, MgZn2-type, P63/mmc, hP12; Fe 2a + Fe 6h, Mo 4f",
+    "this_work": {
+      "a_A": 4.672,
+      "c_A": 7.775,
+      "c_over_a": 1.664,
+      "V_A3": 147.004,
+      "dH_kJ_mol": -2.21
+    },
+    "experiment": [
+      {
+        "ref": "[14] Wang X M et al. 2019 J. Phase Equilib. Diffus. 40 413-422",
+        "a_A": 4.73,
+        "c_A": 7.72,
+        "c_over_a": 1.632,
+        "V_A3": 149.579
+      },
+      {
+        "ref": "[7] Pavlu J, Sob M 2012 J. Min. Metall. Sect. B-Metall. 48(3) 395-401",
+        "a_A": 4.745,
+        "c_A": 7.734,
+        "c_over_a": 1.63,
+        "V_A3": 150.802
+      },
+      {
+        "ref": "[13] Eumann M, Sauthoff G, Palm M 2008 Intermetallics 16 706-716 (T=1073 K, 1500 h)",
+        "a_A": 4.731,
+        "c_A": 7.768,
+        "c_over_a": 1.642,
+        "V_A3": 150.573
+      }
+    ],
+    "other_calculations": [
+      {
+        "ref": "[7] Pavlu, Sob",
+        "a_A": 4.682,
+        "c_A": 7.56,
+        "c_over_a": 1.615,
+        "V_A3": 143.551
+      },
+      {
+        "ref": "[6] Lejaeghere et al.",
+        "a_A": 4.659,
+        "c_A": 7.743,
+        "c_over_a": 1.662,
+        "V_A3": 145.585
+      },
+      {
+        "ref": "[5] Rajkumar, Hari Kumar",
+        "a_A": 4.669,
+        "c_A": 7.793,
+        "c_over_a": 1.669,
+        "V_A3": 147.124,
+        "dH_kJ_mol": -0.714
+      },
+      {
+        "ref": "[16] Guillerment (assessment)",
+        "a_A": 4.744,
+        "c_A": 7.725,
+        "c_over_a": 1.628,
+        "V_A3": 150.563
+      }
+    ],
+    "magnetic_moment_total_uB_cell": 4.451,
+    "magnetic_moments_uB": {
+      "Fe_2a": -1.241,
+      "Fe_6h": 1.195,
+      "Mo_4f": -0.034
+    },
+    "density_stated_g_cm3": 9.38,
+    "experiment_rows": [
+      {
+        "ref": "[14] Wang X M et al. 2019 J. Phase Equilib. Diffus. 40 413-422",
+        "a_A": 4.73,
+        "c_A": 7.72,
+        "c_over_a": 1.632,
+        "V_A3": 149.579,
+        "V_from_ac_A3": 149.57885811885888,
+        "rho_from_V_kg_m3": 9220.39409029282,
+        "rho_from_ac_kg_m3": 9220.402836181456
+      },
+      {
+        "ref": "[7] Pavlu J, Sob M 2012 J. Min. Metall. Sect. B-Metall. 48(3) 395-401",
+        "a_A": 4.745,
+        "c_A": 7.734,
+        "c_over_a": 1.63,
+        "V_A3": 150.802,
+        "V_from_ac_A3": 150.80204569265396,
+        "rho_from_V_kg_m3": 9145.616952241417,
+        "rho_from_ac_kg_m3": 9145.614181141667
+      },
+      {
+        "ref": "[13] Eumann M, Sauthoff G, Palm M 2008 Intermetallics 16 706-716 (T=1073 K, 1500 h)",
+        "a_A": 4.731,
+        "c_A": 7.768,
+        "c_over_a": 1.642,
+        "V_A3": 150.573,
+        "V_from_ac_A3": 150.57252895373216,
+        "rho_from_V_kg_m3": 9159.526127738107,
+        "rho_from_ac_kg_m3": 9159.554782105724
+      }
+    ]
+  },
+  "c15_question": {
+    "reference": "Forti M. et al. // npj Comput. Mater. 12 (2026) 161, doi:10.1038/s41524-026-02070-5",
+    "quote": "the sequence of structural stability of the Fe2Mo Laves phases is C14-C36-C15 in both cases, in line with the corresponding C14 line compound in the phase diagram",
+    "conclusion": "Устойчивая фаза Fe2Mo — C14; C15 по DFT-расчётам выше по энергии (C14-C36-C15). И база, и JMatPro, и Vasilyev 2021 относятся к C14, так что разница 7.5 % — не C14/C15."
+  },
+  "conclusion": "Разница в 7.5 % — не структура (C14/C15), не магнетизм и не метод DFT: JMatPro 7 для того же эндмембера LAVES FE:MO даёт 9297.3 кг/м³ при 25 °C (9138.1 при 400 °C, 9053.5 при 600 °C), что согласуется с DFT 9380 (−0.9 %) и кристаллографией 9.15–9.22 г/см³ (+1 %). Виноват референс DP физической базы: 0.66*D0BCC_FE+0.34*D0BCC_MO+DTFEBCC — линейная комбинация плотностей элементов в ОЦК, не молярный объём соединения; она даёт 8675.1 кг/м³, то есть −7.5 % к DFT и −6.7 % к JMatPro. Проектная поправка — молярный объём JMatPro 7 M_V(LAVES,FE:MO) = 2*MVLAVFE+MVLAVMO: ρ(T)=0.20764/(2.20314e-5+1.0039523e-9·T+2.777e-14·T²+8.5658e-18·T³)."
+}

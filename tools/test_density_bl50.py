@@ -13,8 +13,10 @@
   покрытие 100 % и закреплённое число;
 * плотности фаз, у которых модель была и до, и после, не меняются ни на бит;
 * у 18Ni300 `LAVES_PHASE` достроена **оценкой** по формуле самой базы
-  (решение владельца 11.12.2026): покрытие 100 %, ρ = 8213,57 кг/м³, статус
-  фазы — «оценка эндмемберов модели»; с выключенными поправками плотности нет;
+  (решение владельца 11.12.2026): покрытие 100 %, статус фазы — «оценка
+  эндмемберов модели»; с выключенными поправками плотности нет. Волна 27
+  (BL-85) заменила запись базы `FE:MO` молярным объёмом JMatPro 7, поэтому
+  плотность сплава при 25 °C стала 8231,96 кг/м³ (было 8213,57);
 * у 316L при 400 °C остаётся вторая дыра — `HCP_A3` с углеродом и азотом
   (`BL-82`).
 
@@ -286,7 +288,8 @@ def test_18ni300_is_covered_by_an_estimated_endmember(before_overrides: Path) ->
     assert after.mole_coverage_pct == pytest.approx(100.0, abs=0.01)
     assert after.mass_coverage_pct == pytest.approx(100.0, abs=0.01)
     assert after.missing_table.empty
-    assert after.alloy_density_kg_m3 == pytest.approx(8213.57, rel=5.0e-5)
+    # 25-В: 8213,57; волна 27 (BL-85, замена FE:MO по JMatPro 7): 8231,96.
+    assert after.alloy_density_kg_m3 == pytest.approx(8231.96, rel=5.0e-5)
     row = after.phase_table.set_index("Фаза").loc["LAVES_PHASE"]
     assert row["Статус данных"] == "оценка эндмемберов модели"
     assert "оценка по формуле физической базы" in row["Примечание"]
@@ -299,7 +302,7 @@ def test_18ni300_is_covered_by_an_estimated_endmember(before_overrides: Path) ->
         entry.user_message for entry in _physical().applied_overrides
         if entry.identifier == "laves-nimo-endmember")
     assert "ОЦЕНКОЙ, а не измерением" in message
-    assert "8213,6" in message and "+1,40" in message
+    assert "8232,0" in message and "+1,63" in message
 
 
 def test_18ni300_endmember_values_follow_the_base_formula() -> None:
