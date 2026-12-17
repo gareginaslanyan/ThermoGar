@@ -130,8 +130,17 @@ def _equilibrium(temperature_k: float) -> tuple[Any, list[str]]:
             if element != "FE"
         }
     )
+    # 26-А+25-В, BL-51: было ``pdens=50``. На такой грубой сетке у 316L при
+    # 500–550 °C почти вырождены два набора фаз (CHI_A12 против SIGMA+BCC_B2),
+    # и pycalphad выбирает его по порядку обхода множеств, который зависит от
+    # PYTHONHASHSEED: при затравке 0 — CHI_A12 и 7827,753 кг/м³, при 2 —
+    # SIGMA и 7828,418 кг/м³. Это не утечка между тестами (она не
+    # воспроизводится при общей затравке 0), а недостаточная выборка сетки.
+    # Штатный путь приложения (thermogar_verified_physical._default_backend)
+    # считает с ``pdens=500``; здесь та же сетка — фазы и числа сходятся, от
+    # затравки остаётся только шум в последних знаках (~2e-6 кг/м³).
     result = equilibrium(
-        database, components, phases, conditions, calc_opts={"pdens": 50}
+        database, components, phases, conditions, calc_opts={"pdens": 500}
     )
     return result, list(ALLOY["elements"])
 
@@ -296,15 +305,22 @@ def test_316l_hcp_a3_closes_by_estimates() -> None:
     [
         (400, 7820.2),
         (450, 7808.2),
-        (500, 7819.6),
-        (550, 7827.8),  # с поправкой по азоту из 25-В (в HCP_A3 есть N)
+        (500, 7824.6),
+        (550, 7829.4),
         (600, 7814.6),
     ],
 )
 def test_316l_density_between_400_and_600_is_pinned(
     temperature_c: int, expected_density: float
 ) -> None:
-    """Числа волны 26-А: results/wave26_a/posle.txt, pdens 50."""
+    """316L, 400–600 °C на сошедшейся сетке ``pdens=500`` (как в приложении).
+
+    Волна 26-А закрепляла числа на ``pdens=50`` (results/wave26_a/posle.txt):
+    7820,2 / 7808,2 / 7819,6 / 7827,8 / 7814,6. Сетка 50 даёт два почти
+    вырожденных равновесия, выбор между ними зависит от PYTHONHASHSEED (BL-51),
+    поэтому закреплены числа сошедшейся сетки 500: 400, 450 и 600 °C совпали
+    со старыми в пределах допуска, 500 и 550 °C сдвинулись на 0,06 и 0,02 %.
+    """
 
     temperature_k = temperature_c + 273.15
     equilibrium_result, elements = _equilibrium(temperature_k)

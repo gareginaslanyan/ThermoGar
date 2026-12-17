@@ -1192,7 +1192,10 @@ def execute_verified_properties(
     if feature_request.feature_id == "property_elastic_prepare":
         inputs = _prepare_inputs_from_request(feature_request)
         try:
-            if physical_overrides:
+            # BL-51: как в verified_physical — ревизия кэша обязана следовать
+            # за фактическим состоянием переменной окружения, а не только за
+            # галочкой: иначе разбор без поправок кэшируется под ревизией «с».
+            if physical_overrides and physical.overrides_enabled_by_environment():
                 physical_database = lease.parse_physical_dataset(_default_pdb_parser, PDB_PARSER_REVISION)
             else:
                 physical_database = lease.parse_physical_dataset(

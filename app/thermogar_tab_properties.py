@@ -104,13 +104,17 @@ def _load_physical_database_cached(
     database_path_text: str,
     expected_sha256: str,
     physical_overrides: bool = True,
+    environment_enabled: bool = True,
 ) -> PhysicalDensityDatabase:
     database_path = Path(database_path_text)
     if file_sha256(database_path) != expected_sha256:
         raise UserRuntimeError(
             "Файл физической базы изменился во время загрузки. Повторите действие."
         )
-    if physical_overrides:
+    # BL-51: ключ ресурса обязан включать фактическое действие переменной
+    # окружения, а не только галочку. Иначе при переменной off и галочке True
+    # в кэше под ключом «с поправками» остаётся база без них.
+    if physical_overrides and environment_enabled:
         database = PhysicalDensityDatabase(database_path)
     else:
         database = PhysicalDensityDatabase(
@@ -141,6 +145,7 @@ def load_physical_database(
         str(database_path),
         PHYSICAL_DATABASE_SHA256,
         bool(physical_overrides),
+        overrides_enabled_by_environment(),
     )
     if file_sha256(database_path) != PHYSICAL_DATABASE_SHA256:
         raise UserRuntimeError(

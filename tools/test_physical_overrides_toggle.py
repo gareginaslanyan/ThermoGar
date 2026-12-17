@@ -93,11 +93,12 @@ def _private_state_root(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("THERMOGAR_STATE_ROOT", str(tmp_path / "state"))
     monkeypatch.delenv(physical.PHYSICAL_OVERRIDES_ENV, raising=False)
     yield
-    if physical.PHYSICAL_OVERRIDES_ENV in os.environ:
-        # Разбор PDB без поправок не должен достаться следующим тестам.
-        import thermogar_verified_loaders as verified_loaders
+    # BL-51: разбор PDB, сделанный под переменной off, не должен достаться
+    # следующим тестам. Не полагаемся на порядок снятия monkeypatch: чистим
+    # кэш разбора всегда, в том числе если переменная уже снята.
+    import thermogar_verified_loaders as verified_loaders
 
-        verified_loaders.invalidate_binding_generation()
+    verified_loaders.invalidate_binding_generation()
 
 
 # ---------------------------------------------------------------------------
