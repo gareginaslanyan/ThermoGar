@@ -1,0 +1,13 @@
+[16:41:57] start T=[1373.15, 1173.15] pdens=500 PYTHONHASHSEED=0
+[16:42:24] Database loaded wall=26.94s cpu=26.95s phases=52 params=7980
+[16:42:24] mole fractions {"C": 0.0010654668957424307, "CR": 0.18512601797662392, "FE": 0.6421103971429291, "MN": 0.01762250712620429, "MO": 0.015426706398685685, "NI": 0.12418704088880059, "SI": 0.014461863571014033}
+[16:42:24] all active 27, calculation phases 19: B2_BCC, BCC_A2, CEMENTITE, CHI_A12, DELTA, ETA, FCC_A1, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[16:42:44] T=1373.15 K wall=18.82s cpu=18.95s GM=-80787.991749
+[16:42:44]   phase {"phase": "FCC_A1", "NP": 1.0000000000048397, "props": {"youngs_modulus": 111.661797, "bulk_modulus": null, "poissons_ratio": 0.345948, "molar_volume": 7e-06, "thermal_conductivity": 27.794529, "viscosity": 2722.577189, "surface_tension": null, "hall_petch": 0.219989}}
+[16:42:44]   alloy {"youngs_modulus": [111.661797, 1.0], "bulk_modulus": [null, 0.0], "poissons_ratio": [0.345948, 1.0], "molar_volume": [7e-06, 1.0], "thermal_conductivity": [27.794529, 1.0], "viscosity": [2722.577189, 1.0], "surface_tension": [null, 0.0], "hall_petch": [0.219989, 1.0]}
+[16:43:03] T=1173.15 K wall=18.73s cpu=18.91s GM=-63870.580480
+[16:43:03]   phase {"phase": "CHI_A12", "NP": 0.018868547164495573, "props": {"youngs_modulus": 153.693156, "bulk_modulus": null, "poissons_ratio": 0.303622, "molar_volume": 0.000397, "thermal_conductivity": 20.346044, "viscosity": null, "surface_tension": null, "hall_petch": null}}
+[16:43:03]   phase {"phase": "FCC_A1", "NP": 0.9797692875965259, "props": {"youngs_modulus": 127.640827, "bulk_modulus": null, "poissons_ratio": 0.337429, "molar_volume": 7e-06, "thermal_conductivity": 25.20406, "viscosity": 66158.544399, "surface_tension": null, "hall_petch": 0.219992}}
+[16:43:03]   phase {"phase": "M23C6", "NP": 0.0013621630431519813, "props": {"youngs_modulus": 262.808774, "bulk_modulus": null, "poissons_ratio": 0.239995, "molar_volume": 0.000191, "thermal_conductivity": 30.703051, "viscosity": null, "surface_tension": null, "hall_petch": null}}
+[16:43:03]   alloy {"youngs_modulus": [128.316518, 1.0], "bulk_modulus": [null, 0.0], "poissons_ratio": [0.336658, 1.0], "molar_volume": [1.5e-05, 1.0], "thermal_conductivity": [25.119887, 1.0], "viscosity": [66158.544399, 0.9798], "surface_tension": [null, 0.0], "hall_petch": [0.219992, 0.9798]}
+[16:43:03] written D:\Pets\ThermoGar-w27b\results\wave27_b\equilibrium_316l_properties.json wall=66.41s cpu=66.73s peak_rss=1340.0MB error=None
