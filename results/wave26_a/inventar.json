@@ -1,0 +1,1889 @@
+{
+  "alloy": "316L",
+  "composition_atomic": {
+    "C": 0.0006991009416078069,
+    "CR": 0.19378955480386265,
+    "FE": 0.6546711207381514,
+    "MO": 0.015314828000927457,
+    "N": 0.001998263108838764,
+    "NI": 0.13352713240661201
+  },
+  "physical_database": "databases\\physical\\original\\physical_data_v103.pdb",
+  "physical_database_sha256": "4cf81c992b57263c50b370ea47eb0d5bb4f622cf23c18479bab54267762f20bd",
+  "thermodynamic_database": "databases\\converted\\fe\\mc_fe_v2062_with_mobility.thermogar.tdb",
+  "points": [
+    {
+      "pdens": 50,
+      "temperature_c": 400,
+      "temperature_k": 673.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033783656007050997
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.5931790602584919
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.06846361820903511
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.006031933133195982
+        },
+        {
+          "phase": "GAMMA_PRIME",
+          "mol_fraction": 0.32894702395085873
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.006031933133195982,
+        "site_fractions": [
+          {
+            "CR": 0.9878856581458895,
+            "FE": 5.7079970780229316e-05,
+            "MO": 0.012051278649056852,
+            "NI": 5.9832342734447125e-06
+          },
+          {
+            "C": 6.381023423427835e-05,
+            "N": 0.9908227097009819,
+            "VA": 0.009113480064783838
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9879337937385453,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.793 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 6.303721524297343e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 3.802362672484982e-07,
+            "mass_fraction_of_alloy": 3.93966328776516e-07
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.978819544678848,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005904174042968148,
+            "mass_fraction_of_alloy": 0.006222627797148694
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.009003076251798425,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 5.4305953943912804e-05,
+            "mass_fraction_of_alloy": 5.0441004240973404e-05
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 3.6422863055721966e-09,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 2.1970027447166917e-11,
+            "mass_fraction_of_alloy": 2.4273933437710753e-11
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 5.655613131811968e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 3.4114280238314905e-07,
+            "mass_fraction_of_alloy": 3.829988518216038e-07
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 5.201971758040638e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 3.137794580527508e-09,
+            "mass_fraction_of_alloy": 3.1302220490704775e-09
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 7.689949134188753e-07,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 4.6385258975104896e-09,
+            "mass_fraction_of_alloy": 8.448059945997795e-09
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.011940680566420099,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 7.202538674149876e-05,
+            "mass_fraction_of_alloy": 0.00013246253337551362
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.00010982908772333472,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 6.624817132270707e-07,
+            "mass_fraction_of_alloy": 1.1354949739372124e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 3.8179158046706933e-10,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 2.302941284194575e-12,
+            "mass_fraction_of_alloy": 2.6616038719042722e-12
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 5.928324395590275e-06,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 3.575925634609503e-08,
+            "mass_fraction_of_alloy": 4.1965949530304386e-08
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 5.45280862739698e-08,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 3.289097702857275e-10,
+            "mass_fraction_of_alloy": 3.448493606830383e-10
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.01206620626145467,
+        "missing_mol_fraction_of_alloy": 7.278254934044523e-05,
+        "missing_mass_fraction_of_alloy": 0.00013328149144117935
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.39680668737547,
+        "mass_coverage_pct": 99.57153274166872,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 6.85 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 50,
+      "temperature_c": 450,
+      "temperature_k": 723.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033775257151508653
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.626732193492624
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.06881543732982538
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.006047210262049279
+        },
+        {
+          "phase": "GAMMA_PRIME",
+          "mol_fraction": 0.295027632208497
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.006047210262049279,
+        "site_fractions": [
+          {
+            "CR": 0.9872775771781975,
+            "FE": 0.00014150340239900636,
+            "MO": 0.01256612602954828,
+            "NI": 1.4793389855194052e-05
+          },
+          {
+            "C": 0.00014824552944597976,
+            "N": 0.9871209035518241,
+            "VA": 0.012730850918729834
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9872950478313343,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.730 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.00014635948713892603,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 8.85066592574783e-07,
+            "mass_fraction_of_alloy": 9.170257206610177e-07
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9745623340405981,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005893383347417003,
+            "mass_fraction_of_alloy": 0.006211255097440844
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.012568883650460421,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 7.600668219356766e-05,
+            "mass_fraction_of_alloy": 7.059729383586917e-05
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 2.097724680704822e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 1.2685382216112246e-10,
+            "mass_fraction_of_alloy": 1.4015645860656952e-10
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.00013968096643176452,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 8.446801736191273e-07,
+            "mass_fraction_of_alloy": 9.483170541214975e-07
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 1.8014587204347875e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 1.089379966087141e-08,
+            "mass_fraction_of_alloy": 1.0867509360248786e-08
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 1.8628720063352921e-06,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 1.1265178713595108e-08,
+            "mass_fraction_of_alloy": 2.05170580901682e-08
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.012404285680433794,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 7.501132366011016e-05,
+            "mass_fraction_of_alloy": 0.0001379539970010994
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.0001599774771081496,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 9.67417441265156e-07,
+            "mass_fraction_of_alloy": 1.6581554219982762e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 2.193053911384028e-09,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 1.3261858118148804e-11,
+            "mass_fraction_of_alloy": 1.5327274402826263e-11
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 1.4602864360453541e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 8.830659121584833e-08,
+            "mass_fraction_of_alloy": 1.0363386538986883e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 1.883324408291258e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 1.138885868858678e-09,
+            "mass_fraction_of_alloy": 1.1940784377484036e-09
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.012704952168665656,
+        "missing_mol_fraction_of_alloy": 7.682951713320021e-05,
+        "missing_mass_fraction_of_alloy": 0.0001399231291250048
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.39527897319529,
+        "mass_coverage_pct": 99.56994483019689,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 6.88 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 50,
+      "temperature_c": 500,
+      "temperature_k": 773.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.003374676172567302
+        },
+        {
+          "phase": "GAMMA_PRIME",
+          "mol_fraction": 0.09604363708060713
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.44555854131475403
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.06473187957549413
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.005991468790845971
+        },
+        {
+          "phase": "FCC_A1",
+          "mol_fraction": 0.3842997975904027
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.005991468790845971,
+        "site_fractions": [
+          {
+            "CR": 0.9866512191107244,
+            "FE": 0.0002918532288170457,
+            "MO": 0.013028599890949165,
+            "NI": 2.8327769509234736e-05
+          },
+          {
+            "C": 0.00027327463610990385,
+            "N": 0.9801335430817896,
+            "VA": 0.019593182282100535
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9866466978409563,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.665 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.0002696267528698762,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 1.6154602749970028e-06,
+            "mass_fraction_of_alloy": 1.6737933995039376e-06
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9670499551729614,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005794049625607794,
+            "mass_fraction_of_alloy": 0.006106563598397425
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.019331637184893138,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 0.0001158249008692447,
+            "mass_fraction_of_alloy": 0.00010758165351477707
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 7.975608490247866e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 4.778560935732624e-10,
+            "mass_fraction_of_alloy": 5.279668878920519e-10
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.00028605513922031123,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 1.713890439099594e-06,
+            "mass_fraction_of_alloy": 1.924173883495275e-06
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 5.718333511831973e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 3.4261216771789906e-08,
+            "mass_fraction_of_alloy": 3.417853320445843e-08
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 3.560385894220666e-06,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 2.1331940968591346e-08,
+            "mass_fraction_of_alloy": 3.885146277159918e-08
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.012769767772511022,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 7.650966507535046e-05,
+            "mass_fraction_of_alloy": 0.00014070960991418072
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.0002552717325439221,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 1.5294526187220892e-06,
+            "mass_fraction_of_alloy": 2.6214848323417357e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 7.741260904441351e-09,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 4.638152311075641e-11,
+            "mass_fraction_of_alloy": 5.3605032160346614e-11
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 2.776499709669053e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 1.663531135827503e-07,
+            "mass_fraction_of_alloy": 1.9522683322223628e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 5.550311516397658e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 3.325451822996954e-09,
+            "mass_fraction_of_alloy": 3.4866095194842564e-09
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.013353302159043708,
+        "missing_mol_fraction_of_alloy": 8.000589314064649e-05,
+        "missing_mass_fraction_of_alloy": 0.00014450338560232224
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.40085312122974,
+        "mass_coverage_pct": 99.57312319176083,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 6.47 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 50,
+      "temperature_c": 550,
+      "temperature_k": 823.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033406080049936996
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.03912187142713725
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.005514271452258388
+        },
+        {
+          "phase": "CHI_A12",
+          "mol_fraction": 0.17452108121603807
+        },
+        {
+          "phase": "FCC_A1",
+          "mol_fraction": 0.7775021675620988
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.005514271452258388,
+        "site_fractions": [
+          {
+            "CR": 0.9809239366531397,
+            "FE": 0.0005783270515401194,
+            "MO": 0.018455629199388257,
+            "NI": 4.2107095931809976e-05
+          },
+          {
+            "C": 0.000462731497218756,
+            "N": 0.974835857390724,
+            "VA": 0.024701411112057328
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9809497779353366,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.095 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.0004539044018652235,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 2.5029520852598207e-06,
+            "mass_fraction_of_alloy": 2.5933319127343347e-06
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9562398268223476,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005272965978558976,
+            "mass_fraction_of_alloy": 0.005557374241126161
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.024230205428926885,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 0.00013361193007908773,
+            "mass_fraction_of_alloy": 0.00012410278167814364
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 2.676101424412681e-07,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 1.4756749687986855e-09,
+            "mass_fraction_of_alloy": 1.6304229082454732e-09
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.0005637739471403617,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 3.1088025822431264e-06,
+            "mass_fraction_of_alloy": 3.4902328695154354e-06
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 1.4285494257316457e-05,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 7.877409316452128e-08,
+            "mass_fraction_of_alloy": 7.858398550840949e-08
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 8.54000093154712e-06,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 4.709188333909032e-08,
+            "mass_fraction_of_alloy": 8.576756130213939e-08
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.017991209114270934,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 9.920841081043514e-05,
+            "mass_fraction_of_alloy": 0.00018245507661452745
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.00045588008418577877,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 2.5138465338787904e-06,
+            "mass_fraction_of_alloy": 4.30873796749293e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 1.948427954406022e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 1.0744160645763336e-10,
+            "mass_fraction_of_alloy": 1.2417467971208602e-10
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 4.104750696491944e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 2.2634709584303263e-07,
+            "mass_fraction_of_alloy": 2.6563390269600866e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 1.0401046873464748e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 5.735419584794802e-09,
+            "mass_fraction_of_alloy": 6.013368893121572e-09
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.019050222064663426,
+        "missing_mol_fraction_of_alloy": 0.00010504809569035637,
+        "missing_mass_fraction_of_alloy": 0.0001888060298970612
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.44857285458808,
+        "mass_coverage_pct": 99.60509885633269,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз CHI_A12 оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 17.45 %.",
+          "Объём углерода — по алмазной модели базы (DP(DIAMOND_A4,C)); для графита это завышение плотности.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 50,
+      "temperature_c": 600,
+      "temperature_k": 873.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "CHI_A12",
+          "mol_fraction": 0.08273268542103622
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.07957934148943548
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.0052830341259338665
+        },
+        {
+          "phase": "FCC_A1",
+          "mol_fraction": 0.829083663404624
+        },
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033212734534281683
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.0052830341259338665,
+        "site_fractions": [
+          {
+            "CR": 0.9736386086340818,
+            "FE": 0.001124545690496223,
+            "MO": 0.025157754311296972,
+            "NI": 7.90913641249801e-05
+          },
+          {
+            "C": 0.0009113231460985826,
+            "N": 0.9754043060249247,
+            "VA": 0.023684370828976835
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9733985890465845,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 97.340 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.000887299399983458,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 4.687633010033252e-06,
+            "mass_fraction_of_alloy": 4.856900123611396e-06
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9496912913737998,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005017251501429987,
+            "mass_fraction_of_alloy": 0.005287867283161951
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.02306001786029864,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 0.00012182686130060218,
+            "mass_fraction_of_alloy": 0.00011315645524114553
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 1.0248245165946208e-06,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 5.41418289426306e-09,
+            "mass_fraction_of_alloy": 5.981945899829151e-09
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.001096886708831788,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 5.794889915041621e-06,
+            "mass_fraction_of_alloy": 6.505886025860855e-06
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 2.6634157147840354e-05,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 1.40709161127526e-07,
+            "mass_fraction_of_alloy": 1.4036958403235598e-07
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 2.2926843807746336e-05,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 1.2112329823627943e-07,
+            "mass_fraction_of_alloy": 2.2059958490526993e-07
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.02453898188515618,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 0.00012964027871495307,
+            "mass_fraction_of_alloy": 0.00023842259759782004
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.0005958455823330482,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 3.1478725452524313e-06,
+            "mass_fraction_of_alloy": 5.395459819588e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 7.207779078360544e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 3.8078942843170907e-10,
+            "mass_fraction_of_alloy": 4.400939907697551e-10
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 7.714605713689085e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 4.075652525354383e-07,
+            "mass_fraction_of_alloy": 4.783058883064862e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 1.8732291973056637e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 9.896333775061526e-09,
+            "mass_fraction_of_alloy": 1.037592888518987e-08
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.026601410953415693,
+        "missing_mol_fraction_of_alloy": 0.00014053616186488608,
+        "missing_mass_fraction_of_alloy": 0.00025027011167548936
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.47169658629426,
+        "mass_coverage_pct": 99.61986309199358,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз CHI_A12, SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 16.23 %.",
+          "Объём углерода — по алмазной модели базы (DP(DIAMOND_A4,C)); для графита это завышение плотности.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 500,
+      "temperature_c": 400,
+      "temperature_k": 673.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.003378364990539607
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.5931790601945024
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.06846361747622291
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.006031933146253483
+        },
+        {
+          "phase": "GAMMA_PRIME",
+          "mol_fraction": 0.32894702383925467
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.006031933146253483,
+        "site_fractions": [
+          {
+            "CR": 0.9878856581457647,
+            "FE": 5.707997078268077e-05,
+            "MO": 0.012051278649178676,
+            "NI": 5.983234274033918e-06
+          },
+          {
+            "C": 6.381023423930963e-05,
+            "N": 0.9908227097018727,
+            "VA": 0.00911348006388803
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.987933793738406,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.793 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 6.303721524793581e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 3.802362681015395e-07,
+            "mass_fraction_of_alloy": 3.939663302617367e-07
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9788195446796044,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005904174055753648,
+            "mass_fraction_of_alloy": 0.006222627820122444
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.009003076250912333,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 5.430595405612564e-05,
+            "mass_fraction_of_alloy": 5.044100442219661e-05
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 3.64228630601581e-09,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 2.1970027497401922e-11,
+            "mass_fraction_of_alloy": 2.4273933530267065e-11
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 5.655613132059949e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 3.4114280313658883e-07,
+            "mass_fraction_of_alloy": 3.8299885325212105e-07
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 5.201971757752725e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 3.137794587146315e-09,
+            "mass_fraction_of_alloy": 3.130222060451493e-09
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 7.689949134872823e-07,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 4.6385259079642674e-09,
+            "mass_fraction_of_alloy": 8.44805997793275e-09
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.01194068056655154,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 7.202538689820705e-05,
+            "mass_fraction_of_alloy": 0.00013246253386591696
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.00010982908771364934,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 6.624817146027427e-07,
+            "mass_fraction_of_alloy": 1.1354949780284128e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 3.8179158053477003e-10,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 2.3029412895881854e-12,
+            "mass_fraction_of_alloy": 2.6616038822007406e-12
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 5.928324396179404e-06,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 3.575925642705771e-08,
+            "mass_fraction_of_alloy": 4.1965949689379324e-08
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 5.452808627397969e-08,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 3.2890977099778766e-10,
+            "mass_fraction_of_alloy": 3.4484936195600747e-10
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.012066206261594142,
+        "missing_mol_fraction_of_alloy": 7.278254949884101e-05,
+        "missing_mass_fraction_of_alloy": 0.0001332814919346576
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.3968066851616,
+        "mass_coverage_pct": 99.57153274008719,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 6.85 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 500,
+      "temperature_c": 450,
+      "temperature_k": 723.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.003377525528239472
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.6267321934468533
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.06881543761782052
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.006047210291821477
+        },
+        {
+          "phase": "GAMMA_PRIME",
+          "mol_fraction": 0.29502763213351463
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.006047210291821477,
+        "site_fractions": [
+          {
+            "CR": 0.9872775771780004,
+            "FE": 0.00014150340240377246,
+            "MO": 0.01256612602973958,
+            "NI": 1.4793389856251173e-05
+          },
+          {
+            "C": 0.00014824552945478546,
+            "N": 0.9871209035528309,
+            "VA": 0.012730850917714337
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9872950478311182,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.730 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.00014635948714759048,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 8.850665969846223e-07,
+            "mass_fraction_of_alloy": 9.170257251605765e-07
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9745623340413975,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005893383376436699,
+            "mass_fraction_of_alloy": 0.00621125512755492
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.012568883649455333,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 7.600668256169297e-05,
+            "mass_fraction_of_alloy": 7.05972941724433e-05
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 2.097724680900081e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 1.2685382279746893e-10,
+            "mass_fraction_of_alloy": 1.4015645929902224e-10
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.0001396809664366117,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 8.446801778070485e-07,
+            "mass_fraction_of_alloy": 9.48317058751361e-07
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 1.8014587203517677e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 1.0893799714002757e-08,
+            "mass_fraction_of_alloy": 1.0867509412428079e-08
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 1.862872006474305e-06,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 1.1265178769897542e-08,
+            "mass_fraction_of_alloy": 2.051705819115543e-08
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.01240428568063528,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 7.501132403063143e-05,
+            "mass_fraction_of_alloy": 0.0001379539976720705
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.00015997747709782414,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 9.674174459655967e-07,
+            "mass_fraction_of_alloy": 1.6581554299291414e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 2.1930539116710077e-09,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 1.3261858185176265e-11,
+            "mass_fraction_of_alloy": 1.532727447913074e-11
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 1.4602864361511941e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 8.830659165700806e-08,
+            "mass_fraction_of_alloy": 1.0363386589974399e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 1.883324408275612e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 1.1388858744562873e-09,
+            "mass_fraction_of_alloy": 1.194078443526764e-09
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.012704952168881714,
+        "missing_mol_fraction_of_alloy": 7.682951751276111e-05,
+        "missing_mass_fraction_of_alloy": 0.00013992312980561596
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.39527897022417,
+        "mass_coverage_pct": 99.56994482811223,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 6.88 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 500,
+      "temperature_c": 500,
+      "temperature_k": 773.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.12415078194915022
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.31215745913331655
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.05609922729889271
+        },
+        {
+          "phase": "FCC_A1",
+          "mol_fraction": 0.4982377852630914
+        },
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033740379673260637
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.00598070795074626
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.00598070795074626,
+        "site_fractions": [
+          {
+            "CR": 0.9857452339956254,
+            "FE": 0.00030392065792537667,
+            "MO": 0.01392135547648956,
+            "NI": 2.9489869959702284e-05
+          },
+          {
+            "C": 0.0002884494871953878,
+            "N": 0.9820032443721751,
+            "VA": 0.01770830614062947
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9857173396565908,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 98.572 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.0002843377072513357,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 1.7005407864550259e-06,
+            "mass_fraction_of_alloy": 1.7619461092902162e-06
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9680050179081131,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.0057893553069653285,
+            "mass_fraction_of_alloy": 0.006101616086937744
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.017455878380260966,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 0.00010439851061608651,
+            "mass_fraction_of_alloy": 9.696847846446032e-05
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 8.766575792665977e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 5.243032954401711e-10,
+            "mass_fraction_of_alloy": 5.792848163925081e-10
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.0002984510721144459,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 1.7849486999036122e-06,
+            "mass_fraction_of_alloy": 2.0039505420771335e-06
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 5.381920053004096e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 3.218769205128233e-08,
+            "mass_fraction_of_alloy": 3.2110012605853125e-08
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 4.015607848258117e-06,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 2.4016177785156405e-08,
+            "mass_fraction_of_alloy": 4.37402128226415e-08
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.013670816243971096,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 8.176115940350906e-05,
+            "mass_fraction_of_alloy": 0.0001503676802625824
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.00024652362467020576,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 1.4743858021118865e-06,
+            "mass_fraction_of_alloy": 2.5271002011117555e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 8.506337867334795e-09,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 5.08739225149032e-11,
+            "mass_fraction_of_alloy": 5.879708279985884e-11
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 2.895914797654119e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 1.7319620655013736e-07,
+            "mass_fraction_of_alloy": 2.0325767417181694e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 5.222156452937605e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 3.1232192618124825e-09,
+            "mass_fraction_of_alloy": 3.2745763878222054e-09
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.014282660343409212,
+        "missing_mol_fraction_of_alloy": 8.54204202736358e-05,
+        "missing_mass_fraction_of_alloy": 0.00015433747267002074
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.40192920466373,
+        "mass_coverage_pct": 99.5737832447051,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 18.03 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 500,
+      "temperature_c": 550,
+      "temperature_k": 823.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033597693079493608
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.12265567934535097
+        },
+        {
+          "phase": "BCC_B2",
+          "mol_fraction": 0.07069710273596799
+        },
+        {
+          "phase": "FCC_A1",
+          "mol_fraction": 0.7563923373955083
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.005720735646531375
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.041174376515151025
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.005720735646531375,
+        "site_fractions": [
+          {
+            "CR": 0.9776121372656905,
+            "FE": 0.0006295457036010659,
+            "MO": 0.021712971681584255,
+            "NI": 4.534534912415951e-05
+          },
+          {
+            "C": 0.0005176530944722519,
+            "N": 0.9796825335093211,
+            "VA": 0.01979981339620657
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9775605886091016,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 97.756 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.0005060639480492167,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 2.8950580670295556e-06,
+            "mass_fraction_of_alloy": 2.999596557992854e-06
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9577495354259139,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.0054790319077598895,
+            "mass_fraction_of_alloy": 0.005774554748649538
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.019356537891727355,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 0.00011073363631063995,
+            "mass_fraction_of_alloy": 0.0001028527337078438
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 3.258862815808029e-07,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 1.86430926775486e-09,
+            "mass_fraction_of_alloy": 2.059811677047622e-09
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.0006167549298638004,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 3.5282919124458007e-06,
+            "mass_fraction_of_alloy": 3.961190862463615e-06
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 1.2464887455684675e-05,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 7.13083259977371e-08,
+            "mass_fraction_of_alloy": 7.113623554097427e-08
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 1.1239786981160466e-05,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 6.429985004254395e-08,
+            "mass_fraction_of_alloy": 1.1710810713915793e-07
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.021271819107030607,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 0.0001216904538321572,
+            "mass_fraction_of_alloy": 0.00022380200279806467
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.00042991278757248586,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 2.4594174087655905e-06,
+            "mass_fraction_of_alloy": 4.215446330365254e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 2.347316029404579e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 1.3428374483089263e-10,
+            "mass_fraction_of_alloy": 1.5519724175835285e-10
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 4.4424046512821264e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 2.541382264490644e-07,
+            "mass_fraction_of_alloy": 2.982487075103554e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 8.978294510441973e-07,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 5.136244945094236e-09,
+            "mass_fraction_of_alloy": 5.385157103723038e-09
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.022439411390898324,
+        "missing_mol_fraction_of_alloy": 0.0001283699406310942,
+        "missing_mass_fraction_of_alloy": 0.0002310632539349503
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.4279264358883,
+        "mass_coverage_pct": 99.58976864940952,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 16.38 %.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Для упорядоченных или структурно родственных фаз использованы плотности связанных базовых моделей; такие значения являются оценочными.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    },
+    {
+      "pdens": 500,
+      "temperature_c": 600,
+      "temperature_k": 873.15,
+      "phases_removed": [],
+      "phases": [
+        {
+          "phase": "M23C6",
+          "mol_fraction": 0.0033212737014961255
+        },
+        {
+          "phase": "SIGMA",
+          "mol_fraction": 0.07957934097038433
+        },
+        {
+          "phase": "CHI_A12",
+          "mol_fraction": 0.08273268519156973
+        },
+        {
+          "phase": "HCP_A3",
+          "mol_fraction": 0.005283034441041226
+        },
+        {
+          "phase": "FCC_A1",
+          "mol_fraction": 0.8290836642583413
+        }
+      ],
+      "hcp_a3": {
+        "mol_fraction": 0.005283034441041226,
+        "site_fractions": [
+          {
+            "CR": 0.9736386086411627,
+            "FE": 0.0011245456901695624,
+            "MO": 0.025157754304471803,
+            "NI": 7.909136419604659e-05
+          },
+          {
+            "C": 0.0009113231460467625,
+            "N": 0.9754043060191526,
+            "VA": 0.023684370834800548
+          }
+        ],
+        "density_kg_m3": null,
+        "endmember_coverage": 0.9733985890536875,
+        "warnings": [
+          "Не покрыты эндмемберы: CR:C, FE:C, FE:N, MO:N, NI:C, NI:N",
+          "Покрытие эндмемберов модели: 97.340 %."
+        ],
+        "endmembers": [
+          {
+            "endmember": "CR:C",
+            "weight_in_phase": 0.0008872993999394569,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 58.0015,
+            "mol_fraction_of_alloy": 4.687633289395364e-06,
+            "mass_fraction_of_alloy": 4.856900410415997e-06
+          },
+          {
+            "endmember": "CR:N",
+            "weight_in_phase": 0.9496912913750867,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 58.999500000000005,
+            "mol_fraction_of_alloy": 0.005017251800691501,
+            "mass_fraction_of_alloy": 0.005287867595684965
+          },
+          {
+            "endmember": "CR:VA",
+            "weight_in_phase": 0.02306001786613654,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 51.996,
+            "mol_fraction_of_alloy": 0.00012182686859782533,
+            "mass_fraction_of_alloy": 0.00011315646195740076
+          },
+          {
+            "endmember": "FE:C",
+            "weight_in_phase": 1.0248245162386533e-06,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 61.8505,
+            "mol_fraction_of_alloy": 5.4141832153122185e-09,
+            "mass_fraction_of_alloy": 5.981946251287628e-09
+          },
+          {
+            "endmember": "FE:N",
+            "weight_in_phase": 0.001096886708506671,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 62.8485,
+            "mol_fraction_of_alloy": 5.79489025896109e-06,
+            "mass_fraction_of_alloy": 6.505886408433934e-06
+          },
+          {
+            "endmember": "FE:VA",
+            "weight_in_phase": 2.6634157146652637e-05,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 55.845,
+            "mol_fraction_of_alloy": 1.407091695138702e-07,
+            "mass_fraction_of_alloy": 1.403695923220156e-07
+          },
+          {
+            "endmember": "MO:C",
+            "weight_in_phase": 2.2926843800222725e-05,
+            "covered": true,
+            "parameter": "D0_MO2C+DTFEBCC",
+            "formula_mass_g_mol": 101.9555,
+            "mol_fraction_of_alloy": 1.2112330542094916e-07,
+            "mass_fraction_of_alloy": 2.205995978704347e-07
+          },
+          {
+            "endmember": "MO:N",
+            "weight_in_phase": 0.02453898187835367,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 102.9535,
+            "mol_fraction_of_alloy": 0.00012964028641142896,
+            "mass_fraction_of_alloy": 0.00023842261162263225
+          },
+          {
+            "endmember": "MO:VA",
+            "weight_in_phase": 0.0005958455823179099,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 95.95,
+            "mol_fraction_of_alloy": 3.1478727329277833e-06,
+            "mass_fraction_of_alloy": 5.395460138325548e-06
+          },
+          {
+            "endmember": "NI:C",
+            "weight_in_phase": 7.207779084427145e-08,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 64.6985,
+            "mol_fraction_of_alloy": 3.80789451464452e-10,
+            "mass_fraction_of_alloy": 4.4009401714996646e-10
+          },
+          {
+            "endmember": "NI:N",
+            "weight_in_phase": 7.714605720575288e-05,
+            "covered": false,
+            "parameter": "",
+            "formula_mass_g_mol": 65.6965,
+            "mol_fraction_of_alloy": 4.075652772085291e-07,
+            "mass_fraction_of_alloy": 4.783059170015707e-07
+          },
+          {
+            "endmember": "NI:VA",
+            "weight_in_phase": 1.873229199449434e-06,
+            "covered": true,
+            "parameter": "D0HCP_TI+DTFEBCC",
+            "formula_mass_g_mol": 58.693,
+            "mol_fraction_of_alloy": 9.896334376655443e-09,
+            "mass_fraction_of_alloy": 1.0375929510287417e-08
+          }
+        ],
+        "missing_endmembers": [
+          "CR:C",
+          "FE:C",
+          "FE:N",
+          "MO:N",
+          "NI:C",
+          "NI:N"
+        ],
+        "missing_weight_in_phase": 0.026601410946312635,
+        "missing_mol_fraction_of_alloy": 0.0001405361702096607,
+        "missing_mass_fraction_of_alloy": 0.0002502701263987522
+      },
+      "alloy": {
+        "alloy_density_kg_m3": null,
+        "mole_coverage_pct": 99.47169655513662,
+        "mass_coverage_pct": 99.61986306952869,
+        "missing_phases": [
+          "HCP_A3"
+        ],
+        "warnings": [
+          "Плотность хрома посчитана по поправке проекта ThermoGar. Коэффициенты теплового расширения хрома взяты из статьи, на которую ссылается сама физическая база (Lu, Selleby, Sundman, Calphad 29 (2005) 68–89): при переносе в базу они искажены, и расширение хрома завышено в 2.5–3 раза против измерений. Плотность при 25 °C не изменена. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
+          "Плотность фаз CHI_A12, SIGMA оценена по правилу смеси; погрешность до 10 %. Суммарная мольная доля таких фаз 16.23 %.",
+          "Объём углерода — по алмазной модели базы (DP(DIAMOND_A4,C)); для графита это завышение плотности.",
+          "Для части равновесных фаз нет физической модели; общая плотность сплава и полные объёмные доли не выводятся.",
+          "Колонка «объёмная доля среди покрытых» нормирована только по фазам с доступной плотностью и не является полной объёмной долей сплава."
+        ]
+      }
+    }
+  ]
+}

@@ -604,7 +604,11 @@ def execute_verified_physical(
     started_at = lease.identity.acquired_at_utc
     physical_database: physical.PhysicalDensityDatabase
     try:
-        if physical_overrides:
+        # BL-51: ревизия разбора — часть ключа кэша. Разбор «по умолчанию»
+        # сам читает THERMOGAR_PHYSICAL_OVERRIDES, поэтому при флаге True и
+        # переменной off без этой проверки база без поправок попадала под
+        # ревизию «с поправками» и возвращалась уже после снятия переменной.
+        if physical_overrides and physical.overrides_enabled_by_environment():
             physical_database = lease.parse_physical_dataset(
                 _default_pdb_parser,
                 PDB_PARSER_REVISION,

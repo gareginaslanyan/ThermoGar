@@ -1,0 +1,11 @@
+0c96f3cfa751d0dbfbd2c169d78b019c5cebb632bcfbc023867c48d2b7ab0a7c  1817  results\wave26_a\istochniki\heliyon_2017_hcp_iron_carbide.pdf  ->  _to_delete/wave26_a/junk/
+14588ccdc436e377c749c0b9dc4877197f0ca6e5d5b5c6f35c9a31c5e7988530  12505  results\wave26_a\istochniki\hal_03821941_mo2n.pdf  ->  _to_delete/wave26_a/junk/
+3cb9a29f2e3e833cb59a70bab6e08438af73b92aa26e5d1ecb24265271afe1bc  20519  results\wave26_a\scripts\__pycache__\inventar.cpython-311.pyc  ->  _to_delete/wave26_a/pycache/
+2ac7b3d3741218278c6cd321f1a773c94f738db55a14897bff82d6554c007099  15183  results\wave26_a\scripts\__pycache__\probe_posle.cpython-311.pyc  ->  _to_delete/wave26_a/pycache/
+e19f9bcbc2b4362dd3a805c254d099ad2b8634227eba65be54a3328d3b93d423  228  results\wave26_a\test_bl82.log  ->  _to_delete/wave26_a/logi/
+9c01fdb98ad339a9d341d6af020b3deae050e2b4717b4d35731db26d647e252b  2812  results\wave26_a\test_bl82_fix.log  ->  _to_delete/wave26_a/logi/
+1a80f89d85e5be1d829dc3ac9140e4f364efa1cfeababd52236b4b2dc37ecc08  3224  results\wave26_a\test_bl82_fix2.log  ->  _to_delete/wave26_a/logi/
+f7a277a210cdc55002f3e643b5238a6cc276715e0e3e291c76c0be606dd0ff1c  230  results\wave26_a\test_bl82_fix3.log  ->  _to_delete/wave26_a/logi/
+d9b61032a6baa96262fa34c26eecb1593c0d87935517f0f4a145cb59abfc894f  11174  results\wave26_a\test_density_all.log  ->  _to_delete/wave26_a/logi/
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  results\wave26_a\test_toggle_fix.log  ->  _to_delete/wave26_a/logi/
+047923fb962ebce094fd6fa5b91c9e2a66a49ef51188231bf80018e6ee38559c  254  results\wave26_a\test_toggle_fix2.log  ->  _to_delete/wave26_a/logi/
