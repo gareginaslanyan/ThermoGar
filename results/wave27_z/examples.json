@@ -1,0 +1,420 @@
+{
+  "schema": "thermogar-jmatpro-reaus-examples-1",
+  "note_ru": "Равновесные входы — синтетический тестовый набор (не выгрузка JMatPro); формулы и параметры — reaus.exe / configs/reaconfig.def.",
+  "inputs": {
+    "ae1_K": 1000.0,
+    "full_austenite_K": 1100.0,
+    "pearlite_fraction": 0.25,
+    "ferrite_fraction": 0.75,
+    "initial_austenite_fraction": 0.0,
+    "driving_force_temperature_K": [
+      1000.0,
+      1100.0
+    ],
+    "dG_pearlite_to_austenite_J_per_mol": [
+      30.0,
+      300.0
+    ],
+    "dG_ferrite_plus_austenite_to_austenite_J_per_mol": [
+      10.0,
+      100.0
+    ],
+    "equilibrium_austenite_temperature_K": [
+      1000.0,
+      1050.0,
+      1100.0
+    ],
+    "equilibrium_austenite_fraction": [
+      0.0,
+      0.4,
+      1.0
+    ],
+    "heating_rates_K_per_s": [
+      1.0,
+      10.0,
+      100.0
+    ],
+    "final_temperature_K": 1150.0,
+    "isothermal_stop_time_s": 3600,
+    "calc_type": 0,
+    "microstructure_type": 0
+  },
+  "parameters_N": {
+    "PTOA": {
+      "p": 3.0,
+      "Nv": 1e+18,
+      "k": 30000000.0,
+      "L0": 2.5e-09
+    },
+    "FATOA": {
+      "p": 3.0,
+      "Nv": 1e+18,
+      "k": 10000000.0,
+      "L0": 2.5e-09
+    }
+  },
+  "parameters_Q": {
+    "PTOA": {
+      "p": 3.0,
+      "Nv": 5e+20,
+      "k": 30000000.0,
+      "L0": 2.5e-09
+    },
+    "FATOA": {
+      "p": 3.0,
+      "Nv": 5e+20,
+      "k": 20000000.0,
+      "L0": 2.5e-09
+    }
+  },
+  "fundamental": {
+    "D_1000K_m2_per_s": 1.1810422172944213e-12,
+    "D_1200K_m2_per_s": 1.8039994255798224e-11,
+    "dGrowthCalc_k3e7_D1000_dG1000_T1000": 4.2614339602175315e-06,
+    "GetNG_Nv1e18_g1e-6_L0_2p5e-9_p3": 0.9999999999999999,
+    "GetX_NG1_x1_p3": 0.6321205588285577,
+    "grain_size_1100K_1s": 7.307576497735914,
+    "homogenisation_increment_1100K_1s": 5.2346113995914e-09
+  },
+  "cht": [
+    {
+      "heating_rate_K_per_s": 1.0,
+      "rows": [
+        {
+          "T_K": 1000.15,
+          "T_C": 727.0,
+          "t_s": 702.0,
+          "austenite": 0.0005469751720655336,
+          "pearlite": 0.24945302482793447,
+          "ferrite": 0.75,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1020.15,
+          "T_C": 747.0,
+          "t_s": 722.0,
+          "austenite": 0.16119999999999982,
+          "pearlite": 0.0,
+          "ferrite": 0.8388000000000002,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1040.15,
+          "T_C": 767.0000000000001,
+          "t_s": 742.0000000000001,
+          "austenite": 0.3212000000000007,
+          "pearlite": 0.0,
+          "ferrite": 0.6787999999999993,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1060.15,
+          "T_C": 787.0000000000001,
+          "t_s": 762.0000000000001,
+          "austenite": 0.5218000000000012,
+          "pearlite": 0.0,
+          "ferrite": 0.47819999999999885,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1080.15,
+          "T_C": 807.0000000000001,
+          "t_s": 782.0000000000001,
+          "austenite": 0.7618000000000011,
+          "pearlite": 0.0,
+          "ferrite": 0.23819999999999886,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1100.15,
+          "T_C": 827.0000000000001,
+          "t_s": 802.0000000000001,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 7.310168197494387
+        },
+        {
+          "T_K": 1140.15,
+          "T_C": 867.0000000000001,
+          "t_s": 842.0000000000001,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": true,
+          "grain_size": 11.483854653572603
+        },
+        {
+          "T_K": 1149.15,
+          "T_C": 876.0000000000001,
+          "t_s": 851.0000000000001,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": true,
+          "grain_size": 12.43838891988857
+        }
+      ]
+    },
+    {
+      "heating_rate_K_per_s": 10.0,
+      "rows": [
+        {
+          "T_K": 1000.15,
+          "T_C": 727.0,
+          "t_s": 70.2,
+          "austenite": 5.475738102667105e-07,
+          "pearlite": 0.24999945242618973,
+          "ferrite": 0.75,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1020.15,
+          "T_C": 747.0,
+          "t_s": 72.2,
+          "austenite": 0.05236812680693753,
+          "pearlite": 0.1976378461978594,
+          "ferrite": 0.749994026995203,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1040.15,
+          "T_C": 767.0000000000001,
+          "t_s": 74.20000000000002,
+          "austenite": 0.25506324973476463,
+          "pearlite": 0.0,
+          "ferrite": 0.7449367502652353,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1060.15,
+          "T_C": 787.0000000000001,
+          "t_s": 76.20000000000002,
+          "austenite": 0.3483477855144421,
+          "pearlite": 0.0,
+          "ferrite": 0.6516522144855579,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1080.15,
+          "T_C": 807.0000000000001,
+          "t_s": 78.20000000000002,
+          "austenite": 0.7618000000000011,
+          "pearlite": 0.0,
+          "ferrite": 0.23819999999999886,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1100.15,
+          "T_C": 827.0000000000001,
+          "t_s": 80.20000000000002,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 6.736761720401245
+        },
+        {
+          "T_K": 1140.15,
+          "T_C": 867.0000000000001,
+          "t_s": 84.20000000000002,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 9.083798093041281
+        },
+        {
+          "T_K": 1149.15,
+          "T_C": 876.0000000000001,
+          "t_s": 85.10000000000001,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 9.620572157300996
+        }
+      ]
+    },
+    {
+      "heating_rate_K_per_s": 100.0,
+      "rows": [
+        {
+          "T_K": 1000.15,
+          "T_C": 727.0,
+          "t_s": 7.02,
+          "austenite": 5.475744024874274e-10,
+          "pearlite": 0.2499999994524256,
+          "ferrite": 0.75,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1020.15,
+          "T_C": 747.0,
+          "t_s": 7.22,
+          "austenite": 5.874925134211062e-05,
+          "pearlite": 0.2499412507486579,
+          "ferrite": 0.75,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1040.15,
+          "T_C": 767.0000000000001,
+          "t_s": 7.420000000000001,
+          "austenite": 0.0024918206222982187,
+          "pearlite": 0.24750817937770178,
+          "ferrite": 0.75,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1060.15,
+          "T_C": 787.0000000000001,
+          "t_s": 7.620000000000001,
+          "austenite": 0.03213289295537644,
+          "pearlite": 0.2178672928451929,
+          "ferrite": 0.7499998141994306,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1080.15,
+          "T_C": 807.0000000000001,
+          "t_s": 7.820000000000001,
+          "austenite": 0.16835882768677446,
+          "pearlite": 0.08183427038658489,
+          "ferrite": 0.7498069019266407,
+          "homogenised": false,
+          "grain_size": 0.0
+        },
+        {
+          "T_K": 1100.15,
+          "T_C": 827.0000000000001,
+          "t_s": 8.020000000000001,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 6.414311562199957
+        },
+        {
+          "T_K": 1140.15,
+          "T_C": 867.0000000000001,
+          "t_s": 8.420000000000002,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 7.7341471062603055
+        },
+        {
+          "T_K": 1149.15,
+          "T_C": 876.0000000000001,
+          "t_s": 8.510000000000002,
+          "austenite": 1.0,
+          "pearlite": 0.0,
+          "ferrite": 0.0,
+          "homogenised": false,
+          "grain_size": 8.035997344883924
+        }
+      ]
+    }
+  ],
+  "tta": [
+    {
+      "heating_rate_K_per_s": 1.0,
+      "start_temperature_K": 1002.15,
+      "end_temperature_K": 1100.15,
+      "homogenisation_temperature_K": 1140.15
+    },
+    {
+      "heating_rate_K_per_s": 10.0,
+      "start_temperature_K": 1014.15,
+      "end_temperature_K": 1100.15,
+      "homogenisation_temperature_K": null
+    },
+    {
+      "heating_rate_K_per_s": 100.0,
+      "start_temperature_K": 1051.15,
+      "end_temperature_K": 1100.15,
+      "homogenisation_temperature_K": null
+    }
+  ],
+  "isothermal_T1060_rate100": {
+    "initial_state_from_CHT_at_1060K": {
+      "austenite": 0.028827747480414917,
+      "pearlite": 0.22117230529508097,
+      "ferrite": 0.7499999472245041,
+      "t_heat_end_s": 7.610000000000001
+    },
+    "rows": [
+      {
+        "step": 0,
+        "t_s": 7.610000000000001,
+        "austenite": 0.028827747480414917,
+        "pearlite": 0.22117230529508097,
+        "ferrite": 0.7499999472245041,
+        "homogenised": false,
+        "grain_size": 0.0
+      },
+      {
+        "step": 1,
+        "t_s": 8.610000000000001,
+        "austenite": 0.2577768050218238,
+        "pearlite": 0.0,
+        "ferrite": 0.7422231949781761,
+        "homogenised": false,
+        "grain_size": 0.0
+      },
+      {
+        "step": 10,
+        "t_s": 17.61,
+        "austenite": 0.52,
+        "pearlite": 0.0,
+        "ferrite": 0.48,
+        "homogenised": false,
+        "grain_size": 0.0
+      },
+      {
+        "step": 60,
+        "t_s": 67.61,
+        "austenite": 0.52,
+        "pearlite": 0.0,
+        "ferrite": 0.48,
+        "homogenised": false,
+        "grain_size": 0.0
+      },
+      {
+        "step": 600,
+        "t_s": 607.61,
+        "austenite": 0.52,
+        "pearlite": 0.0,
+        "ferrite": 0.48,
+        "homogenised": false,
+        "grain_size": 0.0
+      },
+      {
+        "step": 3600,
+        "t_s": 3607.61,
+        "austenite": 0.52,
+        "pearlite": 0.0,
+        "ferrite": 0.48,
+        "homogenised": false,
+        "grain_size": 0.0
+      }
+    ]
+  }
+}

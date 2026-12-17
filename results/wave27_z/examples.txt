@@ -1,0 +1,55 @@
+Реаустенитизация JMatPro 7 — примеры (волна 27-З)
+Равновесные входы: синтетический тестовый набор, НЕ выгрузка JMatPro.
+Ae1=1000 K, полный аустенит=1100 K; исходно 25% перлита + 75% феррита.
+
+CHT: доли (аустенит / перлит / феррит) при выбранных T
+  скорость нагрева 1 K/s:
+    T=1000.15 K ( 727.00 C)  t=  702.00 s  aus=0.000546975172  pea=0.249453025  fer=0.75  hom=False  grain=0
+    T=1020.15 K ( 747.00 C)  t=  722.00 s  aus=0.1612  pea=0  fer=0.8388  hom=False  grain=0
+    T=1040.15 K ( 767.00 C)  t=  742.00 s  aus=0.3212  pea=0  fer=0.6788  hom=False  grain=0
+    T=1060.15 K ( 787.00 C)  t=  762.00 s  aus=0.5218  pea=0  fer=0.4782  hom=False  grain=0
+    T=1080.15 K ( 807.00 C)  t=  782.00 s  aus=0.7618  pea=0  fer=0.2382  hom=False  grain=0
+    T=1100.15 K ( 827.00 C)  t=  802.00 s  aus=1  pea=0  fer=0  hom=False  grain=7.3101682
+    T=1140.15 K ( 867.00 C)  t=  842.00 s  aus=1  pea=0  fer=0  hom=True  grain=11.4838547
+    T=1149.15 K ( 876.00 C)  t=  851.00 s  aus=1  pea=0  fer=0  hom=True  grain=12.4383889
+  скорость нагрева 10 K/s:
+    T=1000.15 K ( 727.00 C)  t=   70.20 s  aus=5.4757381e-07  pea=0.249999452  fer=0.75  hom=False  grain=0
+    T=1020.15 K ( 747.00 C)  t=   72.20 s  aus=0.0523681268  pea=0.197637846  fer=0.749994027  hom=False  grain=0
+    T=1040.15 K ( 767.00 C)  t=   74.20 s  aus=0.25506325  pea=0  fer=0.74493675  hom=False  grain=0
+    T=1060.15 K ( 787.00 C)  t=   76.20 s  aus=0.348347786  pea=0  fer=0.651652214  hom=False  grain=0
+    T=1080.15 K ( 807.00 C)  t=   78.20 s  aus=0.7618  pea=0  fer=0.2382  hom=False  grain=0
+    T=1100.15 K ( 827.00 C)  t=   80.20 s  aus=1  pea=0  fer=0  hom=False  grain=6.73676172
+    T=1140.15 K ( 867.00 C)  t=   84.20 s  aus=1  pea=0  fer=0  hom=False  grain=9.08379809
+    T=1149.15 K ( 876.00 C)  t=   85.10 s  aus=1  pea=0  fer=0  hom=False  grain=9.62057216
+  скорость нагрева 100 K/s:
+    T=1000.15 K ( 727.00 C)  t=    7.02 s  aus=5.47574402e-10  pea=0.249999999  fer=0.75  hom=False  grain=0
+    T=1020.15 K ( 747.00 C)  t=    7.22 s  aus=5.87492513e-05  pea=0.249941251  fer=0.75  hom=False  grain=0
+    T=1040.15 K ( 767.00 C)  t=    7.42 s  aus=0.00249182062  pea=0.247508179  fer=0.75  hom=False  grain=0
+    T=1060.15 K ( 787.00 C)  t=    7.62 s  aus=0.032132893  pea=0.217867293  fer=0.749999814  hom=False  grain=0
+    T=1080.15 K ( 807.00 C)  t=    7.82 s  aus=0.168358828  pea=0.0818342704  fer=0.749806902  hom=False  grain=0
+    T=1100.15 K ( 827.00 C)  t=    8.02 s  aus=1  pea=0  fer=0  hom=False  grain=6.41431156
+    T=1140.15 K ( 867.00 C)  t=    8.42 s  aus=1  pea=0  fer=0  hom=False  grain=7.73414711
+    T=1149.15 K ( 876.00 C)  t=    8.51 s  aus=1  pea=0  fer=0  hom=False  grain=8.03599734
+
+TTA (режим _nCalType=1):
+  rate=1 K/s  start=1002.15 K  end=1100.15 K  homog=1140.15 K
+  rate=10 K/s  start=1014.15 K  end=1100.15 K  homog=None K
+  rate=100 K/s  start=1051.15 K  end=1100.15 K  homog=None K
+
+Изотермическая выдержка при 1060 K после нагрева 100 K/s до 1060 K:
+  после нагрева: t=7.61 s, aus=0.028827747480414917, pea=0.22117230529508097, fer=0.7499999472245041
+    шаг     0 t=     7.61 s aus=0.0288277475 pea=0.221172305 fer=0.749999947
+    шаг     1 t=     8.61 s aus=0.257776805 pea=0 fer=0.742223195
+    шаг    10 t=    17.61 s aus=0.52 pea=0 fer=0.48
+    шаг    60 t=    67.61 s aus=0.52 pea=0 fer=0.48
+    шаг   600 t=   607.61 s aus=0.52 pea=0 fer=0.48
+    шаг  3600 t=  3607.61 s aus=0.52 pea=0 fer=0.48
+
+Фундаментальные числа:
+  D_1000K_m2_per_s = 1.1810422172944213e-12
+  D_1200K_m2_per_s = 1.8039994255798224e-11
+  dGrowthCalc_k3e7_D1000_dG1000_T1000 = 4.2614339602175315e-06
+  GetNG_Nv1e18_g1e-6_L0_2p5e-9_p3 = 0.99999999999999989
+  GetX_NG1_x1_p3 = 0.63212055882855767
+  grain_size_1100K_1s = 7.3075764977359139
+  homogenisation_increment_1100K_1s = 5.2346113995913997e-09

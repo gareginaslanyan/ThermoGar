@@ -1,0 +1,604 @@
+{
+  "schema": "thermogar-jmatpro-reaus-model-1",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/reaconfig.def, reaus.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the reaus.exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2). The binary was not executed.",
+  "title_ru": "Реаустенитизация JMatPro 7 (reaus.exe): модель, аргументы dGrowthCalc, константы с адресами",
+  "binary": {
+    "file": "reaus.exe",
+    "origin": "D:\\JMatPro7\\reaus.exe",
+    "bytes": 2099293,
+    "sha256": "c4a32e4677be4b1b059bdd0637100450598f5c266d16bac57b54fcae9574a0df",
+    "format": "PE32 x86, MinGW GCC, COFF-символы, x87 (float10)",
+    "analysis": "REA 6.9.0 + Ghidra 12.2 через `rea function reAust` и `rea decompile-all`; статически, без запуска, 17.12.2026"
+  },
+  "source_documents": [
+    "D:\\Pets\\JMatPro Reverse\\extract\\OTCHET_KOD.md §2",
+    "D:\\Pets\\JMatPro Reverse\\extract\\OTCHET_TEKST.md (reaconfig.def)",
+    "D:\\Pets\\JMatPro Reverse\\extract\\SVODKA.md",
+    "D:\\Pets\\JMatPro Reverse\\extract\\PERENOS_FUNKCIONALA.md",
+    "D:\\Pets\\JMatPro Reverse\\extract\\json\\configs\\reaconfig.def.json"
+  ],
+  "notation_ru": {
+    "N": "normalised — нормализованное состояние (комментарий строки 1 reaconfig.def)",
+    "Q": "quenched & tempered — закалка+отпуск (там же)",
+    "PTOA": "Pearlite TO Austenite — перлит→аустенит (стадия 1; первая и единственная при _bNoF/_bNoCm)",
+    "FATOA": "Ferrite+Austenite TO Austenite — феррит+аустенит→аустенит (стадия 2)",
+    "p": "показатель Аврами/размерность роста в GetNG (Nv·g^p·L0^(3−p)) и в GetX (1−exp(−NG·x^p)); во всех наборах 3 [Н+В]",
+    "Nv": "эффективная плотность мест зарождения, м^-3 (в GetNG умножает g^p·L0^(3−p)); N=1e18, Q=5e20 [Н+В]",
+    "k": "константа скорости роста, множитель D·ΔG/(RT) в dGrowthCalc; PTOA 3e7, FATOA 1e7 (N)/2e7 (Q) [Н+В]",
+    "L0": "характерная длина нормировки, м; входит как L0^(3−p); при p=3 не влияет (L0^0=1); 2.5e-9 [Н+В]"
+  },
+  "functions": {
+    "_main": {
+      "address": "0x42c8be",
+      "end": "0x42c9ba",
+      "role_ru": "hp(argv[1]) → readGUI → createIN → reAust → печать времени CPU; hp — лицензионная проверка"
+    },
+    "createIN": {
+      "address": "0x426f9e",
+      "end": "0x42c174",
+      "role_ru": "равновесный расчёт (Ae1/Ae3, доли фаз при Ae1, массивы _dGPA/_dGFAA/_dGTemp/_dTA0/_dAusMFraEq0, TMs, _dIniAusFra); вызывает thermo-библиотеку (getSummaryOut/getOnePhaseInfo/findPhaseBoundary/findFractionCurve/findFunctionCurve) — НЕ в reAust"
+    },
+    "reAust": {
+      "address": "0x42cb3e",
+      "end": "0x43248c",
+      "role_ru": "ядро кинетики: читает reaconfig.def, CHT-цикл по скоростям нагрева, TTA или ISO-продолжение, вывод"
+    },
+    "GetNG": {
+      "address": "0x43248c",
+      "end": "0x4324ce",
+      "role_ru": "NG = Nv·growth^p·L0^(3−p) (4 double-аргумента: Nv, growth, L0, p)"
+    },
+    "GetX": {
+      "address": "0x4324ce",
+      "end": "0x432516",
+      "role_ru": "X(NG,x,p) = 1 − exp(−NG·x^p) (KJMA/Avrami); в exe NG берётся с обратным знаком"
+    },
+    "dGrowthCalc": {
+      "address": "0x432516",
+      "end": "0x432538",
+      "role_ru": "k·D·ΔG/(8.3144·T) (4 double-аргумента: k, D, ΔG, T)"
+    },
+    "readGUI": {
+      "address": "0x432efe",
+      "end": "0x433...",
+      "role_ru": "читает GUI.in: материал, состав, скорости нагрева, _dTst, _dStopTime, режимы, _dGrainSize"
+    },
+    "dLinInter": {
+      "address": "0x4071be",
+      "end": "0x407556",
+      "role_ru": "линейная интерполяция по двум vector<double> (копии по значению) и T; вне диапазона — линейная экстраполяция крайним отрезком [В]"
+    },
+    "readConfigFile": {
+      "address": "0x40673e",
+      "end": "—",
+      "role_ru": "читает configs/reaconfig.def в таблицу ключ→строка"
+    },
+    "extractValue": {
+      "address": "0x406eca",
+      "end": "—",
+      "role_ru": "возвращает double по ключу [Reaustenitisation,...]"
+    }
+  },
+  "dGrowthCalc": {
+    "address": "0x432516",
+    "range": "0x432516-0x432537",
+    "signature": "float10 __cdecl dGrowthCalc(double param_1, double param_2, double param_3, double param_4)",
+    "formula": "(param_1 * param_2 * param_3) / 8.3144 / param_4",
+    "arguments_ru": [
+      {
+        "param": "param_1",
+        "caller_local": "local_f4 (PTOA) / local_114 (FATOA)",
+        "value": "k из reaconfig ([N|Q]-[PTOA|FATOA]-k)",
+        "meaning_ru": "[Н] k — константа скорости роста; в произведении с D·ΔG/(RT)"
+      },
+      {
+        "param": "param_2",
+        "caller_local": "local_34 (asm [EBP-0x30])",
+        "value": "D(T)=1.5e-5·exp(−136000/(8.3144·T)) м²/с",
+        "meaning_ru": "[В] коэффициент диффузии углерода в аустените; D0 и Q — литералы 0x4c17d0/0x4c17d8, R — 0x4c1878/0x4c1820"
+      },
+      {
+        "param": "param_3",
+        "caller_local": "local_17c (PTOA); local_1b4 (FATOA)",
+        "value": "PTOA: dLinInter(_dGTemp,_dGPA,T); FATOA: (1−min(f_A,0.01)?)·dLinInter(_dGTemp,_dGFAA,T), точно: (1−f_A)·ΔG_FAA, а при f_A≥0.01 → 0.99·ΔG_FAA",
+        "meaning_ru": "[В] движущая сила (Дж/моль), зависящая от T; для FATOA умножена на (1−доля аустенита), но снизу ограничена множителем 0.99"
+      },
+      {
+        "param": "param_4",
+        "caller_local": "_dTempCHT[i] / _dTempISO[i]",
+        "value": "T, K",
+        "meaning_ru": "[Н] абсолютная температура"
+      }
+    ],
+    "result_meaning_ru": "Эффективная скорость роста (в коде обозначена local_174/local_18c); [В] размерность м/с, если k имеет размерность 1/м. В exe k — просто число из reaconfig с единицами, не подписанными в коде.",
+    "note_ru": "8.3144 — литерал в .rdata по 0x4c1878 (и −8.3144 по 0x4c1820 в экспоненте D)."
+  },
+  "GetNG": {
+    "address": "0x43248c",
+    "range": "0x43248c-0x4324cc",
+    "signature": "float10 __cdecl GetNG(double param_1, double param_2, double param_3, double param_4)",
+    "formula": "param_1 * param_2^param_4 * param_3^(3−param_4)  =  Nv · growth^p · L0^(3−p)",
+    "arguments_ru": [
+      "param_1 = Nv (local_ec / local_10c)",
+      "param_2 = growth rate (local_174 / local_18c)",
+      "param_3 = L0 (local_fc / local_11c)",
+      "param_4 = p (local_e4 / local_104)"
+    ],
+    "meaning_ru": "Коэффициент Аврами NG (размерность с^-p при Nv м^-3, g м/с, L0 м). При p=3: NG=Nv·g^3, L0 не влияет. Множитель 3.0 — литерал 0x4c1870."
+  },
+  "GetX": {
+    "address": "0x4324ce",
+    "range": "0x4324ce-0x432514",
+    "signature": "float10 __cdecl GetX(double param_1, double param_2, double param_3)",
+    "formula": "1 − exp(−param_1 · param_2^param_3)   (param_1=NG, param_2=x, param_3=p)",
+    "meaning_ru": "KJMA/Avrami: доля превращения f=1−exp(−NG·x^p). x — эффективное время/координата Аврами. Ghidra теряет знак (XOR со знаком), но asm/формула: exp(pow(x,p)·(−NG))."
+  },
+  "dLinInter": {
+    "address": "0x4071be",
+    "semantics_ru": "dLinInter(xs, ys, x): линейная интерполяция по соседним узлам (векторы передаются по значению); вне [min,max] — линейная экстраполяция первым/последним отрезком [В].",
+    "usage_ru": "PTOA: dLinInter(_dGTemp,_dGPA,T); FATOA: dLinInter(_dGTemp,_dGFAA,T) и dLinInter(_dTA0,_dAusMFraEq0,T)."
+  },
+  "literals": [
+    {
+      "address": "0x4c17d0",
+      "name": "D0_carbon_diffusion_m2_per_s",
+      "value": 1.5e-05,
+      "hex_ieee754_le": "691d554d1075ef3e",
+      "meaning_ru": "D0 диффузии углерода, м²/с; prologue reAust → [EBP-0x20] [В]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c17d8",
+      "name": "Q_carbon_diffusion_J_per_mol",
+      "value": 136000.0,
+      "hex_ieee754_le": "00000000009a0041",
+      "meaning_ru": "Q диффузии углерода, Дж/моль; prologue reAust → [EBP-0x28] [В]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c17e0",
+      "name": "ferrite_stage_initial_pearlite_threshold",
+      "value": 0.01,
+      "hex_ieee754_le": "7b14ae47e17a843f",
+      "meaning_ru": "0.01: при _dAusFraCHT ≥ порога доля (1−f) в ΔG_FATOA заменяется на (1−0.01) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c17e8",
+      "name": "homogenisation_integral_limit_N",
+      "value": 3e-07,
+      "hex_ieee754_le": "76830df4f521943e",
+      "meaning_ru": "3e-7 — порог суммы sqrt для normalized (InitMicroType=0) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c17f0",
+      "name": "homogenisation_integral_limit_Q",
+      "value": 6e-08,
+      "hex_ieee754_le": "2b69a4292b1b703e",
+      "meaning_ru": "6e-8 — порог суммы sqrt для quenched & tempered (InitMicroType=1) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c17f8",
+      "name": "homogenisation_austenite_fraction_threshold",
+      "value": 0.95,
+      "hex_ieee754_le": "666666666666ee3f",
+      "meaning_ru": "0.95 — накопление sqrt-интеграла и TTAHomogTemp только выше этой доли [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1800",
+      "name": "minus_one_initial_fill",
+      "value": -1.0,
+      "hex_ieee754_le": "000000000000f0bf",
+      "meaning_ru": "-1.0 — начальное значение времени (вектор _dTimeISO / массивы) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1808",
+      "name": "ferrite_stage_start_fraction_normalised",
+      "value": 0.1,
+      "hex_ieee754_le": "9a9999999999b93f",
+      "meaning_ru": "0.1 — порог f_PTOA для старта FATOA, если _bNoCm==0; иначе 0.0 [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1810",
+      "name": "completion_fraction",
+      "value": 0.999,
+      "hex_ieee754_le": "2b8716d9cef7ef3f",
+      "meaning_ru": "0.999 — доля, при достижении которой PTOA-стадия помечается завершённой и f:=1 [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1818",
+      "name": "reference_temperature_K",
+      "value": 298.15,
+      "hex_ieee754_le": "6666666666a27240",
+      "meaning_ru": "298.15 K — нижняя температура CHT-сетки [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1820",
+      "name": "minus_R_gas",
+      "value": -8.3144,
+      "hex_ieee754_le": "8cb96b09f9a020c0",
+      "meaning_ru": "-8.3144 — знаменатель экспоненты D(T): exp(Q/(−R·T)) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1828",
+      "name": "tta_end_fraction",
+      "value": 0.99,
+      "hex_ieee754_le": "ae47e17a14aeef3f",
+      "meaning_ru": "0.99 — порог TTAEndTemp [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1830",
+      "name": "homogenisation_prefactor",
+      "value": 0.0003,
+      "hex_ieee754_le": "613255302aa9333f",
+      "meaning_ru": "0.0003 — множитель под sqrt при накоплении homogenisation-интеграла [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1838",
+      "name": "homogenisation_exponent_K",
+      "value": -33026.640206867516,
+      "hex_ieee754_le": "d51c937c5420e0c0",
+      "meaning_ru": "-33026.640206867516 K — аргумент exp(−A/T) под sqrt [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1840",
+      "name": "grain_growth_prefactor",
+      "value": 49480000000000.0,
+      "hex_ieee754_le": "000068e93a80c642",
+      "meaning_ru": "4.948e13 — множитель зернового роста (в pow 0.25) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1848",
+      "name": "grain_growth_exponent_K",
+      "value": -63900.0,
+      "hex_ieee754_le": "000000008033efc0",
+      "meaning_ru": "-63900.0 K — аргумент exp(−A/T) в росте зерна [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1850",
+      "name": "grain_growth_power",
+      "value": 0.25,
+      "hex_ieee754_le": "000000000000d03f",
+      "meaning_ru": "0.25 — показатель pow (закон роста зерна n=4) [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1858",
+      "name": "grain_growth_scale",
+      "value": 1000.0,
+      "hex_ieee754_le": "0000000000408f40",
+      "meaning_ru": "1000.0 — множитель pow-члена в размере зерна [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1860",
+      "name": "grain_growth_offset",
+      "value": 6.0,
+      "hex_ieee754_le": "0000000000001840",
+      "meaning_ru": "6.0 — аддитивный член размера зерна [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1868",
+      "name": "kelvin_to_celsius",
+      "value": 273.15,
+      "hex_ieee754_le": "6666666666127140",
+      "meaning_ru": "273.15 — печать T в °C [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1870",
+      "name": "three_in_GetNG",
+      "value": 3.0,
+      "hex_ieee754_le": "0000000000000840",
+      "meaning_ru": "3.0 — степень L0: L0^(3−p) в GetNG [Н]",
+      "authority": "H"
+    },
+    {
+      "address": "0x4c1878",
+      "name": "R_gas",
+      "value": 8.3144,
+      "hex_ieee754_le": "8cb96b09f9a02040",
+      "meaning_ru": "8.3144 — газовая постоянная, знаменатель dGrowthCalc [Н]",
+      "authority": "H"
+    }
+  ],
+  "globals": {
+    "_dGPA": {
+      "address": "0x4c7148",
+      "type": "vector<double>",
+      "meaning_ru": "dG pearlite→austenite по температуре (заполняет createIN) [В]",
+      "authority": "H/В"
+    },
+    "_dGFAA": {
+      "address": "0x4c7154",
+      "type": "vector<double>",
+      "meaning_ru": "dG ferrite+austenite→austenite по температуре (createIN) [В]",
+      "authority": "H/В"
+    },
+    "_dGTemp": {
+      "address": "0x4c7160",
+      "type": "vector<double>",
+      "meaning_ru": "сетка T (K) для _dGPA и _dGFAA (createIN) [В]",
+      "authority": "H/В"
+    },
+    "_dFerFraTPs": {
+      "address": "0x4c7170",
+      "type": "double",
+      "meaning_ru": "нормированная доля феррита в исходной структуре (createIN→reAust) [В]",
+      "authority": "H"
+    },
+    "_dPeaFraTPs": {
+      "address": "0x4c7178",
+      "type": "double",
+      "meaning_ru": "доля перлита в исходной структуре; ≈1−_dFerFraTPs [В]",
+      "authority": "H"
+    },
+    "_dTA0": {
+      "address": "0x4c7180",
+      "type": "vector<double>",
+      "meaning_ru": "сетка T (K) для равновесной доли аустенита (createIN, 2000 точек) [В]",
+      "authority": "H"
+    },
+    "_dAusMFraEq0": {
+      "address": "0x4c718c",
+      "type": "vector<double>",
+      "meaning_ru": "равновесная доля аустенита Aeq(T) (createIN) — верхний предел _dAusFraCHT [В]",
+      "authority": "H"
+    },
+    "_TMs": {
+      "address": "0x4c7198",
+      "type": "double",
+      "meaning_ru": "верхняя граница межкритического интервала (createIN: massive transformation temperature) [В]",
+      "authority": "H"
+    },
+    "_TPs": {
+      "address": "0x4ba018",
+      "type": "double",
+      "meaning_ru": "Ae1 — нижняя граница; в createIN __TPs=min(__Tcm,__TFs) [В]",
+      "authority": "H"
+    },
+    "_bNoCm": {
+      "address": "0x4c71a0",
+      "type": "char",
+      "meaning_ru": "1 если перлита/цементита в исходной структуре нет (порог FATOA=0.0) [В]",
+      "authority": "H"
+    },
+    "_bNoF": {
+      "address": "0x4c71a1",
+      "type": "char",
+      "meaning_ru": "1 если феррита нет — стадия FATOA пропускается [В]",
+      "authority": "H"
+    },
+    "_dIniAusFra": {
+      "address": "0x4c71a8",
+      "type": "double",
+      "meaning_ru": "начальная доля аустенита (createIN: 1−_dFerFraTPs только при _bNoCm==1, иначе 0) [В]",
+      "authority": "H"
+    },
+    "_nNumCHT": {
+      "address": "0x4c7200",
+      "type": "int",
+      "meaning_ru": "число шагов CHT: floor((_dTst−298.15)/1.0)+1 [Н]",
+      "authority": "H"
+    },
+    "_dAusFraCHT": {
+      "address": "0x4c7204",
+      "type": "vector<double>",
+      "meaning_ru": "доля аустенита на CHT-сетке (K, шаг 1 K) [Н]",
+      "authority": "H"
+    },
+    "_dPeaFraCHT": {
+      "address": "0x4c7210",
+      "type": "vector<double>",
+      "meaning_ru": "доля перлита на CHT-сетке [Н]",
+      "authority": "H"
+    },
+    "_dFerFraCHT": {
+      "address": "0x4c721c",
+      "type": "vector<double>",
+      "meaning_ru": "доля феррита на CHT-сетке [Н]",
+      "authority": "H"
+    },
+    "_dTempCHT": {
+      "address": "0x4c7228",
+      "type": "vector<double>",
+      "meaning_ru": "T на CHT-сетке, K [Н]",
+      "authority": "H"
+    },
+    "_dTimeCHT": {
+      "address": "0x4c7234",
+      "type": "vector<double>",
+      "meaning_ru": "t на CHT-сетке, с: (T−298.15)/_dHeatRate [Н]",
+      "authority": "H"
+    },
+    "_dAusFraISO": {
+      "address": "0x4c7240",
+      "type": "vector<double>",
+      "meaning_ru": "доля аустенита при изотермической выдержке [Н]",
+      "authority": "H"
+    },
+    "_dPeaFraISO": {
+      "address": "0x4c724c",
+      "type": "vector<double>",
+      "meaning_ru": "доля перлита при изотермической выдержке [Н]",
+      "authority": "H"
+    },
+    "_dFerFraISO": {
+      "address": "0x4c7258",
+      "type": "vector<double>",
+      "meaning_ru": "доля феррита при изотермической выдержке [Н]",
+      "authority": "H"
+    },
+    "_dTempISO": {
+      "address": "0x4c7264",
+      "type": "vector<double>",
+      "meaning_ru": "T изотермической выдержки (__dTst) [Н]",
+      "authority": "H"
+    },
+    "_dTimeISO": {
+      "address": "0x4c7270",
+      "type": "vector<double>",
+      "meaning_ru": "время ISO: _dTimeISO[0]=_dTimeCHT[last], далее +i·1 с [Н]",
+      "authority": "H"
+    },
+    "_dNewAusFraCHT": {
+      "address": "0x4c727c",
+      "type": "vector<vector<double>>",
+      "meaning_ru": "копия _dAusFraCHT по каждой скорости нагрева (для вывода) [Н]",
+      "authority": "H"
+    },
+    "_dNewPeaFraCHT": {
+      "address": "0x4c7288",
+      "type": "vector<vector<double>>",
+      "meaning_ru": "копия _dPeaFraCHT по скоростям нагрева [Н]",
+      "authority": "H"
+    },
+    "_dNewFerFraCHT": {
+      "address": "0x4c7294",
+      "type": "vector<vector<double>>",
+      "meaning_ru": "копия _dFerFraCHT по скоростям нагрева [Н]",
+      "authority": "H"
+    },
+    "_sMatType": {
+      "address": "0x4c72b0",
+      "type": "string",
+      "meaning_ru": "Material type (вывод) [Н]",
+      "authority": "H"
+    },
+    "_nCalType": {
+      "address": "0x4c72bc",
+      "type": "int",
+      "meaning_ru": "режим: 1 — TTA-сводка temp/tta.out (Start/End/Homog T на скорость), иначе — кривые temp/reaust.out (CHT+ISO) [Н]",
+      "authority": "H"
+    },
+    "_InitMicroType": {
+      "address": "0x4c72c0",
+      "type": "int",
+      "meaning_ru": "0 — normalized (набор N-, порог 3e-7), 1 — quenched&tempered (набор Q-, порог 6e-8) [Н]",
+      "authority": "H"
+    },
+    "_NosHeatingRates": {
+      "address": "0x4c72c4",
+      "type": "int",
+      "meaning_ru": "число скоростей нагрева [Н]",
+      "authority": "H"
+    },
+    "_nEleNumMat": {
+      "address": "0x4c72c8",
+      "type": "int",
+      "meaning_ru": "число элементов (вывод) [Н]",
+      "authority": "H"
+    },
+    "_sEleInMat": {
+      "address": "0x4c72cc",
+      "type": "vector<string>",
+      "meaning_ru": "имена элементов (вывод) [Н]",
+      "authority": "H"
+    },
+    "_dAlloyCompWT": {
+      "address": "0x4c72e4",
+      "type": "vector<double>",
+      "meaning_ru": "состав, масс.% (вывод) [Н]",
+      "authority": "H"
+    },
+    "_HeatingRate": {
+      "address": "0x4c72f0",
+      "type": "vector<double>",
+      "meaning_ru": "список скоростей нагрева, K/s [Н]",
+      "authority": "H"
+    },
+    "_dHeatRate": {
+      "address": "0x4c7300",
+      "type": "double",
+      "meaning_ru": "текущая скорость нагрева, K/s (из _HeatingRate[j]) [Н]",
+      "authority": "H"
+    },
+    "_dTst": {
+      "address": "0x4c7308",
+      "type": "double",
+      "meaning_ru": "конечная T нагрева / T изотермы, K [Н]",
+      "authority": "H"
+    },
+    "_dStopTime": {
+      "address": "0x4c7310",
+      "type": "double",
+      "meaning_ru": "время изотермической выдержки, с [Н]",
+      "authority": "H"
+    },
+    "_dGrainSize": {
+      "address": "0x4c7318",
+      "type": "double",
+      "meaning_ru": "исходный размер зерна (только печать в заголовке) [Н]",
+      "authority": "H/В"
+    }
+  },
+  "algorithm_ru": {
+    "summary": "reAust читает configs/reaconfig.def через readConfigFile, выбирает набор N/Q по _InitMicroType (0→N, 1→Q) и четыре пары (p,Nv,k,L0); для каждой _HeatingRate[j] строит CHT-сетку от 298.15 K до _dTst с шагом 1 K; затем по _nCalType либо пишет TTA-сводку, либо продолжает изотермическую выдержку и пишет temp/reaust.out.",
+    "initialization": [
+      "R=8.3144; D0=1.5e-5; Qd=136000; _nNumCHT=floor((_dTst−298.15)/1.0)+1; _dTempCHT[i]=298.15+i·1.0 K; _dTimeCHT[i]=(_dTempCHT[i]−298.15)/_dHeatRate; D_i=D0·exp(−Qd/(R·T_i)) (asm: exp(Qd/(−R·T))).",
+      "_dAusFraCHT[i]=0; _dPeaFraCHT[i]=_dPeaFraTPs; _dFerFraCHT[i]=_dFerFraTPs; tmpA[i]=tmpC[i]=0 — в начале каждого шага.",
+      "Флаги на скорость нагрева: p_not_started=1, f_not_started=1, p_complete=0, f_complete=0; локальные доли f_P=f_F=0; порог старта FATOA local_134 = 0.1 if _bNoCm==0 else 0.0.",
+      "Если T_i ≤ _dTPs (Ae1): _dAusFraCHT[i]=_dIniAusFra, _dPeaFraCHT[i]=_dPeaFraTPs, _dFerFraCHT[i]=_dFerFraTPs (равновесные исходные доли).",
+      "Если T_i ≥ _dTMs: _dAusFraCHT[i]=1, _dPeaFraCHT[i]=_dFerFraCHT[i]=0, p_complete=f_complete=1."
+    ],
+    "pearlite_stage_PTOA": [
+      "ΔG=dLinInter(_dGTemp,_dGPA,T_i); g=max(0, dGrowthCalc(k_PTOA,D_i,ΔG,T_i)); NG=GetNG(Nv_PTOA,g,L0_PTOA,p_PTOA); dt=_dTimeCHT[i]−_dTimeCHT[i−1]=1/_dHeatRate.",
+      "Первый активный шаг (p_not_started=1): f_P=GetX(NG,dt,p_PTOA); завершение здесь НЕ проверяется.",
+      "Последующие шаги: если NG>0: x=(−ln(1−f_P)/NG)^(1/p) [при f_P=1 → x=+∞, GetX→1]; f_old=GetX(NG,x,p); f_new=GetX(NG,x+dt,p); f_P+=f_new−f_old; если f_P≥0.999 → p_complete=1, f_P=1.0.",
+      "_dPeaFraCHT[i]=(1−f_P)·_dPeaFraTPs; tmpA[i]=f_P·_dPeaFraTPs. Если p_complete уже был на входе шага: _dPeaFraCHT[i]=0, tmpA[i]=_dPeaFraTPs.",
+      "Смысл: это НЕ классическое суммирование — x пересчитывается из текущей доли при текущем NG; NG(T) и f пересчитываются на каждом шаге."
+    ],
+    "ferrite_stage_FATOA": [
+      "Выполняется, только если f_P ≥ local_134 (0.1 при _bNoCm==0, иначе 0) и _bNoF==0; иначе _dAusFraCHT[i]=tmpA[i] (и феррит остаётся _dFerFraTPs).",
+      "ΔG_F=dLinInter(_dGTemp,_dGFAA,T_i); Aeq=dLinInter(_dTA0,_dAusMFraEq0,T_i).",
+      "Первый активный шаг (f_not_started=1): _dAusFraCHT[i]=_dAusFraCHT[i−1]+_dIniAusFra; fac=(1−_dAusFraCHT[i]); если _dAusFraCHT[i]≥0.01 → fac=0.99; g=max(0,dGrowthCalc(k_FATOA,D_i,fac·ΔG_F,T_i)); NG=GetNG(Nv_FATOA,g,L0_FATOA,p_FATOA); f_F=GetX(NG,dt,p_FATOA); f_F:=min(f_F,1.0).",
+      "Последующие шаги: fac=(1−_dAusFraCHT[i−1]); если _dAusFraCHT[i−1]≥0.01 → fac=0.99; g/NG как выше; x=(−ln(1−f_F)/NG)^(1/p); f_F+=GetX(NG,x+dt,p)−GetX(NG,x,p); f_F:=min(f_F,1.0).",
+      "tmpC[i]=f_F·_dFerFraTPs; _dAusFraCHT[i]=tmpA[i]+tmpC[i]+_dIniAusFra; если _dAusFraCHT[i]>Aeq → _dAusFraCHT[i]=Aeq (верхний предел равновесия); _dFerFraCHT[i]=1−_dPeaFraCHT[i]−_dAusFraCHT[i].",
+      "Предел fac=0.99 — особенность exe (не (1−f)); в отчёте помечено [Н]."
+    ],
+    "isothermal_branch": [
+      "Выполняется при _nCalType≠1 после CHT-цикла по всем скоростям. Начальные значения ISO берутся из последней скорости нагрева: _dAusFraISO[0]=_dAusFraCHT[last], _dPeaFraISO[0]=_dPeaFraCHT[last], _dFerFraISO[0]=_dFerFraCHT[last], _dTimeISO[0]=_dTimeCHT[last], _dTempISO[0]=_dTst; локальные f_P,f_F,флаги и tmpA/tmpC продолжаются с последнего CHT-шага.",
+      "_dTempISO[i]=_dTst; _dTimeISO[i]=_dTimeISO[0]+i·1 с; число шагов floor(_dStopTime/1.0)+1; ветви те же (если _dTst≥_dTMs → полный аустенит сразу).",
+      "Для ISO пороги TTA не считаются (TTA-ветка уходит раньше); в reaust.out печатаются CHT- и ISO-таблицы."
+    ],
+    "tta_summary_mode": "При _nCalType==1 после CHT для каждой скорости: TTAStartTemp=первая T с _dAusFraCHT>0.01; TTAEndTemp=первая T с _dAusFraCHT>0.99; TTAHomogTemp=первая T с _dAusFraCHT>0.95, для которой накопленный Σ sqrt(0.0003·Δt·exp(−33026.640206867516/T_i)) превысил 3e-7 (N) или 6e-8 (Q). Пишется temp/tta.out.",
+    "homogenisation_and_grain_size": [
+      "Выходные (второй проход по массивам, для CHT и ISO одинаково): при _dAusFraCHT[i]>0.95 накапливается Hom += sqrt(0.0003·Δt·exp(−33026.640206867516/T_i)); Δt=1/_dHeatRate для CHT, Δt=_dTimeISO[i]·1 для ISO (в ISO в сумму идёт абсолютное время шага, а не разность) [Н].",
+      "Флаг Homogenised: Hom > 3e-7 при _InitMicroType==0, либо Hom > 6e-8 при _InitMicroType==1.",
+      "Размер зерна при _dAusFraCHT[i]≥0.999: d = 6.0 + 1000.0·pow(K_grain·t_eff·exp(−63900.0/T_i), 0.25), K_grain=4.948e13. t_eff для CHT: первый шаг 1/_dHeatRate, далее t_i−t_start (t_start — время первого достижения 0.999); для ISO: t_i−t_start аналогично. Пока флаг не достигнут, d не обновляется (в reaust.out печатается текущее значение).",
+      "Эти формулы относятся к выводу и не влияют на доли фаз."
+    ],
+    "output_columns_ru": "temp/reaust.out: Material type, Alloy composition (wt%), Heating rate (1/s), Grain size (m) [исходный __dGrainSize], Number of heating steps, Number of iso time steps; строки CHT и ISO с T(K), time(s), Pearlite, Ferrite, Austenite, Homogenised, Grain size; Label = Temp(K)^time(s)^Pearlite^Ferrite^Austenite^Homogenised^Grain size. temp/tta.out: Heating rate ^ TTAStartTemp ^ TTAEndTemp ^ TTAHomogTemp."
+  },
+  "equilibrium_inputs_ru": {
+    "who_supplies": "createIN (0x426f9e), вызываемый из _main до reAust, считает равновесие термодинамической библиотекой JMatPro (getSummaryOut/getOnePhaseInfo/findPhaseBoundary/findFractionCurve/findFunctionCurve). reAust.exe сам TDB не читает: он только использует готовые глобалы.",
+    "TPs": "Ae1 = min(__Tcm, __TFs), где __Tcm=findPhaseBoundary('CEMENTITE'), __TFs=findPhaseBoundary('FERRITE') (createIN, печать «Ae1 temperature is»).",
+    "TMs": "максимальная T межкритического интервала (createIN печатает «A3 temperature is» для max(__Tcm,__TFs); отдельно находит «Massive transformation temperature is» для FERRITE и пишет в __TMs).",
+    "phase_fractions": "_dPeaFraTPs и _dFerFraTPs — доли равновесных фаз при Ae1, нормированные на сумму: Fer=Fer/(Fer+Pea), Pea=1−Fer. Если перлита нет (_bNoCm=1): Pea=0, _dIniAusFra=1−Fer. Если феррита нет (__TFs<__Tcm): Fer=0, _bNoF=1 (только перлит).",
+    "tables": "_dGTemp/_dGPA/_dGFAA — из getSummaryOut + findFunctionCurve (драйв. силы); _dTA0/_dAusMFraEq0 — из findFractionCurve('AUSTENITE'), 2000 точек; конкретные значения в exe не вшиты, а считаются из базы JMatPro.",
+    "tdb_ru": "TDB JMatPro (databases/jmatpro/*.tdb, волна 27-А) — альтернативный источник равновесия для автономного вызова модуля; адаптер pycalphad в модуле даёт только равновесную долю FCC/оценку границ и НЕ заменяет createIN."
+  },
+  "open_questions_ru": [
+    "Физический смысл k (единицы) в коде не подписан; в формуле он множит D·ΔG/(RT). Мы называем его константой скорости роста; размерность [1/м] получается только если dGrowthCalc — скорость (м/с).",
+    "L0 в GetNG входит как L0^(3−p); при всех p=3 из reaconfig он численно сокращается. Альтернативные p не документированы.",
+    "Откуда берутся _dGPA/_dGFAA (какая именно термодинамическая величина: разность G фаз, химические потенциалы, нормировка) — в reaus.exe не вычисляется; createIN вызывает термодинамическую библиотеку, её исходники закрыты. Названия таблиц и использование в dGrowthCalc — по коду [В].",
+    "Точный смысл «Homogenised» и формула роста зерна (константы 4.948e13, 63900, 0.25, 6, 1000) в документации не подписаны; мы воспроизводим код [Н]. Единицы вывода Grain size в коде не указаны.",
+    "TTAHomogTemp — не температура гомогенизации в строгом смысле, а первая T, где f_A>0.95 и накопленный sqrt-интеграл превысил порог; так в коде [Н].",
+    "В ISO-ветке при первом достижении f_A≥0.999 размер зерна считается по абсолютному времени шага (t_i−t_start), а накопление homog-интеграла использует абсолютное время шага, не Δt [Н] (может быть особенностью оригинального кода, не баг переноса).",
+    "Численная сверка с лицензионным JMatPro не выполнялась (exe не запускался, hp в _main)."
+  ]
+}

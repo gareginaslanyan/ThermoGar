@@ -1,0 +1,41 @@
+{
+  "schema": "thermogar-jmatpro-reaus-manifest-1",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/reaconfig.def, reaus.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the reaus.exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2). The binary was not executed.",
+  "exporter": "tools/jmatpro_reaus_export.py",
+  "exporter_version": "1.0",
+  "source_directory": "D:\\JMatPro7",
+  "files": [
+    {
+      "name": "reaconfig.json",
+      "bytes": 7062,
+      "sha256": "e408aaaf144bb56ade295a8acac4fa8370871bc0ab901521e2db3f7db942ddac"
+    },
+    {
+      "name": "reaus_model.json",
+      "bytes": 33427,
+      "sha256": "f0aaa1df57c944a8f9b0ded003a95d6d2a013e8d7473bccc295f6482f88a35fe"
+    }
+  ],
+  "raw_sources": {
+    "reaus.exe": {
+      "bytes": 2099293,
+      "sha256": "c4a32e4677be4b1b059bdd0637100450598f5c266d16bac57b54fcae9574a0df"
+    },
+    "configs/reaconfig.def": {
+      "bytes": 743,
+      "sha256": "960804806892dc64176d20d4215ca95cc9d9d010e67b34bcc50ac06c08c33de7"
+    }
+  },
+  "counts": {
+    "config_entries": 16,
+    "config_comments": 3,
+    "config_blank_lines": 2,
+    "parameter_sets": 2,
+    "models_per_set": 2,
+    "fields_per_model": 4,
+    "literal_doubles": 22,
+    "globals": 38,
+    "functions": 10
+  },
+  "notes_ru": "Данные JMatPro 7 (configs/reaconfig.def, константы reaus.exe) перенесены с атрибуцией; exe не запускался. reaconfig: 16 записей = N/Q × PTOA/FATOA × p,Nv,k,L0; 3 комментария (строки 1, 8, 18), 2 пустые строки. Модель: KJMA/Avrami f=1−exp(−NG·x^p), NG=Nv·g^p·L0^(3−p), g=k·D(T)·ΔG_eff/(R·T), D=D0·exp(−Q/(R·T))."
+}

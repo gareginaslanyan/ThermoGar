@@ -1,0 +1,162 @@
+// rea decompile_all
+// name: std::__moneypunct_cache<char,false>::_M_cache
+// address: 0x4a5630
+// body: available
+// range: 0x4a5630-0x4a5a12 inclusive
+// range: 0x4a5a52-0x4a5a9b inclusive
+// range: 0x4a5ab0-0x4a5ac6 inclusive
+// range: 0x4a5adb-0x4a5ae7 inclusive
+// non_contiguous: true
+// provider: Ghidra 12.2 (ghidra)
+// analysis_profile: cd0725271a2a9827d9633995040408738e90d0edfb3e49983df18bf70a146842
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, DOS MZ images, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.; The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.; Windows sessions require the matching packaged Windows x64 native addon, local NTFS/ReFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.; This session uses Ghidra 12.2. The bridge is verified against 12.1.4; other 12.x (>=12.1) builds are accepted and the observed version is reported.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+/* std::__moneypunct_cache<char, false>::_M_cache(std::locale const&) */
+
+void __thiscall
+std::__moneypunct_cache<char,false>::_M_cache(__moneypunct_cache<char,false> *this,locale *param_1)
+
+{
+  int iVar1;
+  int *piVar2;
+  locale lVar3;
+  uint uVar4;
+  void *pvVar5;
+  undefined4 uVar6;
+  void *pvVar7;
+  ctype *pcVar8;
+  id *this_00;
+  string *this_01;
+  string *this_02;
+  string *this_03;
+  string *this_04;
+  string *this_05;
+  string *this_06;
+  string *this_07;
+  string *this_08;
+  string *this_09;
+  string *this_10;
+  string *this_11;
+  string *this_12;
+  string *this_13;
+  locale *plVar9;
+  locale *in_stack_00000008;
+  undefined *puVar10;
+  char *pcVar11;
+  undefined1 auStack_a6 [34];
+  string *local_84;
+  locale local_7d;
+  undefined1 local_60 [4];
+  undefined4 local_5c;
+  code *local_48;
+  undefined *local_44;
+  undefined1 *local_40;
+  undefined *local_3c;
+  undefined1 *local_38;
+  char *local_2c [4];
+  undefined1 local_1c [12];
+  
+  local_38 = auStack_a6 + -6;
+  local_48 = ___gxx_personality_sj0;
+  local_44 = &DAT_004b979f;
+  local_40 = local_1c;
+  local_3c = &DAT_004a5a13;
+  __Unwind_SjLj_Register();
+  param_1[0x43] = (locale)0x1;
+  local_5c = 0xffffffff;
+  uVar4 = locale::id::_M_id(this_00);
+  iVar1 = *(int *)(*(int *)in_stack_00000008 + 4);
+  if ((*(uint *)(*(int *)in_stack_00000008 + 8) <= uVar4) || (*(int *)(iVar1 + uVar4 * 4) == 0)) {
+    local_5c = 0xffffffff;
+    __throw_bad_cast();
+  }
+  piVar2 = *(int **)(iVar1 + uVar4 * 4);
+  local_5c = 0xffffffff;
+  (**(code **)(*piVar2 + 0x10))();
+  *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)(local_2c[0] + -0xc);
+  std::string::~string(this_01);
+  pvVar5 = operator_new__(*(uint *)(param_1 + 0xc));
+  (**(code **)(*piVar2 + 0x10))(local_2c);
+  local_5c = 5;
+  std::string::copy(this_02,(char *)local_2c,(uint)pvVar5,*(uint *)(param_1 + 0xc));
+  local_5c = 0xffffffff;
+  std::string::~string(this_03);
+  local_84 = (string *)0x0;
+  local_7d = (locale)0x0;
+  *(void **)(param_1 + 8) = pvVar5;
+  if (*(int *)(param_1 + 0xc) != 0) {
+    local_5c = 4;
+    (**(code **)(*piVar2 + 0x10))(local_2c,piVar2);
+    local_84 = (string *)0x1;
+    if (-1 < *(int *)(local_2c[0] + -4)) {
+      std::string::_M_leak_hard(this_13);
+    }
+    if (*local_2c[0] != '\0') {
+      local_7d = (locale)0x1;
+    }
+  }
+  param_1[0x10] = local_7d;
+  if (local_84 != (string *)0x0) {
+    local_5c = 0xffffffff;
+    std::string::~string(local_84);
+  }
+  local_5c = 0xffffffff;
+  lVar3 = (locale)(**(code **)(*piVar2 + 8))(piVar2);
+  param_1[0x11] = lVar3;
+  lVar3 = (locale)(**(code **)(*piVar2 + 0xc))(piVar2);
+  param_1[0x12] = lVar3;
+  uVar6 = (**(code **)(*piVar2 + 0x20))(piVar2);
+  *(undefined4 *)(param_1 + 0x2c) = uVar6;
+  (**(code **)(*piVar2 + 0x14))(local_2c,piVar2);
+  *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(local_2c[0] + -0xc);
+  std::string::~string(this_04);
+  pvVar5 = operator_new__(*(uint *)(param_1 + 0x18));
+  (**(code **)(*piVar2 + 0x14))(local_2c,piVar2);
+  uVar6 = 0;
+  uVar4 = *(uint *)(param_1 + 0x18);
+  local_5c = 3;
+  std::string::copy(this_05,(char *)local_2c,(uint)pvVar5,uVar4);
+  local_5c = 0xffffffff;
+  std::string::~string(this_06);
+  *(void **)(param_1 + 0x14) = pvVar5;
+  (**(code **)(*piVar2 + 0x18))(local_2c,piVar2,uVar4,uVar6);
+  *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)(local_2c[0] + -0xc);
+  std::string::~string(this_07);
+  pvVar5 = operator_new__(*(uint *)(param_1 + 0x20));
+  (**(code **)(*piVar2 + 0x18))(local_2c,piVar2);
+  uVar6 = 0;
+  uVar4 = *(uint *)(param_1 + 0x20);
+  local_5c = 2;
+  std::string::copy(this_08,(char *)local_2c,(uint)pvVar5,uVar4);
+  local_5c = 0xffffffff;
+  std::string::~string(this_09);
+  *(void **)(param_1 + 0x1c) = pvVar5;
+  (**(code **)(*piVar2 + 0x1c))(local_2c,piVar2,uVar4,uVar6);
+  *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(local_2c[0] + -0xc);
+  std::string::~string(this_10);
+  pvVar7 = operator_new__(*(uint *)(param_1 + 0x28));
+  (**(code **)(*piVar2 + 0x1c))(local_2c,piVar2);
+  uVar6 = 0;
+  uVar4 = *(uint *)(param_1 + 0x28);
+  local_5c = 1;
+  pvVar5 = pvVar7;
+  std::string::copy(this_11,(char *)local_2c,(uint)pvVar7,uVar4);
+  local_5c = 0xffffffff;
+  std::string::~string(this_12);
+  *(void **)(param_1 + 0x24) = pvVar7;
+  uVar6 = (**(code **)(*piVar2 + 0x24))(piVar2,pvVar5,uVar4,uVar6);
+  *(undefined4 *)(param_1 + 0x30) = uVar6;
+  uVar6 = (**(code **)(*piVar2 + 0x28))(piVar2);
+  *(undefined4 *)(param_1 + 0x34) = uVar6;
+  pcVar8 = use_facet<std::ctype<char>>(in_stack_00000008);
+  plVar9 = param_1 + 0x38;
+  pcVar11 = money_base::_S_atoms + 0xb;
+  puVar10 = money_base::_S_atoms;
+  ctype<char>::widen((ctype<char> *)money_base::_S_atoms,(char *)pcVar8,money_base::_S_atoms,pcVar11
+                    );
+  __Unwind_SjLj_Unregister(local_60,puVar10,pcVar11,plVar9);
+  return;
+}
+

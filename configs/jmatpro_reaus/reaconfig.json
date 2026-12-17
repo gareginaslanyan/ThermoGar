@@ -1,0 +1,256 @@
+{
+  "schema": "thermogar-jmatpro-reaus-config-1",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/reaconfig.def, reaus.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the reaus.exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2). The binary was not executed.",
+  "title_ru": "configs/reaconfig.def JMatPro 7: 16 параметров реаустенитизации (2 набора × 2 модели × p,Nv,k,L0)",
+  "source": {
+    "file": "configs/reaconfig.def",
+    "origin": "D:\\JMatPro7\\configs\\reaconfig.def",
+    "bytes": 743,
+    "sha256": "960804806892dc64176d20d4215ca95cc9d9d010e67b34bcc50ac06c08c33de7",
+    "lines": 21,
+    "newline": "CRLF",
+    "encoding": "ascii"
+  },
+  "comment_lines": [
+    {
+      "line": 1,
+      "text": "#Two sets of parameters, N for normalised and Q for quenched & tempered."
+    },
+    {
+      "line": 8,
+      "text": "#[Reaustenitisation,N-FATOA-k]=1.75e+8"
+    },
+    {
+      "line": 18,
+      "text": "#[Reaustenitisation,Q-FATOA-k]=2.0e+8"
+    }
+  ],
+  "counts": {
+    "entries": 16,
+    "comments": 3,
+    "blank": 2,
+    "sets": 2,
+    "models_per_set": 2,
+    "fields_per_model": 4
+  },
+  "sets": {
+    "N": {
+      "title_ru": "normalised (нормализованное состояние)",
+      "models": {
+        "PTOA": {
+          "p": 3.0,
+          "Nv": 1e+18,
+          "k": 30000000.0,
+          "L0": 2.5e-09
+        },
+        "FATOA": {
+          "p": 3.0,
+          "Nv": 1e+18,
+          "k": 10000000.0,
+          "L0": 2.5e-09
+        }
+      }
+    },
+    "Q": {
+      "title_ru": "quenched & tempered (закалка и отпуск)",
+      "models": {
+        "PTOA": {
+          "p": 3.0,
+          "Nv": 5e+20,
+          "k": 30000000.0,
+          "L0": 2.5e-09
+        },
+        "FATOA": {
+          "p": 3.0,
+          "Nv": 5e+20,
+          "k": 20000000.0,
+          "L0": 2.5e-09
+        }
+      }
+    }
+  },
+  "entries": [
+    {
+      "line": 2,
+      "key": "Reaustenitisation,N-PTOA-p",
+      "param": "N-PTOA-p",
+      "set": "N",
+      "model": "PTOA",
+      "field": "p",
+      "value_text": "3",
+      "value": 3.0,
+      "raw": "[Reaustenitisation,N-PTOA-p]=3"
+    },
+    {
+      "line": 3,
+      "key": "Reaustenitisation,N-PTOA-Nv",
+      "param": "N-PTOA-Nv",
+      "set": "N",
+      "model": "PTOA",
+      "field": "Nv",
+      "value_text": "1e+18",
+      "value": 1e+18,
+      "raw": "[Reaustenitisation,N-PTOA-Nv]=1e+18"
+    },
+    {
+      "line": 4,
+      "key": "Reaustenitisation,N-PTOA-k",
+      "param": "N-PTOA-k",
+      "set": "N",
+      "model": "PTOA",
+      "field": "k",
+      "value_text": "3.0e+7",
+      "value": 30000000.0,
+      "raw": "[Reaustenitisation,N-PTOA-k]=3.0e+7"
+    },
+    {
+      "line": 5,
+      "key": "Reaustenitisation,N-PTOA-L0",
+      "param": "N-PTOA-L0",
+      "set": "N",
+      "model": "PTOA",
+      "field": "L0",
+      "value_text": "2.5e-9",
+      "value": 2.5e-09,
+      "raw": "[Reaustenitisation,N-PTOA-L0]=2.5e-9"
+    },
+    {
+      "line": 6,
+      "key": "Reaustenitisation,N-FATOA-p",
+      "param": "N-FATOA-p",
+      "set": "N",
+      "model": "FATOA",
+      "field": "p",
+      "value_text": "3",
+      "value": 3.0,
+      "raw": "[Reaustenitisation,N-FATOA-p]=3"
+    },
+    {
+      "line": 7,
+      "key": "Reaustenitisation,N-FATOA-Nv",
+      "param": "N-FATOA-Nv",
+      "set": "N",
+      "model": "FATOA",
+      "field": "Nv",
+      "value_text": "1e+18",
+      "value": 1e+18,
+      "raw": "[Reaustenitisation,N-FATOA-Nv]=1e+18"
+    },
+    {
+      "line": 9,
+      "key": "Reaustenitisation,N-FATOA-k",
+      "param": "N-FATOA-k",
+      "set": "N",
+      "model": "FATOA",
+      "field": "k",
+      "value_text": "1.0e+7",
+      "value": 10000000.0,
+      "raw": "[Reaustenitisation,N-FATOA-k]=1.0e+7"
+    },
+    {
+      "line": 10,
+      "key": "Reaustenitisation,N-FATOA-L0",
+      "param": "N-FATOA-L0",
+      "set": "N",
+      "model": "FATOA",
+      "field": "L0",
+      "value_text": "2.5e-9",
+      "value": 2.5e-09,
+      "raw": "[Reaustenitisation,N-FATOA-L0]=2.5e-9"
+    },
+    {
+      "line": 12,
+      "key": "Reaustenitisation,Q-PTOA-p",
+      "param": "Q-PTOA-p",
+      "set": "Q",
+      "model": "PTOA",
+      "field": "p",
+      "value_text": "3",
+      "value": 3.0,
+      "raw": "[Reaustenitisation,Q-PTOA-p]=3"
+    },
+    {
+      "line": 13,
+      "key": "Reaustenitisation,Q-PTOA-Nv",
+      "param": "Q-PTOA-Nv",
+      "set": "Q",
+      "model": "PTOA",
+      "field": "Nv",
+      "value_text": "5.0e+20",
+      "value": 5e+20,
+      "raw": "[Reaustenitisation,Q-PTOA-Nv]=5.0e+20"
+    },
+    {
+      "line": 14,
+      "key": "Reaustenitisation,Q-PTOA-k",
+      "param": "Q-PTOA-k",
+      "set": "Q",
+      "model": "PTOA",
+      "field": "k",
+      "value_text": "3.0e+7",
+      "value": 30000000.0,
+      "raw": "[Reaustenitisation,Q-PTOA-k]=3.0e+7"
+    },
+    {
+      "line": 15,
+      "key": "Reaustenitisation,Q-PTOA-L0",
+      "param": "Q-PTOA-L0",
+      "set": "Q",
+      "model": "PTOA",
+      "field": "L0",
+      "value_text": "2.5e-9",
+      "value": 2.5e-09,
+      "raw": "[Reaustenitisation,Q-PTOA-L0]=2.5e-9"
+    },
+    {
+      "line": 16,
+      "key": "Reaustenitisation,Q-FATOA-p",
+      "param": "Q-FATOA-p",
+      "set": "Q",
+      "model": "FATOA",
+      "field": "p",
+      "value_text": "3",
+      "value": 3.0,
+      "raw": "[Reaustenitisation,Q-FATOA-p]=3"
+    },
+    {
+      "line": 17,
+      "key": "Reaustenitisation,Q-FATOA-Nv",
+      "param": "Q-FATOA-Nv",
+      "set": "Q",
+      "model": "FATOA",
+      "field": "Nv",
+      "value_text": "5e+20",
+      "value": 5e+20,
+      "raw": "[Reaustenitisation,Q-FATOA-Nv]=5e+20"
+    },
+    {
+      "line": 19,
+      "key": "Reaustenitisation,Q-FATOA-k",
+      "param": "Q-FATOA-k",
+      "set": "Q",
+      "model": "FATOA",
+      "field": "k",
+      "value_text": "2.0e+7",
+      "value": 20000000.0,
+      "raw": "[Reaustenitisation,Q-FATOA-k]=2.0e+7"
+    },
+    {
+      "line": 20,
+      "key": "Reaustenitisation,Q-FATOA-L0",
+      "param": "Q-FATOA-L0",
+      "set": "Q",
+      "model": "FATOA",
+      "field": "L0",
+      "value_text": "2.5e-9",
+      "value": 2.5e-09,
+      "raw": "[Reaustenitisation,Q-FATOA-L0]=2.5e-9"
+    }
+  ],
+  "notes_ru": [
+    "Строка 1: «Two sets of parameters, N for normalised and Q for quenched & tempered.»",
+    "Строки 8 и 18 — закомментированные альтернативные k (N-FATOA-k=1.75e+8, Q-FATOA-k=2.0e+8); активны 1.0e+7 и 2.0e+7.",
+    "p=3 во всех четырёх наборах; L0=2.5e-9 во всех; N-PTOA и N-FATOA различаются только k (3.0e7 vs 1.0e7), Q-PTOA и Q-FATOA — k (3.0e7 vs 2.0e7); Nv N=1e18, Q=5e20.",
+    "p — показатель Аврами/размерность роста; L0 входит как L0^(3-p) и при p=3 сокращается (L0^0=1)."
+  ]
+}
