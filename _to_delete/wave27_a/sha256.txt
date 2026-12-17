@@ -1,0 +1,4 @@
+342809923545e304a8964523d3e71617a9b8dec2d57ee4f517704a3061134f18  _to_delete/wave27_a/tools__pycache__/hser_to_tdb.cpython-311.pyc  (from tools/__pycache__/hser_to_tdb.cpython-311.pyc)
+c8ac3834485840855ddde464d4d4be98744e949404f4312fdf55668bfe4c0583  _to_delete/wave27_a/tools__pycache__/test_hser_to_tdb.cpython-311.pyc  (from tools/__pycache__/test_hser_to_tdb.cpython-311.pyc)
+34d2f4b521ac0b4a5b31b8ed19ae26ced21494a18429e856e08db189336c21ab  _to_delete/wave27_a/results_wave27_a_scripts__pycache__/run_equilibrium_316l.cpython-311.pyc  (from results/wave27_a/scripts/__pycache__/run_equilibrium_316l.cpython-311.pyc)
+19924916416c610e785878ba2a3e9c9376b6b1fc1ad4800cc152948597acc5e1  _to_delete/wave27_a/results_wave27_a_scripts__pycache__/verify_tdb_load.cpython-311.pyc  (from results/wave27_a/scripts/__pycache__/verify_tdb_load.cpython-311.pyc)

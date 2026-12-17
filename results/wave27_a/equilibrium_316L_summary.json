@@ -1,0 +1,58 @@
+{
+  "summary": [
+    {
+      "temperature_k": 1373.15,
+      "temperature_c": 1100.0,
+      "GM_J_per_mol": -80787.99174911945,
+      "phases": [
+        {
+          "phase": "FCC_A1",
+          "NP": 1.0000000000048397
+        }
+      ],
+      "ok": true
+    },
+    {
+      "temperature_k": 1173.15,
+      "temperature_c": 900.0000000000001,
+      "GM_J_per_mol": -63870.58048021588,
+      "phases": [
+        {
+          "phase": "FCC_A1",
+          "NP": 0.9797692875965259
+        },
+        {
+          "phase": "CHI_A12",
+          "NP": 0.018868547164495573
+        },
+        {
+          "phase": "M23C6",
+          "NP": 0.0013621630431519813
+        }
+      ],
+      "ok": true
+    },
+    {
+      "temperature_k": 1073.15,
+      "temperature_c": 800.0000000000001,
+      "GM_J_per_mol": -55870.298187749475,
+      "phases": [
+        {
+          "phase": "FCC_A1",
+          "NP": 0.9494997394844803
+        },
+        {
+          "phase": "CHI_A12",
+          "NP": 0.046463402163688536
+        },
+        {
+          "phase": "M23C6",
+          "NP": 0.004036857125398611
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "error": null,
+  "peak_rss_mb": 1696.49609375
+}

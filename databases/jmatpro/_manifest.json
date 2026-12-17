@@ -1,0 +1,4999 @@
+{
+  "generator": "tools/hser_to_tdb.py",
+  "date": "2026-12-17",
+  "hser_dir": "D:\\Pets\\JMatPro Reverse\\extract\\json\\hser",
+  "map_path": "D:\\Pets\\JMatPro Reverse\\extract\\json\\phase_name_map_full.json",
+  "out_dir": "D:\\Pets\\ThermoGar-w27a\\databases\\jmatpro",
+  "assumptions": [
+    "HSER header X, c1=11, c2=1 are kept as metadata only; they are not used to alter the thermodynamic model.",
+    "G polynomial slots: 1,T,T*LN(T),T^2,T^-1,T^3,T^4,T^7,T^-9,T^-2,T^-3,T^-4,T^-5,T^-6 (14 coefficients per range).",
+    "L polynomial: a+b*T+c*T*LN(T)+d*T^2; 3-coefficient records are padded with d=0.",
+    "HSER constituent suffix '%' is dropped: it marks a reference/basic constituent and is not part of the species name.",
+    "HSER phase header c,d are interpreted as IHJ structure factor c/1000 and AFM factor d (400/-1 = BCC-like, 280/-3 = FCC-like).",
+    "A binary interaction record named ';0' whose numeric exponents are (+1,-1) is treated as Redlich-Kister order 1 (the exponents encode (y_A-y_B)); this resolves six otherwise duplicate magnetic records.",
+    "Duplicate canonical parameter keys after that normalisation are summed (G coefficients and magnetic parameters separately); this affects a few GAMMA_PRIME G interactions and zero duplicate placeholders.",
+    "All-zero G/L records and empty G shells carry no energy and are not written; corresponding nonzero TC/BMAGN values are still written.",
+    "Seven Ti C15_FCC wildcard L records 'AL,*:...' are all zero and are not written.",
+    "ELEMENT H298/S298 are zero and the reference label is SER: HSER has no such data; atomic masses come from pycalphad 0.11.2's periodic table (_molmass)."
+  ],
+  "systems": {
+    "Al": {
+      "system": "Al",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Al.tdb",
+      "source_json": "Al.json",
+      "source_json_sha256": "0164d69f67f06c079c66d85973f72f7f5bfd0be3a0695463bb0b79308f0708d4",
+      "source_db": "Al.db",
+      "hser_header": {
+        "title": "Al.db HSER format: Converted from  test1.out",
+        "Nelems": 25,
+        "Nphases": 69,
+        "X": 4,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "Bi",
+          "C",
+          "Ca",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "H",
+          "La",
+          "Li",
+          "Mg",
+          "Mn",
+          "Mo",
+          "Ni",
+          "Pb",
+          "Sc",
+          "Si",
+          "Sn",
+          "Sr",
+          "Ti",
+          "V",
+          "Zn",
+          "Zr"
+        ]
+      },
+      "tdb_sha256": "385c2011bb266289ca734bf330775be0387649d816ec88460fb6cc42a482c1e6",
+      "tdb_bytes": 224327,
+      "elements_hser": [
+        "Al",
+        "B",
+        "Bi",
+        "C",
+        "Ca",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "H",
+        "La",
+        "Li",
+        "Mg",
+        "Mn",
+        "Mo",
+        "Ni",
+        "Pb",
+        "Sc",
+        "Si",
+        "Sn",
+        "Sr",
+        "Ti",
+        "V",
+        "Zn",
+        "Zr"
+      ],
+      "elements_hser_count": 25,
+      "elements_tdb_excl_va_count": 25,
+      "phases_hser_count": 69,
+      "phases_tdb_count": 69,
+      "stats": {
+        "hser_G_records": 385,
+        "hser_L_records": 1263,
+        "hser_magnetic_nonzero_records": 0,
+        "skipped_empty_G": 7,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 396,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 1,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 378,
+        "nonzero_L_groups": 866,
+        "TC_groups": 0,
+        "BMAGN_groups": 0,
+        "emitted_G": 378,
+        "emitted_L": 866,
+        "emitted_TC": 0,
+        "emitted_BMAGN": 0,
+        "emitted_total": 1244,
+        "magnetic_phases": 0
+      },
+      "phase_names": [
+        {
+          "hser": "GAS",
+          "tdb": "GAS",
+          "mapped_calphad": "GAS",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL11RE3_ALPHA",
+          "tdb": "AL11RE3_ALPHA",
+          "mapped_calphad": "AL11RE3_ALPHA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL13CO4",
+          "tdb": "AL13CO4",
+          "mapped_calphad": "AL13CO4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL13CR4SI4",
+          "tdb": "AL13CR4SI4",
+          "mapped_calphad": "AL13CR4SI4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL20CU2MN3",
+          "tdb": "AL20CU2MN3",
+          "mapped_calphad": "AL20CU2MN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2CU",
+          "tdb": "AL2CU",
+          "mapped_calphad": "AL2CU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2SI2M",
+          "tdb": "AL2SI2M",
+          "mapped_calphad": "AL2SI2M",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3FE",
+          "tdb": "AL3FE",
+          "mapped_calphad": "AL3FE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3M_DO22",
+          "tdb": "AL3M_DO22",
+          "mapped_calphad": "AL3M_DO22",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3M_DO23",
+          "tdb": "AL3M_DO23",
+          "mapped_calphad": "AL3M_DO23",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3M_L12",
+          "tdb": "AL3M_L12",
+          "mapped_calphad": "AL3M_L12",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3NI",
+          "tdb": "AL3NI",
+          "mapped_calphad": "AL3NI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3NI2",
+          "tdb": "AL3NI2",
+          "mapped_calphad": "AL3NI2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3RE_DO19",
+          "tdb": "AL3RE_DO19",
+          "mapped_calphad": "AL3RE_DO19",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL4C3",
+          "tdb": "AL4C3",
+          "mapped_calphad": "AL4C3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL4M_D13",
+          "tdb": "AL4M_D13",
+          "mapped_calphad": "AL4M_D13",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL4SIC4",
+          "tdb": "AL4SIC4",
+          "mapped_calphad": "AL4SIC4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL5CU2MG8SI6",
+          "tdb": "AL5CU2MG8SI6",
+          "mapped_calphad": "AL5CU2MG8SI6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL6MN",
+          "tdb": "AL6MN",
+          "mapped_calphad": "AL6MN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL7CR",
+          "tdb": "AL7CR",
+          "mapped_calphad": "AL7CR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL7CU2M",
+          "tdb": "AL7CU2M",
+          "mapped_calphad": "AL7CU2M",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL7CU4NI",
+          "tdb": "AL7CU4NI",
+          "mapped_calphad": "AL7CU4NI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL8FEMG3SI6",
+          "tdb": "AL8FEMG3SI6",
+          "mapped_calphad": "AL8FEMG3SI6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL8SIC7",
+          "tdb": "AL8SIC7",
+          "mapped_calphad": "AL8SIC7",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL9M2",
+          "tdb": "AL9M2",
+          "mapped_calphad": "AL9M2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALFEMOSI",
+          "tdb": "ALFEMOSI",
+          "mapped_calphad": "ALFEMOSI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALFESI_ALPHA",
+          "tdb": "ALFESI_ALPHA",
+          "mapped_calphad": "ALFESI_ALPHA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALFESI_BETA",
+          "tdb": "ALFESI_BETA",
+          "mapped_calphad": "ALFESI_BETA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALLI",
+          "tdb": "ALLI",
+          "mapped_calphad": "ALLI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALLISI",
+          "tdb": "ALLISI",
+          "mapped_calphad": "ALLISI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3MG2",
+          "tdb": "AL3MG2",
+          "mapped_calphad": "AL3MG2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "SN",
+          "tdb": "BCT_A5",
+          "mapped_calphad": "BCT_A5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BETA\"",
+          "tdb": "MG2SI",
+          "mapped_calphad": "MG2SI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BETA_PRIME",
+          "tdb": "MG2SI__BETA_PRIME",
+          "mapped_calphad": "MG2SI",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "B_PRIME",
+          "tdb": "MG2SI__B_PRIME",
+          "mapped_calphad": "MG2SI",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "ETA_PRIME",
+          "tdb": "MGZN2",
+          "mapped_calphad": "MGZN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "E_ALCRMGMN",
+          "tdb": "E_ALCRMGMN",
+          "mapped_calphad": "E_ALCRMGMN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "GP",
+          "tdb": "FCC_A1__GP",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "GRAPHITE",
+          "tdb": "GRAPHITE",
+          "mapped_calphad": "GRAPHITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MGZN2",
+          "tdb": "MGZN2__MGZN2",
+          "mapped_calphad": "MGZN2",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "LIQ_2",
+          "tdb": "LIQUID__LIQ_2",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MB2",
+          "tdb": "MB2_C32",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ALB2",
+          "tdb": "MB2_C32__ALB2",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MC",
+          "tdb": "FCC_A1__MC",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MG2SI",
+          "tdb": "MG2SI__MG2SI",
+          "mapped_calphad": "MG2SI",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MG2X_C1",
+          "tdb": "MG2X_C1",
+          "mapped_calphad": "MG2X_C1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PB_FCC",
+          "tdb": "FCC_A1__PB_FCC",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "R_ALCULI",
+          "tdb": "R_ALCULI",
+          "mapped_calphad": "R_ALCULI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIC",
+          "tdb": "SIC",
+          "mapped_calphad": "SIC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SILICON",
+          "tdb": "SILICON",
+          "mapped_calphad": "SILICON",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "S_AL2CUMG",
+          "tdb": "S_AL2CUMG",
+          "mapped_calphad": "S_AL2CUMG",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "S_PRIME",
+          "tdb": "S_AL2CUMG__S_PRIME",
+          "mapped_calphad": "S_AL2CUMG",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "T1_ALCULI",
+          "tdb": "T1_ALCULI",
+          "mapped_calphad": "T1_ALCULI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "T1_PRIME",
+          "tdb": "T1_ALCULI__T1_PRIME",
+          "mapped_calphad": "T1_ALCULI",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "T2_ALCULI",
+          "tdb": "T2_ALCULI",
+          "mapped_calphad": "T2_ALCULI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TAU_ALLIMG",
+          "tdb": "TAU_ALLIMG",
+          "mapped_calphad": "TAU_ALLIMG",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TB_ALCULI",
+          "tdb": "TB_ALCULI",
+          "mapped_calphad": "TB_ALCULI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "THETA_PRIME",
+          "tdb": "AL2CU__THETA_PRIME",
+          "mapped_calphad": "AL2CU",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "T_ALCUMGZN",
+          "tdb": "T_ALCUMGZN",
+          "mapped_calphad": "T_ALCUMGZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "T_PRIME",
+          "tdb": "T_ALCUMGZN__T_PRIME",
+          "mapped_calphad": "T_ALCUMGZN",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "ZN_HCP",
+          "tdb": "HCP_A3__ZN_HCP",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "ZN_FCC",
+          "tdb": "FCC_A1__ZN_FCC",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "BI",
+          "tdb": "RHOMBO_A7",
+          "mapped_calphad": "RHOMBO_A7",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "EPSILON_BIPB",
+          "tdb": "HCP_A3__EPSILON_BIPB",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "Q_PRIME",
+          "tdb": "AL5CU2MG8SI6__Q_PRIME",
+          "mapped_calphad": "AL5CU2MG8SI6",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MG3BI2",
+          "tdb": "MG3BI2",
+          "mapped_calphad": "MG3BI2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [
+        {
+          "phase": "MGZN2",
+          "tdb_key": "AL,MG:SC;0",
+          "first_param": "AL,MG:SC;0",
+          "kind": "L"
+        }
+      ],
+      "issues": []
+    },
+    "ci": {
+      "system": "ci",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "ci.tdb",
+      "source_json": "ci.json",
+      "source_json_sha256": "7d65f091ed68e52bf09b3553fae828dc2dc9a97a4fcc86fa688068fd7d286ed1",
+      "source_db": "ci.db",
+      "hser_header": {
+        "title": "ci.db HSER format: Converted from  test1.out",
+        "Nelems": 21,
+        "Nphases": 20,
+        "X": 3,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "Mg",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "P",
+          "S",
+          "Si",
+          "Ta",
+          "Ti",
+          "V",
+          "W"
+        ]
+      },
+      "tdb_sha256": "a93814076b322455abb7116de9afc9cf050f18cb4e072d0ebef92e5815a1ea8d",
+      "tdb_bytes": 484334,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "Mg",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "P",
+        "S",
+        "Si",
+        "Ta",
+        "Ti",
+        "V",
+        "W"
+      ],
+      "elements_hser_count": 21,
+      "elements_tdb_excl_va_count": 21,
+      "phases_hser_count": 20,
+      "phases_tdb_count": 20,
+      "stats": {
+        "hser_G_records": 739,
+        "hser_L_records": 1972,
+        "hser_magnetic_nonzero_records": 114,
+        "skipped_empty_G": 6,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 240,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 1,
+        "nonempty_G_groups": 733,
+        "nonzero_L_groups": 1732,
+        "TC_groups": 107,
+        "BMAGN_groups": 76,
+        "emitted_G": 733,
+        "emitted_L": 1732,
+        "emitted_TC": 107,
+        "emitted_BMAGN": 76,
+        "emitted_total": 2648,
+        "magnetic_phases": 4
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAS",
+          "tdb": "GAS",
+          "mapped_calphad": "GAS",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALN",
+          "tdb": "ALN",
+          "mapped_calphad": "ALN",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "FERRITE",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "CEMENTITE",
+          "tdb": "CEMENTITE",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUSTENITE",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "GRAPHITE",
+          "tdb": "GRAPHITE",
+          "mapped_calphad": "GRAPHITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2(C,N)",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M23C6",
+          "tdb": "M23C6",
+          "mapped_calphad": "M23C6",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2P",
+          "tdb": "M2P",
+          "mapped_calphad": "M2P",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3P",
+          "tdb": "M3P",
+          "mapped_calphad": "M3P",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M6C",
+          "tdb": "M6C",
+          "mapped_calphad": "M6C",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M7C3",
+          "tdb": "M7C3",
+          "mapped_calphad": "M7C3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG3N2",
+          "tdb": "MG3N2",
+          "mapped_calphad": "MG3N2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MGS",
+          "tdb": "MGS",
+          "mapped_calphad": "MGS",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MNS",
+          "tdb": "MNS",
+          "mapped_calphad": "MNS",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MS_B81",
+          "tdb": "MS_B81",
+          "mapped_calphad": "MS_B81",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M(C,N)",
+          "tdb": "FCC_A1__M_C_N",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MN",
+          "tdb": "FCC_A1__MN",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "CU",
+          "tdb": "FCC_A1__CU",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        }
+      ],
+      "reclassified_examples": [
+        {
+          "phase": "FERRITE",
+          "param": "CO,FE:VA;0",
+          "nums": [
+            2,
+            1,
+            5,
+            -1,
+            22,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tdb_key": "CO,FE:VA;1",
+          "magnetic": [
+            0.0,
+            0.24
+          ]
+        }
+      ],
+      "duplicate_examples": [],
+      "issues": []
+    },
+    "Co": {
+      "system": "Co",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Co.tdb",
+      "source_json": "Co.json",
+      "source_json_sha256": "c8978975ecc0793f4ca8af3af61a51b8646303431e7c6297a2f6a6d4038b0037",
+      "source_db": "Co.db",
+      "hser_header": {
+        "title": "Co.db HSER format: Converted from  test1.out",
+        "Nelems": 23,
+        "Nphases": 23,
+        "X": 4,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "Hf",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "Pt",
+          "Re",
+          "Ru",
+          "Si",
+          "Ta",
+          "Ti",
+          "V",
+          "W",
+          "Zr"
+        ]
+      },
+      "tdb_sha256": "28494aced273ceb16a72e094cb56dc092564e3968840a1173e94ad9c3167b747",
+      "tdb_bytes": 1691624,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "Hf",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "Pt",
+        "Re",
+        "Ru",
+        "Si",
+        "Ta",
+        "Ti",
+        "V",
+        "W",
+        "Zr"
+      ],
+      "elements_hser_count": 23,
+      "elements_tdb_excl_va_count": 23,
+      "phases_hser_count": 23,
+      "phases_tdb_count": 23,
+      "stats": {
+        "hser_G_records": 2139,
+        "hser_L_records": 13721,
+        "hser_magnetic_nonzero_records": 116,
+        "skipped_empty_G": 23,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 4326,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 1,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 2116,
+        "nonzero_L_groups": 9394,
+        "TC_groups": 108,
+        "BMAGN_groups": 73,
+        "emitted_G": 2116,
+        "emitted_L": 9394,
+        "emitted_TC": 108,
+        "emitted_BMAGN": 73,
+        "emitted_total": 11691,
+        "magnetic_phases": 5
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "DELTA",
+          "tdb": "DELTA",
+          "mapped_calphad": "DELTA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ETA",
+          "tdb": "ETA",
+          "mapped_calphad": "ETA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "GAMMA_PRIME",
+          "tdb": "GAMMA_PRIME",
+          "mapped_calphad": "GAMMA_PRIME",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "G_PHASE",
+          "tdb": "G_PHASE",
+          "mapped_calphad": "G_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2(C,N)",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M23C6",
+          "tdb": "M23C6",
+          "mapped_calphad": "M23C6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3B2",
+          "tdb": "M3B2_TETR",
+          "mapped_calphad": "M3B2_TETR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M6C",
+          "tdb": "M6C",
+          "mapped_calphad": "M6C",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M7C3",
+          "tdb": "M7C3",
+          "mapped_calphad": "M7C3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MB2",
+          "tdb": "MB2_C32",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "MU",
+          "tdb": "MU_PHASE",
+          "mapped_calphad": "MU_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "NI2M",
+          "tdb": "NI2M",
+          "mapped_calphad": "NI2M",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NIMO",
+          "tdb": "NIMO",
+          "mapped_calphad": "NIMO",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "P_PHASE",
+          "tdb": "P_PHASE",
+          "mapped_calphad": "P_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "R_PHASE",
+          "tdb": "R_PHASE",
+          "mapped_calphad": "R_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIGMA",
+          "tdb": "SIGMA",
+          "mapped_calphad": "SIGMA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MC",
+          "tdb": "FCC_A1__MC",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MN",
+          "tdb": "FCC_A1__MN",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "HCP_A3",
+          "tdb": "HCP_A3__HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "COBALT_HCP",
+          "tdb": "HCP_A3__COBALT_HCP",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [
+        {
+          "phase": "GAMMA_PRIME",
+          "tdb_key": "MN:AL,MN;0",
+          "first_param": "MN:AL,MN;0",
+          "kind": "L"
+        }
+      ],
+      "issues": []
+    },
+    "Fe": {
+      "system": "Fe",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Fe.tdb",
+      "source_json": "Fe.json",
+      "source_json_sha256": "faf3fe634843d9dd33b07eb56746fb2fc9867b93b92b8f261dd24a46fabaf98b",
+      "source_db": "Fe.db",
+      "hser_header": {
+        "title": "Fe.db HSER format: Converted from  test1.out",
+        "Nelems": 21,
+        "Nphases": 52,
+        "X": 3,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "Mg",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "P",
+          "S",
+          "Si",
+          "Ta",
+          "Ti",
+          "V",
+          "W"
+        ]
+      },
+      "tdb_sha256": "48d25e8db5fdd494c00b2f2d0693fc370e77cd4f19751b0642161126a81dbb9d",
+      "tdb_bytes": 1319677,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "Mg",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "P",
+        "S",
+        "Si",
+        "Ta",
+        "Ti",
+        "V",
+        "W"
+      ],
+      "elements_hser_count": 21,
+      "elements_tdb_excl_va_count": 21,
+      "phases_hser_count": 52,
+      "phases_tdb_count": 52,
+      "stats": {
+        "hser_G_records": 1875,
+        "hser_L_records": 7704,
+        "hser_magnetic_nonzero_records": 140,
+        "skipped_empty_G": 11,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 1811,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 2,
+        "nonempty_G_groups": 1864,
+        "nonzero_L_groups": 5893,
+        "TC_groups": 132,
+        "BMAGN_groups": 91,
+        "emitted_G": 1864,
+        "emitted_L": 5893,
+        "emitted_TC": 132,
+        "emitted_BMAGN": 91,
+        "emitted_total": 7980,
+        "magnetic_phases": 7
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAS",
+          "tdb": "GAS",
+          "mapped_calphad": "GAS",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALN",
+          "tdb": "ALN",
+          "mapped_calphad": "ALN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "(FE,NI)AL",
+          "tdb": "B2_BCC",
+          "mapped_calphad": "B2_BCC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "FERRITE",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BN",
+          "tdb": "BN",
+          "mapped_calphad": "BN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CEMENTITE",
+          "tdb": "CEMENTITE",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CHI",
+          "tdb": "CHI_A12",
+          "mapped_calphad": "CHI_A12",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "DELTA",
+          "tdb": "DELTA",
+          "mapped_calphad": "DELTA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ETA",
+          "tdb": "ETA",
+          "mapped_calphad": "ETA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUSTENITE",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "FE4N",
+          "tdb": "FE4N",
+          "mapped_calphad": "FE4N",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "FETIP",
+          "tdb": "FETIP",
+          "mapped_calphad": "FETIP",
+          "source": "hser_name_no_calphad_equivalent",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GRAPHITE",
+          "tdb": "GRAPHITE",
+          "mapped_calphad": "GRAPHITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "G_PHASE",
+          "tdb": "G_PHASE",
+          "mapped_calphad": "G_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2(C,N)",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "KSI_CARBIDE",
+          "tdb": "CEMENTITE__KSI_CARBIDE",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M23C6",
+          "tdb": "M23C6",
+          "mapped_calphad": "M23C6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CR2B",
+          "tdb": "M2B_ORTH",
+          "mapped_calphad": "M2B_ORTH",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "FE2B",
+          "tdb": "M2B_TETR",
+          "mapped_calphad": "M2B_TETR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M2O3",
+          "tdb": "M2O3",
+          "mapped_calphad": "M2O3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2P",
+          "tdb": "M2P",
+          "mapped_calphad": "M2P",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2SIO4",
+          "tdb": "M2SIO4",
+          "mapped_calphad": "M2SIO4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3B2",
+          "tdb": "M3B2_TETR",
+          "mapped_calphad": "M3B2_TETR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M3C2",
+          "tdb": "M3C2",
+          "mapped_calphad": "M3C2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3O4",
+          "tdb": "M3O4",
+          "mapped_calphad": "M3O4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3P",
+          "tdb": "M3P",
+          "mapped_calphad": "M3P",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M6C",
+          "tdb": "M6C",
+          "mapped_calphad": "M6C",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M7C3",
+          "tdb": "M7C3",
+          "mapped_calphad": "M7C3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MB2_C32",
+          "tdb": "MB2_C32",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MC_SHP",
+          "tdb": "FCC_A1__MC_SHP",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MG3N2",
+          "tdb": "MG3N2",
+          "mapped_calphad": "MG3N2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MGS",
+          "tdb": "MGS",
+          "mapped_calphad": "MGS",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MNS",
+          "tdb": "MNS",
+          "mapped_calphad": "MNS",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MOP",
+          "tdb": "MOP",
+          "mapped_calphad": "MOP",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MO_B2",
+          "tdb": "MO_B2",
+          "mapped_calphad": "MO_B2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MS_B81",
+          "tdb": "MS_B81",
+          "mapped_calphad": "MS_B81",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MULLITE",
+          "tdb": "MULLITE",
+          "mapped_calphad": "MULLITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MU_PHASE",
+          "tdb": "MU_PHASE",
+          "mapped_calphad": "MU_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PI_PHASE",
+          "tdb": "PI_PHASE",
+          "mapped_calphad": "PI_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "R_PHASE",
+          "tdb": "R_PHASE",
+          "mapped_calphad": "R_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIGMA",
+          "tdb": "SIGMA",
+          "mapped_calphad": "SIGMA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIO2",
+          "tdb": "SIO2",
+          "mapped_calphad": "SIO2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SPINEL_AB2O4",
+          "tdb": "SPINEL_AB2O4",
+          "mapped_calphad": "SPINEL_AB2O4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TI4C2S2",
+          "tdb": "TI4C2S2",
+          "mapped_calphad": "TI4C2S2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "Z_PHASE",
+          "tdb": "Z_PHASE",
+          "mapped_calphad": "Z_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M(C,N)",
+          "tdb": "FCC_A1__M_C_N",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MN",
+          "tdb": "FCC_A1__MN",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "CU",
+          "tdb": "FCC_A1__CU",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "ALPHA_CR",
+          "tdb": "BCC_A2__ALPHA_CR",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "FE3B",
+          "tdb": "CEMENTITE__FE3B",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        }
+      ],
+      "reclassified_examples": [
+        {
+          "phase": "FERRITE",
+          "param": "CO,FE:VA;0",
+          "nums": [
+            2,
+            1,
+            5,
+            -1,
+            22,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tdb_key": "CO,FE:VA;1",
+          "magnetic": [
+            0.0,
+            0.24
+          ]
+        },
+        {
+          "phase": "ALPHA_CR",
+          "param": "CO,FE:VA;0",
+          "nums": [
+            2,
+            1,
+            5,
+            -1,
+            22,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tdb_key": "CO,FE:VA;1",
+          "magnetic": [
+            0.0,
+            0.24
+          ]
+        }
+      ],
+      "duplicate_examples": [],
+      "issues": []
+    },
+    "gs": {
+      "system": "gs",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "gs.tdb",
+      "source_json": "gs.json",
+      "source_json_sha256": "fcee561363310928fc4921c2e5a3072e3cecfe28a6537209a32816c07344d3ae",
+      "source_db": "gs.db",
+      "hser_header": {
+        "title": "gs.db HSER format: Converted from  test1.out",
+        "Nelems": 21,
+        "Nphases": 35,
+        "X": 3,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "Mg",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "P",
+          "S",
+          "Si",
+          "Ta",
+          "Ti",
+          "V",
+          "W"
+        ]
+      },
+      "tdb_sha256": "9f3dfca30183522171fed17c741e032b88465eef9c41b1c247e96c2656fcbe41",
+      "tdb_bytes": 784581,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "Mg",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "P",
+        "S",
+        "Si",
+        "Ta",
+        "Ti",
+        "V",
+        "W"
+      ],
+      "elements_hser_count": 21,
+      "elements_tdb_excl_va_count": 21,
+      "phases_hser_count": 35,
+      "phases_tdb_count": 35,
+      "stats": {
+        "hser_G_records": 1169,
+        "hser_L_records": 3527,
+        "hser_magnetic_nonzero_records": 115,
+        "skipped_empty_G": 9,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 905,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 1,
+        "nonempty_G_groups": 1160,
+        "nonzero_L_groups": 2622,
+        "TC_groups": 108,
+        "BMAGN_groups": 77,
+        "emitted_G": 1160,
+        "emitted_L": 2622,
+        "emitted_TC": 108,
+        "emitted_BMAGN": 77,
+        "emitted_total": 3967,
+        "magnetic_phases": 5
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALN",
+          "tdb": "ALN",
+          "mapped_calphad": "ALN",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "FERRITE",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BN",
+          "tdb": "BN",
+          "mapped_calphad": "BN",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CEMENTITE",
+          "tdb": "CEMENTITE",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CHI",
+          "tdb": "CHI_A12",
+          "mapped_calphad": "CHI_A12",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "AUSTENITE",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "G_PHASE",
+          "tdb": "G_PHASE",
+          "mapped_calphad": "G_PHASE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2(C,N)",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M23C6",
+          "tdb": "M23C6",
+          "mapped_calphad": "M23C6",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CR2B",
+          "tdb": "M2B_ORTH",
+          "mapped_calphad": "M2B_ORTH",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "FE2B",
+          "tdb": "M2B_TETR",
+          "mapped_calphad": "M2B_TETR",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M2O3",
+          "tdb": "M2O3",
+          "mapped_calphad": "M2O3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2P",
+          "tdb": "M2P",
+          "mapped_calphad": "M2P",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2SIO4",
+          "tdb": "M2SIO4",
+          "mapped_calphad": "M2SIO4",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3B2",
+          "tdb": "M3B2_TETR",
+          "mapped_calphad": "M3B2_TETR",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M3O4",
+          "tdb": "M3O4",
+          "mapped_calphad": "M3O4",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3P",
+          "tdb": "M3P",
+          "mapped_calphad": "M3P",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M6C",
+          "tdb": "M6C",
+          "mapped_calphad": "M6C",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M7C3",
+          "tdb": "M7C3",
+          "mapped_calphad": "M7C3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MB2_C32",
+          "tdb": "MB2_C32",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MNS",
+          "tdb": "MNS",
+          "mapped_calphad": "MNS",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MO_B2",
+          "tdb": "MO_B2",
+          "mapped_calphad": "MO_B2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MS_B81",
+          "tdb": "MS_B81",
+          "mapped_calphad": "MS_B81",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MULLITE",
+          "tdb": "MULLITE",
+          "mapped_calphad": "MULLITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PI_PHASE",
+          "tdb": "PI_PHASE",
+          "mapped_calphad": "PI_PHASE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIO2",
+          "tdb": "SIO2",
+          "mapped_calphad": "SIO2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SPINEL_AB2O4",
+          "tdb": "SPINEL_AB2O4",
+          "mapped_calphad": "SPINEL_AB2O4",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TI4C2S2",
+          "tdb": "TI4C2S2",
+          "mapped_calphad": "TI4C2S2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "Z_PHASE",
+          "tdb": "Z_PHASE",
+          "mapped_calphad": "Z_PHASE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M(C,N)",
+          "tdb": "FCC_A1__M_C_N",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MN",
+          "tdb": "FCC_A1__MN",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "CU",
+          "tdb": "FCC_A1__CU",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "FE3B",
+          "tdb": "CEMENTITE__FE3B",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        }
+      ],
+      "reclassified_examples": [
+        {
+          "phase": "FERRITE",
+          "param": "CO,FE:VA;0",
+          "nums": [
+            2,
+            1,
+            5,
+            -1,
+            22,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tdb_key": "CO,FE:VA;1",
+          "magnetic": [
+            0.0,
+            0.24
+          ]
+        }
+      ],
+      "duplicate_examples": [],
+      "issues": []
+    },
+    "Mg": {
+      "system": "Mg",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Mg.tdb",
+      "source_json": "Mg.json",
+      "source_json_sha256": "f0dacf0f1505946bd01e0b08a1137fe0d33766f20e8282a8fb0ae050366a4ca1",
+      "source_db": "Mg.db",
+      "hser_header": {
+        "title": "Mg.db HSER format: Converted from  test1.out",
+        "Nelems": 17,
+        "Nphases": 45,
+        "X": 4,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "Ca",
+          "Ce",
+          "Cu",
+          "Fe",
+          "Gd",
+          "La",
+          "Mg",
+          "Mn",
+          "Nd",
+          "Sc",
+          "Si",
+          "Sn",
+          "Sr",
+          "Y",
+          "Zn",
+          "Zr"
+        ]
+      },
+      "tdb_sha256": "457c7416ed6eab43c98d6e85bd7024bebca531ccb664e22ba606c69ad82e71e4",
+      "tdb_bytes": 166393,
+      "elements_hser": [
+        "Al",
+        "Ca",
+        "Ce",
+        "Cu",
+        "Fe",
+        "Gd",
+        "La",
+        "Mg",
+        "Mn",
+        "Nd",
+        "Sc",
+        "Si",
+        "Sn",
+        "Sr",
+        "Y",
+        "Zn",
+        "Zr"
+      ],
+      "elements_hser_count": 17,
+      "elements_tdb_excl_va_count": 17,
+      "phases_hser_count": 45,
+      "phases_tdb_count": 45,
+      "stats": {
+        "hser_G_records": 321,
+        "hser_L_records": 1396,
+        "hser_magnetic_nonzero_records": 2,
+        "skipped_empty_G": 6,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 878,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 4,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 315,
+        "nonzero_L_groups": 514,
+        "TC_groups": 2,
+        "BMAGN_groups": 2,
+        "emitted_G": 315,
+        "emitted_L": 514,
+        "emitted_TC": 2,
+        "emitted_BMAGN": 2,
+        "emitted_total": 833,
+        "magnetic_phases": 2
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL11MN4",
+          "tdb": "AL11MN4",
+          "mapped_calphad": "AL11MN4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL11RE3_ALPHA",
+          "tdb": "AL11RE3_ALPHA",
+          "mapped_calphad": "AL11RE3_ALPHA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2FE",
+          "tdb": "AL2FE",
+          "mapped_calphad": "AL2FE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2ZR",
+          "tdb": "AL2ZR",
+          "mapped_calphad": "AL2ZR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3FE",
+          "tdb": "AL3FE",
+          "mapped_calphad": "AL3FE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3RE_DO19",
+          "tdb": "AL3RE_DO19",
+          "mapped_calphad": "AL3RE_DO19",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3ZR",
+          "tdb": "AL3ZR",
+          "mapped_calphad": "AL3ZR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL4MN",
+          "tdb": "AL4MN",
+          "mapped_calphad": "AL4MN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL4M_D13",
+          "tdb": "AL4M_D13",
+          "mapped_calphad": "AL4M_D13",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL5FE2",
+          "tdb": "AL5FE2",
+          "mapped_calphad": "AL5FE2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL8MN5",
+          "tdb": "AL8MN5",
+          "mapped_calphad": "AL8MN5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG17AL12",
+          "tdb": "MG17AL12",
+          "mapped_calphad": "MG17AL12",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "FE",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "CA2MG5ZN13",
+          "tdb": "CA2MG5ZN13",
+          "mapped_calphad": "CA2MG5ZN13",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CA2MG6ZN3",
+          "tdb": "CA2MG6ZN3",
+          "mapped_calphad": "CA2MG6ZN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CA2SN",
+          "tdb": "CA2SN",
+          "mapped_calphad": "CA2SN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA_MN",
+          "tdb": "ALPHA_MN",
+          "mapped_calphad": "ALPHA_MN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BETA_MN",
+          "tdb": "BETA_MN",
+          "mapped_calphad": "BETA_MN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG2CU",
+          "tdb": "MG2CU",
+          "mapped_calphad": "MG2CU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "I_MGYZN",
+          "tdb": "I_MGYZN",
+          "mapped_calphad": "I_MGYZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG2CA",
+          "tdb": "MGZN2",
+          "mapped_calphad": "MGZN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "MGZN2",
+          "tdb": "MGZN2__MGZN2",
+          "mapped_calphad": "MGZN2",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MGCU2",
+          "tdb": "MGCU2",
+          "mapped_calphad": "MGCU2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2RE",
+          "tdb": "MGCU2__AL2RE",
+          "mapped_calphad": "MGCU2",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MG12RE",
+          "tdb": "MG12RE",
+          "mapped_calphad": "MG12RE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG17SR2",
+          "tdb": "MG17SR2",
+          "mapped_calphad": "MG17SR2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG24Y5",
+          "tdb": "MG24Y5",
+          "mapped_calphad": "MG24Y5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG2SI",
+          "tdb": "MG2SI",
+          "mapped_calphad": "MG2SI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG2SN",
+          "tdb": "MG2X_C1",
+          "mapped_calphad": "MG2X_C1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "MG2ZN3",
+          "tdb": "MG2ZN3",
+          "mapped_calphad": "MG2ZN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG3RE_D03",
+          "tdb": "MG3RE_D03",
+          "mapped_calphad": "MG3RE_D03",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG41RE5",
+          "tdb": "MG41RE5",
+          "mapped_calphad": "MG41RE5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG5GD",
+          "tdb": "MG5GD",
+          "mapped_calphad": "MG5GD",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MGZN",
+          "tdb": "MGZN",
+          "mapped_calphad": "MGZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PHI_ALMGZN",
+          "tdb": "PHI_ALMGZN",
+          "mapped_calphad": "PHI_ALMGZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "Q_AL7CU3MG6",
+          "tdb": "Q_AL7CU3MG6",
+          "mapped_calphad": "Q_AL7CU3MG6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "T_ALCUMGZN",
+          "tdb": "T_ALCUMGZN",
+          "mapped_calphad": "T_ALCUMGZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "T_MGZNCE",
+          "tdb": "T_MGZNCE",
+          "mapped_calphad": "T_MGZNCE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "W_MGYZN",
+          "tdb": "W_MGYZN",
+          "mapped_calphad": "W_MGYZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "X_MGYZN",
+          "tdb": "X_MGYZN",
+          "mapped_calphad": "X_MGYZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA_ZR",
+          "tdb": "HCP_A3__ALPHA_ZR",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "Z_MGYZN",
+          "tdb": "Z_MGYZN",
+          "mapped_calphad": "Z_MGYZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MG7ZN3",
+          "tdb": "MG7ZN3",
+          "mapped_calphad": "MG7ZN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [
+        {
+          "phase": "MG2CA",
+          "tdb_key": "AL,MG:SC;0",
+          "first_param": "AL,MG:SC;0",
+          "kind": "L"
+        },
+        {
+          "phase": "MGZN2",
+          "tdb_key": "AL,MG:SC;0",
+          "first_param": "AL,MG:SC;0",
+          "kind": "L"
+        },
+        {
+          "phase": "MGCU2",
+          "tdb_key": "AL,MG:SC;0",
+          "first_param": "AL,MG:SC;0",
+          "kind": "L"
+        },
+        {
+          "phase": "AL2RE",
+          "tdb_key": "AL,MG:SC;0",
+          "first_param": "AL,MG:SC;0",
+          "kind": "L"
+        }
+      ],
+      "issues": []
+    },
+    "Ni": {
+      "system": "Ni",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Ni.tdb",
+      "source_json": "Ni.json",
+      "source_json_sha256": "839452dba811d4ab3c3cc24f536dd036f121a796fb3e8d6fec90e7a9c1bad632",
+      "source_db": "Ni.db",
+      "hser_header": {
+        "title": "Ni.db HSER format: Converted from  test1.out",
+        "Nelems": 23,
+        "Nphases": 56,
+        "X": 4,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "Hf",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "Pt",
+          "Re",
+          "Ru",
+          "Si",
+          "Ta",
+          "Ti",
+          "V",
+          "W",
+          "Zr"
+        ]
+      },
+      "tdb_sha256": "e9a8dce0cace66dfe5613754ff7f4f5130e0127a46ee1fd860b18618c2ca1182",
+      "tdb_bytes": 2317905,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "Hf",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "Pt",
+        "Re",
+        "Ru",
+        "Si",
+        "Ta",
+        "Ti",
+        "V",
+        "W",
+        "Zr"
+      ],
+      "elements_hser_count": 23,
+      "elements_tdb_excl_va_count": 23,
+      "phases_hser_count": 56,
+      "phases_tdb_count": 56,
+      "stats": {
+        "hser_G_records": 2840,
+        "hser_L_records": 20399,
+        "hser_magnetic_nonzero_records": 157,
+        "skipped_empty_G": 30,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 6060,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 1,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 2810,
+        "nonzero_L_groups": 14338,
+        "TC_groups": 148,
+        "BMAGN_groups": 100,
+        "emitted_G": 2810,
+        "emitted_L": 14338,
+        "emitted_TC": 148,
+        "emitted_BMAGN": 100,
+        "emitted_total": 17396,
+        "magnetic_phases": 7
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "A4B_D1",
+          "tdb": "A4B_D1",
+          "mapped_calphad": "A4B_D1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BCC",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M3B",
+          "tdb": "CEMENTITE",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "CR3NI5SI2",
+          "tdb": "CR3NI5SI2",
+          "mapped_calphad": "CR3NI5SI2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CR5B3",
+          "tdb": "CR5B3",
+          "mapped_calphad": "CR5B3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CR3X_A15",
+          "tdb": "CUB_A15",
+          "mapped_calphad": "CUB_A15",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "DELTA",
+          "tdb": "DELTA",
+          "mapped_calphad": "DELTA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA\"",
+          "tdb": "DELTA_PRIME",
+          "mapped_calphad": "DELTA_PRIME",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ETA",
+          "tdb": "ETA",
+          "mapped_calphad": "ETA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "GAMMA_PRIME",
+          "tdb": "GAMMA_PRIME",
+          "mapped_calphad": "GAMMA_PRIME",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GRAPHITE",
+          "tdb": "GRAPHITE",
+          "mapped_calphad": "GRAPHITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "G_PHASE",
+          "tdb": "G_PHASE",
+          "mapped_calphad": "G_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2(C,N)",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "L10",
+          "tdb": "L10",
+          "mapped_calphad": "L10",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M23C6",
+          "tdb": "M23C6",
+          "mapped_calphad": "M23C6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2B_ORTH",
+          "tdb": "M2B_ORTH",
+          "mapped_calphad": "M2B_ORTH",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2B_TETR",
+          "tdb": "M2B_TETR",
+          "mapped_calphad": "M2B_TETR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2O3",
+          "tdb": "M2O3",
+          "mapped_calphad": "M2O3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2SIO4",
+          "tdb": "M2SIO4",
+          "mapped_calphad": "M2SIO4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3B2",
+          "tdb": "M3B2_TETR",
+          "mapped_calphad": "M3B2_TETR",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "M3O4",
+          "tdb": "M3O4",
+          "mapped_calphad": "M3O4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M6C",
+          "tdb": "M6C",
+          "mapped_calphad": "M6C",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M7C3",
+          "tdb": "M7C3",
+          "mapped_calphad": "M7C3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MB2",
+          "tdb": "MB2_C32",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "MB_ORTH",
+          "tdb": "MB_ORTH",
+          "mapped_calphad": "MB_ORTH",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MO_B2",
+          "tdb": "MO_B2",
+          "mapped_calphad": "MO_B2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MULLITE",
+          "tdb": "MULLITE",
+          "mapped_calphad": "MULLITE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MU",
+          "tdb": "MU_PHASE",
+          "mapped_calphad": "MU_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "NI2M",
+          "tdb": "NI2M",
+          "mapped_calphad": "NI2M",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI3SI_H",
+          "tdb": "NI3SI_H",
+          "mapped_calphad": "NI3SI_H",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI5M",
+          "tdb": "NI5M",
+          "mapped_calphad": "NI5M",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI5SI2",
+          "tdb": "NI5SI2",
+          "mapped_calphad": "NI5SI2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI7M2",
+          "tdb": "NI7M2",
+          "mapped_calphad": "NI7M2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NIMO",
+          "tdb": "NIMO",
+          "mapped_calphad": "NIMO",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PI_PHASE",
+          "tdb": "PI_PHASE",
+          "mapped_calphad": "PI_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "P_PHASE",
+          "tdb": "P_PHASE",
+          "mapped_calphad": "P_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "R_PHASE",
+          "tdb": "R_PHASE",
+          "mapped_calphad": "R_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIO2",
+          "tdb": "SIO2",
+          "mapped_calphad": "SIO2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SPINEL_AB2O4",
+          "tdb": "SPINEL_AB2O4",
+          "mapped_calphad": "SPINEL_AB2O4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "Z_PHASE",
+          "tdb": "Z_PHASE",
+          "mapped_calphad": "Z_PHASE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIGMA",
+          "tdb": "SIGMA",
+          "mapped_calphad": "SIGMA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NIAL",
+          "tdb": "B2_BCC",
+          "mapped_calphad": "B2_BCC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "LIQUID_O",
+          "tdb": "LIQUID__LIQUID_O",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MC",
+          "tdb": "FCC_A1__MC",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MN",
+          "tdb": "FCC_A1__MN",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "HCP_A3",
+          "tdb": "HCP_A3__HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "PTAL",
+          "tdb": "ALPT",
+          "mapped_calphad": "ALPT",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "PT2AL_H",
+          "tdb": "ALPT2_H",
+          "mapped_calphad": "ALPT2_H",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "PT2AL_L",
+          "tdb": "ALPT2_L",
+          "mapped_calphad": "ALPT2_L",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "PT3AL",
+          "tdb": "ALPT3",
+          "mapped_calphad": "ALPT3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "COBALT_HCP",
+          "tdb": "HCP_A3__COBALT_HCP",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "PT5AL3",
+          "tdb": "AL3PT5",
+          "mapped_calphad": "AL3PT5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ALN",
+          "tdb": "ALN",
+          "mapped_calphad": "ALN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [
+        {
+          "phase": "GAMMA_PRIME",
+          "tdb_key": "MN:AL,MN;0",
+          "first_param": "MN:AL,MN;0",
+          "kind": "L"
+        }
+      ],
+      "issues": []
+    },
+    "Solder": {
+      "system": "Solder",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Solder.tdb",
+      "source_json": "Solder.json",
+      "source_json_sha256": "beed1566eb9dbc2ccb99ea891ac2567e6fff20f4ae09b609700a2f617d8baf0f",
+      "source_db": "Solder.db",
+      "hser_header": {
+        "title": "Solder.db HSER format: Converted from  test1.out",
+        "Nelems": 11,
+        "Nphases": 91,
+        "X": 4,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Ag",
+          "Al",
+          "Au",
+          "Bi",
+          "Cu",
+          "In",
+          "Ni",
+          "Pb",
+          "Sb",
+          "Sn",
+          "Zn"
+        ]
+      },
+      "tdb_sha256": "ebba1b8d505af2cb13e5a3d0fea322b03b095a581f026249ce9d8b7250c0afa6",
+      "tdb_bytes": 221868,
+      "elements_hser": [
+        "Ag",
+        "Al",
+        "Au",
+        "Bi",
+        "Cu",
+        "In",
+        "Ni",
+        "Pb",
+        "Sb",
+        "Sn",
+        "Zn"
+      ],
+      "elements_hser_count": 11,
+      "elements_tdb_excl_va_count": 11,
+      "phases_hser_count": 91,
+      "phases_tdb_count": 91,
+      "stats": {
+        "hser_G_records": 331,
+        "hser_L_records": 894,
+        "hser_magnetic_nonzero_records": 0,
+        "skipped_empty_G": 0,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 27,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 331,
+        "nonzero_L_groups": 867,
+        "TC_groups": 0,
+        "BMAGN_groups": 0,
+        "emitted_G": 331,
+        "emitted_L": 867,
+        "emitted_TC": 0,
+        "emitted_BMAGN": 0,
+        "emitted_total": 1198,
+        "magnetic_phases": 0
+      },
+      "phase_names": [
+        {
+          "hser": "AG3SN",
+          "tdb": "A3B_L60",
+          "mapped_calphad": "A3B_L60",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "NIAL",
+          "tdb": "B2_BCC",
+          "mapped_calphad": "B2_BCC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "INSB",
+          "tdb": "AB_B3",
+          "mapped_calphad": "AB_B3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "AG9IN4",
+          "tdb": "AG9IN4",
+          "mapped_calphad": "AG9IN4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AGIN2",
+          "tdb": "AGIN2",
+          "mapped_calphad": "AGIN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2AU",
+          "tdb": "AL2AU",
+          "mapped_calphad": "AL2AU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL2CU",
+          "tdb": "AL2CU",
+          "mapped_calphad": "AL2CU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3AU8",
+          "tdb": "AL3AU8",
+          "mapped_calphad": "AL3AU8",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3NI",
+          "tdb": "AL3NI",
+          "mapped_calphad": "AL3NI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AL3NI2",
+          "tdb": "AL3NI2",
+          "mapped_calphad": "AL3NI2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI5AL3",
+          "tdb": "AL3NI5",
+          "mapped_calphad": "AL3NI5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ALAU",
+          "tdb": "ALAU",
+          "mapped_calphad": "ALAU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALAU4",
+          "tdb": "ALAU4",
+          "mapped_calphad": "ALAU4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI3AL",
+          "tdb": "GAMMA_PRIME",
+          "mapped_calphad": "GAMMA_PRIME",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ALPHA1_AUZN",
+          "tdb": "ALPHA1_AUZN",
+          "mapped_calphad": "ALPHA1_AUZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA2_AUZN",
+          "tdb": "ALPHA2_AUZN",
+          "mapped_calphad": "ALPHA2_AUZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA3_AUZN",
+          "tdb": "ALPHA3_AUZN",
+          "mapped_calphad": "ALPHA3_AUZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA_ALAU2",
+          "tdb": "ALPHA_ALAU2",
+          "mapped_calphad": "ALPHA_ALAU2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU11ZN14",
+          "tdb": "AU11ZN14",
+          "mapped_calphad": "AU11ZN14",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU2BI",
+          "tdb": "AU2BI",
+          "mapped_calphad": "AU2BI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU2PB",
+          "tdb": "AU2PB",
+          "mapped_calphad": "AU2PB",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU4IN3SN3",
+          "tdb": "AU4IN3SN3",
+          "mapped_calphad": "AU4IN3SN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU5SN",
+          "tdb": "AU5SN",
+          "mapped_calphad": "AU5SN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU5ZN3",
+          "tdb": "AU5ZN3",
+          "mapped_calphad": "AU5ZN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AU7IN3",
+          "tdb": "AU7IN3",
+          "mapped_calphad": "AU7IN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUIN",
+          "tdb": "AUIN",
+          "mapped_calphad": "AUIN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUIN2",
+          "tdb": "AUIN2",
+          "mapped_calphad": "AUIN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUNI2SN4",
+          "tdb": "AUNI2SN4",
+          "mapped_calphad": "AUNI2SN4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUPB2",
+          "tdb": "AUPB2",
+          "mapped_calphad": "AUPB2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUPB3",
+          "tdb": "AUPB3",
+          "mapped_calphad": "AUPB3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUSB2",
+          "tdb": "AUSB2",
+          "mapped_calphad": "AUSB2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUSN2",
+          "tdb": "AUSN2",
+          "mapped_calphad": "AUSN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "AUSN4",
+          "tdb": "AUSN4",
+          "mapped_calphad": "AUSN4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU6SN5",
+          "tdb": "B81",
+          "mapped_calphad": "B81",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "CU6SN5_PRIME",
+          "tdb": "B81_PRIME",
+          "mapped_calphad": "B81_PRIME",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "SN",
+          "tdb": "BCT_A5",
+          "mapped_calphad": "BCT_A5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BETA_ALAU2",
+          "tdb": "BETA_ALAU2",
+          "mapped_calphad": "BETA_ALAU2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BETA_AUIN_H",
+          "tdb": "BETA_AUIN_H",
+          "mapped_calphad": "BETA_AUIN_H",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BETA_AUIN_L",
+          "tdb": "BETA_AUIN_L",
+          "mapped_calphad": "BETA_AUIN_L",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BETA_CUSB",
+          "tdb": "BETA_CUSB",
+          "mapped_calphad": "BETA_CUSB",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BETA_NIZN",
+          "tdb": "BETA_NIZN",
+          "mapped_calphad": "BETA_NIZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BI3IN5",
+          "tdb": "BI3IN5",
+          "mapped_calphad": "BI3IN5",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BI3NI",
+          "tdb": "BI3NI",
+          "mapped_calphad": "BI3NI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BIIN",
+          "tdb": "BIIN",
+          "mapped_calphad": "BIIN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BIIN2",
+          "tdb": "BIIN2",
+          "mapped_calphad": "BIIN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU10SN3",
+          "tdb": "CU10SN3",
+          "mapped_calphad": "CU10SN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU11IN9",
+          "tdb": "CU11IN9",
+          "mapped_calphad": "CU11IN9",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU11SB2",
+          "tdb": "CU11SB2",
+          "mapped_calphad": "CU11SB2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU2IN3SN",
+          "tdb": "CU2IN3SN",
+          "mapped_calphad": "CU2IN3SN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU2SB",
+          "tdb": "CU2SB",
+          "mapped_calphad": "CU2SB",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU3SN",
+          "tdb": "CU3SN",
+          "mapped_calphad": "CU3SN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU41SN11",
+          "tdb": "CU41SN11",
+          "mapped_calphad": "CU41SN11",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU7IN3",
+          "tdb": "CU7IN3",
+          "mapped_calphad": "CU7IN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CU9SB2",
+          "tdb": "CU9SB2",
+          "mapped_calphad": "CU9SB2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "DELTA_ALCU",
+          "tdb": "DELTA_ALCU",
+          "mapped_calphad": "DELTA_ALCU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "EPSILON1_AUZN",
+          "tdb": "EPSILON1_AUZN",
+          "mapped_calphad": "EPSILON1_AUZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "EPSILON_ALCU",
+          "tdb": "EPSILON_ALCU",
+          "mapped_calphad": "EPSILON_ALCU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "EPSILON_PBIN",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ETA_ALCU",
+          "tdb": "ETA_ALCU",
+          "mapped_calphad": "ETA_ALCU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ETA_CUIN_L",
+          "tdb": "ETA_CUIN_L",
+          "mapped_calphad": "ETA_CUIN_L",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "FCC_A1",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA2_AUZN",
+          "tdb": "GAMMA2_AUZN",
+          "mapped_calphad": "GAMMA2_AUZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA3_AUZN",
+          "tdb": "GAMMA3_AUZN",
+          "mapped_calphad": "GAMMA3_AUZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA_ALAU2",
+          "tdb": "GAMMA_ALAU2",
+          "mapped_calphad": "GAMMA_ALAU2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA_AUIN",
+          "tdb": "GAMMA_AUIN",
+          "mapped_calphad": "GAMMA_AUIN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "GAMMA_CUIN",
+          "tdb": "GAMMA_CUIN",
+          "mapped_calphad": "GAMMA_CUIN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZETA_AG(SN,IN)",
+          "tdb": "HCP_A3__ZETA_AG_SN_IN",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "IN7NI3",
+          "tdb": "IN7NI3",
+          "mapped_calphad": "IN7NI3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "IN9NI13",
+          "tdb": "IN9NI13",
+          "mapped_calphad": "IN9NI13",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "INNI",
+          "tdb": "INNI",
+          "mapped_calphad": "INNI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "INSN_GAMMA",
+          "tdb": "INSN_GAMMA",
+          "mapped_calphad": "INSN_GAMMA",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI3SN4",
+          "tdb": "NI3SN4",
+          "mapped_calphad": "NI3SN4",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NI5SB2",
+          "tdb": "NI5SB2",
+          "mapped_calphad": "NI5SB2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NISB2",
+          "tdb": "NISB2",
+          "mapped_calphad": "NISB2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "NIZN8",
+          "tdb": "NIZN8",
+          "mapped_calphad": "NIZN8",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PB",
+          "tdb": "FCC_A1__PB",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "PSI_AUIN",
+          "tdb": "PSI_AUIN",
+          "mapped_calphad": "PSI_AUIN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BI",
+          "tdb": "RHOMBO_A7",
+          "mapped_calphad": "RHOMBO_A7",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "SB17ZN23_H",
+          "tdb": "SB17ZN23_H",
+          "mapped_calphad": "SB17ZN23_H",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SB17ZN23_L",
+          "tdb": "SB17ZN23_L",
+          "mapped_calphad": "SB17ZN23_L",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SB19ZN31",
+          "tdb": "SB19ZN31",
+          "mapped_calphad": "SB19ZN31",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SB2SN3",
+          "tdb": "SB2SN3",
+          "mapped_calphad": "SB2SN3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SB4ZN6",
+          "tdb": "SB4ZN6",
+          "mapped_calphad": "SB4ZN6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SB9ZN11",
+          "tdb": "SB9ZN11",
+          "mapped_calphad": "SB9ZN11",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SBSN",
+          "tdb": "SBSN",
+          "mapped_calphad": "SBSN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SBZN",
+          "tdb": "SBZN",
+          "mapped_calphad": "SBZN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "IN",
+          "tdb": "TETR_A6",
+          "mapped_calphad": "TETR_A6",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BETA_IN",
+          "tdb": "TETR_ALPHA1",
+          "mapped_calphad": "TETR_ALPHA1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ZETA_ALCU",
+          "tdb": "ZETA_ALCU",
+          "mapped_calphad": "ZETA_ALCU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZN",
+          "tdb": "HCP_A3__ZN",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": true,
+          "renamed": true
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [],
+      "issues": []
+    },
+    "ss": {
+      "system": "ss",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "ss.tdb",
+      "source_json": "ss.json",
+      "source_json_sha256": "22d22cebc6677a89739708bb82cf1b493ce960961bd050c86b0df03ef73bd2a2",
+      "source_db": "ss.db",
+      "hser_header": {
+        "title": "ss.db HSER format: Converted from  test1.out",
+        "Nelems": 21,
+        "Nphases": 31,
+        "X": 3,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Co",
+          "Cr",
+          "Cu",
+          "Fe",
+          "Mg",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "P",
+          "S",
+          "Si",
+          "Ta",
+          "Ti",
+          "V",
+          "W"
+        ]
+      },
+      "tdb_sha256": "d3446c92aad707b12c1f592ef06b2586848f6c2e3a6b5930ba7b5a5cd362f24e",
+      "tdb_bytes": 1032532,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Co",
+        "Cr",
+        "Cu",
+        "Fe",
+        "Mg",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "P",
+        "S",
+        "Si",
+        "Ta",
+        "Ti",
+        "V",
+        "W"
+      ],
+      "elements_hser_count": 21,
+      "elements_tdb_excl_va_count": 21,
+      "phases_hser_count": 31,
+      "phases_tdb_count": 31,
+      "stats": {
+        "hser_G_records": 1436,
+        "hser_L_records": 7144,
+        "hser_magnetic_nonzero_records": 139,
+        "skipped_empty_G": 10,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 1808,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 2,
+        "nonempty_G_groups": 1426,
+        "nonzero_L_groups": 5336,
+        "TC_groups": 131,
+        "BMAGN_groups": 90,
+        "emitted_G": 1426,
+        "emitted_L": 5336,
+        "emitted_TC": 131,
+        "emitted_BMAGN": 90,
+        "emitted_total": 6983,
+        "magnetic_phases": 6
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALN",
+          "tdb": "ALN",
+          "mapped_calphad": "ALN",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "(FE,NI)AL",
+          "tdb": "B2_BCC",
+          "mapped_calphad": "B2_BCC",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "FERRITE",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "CEMENTITE",
+          "tdb": "CEMENTITE",
+          "mapped_calphad": "CEMENTITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CHI",
+          "tdb": "CHI_A12",
+          "mapped_calphad": "CHI_A12",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "AUSTENITE",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "G_PHASE",
+          "tdb": "G_PHASE",
+          "mapped_calphad": "G_PHASE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2(C,N)",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M23C6",
+          "tdb": "M23C6",
+          "mapped_calphad": "M23C6",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2O3",
+          "tdb": "M2O3",
+          "mapped_calphad": "M2O3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2P",
+          "tdb": "M2P",
+          "mapped_calphad": "M2P",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M2SIO4",
+          "tdb": "M2SIO4",
+          "mapped_calphad": "M2SIO4",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3O4",
+          "tdb": "M3O4",
+          "mapped_calphad": "M3O4",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M3P",
+          "tdb": "M3P",
+          "mapped_calphad": "M3P",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M6C",
+          "tdb": "M6C",
+          "mapped_calphad": "M6C",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M7C3",
+          "tdb": "M7C3",
+          "mapped_calphad": "M7C3",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MNS",
+          "tdb": "MNS",
+          "mapped_calphad": "MNS",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MO_B2",
+          "tdb": "MO_B2",
+          "mapped_calphad": "MO_B2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MS_B81",
+          "tdb": "MS_B81",
+          "mapped_calphad": "MS_B81",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MULLITE",
+          "tdb": "MULLITE",
+          "mapped_calphad": "MULLITE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "PI_PHASE",
+          "tdb": "PI_PHASE",
+          "mapped_calphad": "PI_PHASE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIGMA",
+          "tdb": "SIGMA",
+          "mapped_calphad": "SIGMA",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SIO2",
+          "tdb": "SIO2",
+          "mapped_calphad": "SIO2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "SPINEL_AB2O4",
+          "tdb": "SPINEL_AB2O4",
+          "mapped_calphad": "SPINEL_AB2O4",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "Z_PHASE",
+          "tdb": "Z_PHASE",
+          "mapped_calphad": "Z_PHASE",
+          "source": "phase_name_map_full_global_unique",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "M(C,N)",
+          "tdb": "FCC_A1__M_C_N",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "MN",
+          "tdb": "FCC_A1__MN",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "CU",
+          "tdb": "FCC_A1__CU",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        },
+        {
+          "hser": "ALPHA_CR",
+          "tdb": "BCC_A2__ALPHA_CR",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full_global_unique",
+          "collision": true,
+          "renamed": true
+        }
+      ],
+      "reclassified_examples": [
+        {
+          "phase": "FERRITE",
+          "param": "CO,FE:VA;0",
+          "nums": [
+            2,
+            1,
+            5,
+            -1,
+            22,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tdb_key": "CO,FE:VA;1",
+          "magnetic": [
+            0.0,
+            0.24
+          ]
+        },
+        {
+          "phase": "ALPHA_CR",
+          "param": "CO,FE:VA;0",
+          "nums": [
+            2,
+            1,
+            5,
+            -1,
+            22,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "tdb_key": "CO,FE:VA;1",
+          "magnetic": [
+            0.0,
+            0.24
+          ]
+        }
+      ],
+      "duplicate_examples": [],
+      "issues": []
+    },
+    "Ti": {
+      "system": "Ti",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Ti.tdb",
+      "source_json": "Ti.json",
+      "source_json_sha256": "936d1cca103e4c5c9a657fce5e6cae70b2dadcddc4f2d5a9679b8004b9169698",
+      "source_db": "Ti.db",
+      "hser_header": {
+        "title": "Ti.db HSER format: Converted from  test1.out",
+        "Nelems": 21,
+        "Nphases": 20,
+        "X": 3,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "Al",
+          "B",
+          "C",
+          "Cr",
+          "Cu",
+          "Fe",
+          "H",
+          "Mn",
+          "Mo",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "Re",
+          "Ru",
+          "Si",
+          "Sn",
+          "Ta",
+          "Ti",
+          "V",
+          "Zr"
+        ]
+      },
+      "tdb_sha256": "9c038e523eb8e1c051af793b5cdfcb46b77722bb5a9dcd813e8e682d650b8982",
+      "tdb_bytes": 497160,
+      "elements_hser": [
+        "Al",
+        "B",
+        "C",
+        "Cr",
+        "Cu",
+        "Fe",
+        "H",
+        "Mn",
+        "Mo",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "Re",
+        "Ru",
+        "Si",
+        "Sn",
+        "Ta",
+        "Ti",
+        "V",
+        "Zr"
+      ],
+      "elements_hser_count": 21,
+      "elements_tdb_excl_va_count": 21,
+      "phases_hser_count": 20,
+      "phases_tdb_count": 20,
+      "stats": {
+        "hser_G_records": 691,
+        "hser_L_records": 3808,
+        "hser_magnetic_nonzero_records": 0,
+        "skipped_empty_G": 77,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 686,
+        "skipped_zero_L_wildcard": 7,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 614,
+        "nonzero_L_groups": 3115,
+        "TC_groups": 0,
+        "BMAGN_groups": 0,
+        "emitted_G": 614,
+        "emitted_L": 3115,
+        "emitted_TC": 0,
+        "emitted_BMAGN": 0,
+        "emitted_total": 3729,
+        "magnetic_phases": 0
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA_TIMN",
+          "tdb": "ALPHA_TIMN",
+          "mapped_calphad": "ALPHA_TIMN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "BETA",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BETA_TIMN",
+          "tdb": "BETA_TIMN",
+          "mapped_calphad": "BETA_TIMN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "C15_FCC",
+          "tdb": "C15_FCC",
+          "mapped_calphad": "C15_FCC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "CHI_A12",
+          "tdb": "CHI_A12",
+          "mapped_calphad": "CHI_A12",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MC",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "GAS",
+          "tdb": "GAS",
+          "mapped_calphad": "GAS",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ALPHA",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TIB2",
+          "tdb": "MB2_C32",
+          "mapped_calphad": "MB2_C32",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "TIH2",
+          "tdb": "MH2",
+          "mapped_calphad": "MH2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "SIC",
+          "tdb": "SIC",
+          "mapped_calphad": "SIC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TI2CU",
+          "tdb": "TI2CU",
+          "mapped_calphad": "TI2CU",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TI2NI",
+          "tdb": "TI2NI",
+          "mapped_calphad": "TI2NI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TI3AL",
+          "tdb": "TI3AL",
+          "mapped_calphad": "TI3AL",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TI5SI3",
+          "tdb": "TI5SI3",
+          "mapped_calphad": "TI5SI3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "TIB",
+          "tdb": "MB_ORTH",
+          "mapped_calphad": "MB_ORTH",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "TIM_B2",
+          "tdb": "B2_BCC",
+          "mapped_calphad": "B2_BCC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "TIZRSI",
+          "tdb": "TIZRSI",
+          "mapped_calphad": "TIZRSI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [],
+      "issues": []
+    },
+    "Zr": {
+      "system": "Zr",
+      "date": "2026-12-17",
+      "generator": "tools/hser_to_tdb.py",
+      "tdb_file": "Zr.tdb",
+      "source_json": "Zr.json",
+      "source_json_sha256": "e9d557c85f300c238de692337003c6573ba805a62deada3bb5bbc5a318ab4b14",
+      "source_db": "Zr.db",
+      "hser_header": {
+        "title": "Zr.db HSER format: Converted from  test1.out",
+        "Nelems": 12,
+        "Nphases": 17,
+        "X": 3,
+        "c1": 11,
+        "c2": 1,
+        "Tmax": 6000.0,
+        "flags": [
+          -2,
+          -3
+        ],
+        "elements": [
+          "C",
+          "Cr",
+          "Fe",
+          "H",
+          "Hf",
+          "N",
+          "Nb",
+          "Ni",
+          "O",
+          "Si",
+          "Sn",
+          "Zr"
+        ]
+      },
+      "tdb_sha256": "b7f01f604ef0dbac528b1006edec658416f912f4548efd6d27deff3770cd7cdf",
+      "tdb_bytes": 79863,
+      "elements_hser": [
+        "C",
+        "Cr",
+        "Fe",
+        "H",
+        "Hf",
+        "N",
+        "Nb",
+        "Ni",
+        "O",
+        "Si",
+        "Sn",
+        "Zr"
+      ],
+      "elements_hser_count": 12,
+      "elements_tdb_excl_va_count": 12,
+      "phases_hser_count": 17,
+      "phases_tdb_count": 17,
+      "stats": {
+        "hser_G_records": 189,
+        "hser_L_records": 489,
+        "hser_magnetic_nonzero_records": 0,
+        "skipped_empty_G": 29,
+        "skipped_zero_G": 0,
+        "skipped_zero_L": 80,
+        "skipped_zero_L_wildcard": 0,
+        "skipped_zero_L_duplicate_merged": 0,
+        "merged_duplicate_L_groups": 0,
+        "reclassified_binary_neg_exp_to_order1": 0,
+        "nonempty_G_groups": 160,
+        "nonzero_L_groups": 409,
+        "TC_groups": 0,
+        "BMAGN_groups": 0,
+        "emitted_G": 160,
+        "emitted_L": 409,
+        "emitted_TC": 0,
+        "emitted_BMAGN": 0,
+        "emitted_total": 569,
+        "magnetic_phases": 0
+      },
+      "phase_names": [
+        {
+          "hser": "LIQUID",
+          "tdb": "LIQUID",
+          "mapped_calphad": "LIQUID",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "A5B3",
+          "tdb": "A5B3_HP16",
+          "mapped_calphad": "A5B3_HP16",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "BETA",
+          "tdb": "BCC_A2",
+          "mapped_calphad": "BCC_A2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "C15_FCC",
+          "tdb": "C15_FCC",
+          "mapped_calphad": "C15_FCC",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR(C,N)",
+          "tdb": "FCC_A1",
+          "mapped_calphad": "FCC_A1",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ALPHA",
+          "tdb": "HCP_A3",
+          "mapped_calphad": "HCP_A3",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "LAVES",
+          "tdb": "LAVES",
+          "mapped_calphad": "LAVES",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "MH2",
+          "tdb": "MH2",
+          "mapped_calphad": "MH2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR2M",
+          "tdb": "ZR2M_C16",
+          "mapped_calphad": "ZR2M_C16",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": true
+        },
+        {
+          "hser": "ZR2SI",
+          "tdb": "ZR2SI",
+          "mapped_calphad": "ZR2SI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR3FE",
+          "tdb": "ZR3FE",
+          "mapped_calphad": "ZR3FE",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR3SI",
+          "tdb": "ZR3SI",
+          "mapped_calphad": "ZR3SI",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR3SI2",
+          "tdb": "ZR3SI2",
+          "mapped_calphad": "ZR3SI2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR5FE4NB",
+          "tdb": "ZR5FE4NB",
+          "mapped_calphad": "ZR5FE4NB",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR7FESN2",
+          "tdb": "ZR7FESN2",
+          "mapped_calphad": "ZR7FESN2",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZRSN2",
+          "tdb": "ZRSN2",
+          "mapped_calphad": "ZRSN2",
+          "source": "hser_name_no_calphad_equivalent",
+          "collision": false,
+          "renamed": false
+        },
+        {
+          "hser": "ZR4SN",
+          "tdb": "ZR4SN",
+          "mapped_calphad": "ZR4SN",
+          "source": "phase_name_map_full",
+          "collision": false,
+          "renamed": false
+        }
+      ],
+      "reclassified_examples": [],
+      "duplicate_examples": [],
+      "issues": []
+    }
+  },
+  "totals": {
+    "systems": 11,
+    "elements_per_system_sum": 216,
+    "phases": 459,
+    "hser_G_records": 12115,
+    "hser_L_records": 62317,
+    "emitted_G": 11907,
+    "emitted_L": 45086,
+    "emitted_TC": 736,
+    "emitted_BMAGN": 509,
+    "emitted_total": 58238,
+    "tdb_bytes": 8820264
+  }
+}
