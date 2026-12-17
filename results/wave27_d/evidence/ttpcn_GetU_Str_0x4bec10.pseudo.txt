@@ -1,0 +1,6 @@
+
+/* GetU_Str(double) */
+float10 __cdecl GetU_Str(double param_1)
+{
+  return (float10)param_1 / ((float10)1 - (float10)param_1);
+}

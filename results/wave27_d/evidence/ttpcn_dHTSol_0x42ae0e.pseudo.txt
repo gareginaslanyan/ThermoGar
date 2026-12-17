@@ -1,0 +1,232 @@
+
+/* dHTSol(double, double, std::string, std::vector<std::string, std::allocator<std::string > >,
+   std::vector<double, std::allocator<double> >) */
+float10 __cdecl dHTSol(undefined4 param_1,undefined4 param_2_00,double param_2)
+{
+  double dVar1;
+  bool bVar2;
+  undefined8 *puVar3;
+  double *pdVar4;
+  double *pdVar5;
+  ostream *poVar6;
+  string *psVar7;
+  vector<std::string,std::allocator<std::string>> *this;
+  map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string_const,std::string>>>
+  *this_00;
+  string *this_01;
+  string *this_02;
+  string *this_03;
+  string *extraout_ECX;
+  string *extraout_ECX_00;
+  string *extraout_ECX_01;
+  vector<double,std::allocator<double>> *extraout_ECX_02;
+  string *this_04;
+  vector<double,std::allocator<double>> *extraout_ECX_03;
+  string *this_05;
+  vector<double,std::allocator<double>> *extraout_ECX_04;
+  vector<double,std::allocator<double>> *this_06;
+  vector<double,std::allocator<double>> *this_07;
+  vector<double,std::allocator<double>> *this_08;
+  uint extraout_ECX_05;
+  uint extraout_ECX_06;
+  uint extraout_ECX_07;
+  uint extraout_ECX_08;
+  uint uVar8;
+  uint extraout_ECX_09;
+  string *this_09;
+  string *this_10;
+  string *this_11;
+  uint extraout_ECX_10;
+  uint extraout_ECX_11;
+  string *this_12;
+  string *this_13;
+  string *this_14;
+  uint extraout_ECX_12;
+  uint extraout_ECX_13;
+  string *this_15;
+  string *this_16;
+  string *this_17;
+  uint extraout_ECX_14;
+  uint extraout_ECX_15;
+  uint extraout_ECX_16;
+  uint extraout_ECX_17;
+  uint extraout_ECX_18;
+  uint extraout_ECX_19;
+  uint extraout_ECX_20;
+  uint extraout_ECX_21;
+  uint extraout_ECX_22;
+  ostream *this_18;
+  uint extraout_ECX_23;
+  uint extraout_ECX_24;
+  uint extraout_ECX_25;
+  uint extraout_ECX_26;
+  vector<double,std::allocator<double>> *this_19;
+  vector<double,std::allocator<double>> *this_20;
+  vector<double,std::allocator<double>> *this_21;
+  string *this_22;
+  string *this_23;
+  float10 fVar9;
+  string local_ec [16];
+  string local_dc [16];
+  string local_cc [28];
+  int local_b0;
+  undefined1 local_ac [16];
+  undefined1 local_9c [16];
+  undefined1 local_8c [16];
+  string local_7c [16];
+  string local_6c [24];
+  double local_54;
+  int local_48;
+  int local_44;
+  int local_40;
+  double local_3c;
+  double local_34;
+  double local_2c;
+  double local_24;
+  __Unwind_SjLj_Register();
+  local_24 = 0.0;
+  local_2c = 0.0;
+  local_34 = 0.0;
+  local_3c = 0.0;
+  local_40 = 0;
+  local_44 = 0;
+  local_48 = std::vector<std::string,std::allocator<std::string>>::size(this);
+  local_54 = 0.0;
+  std::
+  map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string_const,std::string>>>
+  ::operator[](this_00,(string *)&_configMap);
+  std::string::string(this_01,local_6c);
+  std::string::string(this_02);
+  std::string::operator=(this_03,local_7c);
+  bVar2 = std::operator==(local_6c,"FCC-NI");
+  psVar7 = extraout_ECX;
+  if (((bVar2) || (bVar2 = std::operator==(local_6c,"FCC-FE"), psVar7 = extraout_ECX_00, bVar2)) ||
+     (bVar2 = std::operator==(local_6c,"FCC-CO"), psVar7 = extraout_ECX_01, bVar2)) {
+    std::string::operator=(psVar7,(char *)local_7c);
+    this_06 = extraout_ECX_02;
+  }
+  else {
+    bVar2 = std::operator==(local_6c,"BCC-FE");
+    if (bVar2) {
+      std::string::operator=(this_04,(char *)local_7c);
+      this_06 = extraout_ECX_03;
+    }
+    else {
+      bVar2 = std::operator==(local_6c,"BCC-TI");
+      this_06 = (vector<double,std::allocator<double>> *)this_05;
+      if (bVar2) {
+        std::string::operator=(this_05,(char *)local_7c);
+        this_06 = extraout_ECX_04;
+      }
+    }
+  }
+  std::vector<double,std::allocator<double>>::vector(this_06,(uint)local_8c);
+  std::vector<double,std::allocator<double>>::vector(this_07,(uint)local_9c);
+  std::vector<double,std::allocator<double>>::vector(this_08,(uint)local_ac);
+  uVar8 = extraout_ECX_05;
+  for (local_b0 = 0; local_b0 < local_48; local_b0 = local_b0 + 1) {
+    puVar3 = (undefined8 *)std::vector<double,std::allocator<double>>::operator[](uVar8);
+    *puVar3 = 0x3fe4cccccccccccd;
+    puVar3 = (undefined8 *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_06);
+    *puVar3 = 0x4059000000000000;
+    puVar3 = (undefined8 *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_07);
+    *puVar3 = 0x40ab580000000000;
+    uVar8 = extraout_ECX_08;
+  }
+  for (local_40 = 0; local_40 < local_48; local_40 = local_40 + 1) {
+    std::vector<std::string,std::allocator<std::string>>::operator[](uVar8);
+    std::operator+(local_ec,(char *)local_7c);
+    std::operator+(local_dc,local_ec);
+    std::operator+(local_cc,(char *)local_dc);
+    fVar9 = (float10)extractValue();
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_09);
+    *pdVar4 = (double)fVar9;
+    std::string::~string(this_09);
+    std::string::~string(this_10);
+    std::string::~string(this_11);
+    std::vector<std::string,std::allocator<std::string>>::operator[](extraout_ECX_10);
+    std::operator+(local_cc,(char *)local_7c);
+    std::operator+(local_dc,local_cc);
+    std::operator+(local_ec,(char *)local_dc);
+    fVar9 = (float10)extractValue();
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_11);
+    *pdVar4 = (double)fVar9;
+    std::string::~string(this_12);
+    std::string::~string(this_13);
+    std::string::~string(this_14);
+    std::vector<std::string,std::allocator<std::string>>::operator[](extraout_ECX_12);
+    std::operator+(local_cc,(char *)local_7c);
+    std::operator+(local_dc,local_cc);
+    std::operator+(local_ec,(char *)local_dc);
+    fVar9 = (float10)extractValue();
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_13);
+    *pdVar4 = (double)fVar9;
+    std::string::~string(this_15);
+    std::string::~string(this_16);
+    std::string::~string(this_17);
+    uVar8 = extraout_ECX_14;
+  }
+  for (local_44 = 0; local_44 < local_48; local_44 = local_44 + 1) {
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](uVar8);
+    if ((*pdVar4 != 0.0) || (uVar8 = extraout_ECX_15, NAN(*pdVar4))) {
+      pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_15);
+      local_54 = local_54 + *pdVar4;
+      uVar8 = extraout_ECX_16;
+    }
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](uVar8);
+    pdVar5 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_17);
+    local_2c = local_2c + *pdVar4 * *pdVar5;
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_18);
+    pdVar5 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_19);
+    local_34 = local_34 + *pdVar4 * *pdVar5;
+    pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_20);
+    pdVar5 = (double *)std::vector<double,std::allocator<double>>::operator[](extraout_ECX_21);
+    local_3c = local_3c + *pdVar4 * *pdVar5;
+    uVar8 = extraout_ECX_22;
+  }
+  if (local_54 == 0.0) {
+    poVar6 = std::operator<<((ostream *)&std::cout,"Boooooo");
+    std::ostream::operator<<(this_18,(_func_ostream_ptr_ostream_ptr *)poVar6);
+  }
+  local_2c = local_2c / local_54;
+  local_34 = local_34 / local_54;
+  local_3c = local_3c / local_54;
+  bVar2 = std::operator==(local_6c,"BCC-FE");
+  if (bVar2) {
+    uVar8 = extraout_ECX_23;
+    for (local_b0 = 0; local_b0 < local_48; local_b0 = local_b0 + 1) {
+      psVar7 = (string *)std::vector<std::string,std::allocator<std::string>>::operator[](uVar8);
+      bVar2 = std::operator==(psVar7,"Fe");
+      uVar8 = extraout_ECX_24;
+      if (bVar2) {
+LAB_0042b939:
+        pdVar4 = (double *)std::vector<double,std::allocator<double>>::operator[](uVar8);
+        uVar8 = extraout_ECX_26;
+        if (0.99 <= *pdVar4) {
+          local_2c = 0.75;
+          local_34 = 0.0;
+          local_3c = 5000.0;
+        }
+      }
+      else {
+        psVar7 = (string *)
+                 std::vector<std::string,std::allocator<std::string>>::operator[](extraout_ECX_24);
+        bVar2 = std::operator==(psVar7,"FE");
+        uVar8 = extraout_ECX_25;
+        if (bVar2) goto LAB_0042b939;
+      }
+    }
+  }
+  local_34 = local_34 * 1000000.0;
+  dVar1 = local_2c * param_2 + local_34;
+  fVar9 = (float10)exp();
+  dVar1 = (double)((float10)param_2 - ((float10)1 - fVar9) * (float10)dVar1);
+  local_24 = dVar1;
+  std::vector<double,std::allocator<double>>::~vector(this_19);
+  std::vector<double,std::allocator<double>>::~vector(this_20);
+  std::vector<double,std::allocator<double>>::~vector(this_21);
+  std::string::~string(this_22);
+  std::string::~string(this_23);
+  __Unwind_SjLj_Unregister();
+  return (float10)dVar1;
+}

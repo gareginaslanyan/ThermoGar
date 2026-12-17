@@ -1,0 +1,146 @@
+{
+ "schema": "thermogar-jmatpro-flow-srs-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/srs.def, configs/str_comp.def, configs/sh.cfg, dbs/property/Flow_Stress.CDB; constants transcribed from ttpcn.exe, heist.exe and fcreep.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are copied unchanged from the JMatPro 7 files; the exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "source": {
+  "file": "configs/srs.def",
+  "sha256": "7681aa4667eccacb35f07836e81092505e196de472ff634d93bccf81dada3b98",
+  "bytes": 677,
+  "line_count": 26
+ },
+ "alloy_to_structure": {
+  "General Steel": "BCC-FE",
+  "Ferritic Stainless Steel": "BCC-FE",
+  "Duplex Stainless Steel": "BCC-FE",
+  "Austenitic Stainless Steel": "FCC-FE",
+  "Cobalt Alloy": "FCC-CO",
+  "Nickel Based Superalloy": "FCC-NI",
+  "NiFe Based Superalloy": "FCC-NI",
+  "Single Crystal": "FCC-NI",
+  "Titanium Alloy": "BCC-TI"
+ },
+ "structures": {
+  "FCC-FE": {
+   "StrainRateSensitivity": 0.035,
+   "raw": "0.035",
+   "line": 14
+  },
+  "BCC-FE": {
+   "StrainRateSensitivity": 0.018,
+   "raw": "0.018",
+   "line": 17
+  },
+  "FCC-NI": {
+   "StrainRateSensitivity": 0.01,
+   "raw": "0.01",
+   "line": 20
+  },
+  "FCC-CO": {
+   "StrainRateSensitivity": 0.01,
+   "raw": "0.01",
+   "line": 23
+  },
+  "BCC-TI": {
+   "StrainRateSensitivity": 0.018,
+   "raw": "0.018",
+   "line": 26
+  }
+ },
+ "entries": [
+  {
+   "line": 3,
+   "key": "General Steel",
+   "raw": "BCC-FE"
+  },
+  {
+   "line": 4,
+   "key": "Ferritic Stainless Steel",
+   "raw": "BCC-FE"
+  },
+  {
+   "line": 5,
+   "key": "Duplex Stainless Steel",
+   "raw": "BCC-FE"
+  },
+  {
+   "line": 6,
+   "key": "Austenitic Stainless Steel",
+   "raw": "FCC-FE"
+  },
+  {
+   "line": 7,
+   "key": "Cobalt Alloy",
+   "raw": "FCC-CO"
+  },
+  {
+   "line": 8,
+   "key": "Nickel Based Superalloy",
+   "raw": "FCC-NI"
+  },
+  {
+   "line": 9,
+   "key": "NiFe Based Superalloy",
+   "raw": "FCC-NI"
+  },
+  {
+   "line": 10,
+   "key": "Single Crystal",
+   "raw": "FCC-NI"
+  },
+  {
+   "line": 11,
+   "key": "Titanium Alloy",
+   "raw": "BCC-TI"
+  },
+  {
+   "line": 14,
+   "key": "FCC-FE,StrainRateSensitivity",
+   "raw": "0.035"
+  },
+  {
+   "line": 17,
+   "key": "BCC-FE,StrainRateSensitivity",
+   "raw": "0.018"
+  },
+  {
+   "line": 20,
+   "key": "FCC-NI,StrainRateSensitivity",
+   "raw": "0.01"
+  },
+  {
+   "line": 23,
+   "key": "FCC-CO,StrainRateSensitivity",
+   "raw": "0.01"
+  },
+  {
+   "line": 26,
+   "key": "BCC-TI,StrainRateSensitivity",
+   "raw": "0.018"
+  }
+ ],
+ "comments": [
+  {
+   "line": 1,
+   "text": "#This is to change strain rate sensitivity"
+  },
+  {
+   "line": 13,
+   "text": "# Austenitic Stainless Steel"
+  },
+  {
+   "line": 16,
+   "text": "# General Steel, Ferritic and Duplex Stainless Steel"
+  },
+  {
+   "line": 19,
+   "text": "# Nickel, NiFe superalloys and Single Crystal"
+  },
+  {
+   "line": 22,
+   "text": "# Cobalt alloy"
+  },
+  {
+   "line": 25,
+   "text": "# Titanium Alloy"
+  }
+ ]
+}

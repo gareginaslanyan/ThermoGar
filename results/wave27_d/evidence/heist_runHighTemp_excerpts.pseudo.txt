@@ -1,0 +1,375 @@
+# heist.exe runHighTemp (VA 0x40d3ae): excerpts of Ghidra 12.2 pseudocode
+# REA 6.9.0, exported 2026-12-17; full file in scratch was 640515 bytes / 9058 lines
+# (not committed because of size). Line numbers below are original pseudocode lines.
+# Decompiler variable names are artefacts; brackets [EBP-...] and constants are from the binary.
+
+===============================================================================
+# srs.def: initial m and reference rate 3.33e-5 (lines 3006-3075)
+===============================================================================
+  piVar8 = (int *)std::
+                  map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string_const,std::string>>>
+                  ::operator[](extraout_ECX_11,0x47f100,local_33c);
+  std::string::string(extraout_ECX_12,local_6cc,piVar8);
+  local_cec = 0xe5;
+  std::operator+((int *)local_6ec,local_6cc,",StrainRateSensitivity");
+  local_cec = 0xe4;
+  fVar28 = extractValue(this_10,(int *)local_6ec,0);
+  local_6d4 = (double)fVar28;
+  local_cec = 0xe5;
+  std::string::~string(this_11,(int *)local_6ec);
+  psVar6 = std::operator<<((sentry *)&std::cout,"The Initial Strain Rate Sensitivity is: ");
+  piVar8 = std::ostream::operator<<(extraout_ECX_13,(int *)psVar6);
+  std::ostream::operator<<(extraout_ECX_14,piVar8,std::endl<char,std::char_traits<char>>);
+  bVar5 = std::operator==(extraout_ECX_15,local_33c,(byte *)"Ferritic Stainless Steel");
+  uVar11 = extraout_ECX_16;
+  if ((((bVar5) ||
+       (bVar5 = std::operator==(extraout_ECX_16,local_33c,(byte *)"Duplex Stainless Steel"),
+       uVar11 = extraout_ECX_17, bVar5)) ||
+      (bVar5 = std::operator==(extraout_ECX_17,local_33c,(byte *)"Austenitic Stainless Steel"),
+      uVar11 = extraout_ECX_18, bVar5)) ||
+     (bVar5 = std::operator==(extraout_ECX_18,local_33c,(byte *)"General Steel"),
+     uVar11 = extraout_ECX_19, bVar5)) {
+    _DAT_0047a000 = 2.48e-10;
+  }
+  local_cec = 0xe5;
+  bVar5 = std::operator==(uVar11,local_33c,(byte *)"Titanium Alloy");
+  if (bVar5) {
+    _DAT_0047a000 = 2.86e-10;
+  }
+  std::allocator<std::string>::allocator();
+  local_cec = 0xe3;
+  std::vector<std::string,std::allocator<std::string>>::vector(this_12,(undefined4 *)local_6ec);
+  std::allocator<std::string>::~allocator();
+  std::allocator<double>::allocator();
+  local_cec = 0xe1;
+  std::vector<double,std::allocator<double>>::vector(this_13,(undefined4 *)local_70c);
+  std::allocator<double>::~allocator();
+  local_cec = 0xe0;
+  bVar5 = std::operator==(extraout_ECX_20,local_33c,(byte *)"General Steel");
+  uVar11 = extraout_ECX_21;
+  if (bVar5) {
+    std::istream::getline(extraout_ECX_21,(int *)local_32c,local_69c,1000,0x3d);
+    std::istream::operator>>(extraout_ECX_22,(int *)local_32c,(int *)&local_6f0);
+    std::vector<std::string,std::allocator<std::string>>::resize
+              (extraout_ECX_23,local_6ec,local_6f0);
+    std::vector<double,std::allocator<double>>::resize(this_14,local_70c,local_6f0);
+    uVar11 = extraout_ECX_24;
+    for (local_720 = 0; (int)local_720 < (int)local_6f0; local_720 = local_720 + 1) {
+      local_cec = 0xe0;
+      std::getline<char,std::char_traits<char>,std::allocator<char>>
+                ((int *)local_32c,local_34c,0x3d);
+      trim((undefined4 *)local_71c,(int *)local_34c);
+      local_cec = 0xdf;
+      piVar8 = (int *)std::vector<std::string,std::allocator<std::string>>::operator[]
+                                (local_71c,extraout_EDX,(undefined4 *)local_6ec,local_720);
+      std::string::operator=(this_15,piVar8,(int *)local_71c);
+      local_cec = 0xe0;
+      std::string::~string(this_16,(int *)local_71c);
+      std::vector<double,std::allocator<double>>::operator[]
+                (extraout_ECX_25,extraout_EDX_00,(undefined4 *)local_70c,local_720);
+      std::istream::operator>>(extraout_ECX_26,local_32c);
+      uVar11 = extraout_ECX_27;
+    }
+  }
+  local_73c = 3.33e-05;
+  local_cec = 0xe0;
+  std::vector<double,std::allocator<double>>::vector(uVar11,(int *)local_71c,3);
+  local_cec = 0xde;
+  uVar29 = std::vector<double,std::allocator<double>>::operator[]
+
+===============================================================================
+# read per-temperature rows / dHTSol call for General Steel (Austenitic branch) (lines 5708-5778)
+===============================================================================
+        local_cec = 0x3f;
+        bVar5 = std::operator==(extraout_ECX_x00552,local_33c,(byte *)"General Steel");
+        if (bVar5) {
+          uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                             ((vector<double,std::allocator<double>> *)extraout_ECX_x00561,
+                              extraout_EDX_x00141,(undefined4 *)local_92c,local_6a0);
+          uVar11 = (undefined4)((ulonglong)uVar29 >> 0x20);
+          if (833.15 <= *(double *)uVar29) {
+            local_cec = 0x3f;
+            uVar11 = std::
+                     vector<std::vector<std::string,std::allocator<std::string>>,std::allocator<std::vector<std::string,std::allocator<std::string>>>>
+                     ::operator[](extraout_ECX_x00562,uVar11,(undefined4 *)local_86c,local_6a0);
+            puVar16 = (undefined4 *)
+                      std::vector<std::string,std::allocator<std::string>>::operator[]
+                                (extraout_ECX_x00563,uVar11,(undefined4 *)uVar11,local_934);
+            bVar5 = std::operator==(extraout_ECX_x00564,puVar16,(byte *)"Austenitic Stainless Steel"
+                                   );
+            if (bVar5) {
+              uVar11 = std::
+                       vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                       ::operator[](extraout_ECX_x00565,extraout_EDX_x00142,(undefined4 *)local_89c,
+                                    local_6a0);
+              uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                                 (extraout_ECX_x00566,uVar11,(undefined4 *)uVar11,local_934);
+              uVar11 = std::
+                       vector<std::vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>,std::allocator<std::vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>>>
+                       ::operator[](extraout_ECX_x00567,(int)((ulonglong)uVar29 >> 0x20),
+                                    (undefined4 *)local_9dc,local_6a0);
+              puVar16 = (undefined4 *)
+                        std::
+                        vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                        ::operator[](extraout_ECX_x00568,uVar11,(undefined4 *)uVar11,local_934);
+              std::vector<double,std::allocator<double>>::vector((int *)local_aec,puVar16);
+              local_cec = 0x3c;
+              uVar11 = std::
+                       vector<std::vector<std::vector<std::string,std::allocator<std::string>>,std::allocator<std::vector<std::string,std::allocator<std::string>>>>,std::allocator<std::vector<std::vector<std::string,std::allocator<std::string>>,std::allocator<std::vector<std::string,std::allocator<std::string>>>>>>
+                       ::operator[](extraout_ECX_x00569,local_aec,(undefined4 *)local_9cc,local_6a0)
+              ;
+              puVar16 = (undefined4 *)
+                        std::
+                        vector<std::vector<std::string,std::allocator<std::string>>,std::allocator<std::vector<std::string,std::allocator<std::string>>>>
+                        ::operator[](extraout_ECX_x00570,uVar11,(undefined4 *)uVar11,local_934);
+              std::vector<std::string,std::allocator<std::string>>::vector((int *)local_b6c,puVar16)
+              ;
+              local_cec = 0x3b;
+              uVar11 = std::
+                       vector<std::vector<std::string,std::allocator<std::string>>,std::allocator<std::vector<std::string,std::allocator<std::string>>>>
+                       ::operator[](local_b6c,extraout_EDX_x00143,(undefined4 *)local_86c,local_6a0)
+              ;
+              piVar8 = (int *)std::vector<std::string,std::allocator<std::string>>::operator[]
+                                        (extraout_ECX_x00571,uVar11,(undefined4 *)uVar11,local_934);
+              std::string::string(extraout_ECX_x00572,(int *)local_b7c,piVar8);
+              local_cec = 0x3a;
+              pdVar12 = (double *)
+                        std::vector<double,std::allocator<double>>::operator[]
+                                  (extraout_ECX_x00573,extraout_EDX_x00144,(undefined4 *)local_92c,
+                                   local_6a0);
+              fVar28 = dHTSol(*pdVar12,local_93c,(int *)local_b7c,(undefined4 *)local_b6c,
+                              (undefined4 *)local_aec);
+              uVar11 = std::
+                       vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                       ::operator[](extraout_ECX_x00574,extraout_EDX_x00145,(undefined4 *)local_84c,
+                                    local_6a0);
+              pdVar12 = (double *)
+                        std::vector<double,std::allocator<double>>::operator[]
+                                  (extraout_ECX_x00575,uVar11,(undefined4 *)uVar11,local_934);
+              *(double *)(string *)uVar29 = (double)fVar28 * *pdVar12;
+              local_cec = 0x3b;
+              std::string::~string((string *)uVar29,(int *)local_b7c);
+              local_cec = 0x3c;
+              std::vector<std::string,std::allocator<std::string>>::~vector
+
+===============================================================================
+# rate factor on Deform-like array and min(Deform, Creep) (lines 7829-7888)
+===============================================================================
+        local_cec = 0x3f;
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[]((vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                               *)pvVar18,pdVar12,(undefined4 *)local_a9c,local_6a0);
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01008,uVar11,(undefined4 *)uVar11,local_6a8);
+        pvVar14 = (vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                   *)uVar29;
+        pdVar12 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01009,(int)((ulonglong)uVar29 >> 0x20),local_8fc,
+                             local_6a8);
+        fVar28 = pow(*pdVar12 / local_73c,local_6d4);
+        *(double *)pvVar14 = (double)((float10)*(double *)pvVar14 * fVar28);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](pvVar14,extraout_EDX_x00238,(undefined4 *)local_aac,local_6a0);
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01010,uVar11,(undefined4 *)uVar11,local_6a8);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01011,(int)((ulonglong)uVar29 >> 0x20),
+                              (undefined4 *)local_a9c,local_6a0);
+        uVar30 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01012,uVar11,(undefined4 *)uVar11,local_6a8);
+        pdVar12 = (double *)uVar30;
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01013,(int)((ulonglong)uVar30 >> 0x20),
+                              (undefined4 *)local_a8c,local_6a0);
+        pdVar15 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01014,uVar11,(undefined4 *)uVar11,local_6a8);
+        if (*pdVar12 <= *pdVar15) {
+          local_cec = 0x3f;
+          uVar11 = std::
+                   vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                   ::operator[](extraout_ECX_x01015,pdVar12,(undefined4 *)local_a9c,local_6a0);
+          uVar30 = std::vector<double,std::allocator<double>>::operator[]
+                             (extraout_ECX_x01016,uVar11,(undefined4 *)uVar11,local_6a8);
+          uVar11 = (undefined4)((ulonglong)uVar30 >> 0x20);
+          local_14fc = *(undefined8 *)uVar30;
+          pvVar10 = extraout_ECX_x01017;
+        }
+        else {
+          local_cec = 0x3f;
+          uVar11 = std::
+                   vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                   ::operator[](extraout_ECX_x01015,pdVar12,(undefined4 *)local_a8c,local_6a0);
+          uVar30 = std::vector<double,std::allocator<double>>::operator[]
+                             (extraout_ECX_x01018,uVar11,(undefined4 *)uVar11,local_6a8);
+          uVar11 = (undefined4)((ulonglong)uVar30 >> 0x20);
+          local_14fc = *(undefined8 *)uVar30;
+          pvVar10 = extraout_ECX_x01019;
+        }
+        *(undefined8 *)uVar29 = local_14fc;
+        local_bf4 = 4.0;
+        local_804 = 4.0;
+        local_cec = 0x3f;
+
+===============================================================================
+# flow-stress/TS/VPN tail of dStressStrain-like calculation (lines 7950-8069)
+===============================================================================
+        local_cec = 0x3f;
+        std::operator+(local_c4c,"FStrA-",local_33c);
+        local_cec = 8;
+        fVar28 = extractValue(this_x00205,local_c4c);
+        local_c94 = (double)fVar28;
+        local_cec = 0x3f;
+        std::string::~string(this_x00206,local_c4c);
+        std::operator+(local_c4c,"FStrB-",local_33c);
+        local_cec = 7;
+        fVar28 = extractValue(this_x00207,local_c4c);
+        local_c9c = (double)fVar28;
+        local_cec = 0x3f;
+        std::string::~string(this_x00208,local_c4c);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01032,extraout_EDX_x00241,(undefined4 *)local_a9c,
+                              local_6a0);
+        pdVar12 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01033,uVar11,(undefined4 *)uVar11,local_6a8);
+        dVar1 = *pdVar12;
+        std::string::string(extraout_ECX_x01034,local_c4c,local_33c);
+        local_cec = 6;
+        fVar28 = getWHCoeff(local_c4c,dVar1 / 1000000.0);
+        local_ca4 = (double)fVar28;
+        local_cec = 0x3f;
+        std::string::~string(this_x00209,local_c4c);
+        local_cac = local_ca4 / (1.0 - local_ca4);
+        local_c8c = local_c94 * local_cac + local_c9c;
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01035,extraout_EDX_x00242,(undefined4 *)local_92c,
+                            local_6a0);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01036,(int)((ulonglong)uVar29 >> 0x20),
+                              (undefined4 *)local_a9c,local_6a0);
+        pdVar12 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01037,uVar11,(undefined4 *)uVar11,local_6a8);
+        dVar1 = *pdVar12;
+        std::string::string(extraout_ECX_x01038,local_c4c,local_33c);
+        local_cec = 5;
+        fVar28 = getWHCoeff(local_c4c,dVar1 / 1000000.0,*(double *)uVar29);
+        local_cb4 = (double)fVar28;
+        local_cec = 0x3f;
+        std::string::~string(this_x00210,local_c4c);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01039,extraout_EDX_x00243,(undefined4 *)local_a9c,
+                              local_6a0);
+        pdVar12 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01040,uVar11,(undefined4 *)uVar11,local_6a8);
+        dVar1 = *pdVar12;
+        fVar28 = pow(0.002,local_cb4);
+        local_c7c = (double)((float10)(dVar1 / 1000000.0) / fVar28);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01041,extraout_EDX_x00244,(undefined4 *)local_a9c,
+                              local_6a0);
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01042,uVar11,(undefined4 *)uVar11,local_6a8);
+        pvVar14 = (vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                   *)uVar29;
+        uVar29 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01043,(int)((ulonglong)uVar29 >> 0x20),
+                              (undefined4 *)local_98c,local_6a0);
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01044,(int)((ulonglong)uVar29 >> 0x20),
+                            (undefined4 *)uVar29,0);
+        uVar11 = (undefined4)((ulonglong)uVar29 >> 0x20);
+        local_c84 = *(double *)pvVar14 / *(double *)uVar29;
+        if ((local_c8c - local_c84) + 0.002 < 0.0) {
+          local_cbc = 0.0;
+        }
+        else {
+          local_cec = 0x3f;
+          fVar28 = pow((local_c8c - local_c84) + 0.002,local_cb4);
+          local_cbc = (double)((fVar28 * (float10)local_c7c) / ((float10)1 + (float10)local_c8c));
+          pvVar14 = extraout_ECX_x01045;
+          uVar11 = extraout_EDX_x00245;
+        }
+        local_cec = 0x3f;
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](pvVar14,uVar11,(undefined4 *)local_abc,local_6a0);
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01046,uVar11,(undefined4 *)uVar11,local_6a8);
+        *(double *)uVar29 = local_cbc * 5.0 * 1000000.0;
+        uVar29 = std::vector<double,std::allocator<double>>::operator[]
+                           (extraout_ECX_x01047,(int)((ulonglong)uVar29 >> 0x20),
+                            (undefined4 *)local_92c,local_6a0);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01048,(int)((ulonglong)uVar29 >> 0x20),
+                              (undefined4 *)local_aac,local_6a0);
+        pdVar12 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01049,uVar11,(undefined4 *)uVar11,local_6a8);
+        dVar1 = *pdVar12;
+        std::allocator<char>::allocator();
+        local_cec = 4;
+        std::string::string(extraout_ECX_x01050,local_c4c,"Hardness",local_c3c);
+        std::allocator<char>::allocator();
+        local_cec = 3;
+        std::string::string(extraout_ECX_x01051,(undefined4 *)local_c2c,"Yield Stress",local_c1c);
+        local_cec = 2;
+        std::string::string(local_c2c,(int *)local_b8c,local_33c);
+        local_cec = 1;
+        fVar28 = getSHValue((int *)local_b8c,(int *)local_c2c,local_c4c,dVar1 / 1000000.0,
+                            *(double *)uVar29);
+        uVar11 = std::
+                 vector<std::vector<double,std::allocator<double>>,std::allocator<std::vector<double,std::allocator<double>>>>
+                 ::operator[](extraout_ECX_x01052,extraout_EDX_x00246,(undefined4 *)local_acc,
+                              local_6a0);
+        pdVar12 = (double *)
+                  std::vector<double,std::allocator<double>>::operator[]
+                            (extraout_ECX_x01053,uVar11,(undefined4 *)uVar11,local_6a8);
+        *pdVar12 = (double)fVar28;
+
+===============================================================================
+# output header: Creep (MPa), Deform (MPa) (lines 8186-8214)
+===============================================================================
+      local_cec = 0x3f;
+      psVar6 = std::operator<<(local_64c,"ARRAY \' \' ");
+      psVar6 = (sentry *)std::ostream::operator<<(this_x00214,(int *)psVar6,8);
+      psVar6 = std::operator<<(psVar6," ");
+      psVar6 = (sentry *)std::ostream::operator<<(this_x00215,(int *)psVar6,local_950);
+      psVar6 = std::operator<<(psVar6," T");
+      std::ostream::operator<<(extraout_ECX_x01082,psVar6,std::endl<char,std::char_traits<char>>);
+      std::operator<<(local_64c," \'\' ");
+      psVar6 = std::operator<<(local_64c," \'Strain rate (1/s)\' ");
+      psVar6 = std::operator<<(psVar6," \'YS (MPa)\' ");
+      psVar6 = std::operator<<(psVar6," \'TS (MPa)\' ");
+      psVar6 = std::operator<<(psVar6," \'VPN\' ");
+      psVar6 = std::operator<<(psVar6," \'Creep (MPa)\' ");
+      std::operator<<(psVar6," \'Deform (MPa)\' ");
+      bVar5 = std::operator==(extraout_ECX_x01083,local_33c,(byte *)"Cobalt Alloy");
+      if ((((bVar5) ||
+           (bVar5 = std::operator==(extraout_ECX_x01084,local_33c,(byte *)"Nickel Based Superalloy")
+           , bVar5)) ||
+          (bVar5 = std::operator==(extraout_ECX_x01085,local_33c,(byte *)"NiFe Based Superalloy"),
+          bVar5)) ||
+         (bVar5 = std::operator==(extraout_ECX_x01086,local_33c,(byte *)"Single Crystal"),
+         uVar11 = extraout_ECX_x01087, bVar5)) {
+        local_cec = 0x3f;
+        psVar6 = std::operator<<(local_64c," \'Gamma Prime (MPa)\' ");
+        std::operator<<(psVar6," \'Gamma\" (MPa)\' ");
+        uVar11 = extraout_ECX_x01088;
+      }
+      local_cec = 0x3f;
+      std::ostream::operator<<(uVar11,local_64c,std::endl<char,std::char_traits<char>>);
+

@@ -1,0 +1,1768 @@
+{
+ "schema": "thermogar-jmatpro-flow-strcomp-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/srs.def, configs/str_comp.def, configs/sh.cfg, dbs/property/Flow_Stress.CDB; constants transcribed from ttpcn.exe, heist.exe and fcreep.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are copied unchanged from the JMatPro 7 files; the exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "source": {
+  "file": "configs/str_comp.def",
+  "sha256": "ee188abf1b8367449676c631a260eb483e6cb6a486c0906ef94697da5edb899c",
+  "bytes": 4523,
+  "line_count": 210
+ },
+ "alloy_to_structure": {
+  "General Steel": "FCC-FE",
+  "Ferritic Stainless Steel": "BCC-FE",
+  "Duplex Stainless Steel": "BCC-FE",
+  "Austenitic Stainless Steel": "FCC-FE",
+  "Cobalt Alloy": "FCC-CO",
+  "Nickel Based Superalloy": "FCC-NI",
+  "NiFe Based Superalloy": "FCC-NI",
+  "Single Crystal": "FCC-NI",
+  "Titanium Alloy": "BCC-TI",
+  "Alpha Titanium Alloy": "HCP-TI",
+  "Beta Titanium Alloy": "BCC-TI"
+ },
+ "areas": {
+  "BCC-FE": {
+   "C": {
+    "Alpha": 0.8,
+    "Beta": 100.0,
+    "AE": 5000.0
+   },
+   "Si": {
+    "Alpha": 0.0,
+    "Beta": 0.0,
+    "AE": 3000.0
+   },
+   "Mn": {
+    "Alpha": 0.7,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cr": {
+    "Alpha": 0.45,
+    "Beta": 100.0,
+    "AE": 3200.0
+   },
+   "Mo": {
+    "Alpha": 0.45,
+    "Beta": 100.0,
+    "AE": 2500.0
+   },
+   "Ni": {
+    "Alpha": 0.35,
+    "Beta": 60.0,
+    "AE": 3000.0
+   },
+   "Co": {
+    "Alpha": 0.4,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cu": {
+    "Alpha": 0.0,
+    "Beta": 0.0,
+    "AE": 2500.0
+   },
+   "Ti": {
+    "Alpha": 0.3,
+    "Beta": 100.0,
+    "AE": 1500.0
+   },
+   "Nb": {
+    "Alpha": 0.3,
+    "Beta": 100.0,
+    "AE": 1500.0
+   },
+   "N": {
+    "Alpha": 0.8,
+    "Beta": 100.0,
+    "AE": 5000.0
+   },
+   "Al": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 2500.0
+   },
+   "Zr": {
+    "Alpha": 0.3,
+    "Beta": 100.0,
+    "AE": 1500.0
+   },
+   "W": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 2500.0
+   },
+   "Fe": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 2500.0
+   }
+  },
+  "FCC": {
+   "C": {
+    "Alpha": 0.8,
+    "Beta": 100.0,
+    "AE": 5000.0
+   },
+   "Si": {
+    "Alpha": 0.0,
+    "Beta": 0.0,
+    "AE": 3000.0
+   },
+   "Mn": {
+    "Alpha": 0.7,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cr": {
+    "Alpha": 0.45,
+    "Beta": 100.0,
+    "AE": 3200.0
+   },
+   "Mo": {
+    "Alpha": 0.45,
+    "Beta": 100.0,
+    "AE": 2500.0
+   },
+   "Ni": {
+    "Alpha": 0.35,
+    "Beta": 60.0,
+    "AE": 3000.0
+   },
+   "Co": {
+    "Alpha": 0.4,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cu": {
+    "Alpha": 0.0,
+    "Beta": 0.0,
+    "AE": 2500.0
+   },
+   "Ti": {
+    "Alpha": 0.3,
+    "Beta": 100.0,
+    "AE": 1500.0
+   },
+   "Nb": {
+    "Alpha": 0.3,
+    "Beta": 100.0,
+    "AE": 1500.0
+   },
+   "N": {
+    "Alpha": 0.8,
+    "Beta": 100.0,
+    "AE": 5000.0
+   },
+   "Al": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 2500.0
+   },
+   "Zr": {
+    "Alpha": 0.3,
+    "Beta": 100.0,
+    "AE": 1500.0
+   },
+   "W": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 2500.0
+   },
+   "Fe": {
+    "Alpha": 0.6,
+    "Beta": 85.0,
+    "AE": 2500.0
+   }
+  },
+  "HCP-TI": {
+   "C": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Si": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Mn": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cr": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Mo": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Ni": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Co": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cu": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Ti": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Nb": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "N": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Al": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Zr": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "V": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "W": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Fe": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   }
+  },
+  "BCC-TI": {
+   "C": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Si": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Mn": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cr": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Mo": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Ni": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Co": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Cu": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Ti": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Nb": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "N": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Al": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Zr": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "V": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "W": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   },
+   "Fe": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3000.0
+   }
+  }
+ },
+ "raw_values": {
+  "BCC-FE": {
+   "C-Alpha": "0.8",
+   "C-Beta": "100",
+   "C-AE": "5000",
+   "Si-Alpha": "0",
+   "Si-Beta": "0",
+   "Si-AE": "3000",
+   "Mn-Alpha": "0.7",
+   "Mn-Beta": "100",
+   "Mn-AE": "3000",
+   "Cr-Alpha": "0.45",
+   "Cr-Beta": "100",
+   "Cr-AE": "3200",
+   "Mo-Alpha": "0.45",
+   "Mo-Beta": "100",
+   "Mo-AE": "2500",
+   "Ni-Alpha": "0.35",
+   "Ni-Beta": "60",
+   "Ni-AE": "3000",
+   "Co-Alpha": "0.4",
+   "Co-Beta": "100",
+   "Co-AE": "3000",
+   "Cu-Alpha": "0",
+   "Cu-Beta": "0",
+   "Cu-AE": "2500",
+   "Ti-Alpha": "0.3",
+   "Ti-Beta": "100",
+   "Ti-AE": "1500",
+   "Nb-Alpha": "0.3",
+   "Nb-Beta": "100",
+   "Nb-AE": "1500",
+   "N-Alpha": "0.8",
+   "N-Beta": "100",
+   "N-AE": "5000",
+   "Al-Alpha": "0.65",
+   "Al-Beta": "100",
+   "Al-AE": "2500",
+   "Zr-Alpha": "0.3",
+   "Zr-Beta": "100",
+   "Zr-AE": "1500",
+   "W-Alpha": "0.65",
+   "W-Beta": "100",
+   "W-AE": "2500",
+   "Fe-Alpha": "0.65",
+   "Fe-Beta": "100",
+   "Fe-AE": "2500"
+  },
+  "FCC": {
+   "C-Alpha": "0.8",
+   "C-Beta": "100",
+   "C-AE": "5000",
+   "Si-Alpha": "0",
+   "Si-Beta": "0",
+   "Si-AE": "3000",
+   "Mn-Alpha": "0.7",
+   "Mn-Beta": "100",
+   "Mn-AE": "3000",
+   "Cr-Alpha": "0.45",
+   "Cr-Beta": "100",
+   "Cr-AE": "3200",
+   "Mo-Alpha": "0.45",
+   "Mo-Beta": "100",
+   "Mo-AE": "2500",
+   "Ni-Alpha": "0.35",
+   "Ni-Beta": "60",
+   "Ni-AE": "3000",
+   "Co-Alpha": "0.4",
+   "Co-Beta": "100",
+   "Co-AE": "3000",
+   "Cu-Alpha": "0",
+   "Cu-Beta": "0",
+   "Cu-AE": "2500",
+   "Ti-Alpha": "0.3",
+   "Ti-Beta": "100",
+   "Ti-AE": "1500",
+   "Nb-Alpha": "0.3",
+   "Nb-Beta": "100",
+   "Nb-AE": "1500",
+   "N-Alpha": "0.8",
+   "N-Beta": "100",
+   "N-AE": "5000",
+   "Al-Alpha": "0.65",
+   "Al-Beta": "100",
+   "Al-AE": "2500",
+   "Zr-Alpha": "0.3",
+   "Zr-Beta": "100",
+   "Zr-AE": "1500",
+   "W-Alpha": "0.65",
+   "W-Beta": "100",
+   "W-AE": "2500",
+   "Fe-Alpha": "0.60",
+   "Fe-Beta": "85",
+   "Fe-AE": "2500"
+  },
+  "HCP-TI": {
+   "C-Alpha": "0.65",
+   "C-Beta": "100",
+   "C-AE": "3000",
+   "Si-Alpha": "0.65",
+   "Si-Beta": "100",
+   "Si-AE": "3000",
+   "Mn-Alpha": "0.65",
+   "Mn-Beta": "100",
+   "Mn-AE": "3000",
+   "Cr-Alpha": "0.65",
+   "Cr-Beta": "100",
+   "Cr-AE": "3000",
+   "Mo-Alpha": "0.65",
+   "Mo-Beta": "100",
+   "Mo-AE": "3000",
+   "Ni-Alpha": "0.65",
+   "Ni-Beta": "100",
+   "Ni-AE": "3000",
+   "Co-Alpha": "0.65",
+   "Co-Beta": "100",
+   "Co-AE": "3000",
+   "Cu-Alpha": "0.65",
+   "Cu-Beta": "100",
+   "Cu-AE": "3000",
+   "Ti-Alpha": "0.65",
+   "Ti-Beta": "100",
+   "Ti-AE": "3000",
+   "Nb-Alpha": "0.65",
+   "Nb-Beta": "100",
+   "Nb-AE": "3000",
+   "N-Alpha": "0.65",
+   "N-Beta": "100",
+   "N-AE": "3000",
+   "Al-Alpha": "0.65",
+   "Al-Beta": "100",
+   "Al-AE": "3000",
+   "Zr-Alpha": "0.65",
+   "Zr-Beta": "100",
+   "Zr-AE": "3000",
+   "V-Alpha": "0.65",
+   "V-Beta": "100",
+   "V-AE": "3000",
+   "W-Alpha": "0.65",
+   "W-Beta": "100",
+   "W-AE": "3000",
+   "Fe-Alpha": "0.65",
+   "Fe-Beta": "100",
+   "Fe-AE": "3000"
+  },
+  "BCC-TI": {
+   "C-Alpha": "0.65",
+   "C-Beta": "100",
+   "C-AE": "3000",
+   "Si-Alpha": "0.65",
+   "Si-Beta": "100",
+   "Si-AE": "3000",
+   "Mn-Alpha": "0.65",
+   "Mn-Beta": "100",
+   "Mn-AE": "3000",
+   "Cr-Alpha": "0.65",
+   "Cr-Beta": "100",
+   "Cr-AE": "3000",
+   "Mo-Alpha": "0.65",
+   "Mo-Beta": "100",
+   "Mo-AE": "3000",
+   "Ni-Alpha": "0.65",
+   "Ni-Beta": "100",
+   "Ni-AE": "3000",
+   "Co-Alpha": "0.65",
+   "Co-Beta": "100",
+   "Co-AE": "3000",
+   "Cu-Alpha": "0.65",
+   "Cu-Beta": "100",
+   "Cu-AE": "3000",
+   "Ti-Alpha": "0.65",
+   "Ti-Beta": "100",
+   "Ti-AE": "3000",
+   "Nb-Alpha": "0.65",
+   "Nb-Beta": "100",
+   "Nb-AE": "3000",
+   "N-Alpha": "0.65",
+   "N-Beta": "100",
+   "N-AE": "3000",
+   "Al-Alpha": "0.65",
+   "Al-Beta": "100",
+   "Al-AE": "3000",
+   "Zr-Alpha": "0.65",
+   "Zr-Beta": "100",
+   "Zr-AE": "3000",
+   "V-Alpha": "0.65",
+   "V-Beta": "100",
+   "V-AE": "3000",
+   "W-Alpha": "0.65",
+   "W-Beta": "100",
+   "W-AE": "3000",
+   "Fe-Alpha": "0.65",
+   "Fe-Beta": "100",
+   "Fe-AE": "3000"
+  }
+ },
+ "lines": {
+  "BCC-FE": {
+   "C-Alpha": 15,
+   "C-Beta": 16,
+   "C-AE": 17,
+   "Si-Alpha": 18,
+   "Si-Beta": 19,
+   "Si-AE": 20,
+   "Mn-Alpha": 21,
+   "Mn-Beta": 22,
+   "Mn-AE": 23,
+   "Cr-Alpha": 24,
+   "Cr-Beta": 25,
+   "Cr-AE": 26,
+   "Mo-Alpha": 27,
+   "Mo-Beta": 28,
+   "Mo-AE": 29,
+   "Ni-Alpha": 30,
+   "Ni-Beta": 31,
+   "Ni-AE": 32,
+   "Co-Alpha": 33,
+   "Co-Beta": 34,
+   "Co-AE": 35,
+   "Cu-Alpha": 36,
+   "Cu-Beta": 37,
+   "Cu-AE": 38,
+   "Ti-Alpha": 39,
+   "Ti-Beta": 40,
+   "Ti-AE": 41,
+   "Nb-Alpha": 42,
+   "Nb-Beta": 43,
+   "Nb-AE": 44,
+   "N-Alpha": 45,
+   "N-Beta": 46,
+   "N-AE": 47,
+   "Al-Alpha": 48,
+   "Al-Beta": 49,
+   "Al-AE": 50,
+   "Zr-Alpha": 51,
+   "Zr-Beta": 52,
+   "Zr-AE": 53,
+   "W-Alpha": 54,
+   "W-Beta": 55,
+   "W-AE": 56,
+   "Fe-Alpha": 57,
+   "Fe-Beta": 58,
+   "Fe-AE": 59
+  },
+  "FCC": {
+   "C-Alpha": 62,
+   "C-Beta": 63,
+   "C-AE": 64,
+   "Si-Alpha": 65,
+   "Si-Beta": 66,
+   "Si-AE": 67,
+   "Mn-Alpha": 68,
+   "Mn-Beta": 69,
+   "Mn-AE": 70,
+   "Cr-Alpha": 73,
+   "Cr-Beta": 74,
+   "Cr-AE": 75,
+   "Mo-Alpha": 76,
+   "Mo-Beta": 77,
+   "Mo-AE": 78,
+   "Ni-Alpha": 79,
+   "Ni-Beta": 80,
+   "Ni-AE": 81,
+   "Co-Alpha": 82,
+   "Co-Beta": 83,
+   "Co-AE": 84,
+   "Cu-Alpha": 85,
+   "Cu-Beta": 86,
+   "Cu-AE": 87,
+   "Ti-Alpha": 88,
+   "Ti-Beta": 89,
+   "Ti-AE": 90,
+   "Nb-Alpha": 91,
+   "Nb-Beta": 92,
+   "Nb-AE": 93,
+   "N-Alpha": 94,
+   "N-Beta": 95,
+   "N-AE": 96,
+   "Al-Alpha": 97,
+   "Al-Beta": 98,
+   "Al-AE": 99,
+   "Zr-Alpha": 100,
+   "Zr-Beta": 101,
+   "Zr-AE": 102,
+   "W-Alpha": 103,
+   "W-Beta": 104,
+   "W-AE": 105,
+   "Fe-Alpha": 106,
+   "Fe-Beta": 107,
+   "Fe-AE": 110
+  },
+  "HCP-TI": {
+   "C-Alpha": 113,
+   "C-Beta": 114,
+   "C-AE": 115,
+   "Si-Alpha": 116,
+   "Si-Beta": 117,
+   "Si-AE": 118,
+   "Mn-Alpha": 119,
+   "Mn-Beta": 120,
+   "Mn-AE": 121,
+   "Cr-Alpha": 122,
+   "Cr-Beta": 123,
+   "Cr-AE": 124,
+   "Mo-Alpha": 125,
+   "Mo-Beta": 126,
+   "Mo-AE": 127,
+   "Ni-Alpha": 128,
+   "Ni-Beta": 129,
+   "Ni-AE": 130,
+   "Co-Alpha": 131,
+   "Co-Beta": 132,
+   "Co-AE": 133,
+   "Cu-Alpha": 134,
+   "Cu-Beta": 135,
+   "Cu-AE": 136,
+   "Ti-Alpha": 137,
+   "Ti-Beta": 138,
+   "Ti-AE": 139,
+   "Nb-Alpha": 140,
+   "Nb-Beta": 141,
+   "Nb-AE": 142,
+   "N-Alpha": 143,
+   "N-Beta": 144,
+   "N-AE": 145,
+   "Al-Alpha": 146,
+   "Al-Beta": 147,
+   "Al-AE": 148,
+   "Zr-Alpha": 149,
+   "Zr-Beta": 150,
+   "Zr-AE": 151,
+   "V-Alpha": 152,
+   "V-Beta": 153,
+   "V-AE": 154,
+   "W-Alpha": 155,
+   "W-Beta": 156,
+   "W-AE": 157,
+   "Fe-Alpha": 158,
+   "Fe-Beta": 159,
+   "Fe-AE": 160
+  },
+  "BCC-TI": {
+   "C-Alpha": 163,
+   "C-Beta": 164,
+   "C-AE": 165,
+   "Si-Alpha": 166,
+   "Si-Beta": 167,
+   "Si-AE": 168,
+   "Mn-Alpha": 169,
+   "Mn-Beta": 170,
+   "Mn-AE": 171,
+   "Cr-Alpha": 172,
+   "Cr-Beta": 173,
+   "Cr-AE": 174,
+   "Mo-Alpha": 175,
+   "Mo-Beta": 176,
+   "Mo-AE": 177,
+   "Ni-Alpha": 178,
+   "Ni-Beta": 179,
+   "Ni-AE": 180,
+   "Co-Alpha": 181,
+   "Co-Beta": 182,
+   "Co-AE": 183,
+   "Cu-Alpha": 184,
+   "Cu-Beta": 185,
+   "Cu-AE": 186,
+   "Ti-Alpha": 187,
+   "Ti-Beta": 188,
+   "Ti-AE": 189,
+   "Nb-Alpha": 190,
+   "Nb-Beta": 191,
+   "Nb-AE": 192,
+   "N-Alpha": 193,
+   "N-Beta": 194,
+   "N-AE": 195,
+   "Al-Alpha": 196,
+   "Al-Beta": 197,
+   "Al-AE": 198,
+   "Zr-Alpha": 199,
+   "Zr-Beta": 200,
+   "Zr-AE": 201,
+   "V-Alpha": 202,
+   "V-Beta": 203,
+   "V-AE": 204,
+   "W-Alpha": 205,
+   "W-Beta": 206,
+   "W-AE": 207,
+   "Fe-Alpha": 208,
+   "Fe-Beta": 209,
+   "Fe-AE": 210
+  }
+ },
+ "duplicates": [],
+ "entries": [
+  {
+   "line": 2,
+   "key": "General Steel",
+   "raw": "FCC-FE"
+  },
+  {
+   "line": 3,
+   "key": "Ferritic Stainless Steel",
+   "raw": "BCC-FE"
+  },
+  {
+   "line": 4,
+   "key": "Duplex Stainless Steel",
+   "raw": "BCC-FE"
+  },
+  {
+   "line": 5,
+   "key": "Austenitic Stainless Steel",
+   "raw": "FCC-FE"
+  },
+  {
+   "line": 6,
+   "key": "Cobalt Alloy",
+   "raw": "FCC-CO"
+  },
+  {
+   "line": 7,
+   "key": "Nickel Based Superalloy",
+   "raw": "FCC-NI"
+  },
+  {
+   "line": 8,
+   "key": "NiFe Based Superalloy",
+   "raw": "FCC-NI"
+  },
+  {
+   "line": 9,
+   "key": "Single Crystal",
+   "raw": "FCC-NI"
+  },
+  {
+   "line": 10,
+   "key": "Titanium Alloy",
+   "raw": "BCC-TI"
+  },
+  {
+   "line": 11,
+   "key": "Alpha Titanium Alloy",
+   "raw": "HCP-TI"
+  },
+  {
+   "line": 12,
+   "key": "Beta Titanium Alloy",
+   "raw": "BCC-TI"
+  },
+  {
+   "line": 15,
+   "key": "BCC-FE,C-Alpha",
+   "raw": "0.8"
+  },
+  {
+   "line": 16,
+   "key": "BCC-FE,C-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 17,
+   "key": "BCC-FE,C-AE",
+   "raw": "5000"
+  },
+  {
+   "line": 18,
+   "key": "BCC-FE,Si-Alpha",
+   "raw": "0"
+  },
+  {
+   "line": 19,
+   "key": "BCC-FE,Si-Beta",
+   "raw": "0"
+  },
+  {
+   "line": 20,
+   "key": "BCC-FE,Si-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 21,
+   "key": "BCC-FE,Mn-Alpha",
+   "raw": "0.7"
+  },
+  {
+   "line": 22,
+   "key": "BCC-FE,Mn-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 23,
+   "key": "BCC-FE,Mn-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 24,
+   "key": "BCC-FE,Cr-Alpha",
+   "raw": "0.45"
+  },
+  {
+   "line": 25,
+   "key": "BCC-FE,Cr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 26,
+   "key": "BCC-FE,Cr-AE",
+   "raw": "3200"
+  },
+  {
+   "line": 27,
+   "key": "BCC-FE,Mo-Alpha",
+   "raw": "0.45"
+  },
+  {
+   "line": 28,
+   "key": "BCC-FE,Mo-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 29,
+   "key": "BCC-FE,Mo-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 30,
+   "key": "BCC-FE,Ni-Alpha",
+   "raw": "0.35"
+  },
+  {
+   "line": 31,
+   "key": "BCC-FE,Ni-Beta",
+   "raw": "60"
+  },
+  {
+   "line": 32,
+   "key": "BCC-FE,Ni-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 33,
+   "key": "BCC-FE,Co-Alpha",
+   "raw": "0.4"
+  },
+  {
+   "line": 34,
+   "key": "BCC-FE,Co-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 35,
+   "key": "BCC-FE,Co-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 36,
+   "key": "BCC-FE,Cu-Alpha",
+   "raw": "0"
+  },
+  {
+   "line": 37,
+   "key": "BCC-FE,Cu-Beta",
+   "raw": "0"
+  },
+  {
+   "line": 38,
+   "key": "BCC-FE,Cu-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 39,
+   "key": "BCC-FE,Ti-Alpha",
+   "raw": "0.3"
+  },
+  {
+   "line": 40,
+   "key": "BCC-FE,Ti-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 41,
+   "key": "BCC-FE,Ti-AE",
+   "raw": "1500"
+  },
+  {
+   "line": 42,
+   "key": "BCC-FE,Nb-Alpha",
+   "raw": "0.3"
+  },
+  {
+   "line": 43,
+   "key": "BCC-FE,Nb-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 44,
+   "key": "BCC-FE,Nb-AE",
+   "raw": "1500"
+  },
+  {
+   "line": 45,
+   "key": "BCC-FE,N-Alpha",
+   "raw": "0.8"
+  },
+  {
+   "line": 46,
+   "key": "BCC-FE,N-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 47,
+   "key": "BCC-FE,N-AE",
+   "raw": "5000"
+  },
+  {
+   "line": 48,
+   "key": "BCC-FE,Al-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 49,
+   "key": "BCC-FE,Al-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 50,
+   "key": "BCC-FE,Al-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 51,
+   "key": "BCC-FE,Zr-Alpha",
+   "raw": "0.3"
+  },
+  {
+   "line": 52,
+   "key": "BCC-FE,Zr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 53,
+   "key": "BCC-FE,Zr-AE",
+   "raw": "1500"
+  },
+  {
+   "line": 54,
+   "key": "BCC-FE,W-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 55,
+   "key": "BCC-FE,W-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 56,
+   "key": "BCC-FE,W-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 57,
+   "key": "BCC-FE,Fe-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 58,
+   "key": "BCC-FE,Fe-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 59,
+   "key": "BCC-FE,Fe-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 62,
+   "key": "FCC,C-Alpha",
+   "raw": "0.8"
+  },
+  {
+   "line": 63,
+   "key": "FCC,C-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 64,
+   "key": "FCC,C-AE",
+   "raw": "5000"
+  },
+  {
+   "line": 65,
+   "key": "FCC,Si-Alpha",
+   "raw": "0"
+  },
+  {
+   "line": 66,
+   "key": "FCC,Si-Beta",
+   "raw": "0"
+  },
+  {
+   "line": 67,
+   "key": "FCC,Si-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 68,
+   "key": "FCC,Mn-Alpha",
+   "raw": "0.7"
+  },
+  {
+   "line": 69,
+   "key": "FCC,Mn-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 70,
+   "key": "FCC,Mn-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 73,
+   "key": "FCC,Cr-Alpha",
+   "raw": "0.45"
+  },
+  {
+   "line": 74,
+   "key": "FCC,Cr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 75,
+   "key": "FCC,Cr-AE",
+   "raw": "3200"
+  },
+  {
+   "line": 76,
+   "key": "FCC,Mo-Alpha",
+   "raw": "0.45"
+  },
+  {
+   "line": 77,
+   "key": "FCC,Mo-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 78,
+   "key": "FCC,Mo-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 79,
+   "key": "FCC,Ni-Alpha",
+   "raw": "0.35"
+  },
+  {
+   "line": 80,
+   "key": "FCC,Ni-Beta",
+   "raw": "60"
+  },
+  {
+   "line": 81,
+   "key": "FCC,Ni-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 82,
+   "key": "FCC,Co-Alpha",
+   "raw": "0.4"
+  },
+  {
+   "line": 83,
+   "key": "FCC,Co-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 84,
+   "key": "FCC,Co-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 85,
+   "key": "FCC,Cu-Alpha",
+   "raw": "0"
+  },
+  {
+   "line": 86,
+   "key": "FCC,Cu-Beta",
+   "raw": "0"
+  },
+  {
+   "line": 87,
+   "key": "FCC,Cu-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 88,
+   "key": "FCC,Ti-Alpha",
+   "raw": "0.3"
+  },
+  {
+   "line": 89,
+   "key": "FCC,Ti-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 90,
+   "key": "FCC,Ti-AE",
+   "raw": "1500"
+  },
+  {
+   "line": 91,
+   "key": "FCC,Nb-Alpha",
+   "raw": "0.3"
+  },
+  {
+   "line": 92,
+   "key": "FCC,Nb-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 93,
+   "key": "FCC,Nb-AE",
+   "raw": "1500"
+  },
+  {
+   "line": 94,
+   "key": "FCC,N-Alpha",
+   "raw": "0.8"
+  },
+  {
+   "line": 95,
+   "key": "FCC,N-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 96,
+   "key": "FCC,N-AE",
+   "raw": "5000"
+  },
+  {
+   "line": 97,
+   "key": "FCC,Al-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 98,
+   "key": "FCC,Al-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 99,
+   "key": "FCC,Al-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 100,
+   "key": "FCC,Zr-Alpha",
+   "raw": "0.3"
+  },
+  {
+   "line": 101,
+   "key": "FCC,Zr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 102,
+   "key": "FCC,Zr-AE",
+   "raw": "1500"
+  },
+  {
+   "line": 103,
+   "key": "FCC,W-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 104,
+   "key": "FCC,W-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 105,
+   "key": "FCC,W-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 106,
+   "key": "FCC,Fe-Alpha",
+   "raw": "0.60"
+  },
+  {
+   "line": 107,
+   "key": "FCC,Fe-Beta",
+   "raw": "85"
+  },
+  {
+   "line": 110,
+   "key": "FCC,Fe-AE",
+   "raw": "2500"
+  },
+  {
+   "line": 113,
+   "key": "HCP-TI,C-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 114,
+   "key": "HCP-TI,C-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 115,
+   "key": "HCP-TI,C-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 116,
+   "key": "HCP-TI,Si-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 117,
+   "key": "HCP-TI,Si-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 118,
+   "key": "HCP-TI,Si-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 119,
+   "key": "HCP-TI,Mn-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 120,
+   "key": "HCP-TI,Mn-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 121,
+   "key": "HCP-TI,Mn-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 122,
+   "key": "HCP-TI,Cr-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 123,
+   "key": "HCP-TI,Cr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 124,
+   "key": "HCP-TI,Cr-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 125,
+   "key": "HCP-TI,Mo-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 126,
+   "key": "HCP-TI,Mo-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 127,
+   "key": "HCP-TI,Mo-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 128,
+   "key": "HCP-TI,Ni-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 129,
+   "key": "HCP-TI,Ni-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 130,
+   "key": "HCP-TI,Ni-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 131,
+   "key": "HCP-TI,Co-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 132,
+   "key": "HCP-TI,Co-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 133,
+   "key": "HCP-TI,Co-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 134,
+   "key": "HCP-TI,Cu-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 135,
+   "key": "HCP-TI,Cu-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 136,
+   "key": "HCP-TI,Cu-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 137,
+   "key": "HCP-TI,Ti-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 138,
+   "key": "HCP-TI,Ti-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 139,
+   "key": "HCP-TI,Ti-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 140,
+   "key": "HCP-TI,Nb-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 141,
+   "key": "HCP-TI,Nb-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 142,
+   "key": "HCP-TI,Nb-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 143,
+   "key": "HCP-TI,N-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 144,
+   "key": "HCP-TI,N-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 145,
+   "key": "HCP-TI,N-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 146,
+   "key": "HCP-TI,Al-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 147,
+   "key": "HCP-TI,Al-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 148,
+   "key": "HCP-TI,Al-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 149,
+   "key": "HCP-TI,Zr-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 150,
+   "key": "HCP-TI,Zr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 151,
+   "key": "HCP-TI,Zr-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 152,
+   "key": "HCP-TI,V-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 153,
+   "key": "HCP-TI,V-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 154,
+   "key": "HCP-TI,V-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 155,
+   "key": "HCP-TI,W-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 156,
+   "key": "HCP-TI,W-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 157,
+   "key": "HCP-TI,W-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 158,
+   "key": "HCP-TI,Fe-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 159,
+   "key": "HCP-TI,Fe-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 160,
+   "key": "HCP-TI,Fe-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 163,
+   "key": "BCC-TI,C-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 164,
+   "key": "BCC-TI,C-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 165,
+   "key": "BCC-TI,C-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 166,
+   "key": "BCC-TI,Si-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 167,
+   "key": "BCC-TI,Si-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 168,
+   "key": "BCC-TI,Si-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 169,
+   "key": "BCC-TI,Mn-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 170,
+   "key": "BCC-TI,Mn-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 171,
+   "key": "BCC-TI,Mn-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 172,
+   "key": "BCC-TI,Cr-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 173,
+   "key": "BCC-TI,Cr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 174,
+   "key": "BCC-TI,Cr-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 175,
+   "key": "BCC-TI,Mo-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 176,
+   "key": "BCC-TI,Mo-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 177,
+   "key": "BCC-TI,Mo-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 178,
+   "key": "BCC-TI,Ni-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 179,
+   "key": "BCC-TI,Ni-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 180,
+   "key": "BCC-TI,Ni-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 181,
+   "key": "BCC-TI,Co-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 182,
+   "key": "BCC-TI,Co-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 183,
+   "key": "BCC-TI,Co-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 184,
+   "key": "BCC-TI,Cu-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 185,
+   "key": "BCC-TI,Cu-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 186,
+   "key": "BCC-TI,Cu-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 187,
+   "key": "BCC-TI,Ti-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 188,
+   "key": "BCC-TI,Ti-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 189,
+   "key": "BCC-TI,Ti-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 190,
+   "key": "BCC-TI,Nb-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 191,
+   "key": "BCC-TI,Nb-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 192,
+   "key": "BCC-TI,Nb-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 193,
+   "key": "BCC-TI,N-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 194,
+   "key": "BCC-TI,N-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 195,
+   "key": "BCC-TI,N-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 196,
+   "key": "BCC-TI,Al-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 197,
+   "key": "BCC-TI,Al-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 198,
+   "key": "BCC-TI,Al-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 199,
+   "key": "BCC-TI,Zr-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 200,
+   "key": "BCC-TI,Zr-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 201,
+   "key": "BCC-TI,Zr-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 202,
+   "key": "BCC-TI,V-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 203,
+   "key": "BCC-TI,V-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 204,
+   "key": "BCC-TI,V-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 205,
+   "key": "BCC-TI,W-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 206,
+   "key": "BCC-TI,W-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 207,
+   "key": "BCC-TI,W-AE",
+   "raw": "3000"
+  },
+  {
+   "line": 208,
+   "key": "BCC-TI,Fe-Alpha",
+   "raw": "0.65"
+  },
+  {
+   "line": 209,
+   "key": "BCC-TI,Fe-Beta",
+   "raw": "100"
+  },
+  {
+   "line": 210,
+   "key": "BCC-TI,Fe-AE",
+   "raw": "3000"
+  }
+ ],
+ "comments": [
+  {
+   "line": 1,
+   "text": "#high temperature strength on composition"
+  },
+  {
+   "line": 14,
+   "text": "# Ferritic and Duplex steels"
+  },
+  {
+   "line": 61,
+   "text": "# Austenitic steels and nickel superalloys"
+  },
+  {
+   "line": 71,
+   "text": "#[FCC,Cr-Alpha]=0.65"
+  },
+  {
+   "line": 72,
+   "text": "#[FCC,Cr-Beta]=150"
+  },
+  {
+   "line": 108,
+   "text": "#[FCC,Fe-Alpha]=0.65"
+  },
+  {
+   "line": 109,
+   "text": "#[FCC,Fe-Beta]=100"
+  },
+  {
+   "line": 112,
+   "text": "# Alpha Titanium Alloy"
+  },
+  {
+   "line": 162,
+   "text": "# Beta Titanium Alloy"
+  }
+ ],
+ "counts": {
+  "alloy_map": 11,
+  "areas": 4,
+  "parameter_entries": 186,
+  "unique_parameters": 186,
+  "elements": 62
+ }
+}

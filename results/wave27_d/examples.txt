@@ -1,0 +1,56 @@
+JMatPro 7 flow stress (wave 27-D): examples
+Attribution: JMatPro 7, Sente Software Ltd.; see configs/jmatpro_flow/_manifest.json
+SFE=0.05 J/m2 and sigma_p=0 are TEST inputs for DDC, not 316L properties.
+
+pure Fe BCC-FE, T=1000 K, reference strength 300 MPa:
+  terms alpha=0.75 beta=0.0 MPa AE=5000.0 J/mol override=True
+  dHTSol sigma=129.620328521 MPa; RT F_S(BCC_A2,Fe:VA)=36.0 MPa
+
+316L 900 C (equilibrium 27-B, FCC_A1):
+  F_S CEF sum = 194.641513095 MPa (23 terms)
+  dHTSol alpha=0.532382951324 beta=83.8452559487 MPa AE=2707.59084501 J/mol weight_sum=1
+  dHTSol sigma_y(T) = 90.179298493 MPa; E = 127.640827235 GPa
+  DDG eps=0.1 rate=3.33e-5: sigma=191.611905333 MPa, n=0.1920244873, n0=0.284230704177, K=297.423434214 MPa, eps_el=0.00070650825795, eps_f=0.472387403509
+  DDC creep strength at rate=3.33e-5: 466.360637292 MPa
+  controlling at yield: DDG/deform -> 90.179298493 MPa
+  controlling at eps=0.1: DDG/deform -> 191.611905333 MPa
+
+316L 1100 C (equilibrium 27-B, FCC_A1):
+  F_S CEF sum = 202.016251061 MPa (23 terms)
+  dHTSol alpha=0.531882887162 beta=83.9375620541 MPa AE=2707.9454774 J/mol weight_sum=1
+  dHTSol sigma_y(T) = 92.004043272 MPa; E = 111.661796554 GPa
+  DDG eps=0.1 rate=3.33e-5: sigma=143.517594681 MPa, n=0.113317386646, n0=0.283453795168, K=186.057482829 MPa, eps_el=0.000823952740435, eps_f=0.470835650976
+  DDC creep strength at rate=3.33e-5: 89.745654587 MPa
+  controlling at yield: DDC/creep -> 89.745654587 MPa
+  controlling at eps=0.1: DDC/creep -> 89.745654587 MPa
+
+DDG strain scan, 316L 900 C, rate=3.33e-5:
+  eps=0 sigma=0.000000000 MPa elastic=True above_fracture=False
+  eps=0.0002 sigma=25.528165447 MPa elastic=True above_fracture=False
+  eps=0.0005 sigma=63.820413618 MPa elastic=True above_fracture=False
+  eps=0.00070650825795 sigma=90.179298493 MPa elastic=True above_fracture=False
+  eps=0.001 sigma=92.581882740 MPa elastic=False above_fracture=False
+  eps=0.002 sigma=99.244045956 MPa elastic=False above_fracture=False
+  eps=0.005 sigma=112.385034884 MPa elastic=False above_fracture=False
+  eps=0.01 sigma=125.739151325 MPa elastic=False above_fracture=False
+  eps=0.02 sigma=142.022662088 MPa elastic=False above_fracture=False
+  eps=0.05 sigma=168.141745490 MPa elastic=False above_fracture=False
+  eps=0.1 sigma=191.611905333 MPa elastic=False above_fracture=False
+  eps=0.2 sigma=218.621789785 MPa elastic=False above_fracture=False
+  eps=0.3 sigma=236.226414343 MPa elastic=False above_fracture=False
+  eps=0.4 sigma=249.591735070 MPa elastic=False above_fracture=False
+  eps=0.472387403509 sigma=257.668022402 MPa elastic=False above_fracture=False
+  eps=0.6 sigma=269.745608451 MPa elastic=False above_fracture=True
+
+DDG rate scan, 316L 900 C, eps=0.1:
+  rate=3.33e-05 sigma=191.611905333 MPa
+  rate=0.0001 sigma=199.130113473 MPa
+  rate=0.001 sigma=215.842489385 MPa
+  rate=0.01 sigma=233.957483434 MPa
+  rate=0.1 sigma=253.592813031 MPa
+  rate=1 sigma=274.876075246 MPa
+  rate=100 sigma=322.951228718 MPa
+
+DDC inversion 900C: rate(100 MPa)=2.20412209424e-08 -> sigma=99.999999996 MPa (33 iterations)
+DDC inversion 1100C: rate(100 MPa)=5.56962234417e-05 -> sigma=99.999999996 MPa (33 iterations)
+fcreep 6-arg true stress (316L 900C, eps=0.1): 174.192641212 MPa

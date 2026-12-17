@@ -1,0 +1,133 @@
+{
+ "schema": "thermogar-jmatpro-flow-constants-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/srs.def, configs/str_comp.def, configs/sh.cfg, dbs/property/Flow_Stress.CDB; constants transcribed from ttpcn.exe, heist.exe and fcreep.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are copied unchanged from the JMatPro 7 files; the exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "units": {
+  "stress": "MPa на границе API; внутри dHTSol — Па (beta*1e6)",
+  "temperature": "K",
+  "strain": "1",
+  "strain_rate": "1/s"
+ },
+ "reference_state": {
+  "proof_strain_epsilon0": 0.002,
+  "proof_strain_address": "0x50a340",
+  "reference_strain_rate_per_s": 3.33e-05,
+  "reference_strain_rate_address": "0x50a350",
+  "minus_one": -1.0,
+  "minus_one_address": "0x50a338",
+  "gas_constant_dHTSol": 8.314,
+  "gas_constant_literal": -8.314,
+  "gas_constant_address": "0x50d160",
+  "inverse_reference_temperature": 0.0033540164346805303,
+  "inverse_reference_temperature_address": "0x50d168",
+  "inverse_reference_temperature_note": "1/298.15"
+ },
+ "ttpcn": {
+  "file": "ttpcn.exe",
+  "bytes": 2554659,
+  "sha256": "10c427c82b085f6a76cfcf3802065e7bf3c377fc3dced94bc3e44e9cb96ae6a7",
+  "addresses": {
+   "dStressStrain_6_wrapper": "0x40559e",
+   "dStressStrain_7_impl": "0x405718",
+   "getWHCoeff_2": "0x4021be",
+   "getWHCoeff_3": "0x402346",
+   "GetU_Str": "0x4bec10",
+   "getSHValue": "0x4015ce",
+   "getDisDensity": "0x42cfb2",
+   "exit": "0x4be780"
+  },
+  "constants": {
+   "proof_strain": 0.002,
+   "reference_strain_rate_per_s": 3.33e-05,
+   "work_hardening_clamp_min": 0.0001,
+   "T_reference_for_D_E_K": 298.15,
+   "dHTSol_defaults": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3500.0
+   },
+   "dHTSol_defaults_addresses": [
+    "0x50d128",
+    "0x50d130",
+    "0x50d138"
+   ],
+   "pure_Fe_threshold": 0.99,
+   "pure_Fe_threshold_address": "0x50d140",
+   "pure_Fe_overrides": {
+    "Alpha": 0.75,
+    "Beta": 0.0,
+    "AE": 5000.0
+   },
+   "pure_Fe_override_addresses": [
+    "0x50d148",
+    "0x50d150"
+   ],
+   "beta_to_Pa_factor": 1000000.0,
+   "beta_to_Pa_address": "0x50d158"
+  },
+  "notes": [
+   "dStressStrain 7-arg: if sigma_y>0 and E_GPa>0; σ0.2 either input ('Yield Stress') or getSHValue converts YS/TS/H to YS; n0=getWHCoeff(material,σ0.2); εf=FStrA*n0/(1-n0)+FStrB; n=getWHCoeff(material,σ0.2,T); K=σ0.2/0.002^n; εel=σ0.2/(1000E); σ=E*1000*ε if ε<=εel else K*(ε-εel+0.002)^n; then σ*= (εdot/3.33e-5)^m. m from srs.def by structure.",
+   "getWHCoeff 2 args = CoefA*exp(CoefB*σ0.2); 3 args multiplies it by (1+CoefD*(T-298.15)+CoefE*(T-298.15)^2), for T<298.15 factor=1, result clamped to >=0.0001."
+  ]
+ },
+ "heist": {
+  "file": "heist.exe",
+  "bytes": 1814086,
+  "sha256": "7e23196bc8ed228c5f897d1cc4a2bdea8f621f860e2f3165e350ce60f4ee9209",
+  "addresses": {
+   "runHighTemp": "0x40d3ae",
+   "dHTSol": "0x42ae0e",
+   "dHTSol_extra": "0x42bb94",
+   "dCreepStrCalc": "0x40afc4",
+   "dCreepRate_to_dStress": "0x40c65a",
+   "dTiStrength": "0x41f0fa"
+  },
+  "constants": {
+   "defaults": {
+    "Alpha": 0.65,
+    "Beta": 100.0,
+    "AE": 3500.0
+   },
+   "defaults_addresses": [
+    "0x50d128",
+    "0x50d130",
+    "0x50d138"
+   ],
+   "pure_Fe_threshold": 0.99,
+   "pure_Fe_threshold_address": "0x50d140",
+   "pure_Fe_overrides": {
+    "Alpha": 0.75,
+    "Beta": 0.0,
+    "AE": 5000.0
+   },
+   "pure_Fe_override_addresses": [
+    "0x50d148",
+    "0x50d150"
+   ],
+   "beta_to_Pa_factor": 1000000.0,
+   "beta_to_Pa_address": "0x50d158",
+   "gas_constant_literal": -8.314,
+   "gas_constant_address": "0x50d160",
+   "inverse_reference_temperature": 0.0033540164346805303,
+   "inverse_reference_temperature_address": "0x50d168"
+  },
+  "notes": [
+   "dHTSol(T_K, sigma_ref_Pa, phase, elements, fractions) returns Pa: X=sigma_ref; alpha,beta,AE = weighted means over elements, normalized by the sum of fractions whose AE != 0; defaults are taken from 0x50d128/0x50d130/0x50d138; phase is normalized FCC-NI/FCC-FE/FCC-CO -> FCC, BCC-FE and BCC-TI are kept; for BCC-FE a pure-Fe element (Fe or FE) with fraction>=0.99 forces alpha=0.75, beta=0.0, AE=5000.0; beta*=1e6; arg=(AE/-8.314)*(1/298.15-1/T); sigma = sigma_ref - (1-exp(arg))*(alpha*sigma_ref + beta*1e6).",
+   "runHighTemp prints columns Creep (MPa) and Deform (MPa); the rate factor (rate/3.33e-5)^m is applied to the Deform branch, then the lower of the two branches is used; output also contains YS, TS, VPN, Gamma Prime and Gamma'' columns for nickel/cobalt alloy types.",
+   "dHTSol beta=100 MPa default means beta*1e6 Pa in the exe formula; in MPa units beta is used directly."
+  ]
+ },
+ "fcreep": {
+  "file": "fcreep.exe",
+  "bytes": 1396817,
+  "sha256": "0392a5214fec6427c52fc766ef58a8e79d9db2c1917239dfdaca0be03717e824",
+  "addresses": {
+   "dStressStrain_6": "0x404d0a",
+   "dDStressStrain": "0x4052e4",
+   "strain_calc": "0x404b06"
+  },
+  "notes": [
+   "fcreep.exe has a DIFFERENT 6-arg dStressStrain(material, mode, YS, E_GPa, T, strain): after DDG plastic/elastic stress it divides by (1+strain) (true stress) and branches to elastic only when strain<=0.002; it has NO srs.def/m strain-rate factor and uses U_Str=n/(1-n) only for the fracture-strain flag. fcreep dDStressStrain sums phase-weighted 6-arg stresses.",
+   "This variant is documented, not used by the main thermogar_jmatpro_flow.flow_stress_ddg which follows ttpcn.exe."
+  ]
+ }
+}

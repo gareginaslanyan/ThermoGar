@@ -1,0 +1,76 @@
+{
+ "schema": "thermogar-jmatpro-flow-manifest-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/srs.def, configs/str_comp.def, configs/sh.cfg, dbs/property/Flow_Stress.CDB; constants transcribed from ttpcn.exe, heist.exe and fcreep.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are copied unchanged from the JMatPro 7 files; the exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "exporter": "tools/jmatpro_flow_export.py",
+ "exporter_version": "1.0",
+ "source_directory": "D:\\JMatPro7\\configs",
+ "files": [
+  {
+   "name": "srs.json",
+   "bytes": 3043,
+   "sha256": "d2c3c43d8b9d21eb2d64ba58458210dfd4a449c3451ab3dfaa1c89481d1d3335"
+  },
+  {
+   "name": "str_comp.json",
+   "bytes": 27217,
+   "sha256": "9e3c6f85ac5c41e2c9eefba701fa9f1badd17ebf0f026314dba82e0b5583894b"
+  },
+  {
+   "name": "sh_cfg.json",
+   "bytes": 17535,
+   "sha256": "789d43818b5082381e5dcd911432c3f9708d5a058dd5b1b78b2255b09ce1a440"
+  },
+  {
+   "name": "flow_stress_cdb.json",
+   "bytes": 72530,
+   "sha256": "92807229a283e8d5e1a8931115478fc4ea5f76d45a05d9b93f19c40031f0c6c8"
+  },
+  {
+   "name": "model_constants.json",
+   "bytes": 5509,
+   "sha256": "4d3f0ebfd17f47d2999fa5590cdbb8c317c29789a3d22583bed948c6193865fe"
+  }
+ ],
+ "counts": {
+  "srs_alloy_maps": 9,
+  "srs_structures": 5,
+  "str_comp_alloys": 11,
+  "str_comp_areas": 4,
+  "str_comp_parameters": 186,
+  "sh_cfg_alloys": 10,
+  "sh_cfg_entries": 100,
+  "flow_stress_par": 303,
+  "flow_stress_numeric": 166,
+  "flow_stress_refs": 137
+ },
+ "raw_sources": {
+  "srs.def": {
+   "sha256": "7681aa4667eccacb35f07836e81092505e196de472ff634d93bccf81dada3b98",
+   "bytes": 677
+  },
+  "str_comp.def": {
+   "sha256": "ee188abf1b8367449676c631a260eb483e6cb6a486c0906ef94697da5edb899c",
+   "bytes": 4523
+  },
+  "sh.cfg": {
+   "sha256": "f902d609b7f52fc6260ee20b98e2a9e417c6a7f49be73cda28299762b81e9208",
+   "bytes": 4346
+  },
+  "ttpcn.exe": {
+   "sha256": "10c427c82b085f6a76cfcf3802065e7bf3c377fc3dced94bc3e44e9cb96ae6a7",
+   "bytes": 2554659
+  },
+  "heist.exe": {
+   "sha256": "7e23196bc8ed228c5f897d1cc4a2bdea8f621f860e2f3165e350ce60f4ee9209",
+   "bytes": 1814086
+  },
+  "fcreep.exe": {
+   "sha256": "0392a5214fec6427c52fc766ef58a8e79d9db2c1917239dfdaca0be03717e824",
+   "bytes": 1396817
+  },
+  "Flow_Stress.CDB": {
+   "sha256": "24b12734a55aa2e7dff1d78da9ef9f6dd3f311ce8c314217634c5af6932a2e22",
+   "bytes": 23520
+  }
+ }
+}

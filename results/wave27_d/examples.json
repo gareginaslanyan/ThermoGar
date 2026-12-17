@@ -1,0 +1,287 @@
+{
+ "attribution": "JMatPro 7 data; see configs/jmatpro_flow/_manifest.json",
+ "note": "SFE=0.05 J/m2 and sigma_p=0 are explicit TEST inputs, not 316L properties",
+ "pure_fe_bcc_1000K_ref300": {
+  "terms": {
+   "alpha": 0.75,
+   "beta_MPa": 0.0,
+   "AE_J_mol": 5000.0,
+   "pure_fe_override": true
+  },
+  "high_temperature_strength_MPa": 129.6203285206587,
+  "rt_solid_solution_flow_stress_MPa": 36.0
+ },
+ "316l_1100C": {
+  "temperature_k": 1373.15,
+  "temperature_c": 1100.0,
+  "phases": [
+   {
+    "phase": "FCC_A1",
+    "phase_fraction": 1.0000000000048397
+   }
+  ],
+  "fcc_site_fractions": [
+   {
+    "CR": 0.18532347400004973,
+    "FE": 0.6427952742290873,
+    "MN": 0.017641303350973265,
+    "MO": 0.01544316057448937,
+    "NI": 0.12431949920183812,
+    "SI": 0.014477288643562247
+   },
+   {
+    "C": 0.001066603323269921,
+    "VA": 0.9989333966767301
+   }
+  ],
+  "rt_solid_solution_flow_stress_MPa": 202.01625106069025,
+  "rt_cef_matched_parameters": 23,
+  "dHTSol_terms": {
+   "alpha": 0.5318828871623196,
+   "beta_MPa": 83.93756205413395,
+   "AE_J_mol": 2707.9454773982216,
+   "weight_sum": 1.0,
+   "pure_fe_override": false
+  },
+  "high_temperature_strength_MPa": 92.00404327237601,
+  "E_GPa": 111.66179655374644,
+  "nu": 0.3459481002827539,
+  "ddg_at_eps_0.1_ref_rate": {
+   "sigma_MPa": 143.51759468110828,
+   "n": 0.11331738664585136,
+   "n0": 0.28345379516751984,
+   "K_MPa": 186.05748282934354,
+   "m": 0.035,
+   "elastic_strain": 0.0008239527404351897,
+   "fracture_strain": 0.47083565097590924,
+   "above_fracture": false
+  },
+  "ddc_at_ref_rate": {
+   "sigma_MPa": 89.74565458670259,
+   "iterations": 33
+  },
+  "controlling_at_yield": {
+   "sigma_MPa": 89.74565458670259,
+   "mechanism": "DDC/creep",
+   "deform_MPa": 92.00404327237601,
+   "creep_MPa": 89.74565458670259
+  },
+  "controlling_flow_eps0.1": {
+   "sigma_MPa": 89.74565458670259,
+   "mechanism": "DDC/creep",
+   "deform_MPa": 143.51759468110828,
+   "creep_MPa": 89.74565458670259
+  }
+ },
+ "316l_900C": {
+  "temperature_k": 1173.15,
+  "temperature_c": 900.0000000000001,
+  "phases": [
+   {
+    "phase": "CHI_A12",
+    "phase_fraction": 0.018868547164495573
+   },
+   {
+    "phase": "FCC_A1",
+    "phase_fraction": 0.9797692875965259
+   },
+   {
+    "phase": "M23C6",
+    "phase_fraction": 0.0013621630431519813
+   }
+  ],
+  "fcc_site_fractions": [
+   {
+    "CR": 0.18336155901240303,
+    "FE": 0.6458520746309592,
+    "MN": 0.017991624964010845,
+    "MO": 0.012310858958362791,
+    "NI": 0.12635708852605004,
+    "SI": 0.014126793908214112
+   },
+   {
+    "C": 0.000800461244537607,
+    "VA": 0.9991995387554624
+   }
+  ],
+  "rt_solid_solution_flow_stress_MPa": 194.64151309478248,
+  "rt_cef_matched_parameters": 23,
+  "dHTSol_terms": {
+   "alpha": 0.5323829513243452,
+   "beta_MPa": 83.8452559486722,
+   "AE_J_mol": 2707.5908450078196,
+   "weight_sum": 1.0,
+   "pure_fe_override": false
+  },
+  "high_temperature_strength_MPa": 90.17929849341547,
+  "E_GPa": 127.64082723538657,
+  "nu": 0.33742881595587176,
+  "ddg_at_eps_0.1_ref_rate": {
+   "sigma_MPa": 191.61190533267322,
+   "n": 0.19202448730020777,
+   "n0": 0.28423070417718904,
+   "K_MPa": 297.42343421367286,
+   "m": 0.035,
+   "elastic_strain": 0.0007065082579503573,
+   "fracture_strain": 0.47238740350884045,
+   "above_fracture": false
+  },
+  "ddc_at_ref_rate": {
+   "sigma_MPa": 466.3606372922659,
+   "iterations": 33
+  },
+  "controlling_at_yield": {
+   "sigma_MPa": 90.17929849341547,
+   "mechanism": "DDG/deform",
+   "deform_MPa": 90.17929849341547,
+   "creep_MPa": 466.3606372922659
+  },
+  "controlling_flow_eps0.1": {
+   "sigma_MPa": 191.61190533267322,
+   "mechanism": "DDG/deform",
+   "deform_MPa": 191.61190533267322,
+   "creep_MPa": 466.3606372922659
+  }
+ },
+ "ddg_strain_scan_316l_900C": [
+  {
+   "strain": 0.0,
+   "sigma_MPa": 0.0,
+   "elastic": true,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.0002,
+   "sigma_MPa": 25.528165447077313,
+   "elastic": true,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.0005,
+   "sigma_MPa": 63.82041361769328,
+   "elastic": true,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.0007065082579503573,
+   "sigma_MPa": 90.17929849341547,
+   "elastic": true,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.001,
+   "sigma_MPa": 92.58188274008752,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.002,
+   "sigma_MPa": 99.24404595642244,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.005,
+   "sigma_MPa": 112.38503488409546,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.01,
+   "sigma_MPa": 125.73915132484875,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.02,
+   "sigma_MPa": 142.02266208803564,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.05,
+   "sigma_MPa": 168.1417454896235,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.1,
+   "sigma_MPa": 191.61190533267322,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.2,
+   "sigma_MPa": 218.62178978468157,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.3,
+   "sigma_MPa": 236.22641434257494,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.4,
+   "sigma_MPa": 249.59173507039534,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.47238740350884045,
+   "sigma_MPa": 257.6680224020594,
+   "elastic": false,
+   "above_fracture": false
+  },
+  {
+   "strain": 0.6,
+   "sigma_MPa": 269.745608451254,
+   "elastic": false,
+   "above_fracture": true
+  }
+ ],
+ "ddg_rate_scan_316l_900C": [
+  {
+   "strain_rate_per_s": 3.33e-05,
+   "sigma_MPa": 191.61190533267322
+  },
+  {
+   "strain_rate_per_s": 0.0001,
+   "sigma_MPa": 199.13011347280377
+  },
+  {
+   "strain_rate_per_s": 0.001,
+   "sigma_MPa": 215.84248938526824
+  },
+  {
+   "strain_rate_per_s": 0.01,
+   "sigma_MPa": 233.95748343402818
+  },
+  {
+   "strain_rate_per_s": 0.1,
+   "sigma_MPa": 253.59281303081303
+  },
+  {
+   "strain_rate_per_s": 1.0,
+   "sigma_MPa": 274.87607524644517
+  },
+  {
+   "strain_rate_per_s": 100.0,
+   "sigma_MPa": 322.9512287184226
+  }
+ ],
+ "ddc_inversion_control": {
+  "900C": {
+   "creep_rate_at_100MPa_per_s": 2.204122094244661e-08,
+   "inverted_sigma_MPa": 99.99999999627471,
+   "iterations": 33
+  },
+  "1100C": {
+   "creep_rate_at_100MPa_per_s": 5.569622344174271e-05,
+   "inverted_sigma_MPa": 99.99999999627471,
+   "iterations": 33
+  }
+ },
+ "fcreep_true_stress_316l_900C_eps0.1": 174.1926412115211
+}

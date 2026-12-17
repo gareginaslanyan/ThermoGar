@@ -103,7 +103,10 @@ def test_payload_list_is_complete() -> None:
     # 27-Г: +app/thermogar_jmatpro_ttt.py и пять JSON TTT/CCT JMatPro в
     # configs/jmatpro_ttt/ (tttconfig, ttpconfig, tcconfig, steel_model,
     # _manifest) — 104 -> 110.
-    assert len(payload) == 110, len(payload)
+    # 27-Д: +app/thermogar_jmatpro_flow.py и шесть JSON flow stress JMatPro в
+    # configs/jmatpro_flow/ (srs, str_comp, sh_cfg, flow_stress_cdb,
+    # model_constants, _manifest) — 110 -> 117.
+    assert len(payload) == 117, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

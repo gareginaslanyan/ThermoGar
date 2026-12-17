@@ -1,0 +1,883 @@
+{
+ "schema": "thermogar-jmatpro-flow-shcfg-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/srs.def, configs/str_comp.def, configs/sh.cfg, dbs/property/Flow_Stress.CDB; constants transcribed from ttpcn.exe, heist.exe and fcreep.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are copied unchanged from the JMatPro 7 files; the exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "source": {
+  "file": "configs/sh.cfg",
+  "sha256": "f902d609b7f52fc6260ee20b98e2a9e417c6a7f49be73cda28299762b81e9208",
+  "bytes": 4346,
+  "line_count": 120
+ },
+ "alloys": {
+  "Martensitic Stainless Steel": {
+   "CoefA": 0.1634,
+   "CoefB": -0.0005,
+   "CoefC": 3.3,
+   "CoefD": 0.0,
+   "CoefE": 0.0,
+   "FStrA": 0.7253,
+   "FStrB": 0.0768,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 700.0,
+   "maxValue-Tensile Stress": 2000.0
+  },
+  "Austenitic Stainless Steel": {
+   "CoefA": 0.3254,
+   "CoefB": -0.0015,
+   "CoefC": 3.5,
+   "CoefD": 0.00045,
+   "CoefE": -9.38e-07,
+   "FStrA": 1.0244,
+   "FStrB": 0.0656,
+   "maxValue-Yield Stress": 800.0,
+   "maxValue-Hardness": 350.0,
+   "maxValue-Tensile Stress": 1000.0
+  },
+  "Ferritic Stainless Steel": {
+   "CoefA": 0.1634,
+   "CoefB": -0.0005,
+   "CoefC": 3.3,
+   "CoefD": 0.0,
+   "CoefE": 0.0,
+   "FStrA": 0.7253,
+   "FStrB": 0.0768,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 700.0,
+   "maxValue-Tensile Stress": 2000.0
+  },
+  "Duplex Stainless Steel": {
+   "CoefA": 0.174,
+   "CoefB": -0.001,
+   "CoefC": 3.2,
+   "CoefD": 0.0,
+   "CoefE": 0.0,
+   "FStrA": 2.0,
+   "FStrB": 0.0402,
+   "maxValue-Yield Stress": 1500.0,
+   "maxValue-Hardness": 500.0,
+   "maxValue-Tensile Stress": 2000.0
+  },
+  "General Steel": {
+   "CoefA": 0.1675,
+   "CoefB": -0.0007,
+   "CoefC": 2.9,
+   "CoefD": 0.00045,
+   "CoefE": -9.38e-07,
+   "FStrA": 1.8328,
+   "FStrB": -0.0079,
+   "maxValue-Yield Stress": 3500.0,
+   "maxValue-Hardness": 1000.0,
+   "maxValue-Tensile Stress": 4000.0
+  },
+  "Cobalt Alloy": {
+   "CoefA": 0.2887,
+   "CoefB": -0.00105,
+   "CoefC": 2.5,
+   "CoefD": 0.00045,
+   "CoefE": -1.15e-06,
+   "FStrA": 2.3544,
+   "FStrB": -0.0628,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 600.0,
+   "maxValue-Tensile Stress": 2500.0
+  },
+  "Nickel Based Superalloy": {
+   "CoefA": 0.2887,
+   "CoefB": -0.00105,
+   "CoefC": 2.5,
+   "CoefD": 0.00045,
+   "CoefE": -1.15e-06,
+   "FStrA": 2.3544,
+   "FStrB": -0.0628,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 600.0,
+   "maxValue-Tensile Stress": 2500.0
+  },
+  "NiFe Based Superalloy": {
+   "CoefA": 0.2887,
+   "CoefB": -0.00105,
+   "CoefC": 2.5,
+   "CoefD": 0.00045,
+   "CoefE": -1.15e-06,
+   "FStrA": 2.3544,
+   "FStrB": -0.0628,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 600.0,
+   "maxValue-Tensile Stress": 2500.0
+  },
+  "Single Crystal": {
+   "CoefA": 0.2887,
+   "CoefB": -0.00105,
+   "CoefC": 2.5,
+   "CoefD": 0.00045,
+   "CoefE": -1.15e-06,
+   "FStrA": 2.3544,
+   "FStrB": -0.0628,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 600.0,
+   "maxValue-Tensile Stress": 2500.0
+  },
+  "Titanium Alloy": {
+   "CoefA": 0.0843,
+   "CoefB": -0.0008,
+   "CoefC": 3.1,
+   "CoefD": 0.0,
+   "CoefE": 0.0,
+   "FStrA": 3.6901,
+   "FStrB": -0.0308,
+   "maxValue-Yield Stress": 2000.0,
+   "maxValue-Hardness": 650.0,
+   "maxValue-Tensile Stress": 2500.0
+  }
+ },
+ "raw_values": {
+  "Martensitic Stainless Steel": {
+   "CoefA": "0.1634",
+   "CoefB": "-0.0005",
+   "CoefC": "3.3",
+   "CoefD": "0.0",
+   "CoefE": "0.0",
+   "FStrA": "0.7253",
+   "FStrB": "0.0768",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "700",
+   "maxValue-Tensile Stress": "2000"
+  },
+  "Austenitic Stainless Steel": {
+   "CoefA": "0.3254",
+   "CoefB": "-0.0015",
+   "CoefC": "3.5",
+   "CoefD": "4.50e-04",
+   "CoefE": "-9.38e-07",
+   "FStrA": "1.0244",
+   "FStrB": "0.0656",
+   "maxValue-Yield Stress": "800",
+   "maxValue-Hardness": "350",
+   "maxValue-Tensile Stress": "1000"
+  },
+  "Ferritic Stainless Steel": {
+   "CoefA": "0.1634",
+   "CoefB": "-0.0005",
+   "CoefC": "3.3",
+   "CoefD": "0.0",
+   "CoefE": "0.0",
+   "FStrA": "0.7253",
+   "FStrB": "0.0768",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "700",
+   "maxValue-Tensile Stress": "2000"
+  },
+  "Duplex Stainless Steel": {
+   "CoefA": "0.174",
+   "CoefB": "-0.001",
+   "CoefC": "3.2",
+   "CoefD": "0.0",
+   "CoefE": "0.0",
+   "FStrA": "2.0",
+   "FStrB": "0.0402",
+   "maxValue-Yield Stress": "1500",
+   "maxValue-Hardness": "500",
+   "maxValue-Tensile Stress": "2000"
+  },
+  "General Steel": {
+   "CoefA": "0.1675",
+   "CoefB": "-0.0007",
+   "CoefC": "2.9",
+   "CoefD": "4.50e-04",
+   "CoefE": "-9.38e-07",
+   "FStrA": "1.8328",
+   "FStrB": "-0.0079",
+   "maxValue-Yield Stress": "3500",
+   "maxValue-Hardness": "1000",
+   "maxValue-Tensile Stress": "4000"
+  },
+  "Cobalt Alloy": {
+   "CoefA": "0.2887",
+   "CoefB": "-0.00105",
+   "CoefC": "2.5",
+   "CoefD": "4.50e-04",
+   "CoefE": "-1.15e-06",
+   "FStrA": "2.3544",
+   "FStrB": "-0.0628",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "600",
+   "maxValue-Tensile Stress": "2500"
+  },
+  "Nickel Based Superalloy": {
+   "CoefA": "0.2887",
+   "CoefB": "-0.00105",
+   "CoefC": "2.5",
+   "CoefD": "4.50e-04",
+   "CoefE": "-1.15e-06",
+   "FStrA": "2.3544",
+   "FStrB": "-0.0628",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "600",
+   "maxValue-Tensile Stress": "2500"
+  },
+  "NiFe Based Superalloy": {
+   "CoefA": "0.2887",
+   "CoefB": "-0.00105",
+   "CoefC": "2.5",
+   "CoefD": "4.50e-04",
+   "CoefE": "-1.15e-06",
+   "FStrA": "2.3544",
+   "FStrB": "-0.0628",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "600",
+   "maxValue-Tensile Stress": "2500"
+  },
+  "Single Crystal": {
+   "CoefA": "0.2887",
+   "CoefB": "-0.00105",
+   "CoefC": "2.5",
+   "CoefD": "4.50e-04",
+   "CoefE": "-1.15e-06",
+   "FStrA": "2.3544",
+   "FStrB": "-0.0628",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "600",
+   "maxValue-Tensile Stress": "2500"
+  },
+  "Titanium Alloy": {
+   "CoefA": "0.0843",
+   "CoefB": "-0.0008",
+   "CoefC": "3.1",
+   "CoefD": "0.0",
+   "CoefE": "0.0",
+   "FStrA": "3.6901",
+   "FStrB": "-0.0308",
+   "maxValue-Yield Stress": "2000",
+   "maxValue-Hardness": "650",
+   "maxValue-Tensile Stress": "2500"
+  }
+ },
+ "lines": {
+  "Martensitic Stainless Steel": {
+   "CoefA": 6,
+   "CoefB": 7,
+   "CoefC": 8,
+   "CoefD": 9,
+   "CoefE": 10,
+   "FStrA": 67,
+   "FStrB": 68,
+   "maxValue-Yield Stress": 89,
+   "maxValue-Hardness": 100,
+   "maxValue-Tensile Stress": 111
+  },
+  "Austenitic Stainless Steel": {
+   "CoefA": 12,
+   "CoefB": 13,
+   "CoefC": 14,
+   "CoefD": 15,
+   "CoefE": 16,
+   "FStrA": 69,
+   "FStrB": 70,
+   "maxValue-Yield Stress": 90,
+   "maxValue-Hardness": 101,
+   "maxValue-Tensile Stress": 112
+  },
+  "Ferritic Stainless Steel": {
+   "CoefA": 18,
+   "CoefB": 19,
+   "CoefC": 20,
+   "CoefD": 21,
+   "CoefE": 22,
+   "FStrA": 71,
+   "FStrB": 72,
+   "maxValue-Yield Stress": 91,
+   "maxValue-Hardness": 102,
+   "maxValue-Tensile Stress": 113
+  },
+  "Duplex Stainless Steel": {
+   "CoefA": 24,
+   "CoefB": 25,
+   "CoefC": 26,
+   "CoefD": 27,
+   "CoefE": 28,
+   "FStrA": 73,
+   "FStrB": 74,
+   "maxValue-Yield Stress": 92,
+   "maxValue-Hardness": 103,
+   "maxValue-Tensile Stress": 114
+  },
+  "General Steel": {
+   "CoefA": 30,
+   "CoefB": 31,
+   "CoefC": 32,
+   "CoefD": 33,
+   "CoefE": 34,
+   "FStrA": 75,
+   "FStrB": 76,
+   "maxValue-Yield Stress": 93,
+   "maxValue-Hardness": 104,
+   "maxValue-Tensile Stress": 115
+  },
+  "Cobalt Alloy": {
+   "CoefA": 36,
+   "CoefB": 37,
+   "CoefC": 38,
+   "CoefD": 39,
+   "CoefE": 40,
+   "FStrA": 79,
+   "FStrB": 80,
+   "maxValue-Yield Stress": 95,
+   "maxValue-Hardness": 106,
+   "maxValue-Tensile Stress": 117
+  },
+  "Nickel Based Superalloy": {
+   "CoefA": 42,
+   "CoefB": 43,
+   "CoefC": 44,
+   "CoefD": 45,
+   "CoefE": 46,
+   "FStrA": 77,
+   "FStrB": 78,
+   "maxValue-Yield Stress": 94,
+   "maxValue-Hardness": 105,
+   "maxValue-Tensile Stress": 116
+  },
+  "NiFe Based Superalloy": {
+   "CoefA": 48,
+   "CoefB": 49,
+   "CoefC": 50,
+   "CoefD": 51,
+   "CoefE": 52,
+   "FStrA": 81,
+   "FStrB": 82,
+   "maxValue-Yield Stress": 96,
+   "maxValue-Hardness": 107,
+   "maxValue-Tensile Stress": 118
+  },
+  "Single Crystal": {
+   "CoefA": 54,
+   "CoefB": 55,
+   "CoefC": 56,
+   "CoefD": 57,
+   "CoefE": 58,
+   "FStrA": 83,
+   "FStrB": 84,
+   "maxValue-Yield Stress": 97,
+   "maxValue-Hardness": 108,
+   "maxValue-Tensile Stress": 119
+  },
+  "Titanium Alloy": {
+   "CoefA": 60,
+   "CoefB": 61,
+   "CoefC": 62,
+   "CoefD": 63,
+   "CoefE": 64,
+   "FStrA": 85,
+   "FStrB": 86,
+   "maxValue-Yield Stress": 98,
+   "maxValue-Hardness": 109,
+   "maxValue-Tensile Stress": 120
+  }
+ },
+ "entries": [
+  {
+   "line": 6,
+   "key": "CoefA-Martensitic Stainless Steel",
+   "raw": "0.1634"
+  },
+  {
+   "line": 7,
+   "key": "CoefB-Martensitic Stainless Steel",
+   "raw": "-0.0005"
+  },
+  {
+   "line": 8,
+   "key": "CoefC-Martensitic Stainless Steel",
+   "raw": "3.3"
+  },
+  {
+   "line": 9,
+   "key": "CoefD-Martensitic Stainless Steel",
+   "raw": "0.0"
+  },
+  {
+   "line": 10,
+   "key": "CoefE-Martensitic Stainless Steel",
+   "raw": "0.0"
+  },
+  {
+   "line": 12,
+   "key": "CoefA-Austenitic Stainless Steel",
+   "raw": "0.3254"
+  },
+  {
+   "line": 13,
+   "key": "CoefB-Austenitic Stainless Steel",
+   "raw": "-0.0015"
+  },
+  {
+   "line": 14,
+   "key": "CoefC-Austenitic Stainless Steel",
+   "raw": "3.5"
+  },
+  {
+   "line": 15,
+   "key": "CoefD-Austenitic Stainless Steel",
+   "raw": "4.50e-04"
+  },
+  {
+   "line": 16,
+   "key": "CoefE-Austenitic Stainless Steel",
+   "raw": "-9.38e-07"
+  },
+  {
+   "line": 18,
+   "key": "CoefA-Ferritic Stainless Steel",
+   "raw": "0.1634"
+  },
+  {
+   "line": 19,
+   "key": "CoefB-Ferritic Stainless Steel",
+   "raw": "-0.0005"
+  },
+  {
+   "line": 20,
+   "key": "CoefC-Ferritic Stainless Steel",
+   "raw": "3.3"
+  },
+  {
+   "line": 21,
+   "key": "CoefD-Ferritic Stainless Steel",
+   "raw": "0.0"
+  },
+  {
+   "line": 22,
+   "key": "CoefE-Ferritic Stainless Steel",
+   "raw": "0.0"
+  },
+  {
+   "line": 24,
+   "key": "CoefA-Duplex Stainless Steel",
+   "raw": "0.174"
+  },
+  {
+   "line": 25,
+   "key": "CoefB-Duplex Stainless Steel",
+   "raw": "-0.001"
+  },
+  {
+   "line": 26,
+   "key": "CoefC-Duplex Stainless Steel",
+   "raw": "3.2"
+  },
+  {
+   "line": 27,
+   "key": "CoefD-Duplex Stainless Steel",
+   "raw": "0.0"
+  },
+  {
+   "line": 28,
+   "key": "CoefE-Duplex Stainless Steel",
+   "raw": "0.0"
+  },
+  {
+   "line": 30,
+   "key": "CoefA-General Steel",
+   "raw": "0.1675"
+  },
+  {
+   "line": 31,
+   "key": "CoefB-General Steel",
+   "raw": "-0.0007"
+  },
+  {
+   "line": 32,
+   "key": "CoefC-General Steel",
+   "raw": "2.9"
+  },
+  {
+   "line": 33,
+   "key": "CoefD-General Steel",
+   "raw": "4.50e-04"
+  },
+  {
+   "line": 34,
+   "key": "CoefE-General Steel",
+   "raw": "-9.38e-07"
+  },
+  {
+   "line": 36,
+   "key": "CoefA-Cobalt Alloy",
+   "raw": "0.2887"
+  },
+  {
+   "line": 37,
+   "key": "CoefB-Cobalt Alloy",
+   "raw": "-0.00105"
+  },
+  {
+   "line": 38,
+   "key": "CoefC-Cobalt Alloy",
+   "raw": "2.5"
+  },
+  {
+   "line": 39,
+   "key": "CoefD-Cobalt Alloy",
+   "raw": "4.50e-04"
+  },
+  {
+   "line": 40,
+   "key": "CoefE-Cobalt Alloy",
+   "raw": "-1.15e-06"
+  },
+  {
+   "line": 42,
+   "key": "CoefA-Nickel Based Superalloy",
+   "raw": "0.2887"
+  },
+  {
+   "line": 43,
+   "key": "CoefB-Nickel Based Superalloy",
+   "raw": "-0.00105"
+  },
+  {
+   "line": 44,
+   "key": "CoefC-Nickel Based Superalloy",
+   "raw": "2.5"
+  },
+  {
+   "line": 45,
+   "key": "CoefD-Nickel Based Superalloy",
+   "raw": "4.50e-04"
+  },
+  {
+   "line": 46,
+   "key": "CoefE-Nickel Based Superalloy",
+   "raw": "-1.15e-06"
+  },
+  {
+   "line": 48,
+   "key": "CoefA-NiFe Based Superalloy",
+   "raw": "0.2887"
+  },
+  {
+   "line": 49,
+   "key": "CoefB-NiFe Based Superalloy",
+   "raw": "-0.00105"
+  },
+  {
+   "line": 50,
+   "key": "CoefC-NiFe Based Superalloy",
+   "raw": "2.5"
+  },
+  {
+   "line": 51,
+   "key": "CoefD-NiFe Based Superalloy",
+   "raw": "4.50e-04"
+  },
+  {
+   "line": 52,
+   "key": "CoefE-NiFe Based Superalloy",
+   "raw": "-1.15e-06"
+  },
+  {
+   "line": 54,
+   "key": "CoefA-Single Crystal",
+   "raw": "0.2887"
+  },
+  {
+   "line": 55,
+   "key": "CoefB-Single Crystal",
+   "raw": "-0.00105"
+  },
+  {
+   "line": 56,
+   "key": "CoefC-Single Crystal",
+   "raw": "2.5"
+  },
+  {
+   "line": 57,
+   "key": "CoefD-Single Crystal",
+   "raw": "4.50e-04"
+  },
+  {
+   "line": 58,
+   "key": "CoefE-Single Crystal",
+   "raw": "-1.15e-06"
+  },
+  {
+   "line": 60,
+   "key": "CoefA-Titanium Alloy",
+   "raw": "0.0843"
+  },
+  {
+   "line": 61,
+   "key": "CoefB-Titanium Alloy",
+   "raw": "-0.0008"
+  },
+  {
+   "line": 62,
+   "key": "CoefC-Titanium Alloy",
+   "raw": "3.1"
+  },
+  {
+   "line": 63,
+   "key": "CoefD-Titanium Alloy",
+   "raw": "0.0"
+  },
+  {
+   "line": 64,
+   "key": "CoefE-Titanium Alloy",
+   "raw": "0.0"
+  },
+  {
+   "line": 67,
+   "key": "FStrA-Martensitic Stainless Steel",
+   "raw": "0.7253"
+  },
+  {
+   "line": 68,
+   "key": "FStrB-Martensitic Stainless Steel",
+   "raw": "0.0768"
+  },
+  {
+   "line": 69,
+   "key": "FStrA-Austenitic Stainless Steel",
+   "raw": "1.0244"
+  },
+  {
+   "line": 70,
+   "key": "FStrB-Austenitic Stainless Steel",
+   "raw": "0.0656"
+  },
+  {
+   "line": 71,
+   "key": "FStrA-Ferritic Stainless Steel",
+   "raw": "0.7253"
+  },
+  {
+   "line": 72,
+   "key": "FStrB-Ferritic Stainless Steel",
+   "raw": "0.0768"
+  },
+  {
+   "line": 73,
+   "key": "FStrA-Duplex Stainless Steel",
+   "raw": "2.0"
+  },
+  {
+   "line": 74,
+   "key": "FStrB-Duplex Stainless Steel",
+   "raw": "0.0402"
+  },
+  {
+   "line": 75,
+   "key": "FStrA-General Steel",
+   "raw": "1.8328"
+  },
+  {
+   "line": 76,
+   "key": "FStrB-General Steel",
+   "raw": "-0.0079"
+  },
+  {
+   "line": 77,
+   "key": "FStrA-Nickel Based Superalloy",
+   "raw": "2.3544"
+  },
+  {
+   "line": 78,
+   "key": "FStrB-Nickel Based Superalloy",
+   "raw": "-0.0628"
+  },
+  {
+   "line": 79,
+   "key": "FStrA-Cobalt Alloy",
+   "raw": "2.3544"
+  },
+  {
+   "line": 80,
+   "key": "FStrB-Cobalt Alloy",
+   "raw": "-0.0628"
+  },
+  {
+   "line": 81,
+   "key": "FStrA-NiFe Based Superalloy",
+   "raw": "2.3544"
+  },
+  {
+   "line": 82,
+   "key": "FStrB-NiFe Based Superalloy",
+   "raw": "-0.0628"
+  },
+  {
+   "line": 83,
+   "key": "FStrA-Single Crystal",
+   "raw": "2.3544"
+  },
+  {
+   "line": 84,
+   "key": "FStrB-Single Crystal",
+   "raw": "-0.0628"
+  },
+  {
+   "line": 85,
+   "key": "FStrA-Titanium Alloy",
+   "raw": "3.6901"
+  },
+  {
+   "line": 86,
+   "key": "FStrB-Titanium Alloy",
+   "raw": "-0.0308"
+  },
+  {
+   "line": 89,
+   "key": "maxValue-Yield Stress-Martensitic Stainless Steel",
+   "raw": "2000"
+  },
+  {
+   "line": 90,
+   "key": "maxValue-Yield Stress-Austenitic Stainless Steel",
+   "raw": "800"
+  },
+  {
+   "line": 91,
+   "key": "maxValue-Yield Stress-Ferritic Stainless Steel",
+   "raw": "2000"
+  },
+  {
+   "line": 92,
+   "key": "maxValue-Yield Stress-Duplex Stainless Steel",
+   "raw": "1500"
+  },
+  {
+   "line": 93,
+   "key": "maxValue-Yield Stress-General Steel",
+   "raw": "3500"
+  },
+  {
+   "line": 94,
+   "key": "maxValue-Yield Stress-Nickel Based Superalloy",
+   "raw": "2000"
+  },
+  {
+   "line": 95,
+   "key": "maxValue-Yield Stress-Cobalt Alloy",
+   "raw": "2000"
+  },
+  {
+   "line": 96,
+   "key": "maxValue-Yield Stress-NiFe Based Superalloy",
+   "raw": "2000"
+  },
+  {
+   "line": 97,
+   "key": "maxValue-Yield Stress-Single Crystal",
+   "raw": "2000"
+  },
+  {
+   "line": 98,
+   "key": "maxValue-Yield Stress-Titanium Alloy",
+   "raw": "2000"
+  },
+  {
+   "line": 100,
+   "key": "maxValue-Hardness-Martensitic Stainless Steel",
+   "raw": "700"
+  },
+  {
+   "line": 101,
+   "key": "maxValue-Hardness-Austenitic Stainless Steel",
+   "raw": "350"
+  },
+  {
+   "line": 102,
+   "key": "maxValue-Hardness-Ferritic Stainless Steel",
+   "raw": "700"
+  },
+  {
+   "line": 103,
+   "key": "maxValue-Hardness-Duplex Stainless Steel",
+   "raw": "500"
+  },
+  {
+   "line": 104,
+   "key": "maxValue-Hardness-General Steel",
+   "raw": "1000"
+  },
+  {
+   "line": 105,
+   "key": "maxValue-Hardness-Nickel Based Superalloy",
+   "raw": "600"
+  },
+  {
+   "line": 106,
+   "key": "maxValue-Hardness-Cobalt Alloy",
+   "raw": "600"
+  },
+  {
+   "line": 107,
+   "key": "maxValue-Hardness-NiFe Based Superalloy",
+   "raw": "600"
+  },
+  {
+   "line": 108,
+   "key": "maxValue-Hardness-Single Crystal",
+   "raw": "600"
+  },
+  {
+   "line": 109,
+   "key": "maxValue-Hardness-Titanium Alloy",
+   "raw": "650"
+  },
+  {
+   "line": 111,
+   "key": "maxValue-Tensile Stress-Martensitic Stainless Steel",
+   "raw": "2000"
+  },
+  {
+   "line": 112,
+   "key": "maxValue-Tensile Stress-Austenitic Stainless Steel",
+   "raw": "1000"
+  },
+  {
+   "line": 113,
+   "key": "maxValue-Tensile Stress-Ferritic Stainless Steel",
+   "raw": "2000"
+  },
+  {
+   "line": 114,
+   "key": "maxValue-Tensile Stress-Duplex Stainless Steel",
+   "raw": "2000"
+  },
+  {
+   "line": 115,
+   "key": "maxValue-Tensile Stress-General Steel",
+   "raw": "4000"
+  },
+  {
+   "line": 116,
+   "key": "maxValue-Tensile Stress-Nickel Based Superalloy",
+   "raw": "2500"
+  },
+  {
+   "line": 117,
+   "key": "maxValue-Tensile Stress-Cobalt Alloy",
+   "raw": "2500"
+  },
+  {
+   "line": 118,
+   "key": "maxValue-Tensile Stress-NiFe Based Superalloy",
+   "raw": "2500"
+  },
+  {
+   "line": 119,
+   "key": "maxValue-Tensile Stress-Single Crystal",
+   "raw": "2500"
+  },
+  {
+   "line": 120,
+   "key": "maxValue-Tensile Stress-Titanium Alloy",
+   "raw": "2500"
+  }
+ ],
+ "counts": {
+  "alloys": 10,
+  "entries": 100,
+  "prefixes": 10
+ }
+}

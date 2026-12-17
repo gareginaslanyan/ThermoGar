@@ -1,0 +1,168 @@
+
+/* dStressStrain(std::string, std::string, double, double, double, double, double) */
+float10 __cdecl
+dStressStrain(undefined4 param_1,string *param_2,double param_3,double param_4,undefined4 param_5,
+             undefined4 param_6,double param_7)
+{
+  bool bVar1;
+  ostream *poVar2;
+  _func_ostream_ptr_ostream_ptr *p_Var3;
+  string *this;
+  string *this_00;
+  allocator<char> *this_01;
+  string *this_02;
+  string *this_03;
+  allocator<char> *this_04;
+  ostream *this_05;
+  string *extraout_ECX;
+  string *this_06;
+  string *this_07;
+  string *this_08;
+  string *this_09;
+  string *this_10;
+  string *this_11;
+  allocator<char> *this_12;
+  string *extraout_ECX_00;
+  string *this_13;
+  string *this_14;
+  string *this_15;
+  string *this_16;
+  map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string_const,std::string>>>
+  *this_17;
+  string *this_18;
+  string *this_19;
+  ostream *this_20;
+  ostream *this_21;
+  ostream *this_22;
+  string *this_23;
+  string *this_24;
+  ostream *this_25;
+  ostream *this_26;
+  ostream *this_27;
+  ostream *this_28;
+  string *this_29;
+  float10 fVar4;
+  float10 fVar5;
+  float10 fVar6;
+  string local_9c [16];
+  string local_8c [24];
+  double local_74;
+  double local_6c;
+  double local_64;
+  double local_5c;
+  double local_54;
+  double local_4c;
+  undefined1 local_3d;
+  string local_3c [16];
+  string local_2c [28];
+  __Unwind_SjLj_Register();
+  std::allocator<char>::allocator();
+  std::string::string(this,(char *)local_2c,(allocator *)0x50a228);
+  readConfigFile();
+  std::string::~string(this_00);
+  std::allocator<char>::~allocator(this_01);
+  std::allocator<char>::allocator();
+  std::string::string(this_02,(char *)local_3c,(allocator *)"configs/srs.def");
+  readConfigFile();
+  std::string::~string(this_03);
+  std::allocator<char>::~allocator(this_04);
+  local_3d = 0;
+  local_4c = 0.0;
+  local_54 = 0.0;
+  local_5c = 0.0;
+  local_64 = -1.0;
+  local_6c = -1.0;
+  local_74 = -1.0;
+  if ((0.0 < param_3) && (0.0 < param_4)) {
+    bVar1 = std::operator!=(param_2,"Yield Stress");
+    if (bVar1) {
+      std::allocator<char>::allocator();
+      std::string::string(this_06,(char *)local_3c,(allocator *)&DAT_0050a285);
+      std::string::string(this_07,local_8c);
+      std::string::string(this_08,local_9c);
+      fVar4 = (float10)getSHValue();
+      local_4c = (double)fVar4;
+      std::string::~string(this_09);
+      std::string::~string(this_10);
+      std::string::~string(this_11);
+      std::allocator<char>::~allocator(this_12);
+      this_13 = extraout_ECX_00;
+      if (local_4c == 0.0) {
+        local_64 = -1.0;
+      }
+    }
+    else {
+      local_4c = param_3;
+      this_13 = extraout_ECX;
+    }
+    std::string::string(this_13,local_3c);
+    fVar4 = (float10)getWHCoeff();
+    local_54 = (double)fVar4;
+    std::string::~string(this_14);
+    fVar4 = (float10)GetU_Str(local_54);
+    local_6c = (double)fVar4;
+    std::operator+((char *)local_3c,(string *)"FStrA-");
+    fVar4 = (float10)extractValue();
+    std::string::~string(this_15);
+    std::operator+((char *)local_3c,(string *)"FStrB-");
+    fVar5 = (float10)extractValue();
+    std::string::~string(this_16);
+    std::
+    map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string_const,std::string>>>
+    ::operator[](this_17,(string *)&_configMap);
+    std::string::string(this_18,local_2c);
+    std::operator+(local_3c,(char *)local_2c);
+    fVar6 = (float10)extractValue();
+    std::string::~string(this_19);
+    poVar2 = std::operator<<((ostream *)&std::cout,"Strain rate sensitivity is ");
+    p_Var3 = (_func_ostream_ptr_ostream_ptr *)
+             std::ostream::operator<<(this_20,(double)CONCAT44(SUB84((double)fVar6,0),poVar2));
+    p_Var3 = (_func_ostream_ptr_ostream_ptr *)std::ostream::operator<<(this_21,p_Var3);
+    std::ostream::operator<<(this_22,p_Var3);
+    if ((local_4c != 0.0) || (NAN(local_4c))) {
+      local_64 = (double)fVar4 * local_6c + (double)fVar5;
+    }
+    std::string::string(this_23,local_3c);
+    fVar4 = (float10)getWHCoeff();
+    local_5c = (double)fVar4;
+    std::string::~string(this_24);
+    if (local_64 == -1.0) {
+      poVar2 = std::operator<<((ostream *)&std::cout,"#I STATUS = FAILED");
+      std::ostream::operator<<(this_25,(_func_ostream_ptr_ostream_ptr *)poVar2);
+    }
+    else {
+      poVar2 = std::operator<<((ostream *)&std::cout,"#I STATUS = OK");
+      std::ostream::operator<<(this_26,(_func_ostream_ptr_ostream_ptr *)poVar2);
+    }
+    fVar4 = (float10)pow();
+    fVar5 = (float10)local_4c;
+    if (param_7 <= (local_4c / param_4) / 1000.0) {
+      local_74 = param_4 * 1000.0 * param_7;
+    }
+    else {
+      fVar6 = (float10)pow();
+      local_74 = (double)(fVar6 * (float10)(double)(fVar5 / fVar4));
+    }
+    if (param_7 <= local_64) {
+      local_3d = 0;
+      poVar2 = std::operator<<((ostream *)&std::cout,"Normal situation.");
+      std::ostream::operator<<(this_27,(_func_ostream_ptr_ostream_ptr *)poVar2);
+    }
+    else {
+      local_3d = 1;
+      poVar2 = std::operator<<((ostream *)&std::cout,
+                               "The given strain is larger than fracture strain.");
+      std::ostream::operator<<(this_28,(_func_ostream_ptr_ostream_ptr *)poVar2);
+    }
+    fVar4 = (float10)pow();
+    fVar5 = (float10)local_74;
+    local_74 = (double)(fVar5 * fVar4);
+    std::string::~string(this_29);
+    __Unwind_SjLj_Unregister();
+    return (float10)(double)(fVar5 * fVar4);
+  }
+  poVar2 = std::operator<<((ostream *)&std::cout,"Error! Input values should be larger than zero.");
+  std::ostream::operator<<(this_05,(_func_ostream_ptr_ostream_ptr *)poVar2);
+                    /* WARNING: Subroutine does not return */
+  exit();
+}

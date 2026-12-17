@@ -1,0 +1,131 @@
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* dStressStrain(std::string, std::string, double, double, double, double) */
+float10 __cdecl
+dStressStrain(int *param_1,int *param_2,double param_3,double param_4,double param_5,double param_6)
+{
+  double dVar1;
+  bool bVar2;
+  sentry *psVar3;
+  undefined4 extraout_ECX;
+  undefined4 extraout_ECX_00;
+  undefined4 extraout_ECX_01;
+  undefined4 extraout_ECX_02;
+  undefined4 extraout_ECX_03;
+  undefined4 extraout_ECX_04;
+  string *this;
+  string *this_00;
+  string *this_01;
+  undefined4 extraout_ECX_05;
+  undefined4 uVar4;
+  string *this_02;
+  void *this_03;
+  string *this_04;
+  void *this_05;
+  string *this_06;
+  undefined4 extraout_ECX_06;
+  string *this_07;
+  float10 fVar5;
+  float10 fVar6;
+  float10 fVar7;
+  undefined1 auStackY_15c [128];
+  undefined4 local_90;
+  undefined4 local_8c;
+  code *local_78;
+  undefined *local_74;
+  undefined1 *local_70;
+  undefined *local_6c;
+  undefined1 *local_68;
+  int local_5c [4];
+  int local_4c [4];
+  undefined1 local_3c [16];
+  int local_2c [4];
+  undefined1 local_1c [12];
+  local_68 = auStackY_15c + 0x80;
+  local_78 = ___gxx_personality_sj0;
+  local_74 = &DAT_004465a0;
+  local_70 = local_1c;
+  local_6c = &DAT_00405152;
+  __Unwind_SjLj_Register(&local_90);
+  if ((0.0 < param_3) && (0.0 < param_4)) {
+    local_8c = 0xffffffff;
+    bVar2 = std::operator!=(extraout_ECX,param_2,(byte *)"Yield Stress");
+    if (bVar2) {
+      std::allocator<char>::allocator();
+      local_8c = 8;
+      std::string::string(extraout_ECX_02,local_2c,"YS",local_3c);
+      local_8c = 7;
+      std::string::string(extraout_ECX_03,local_4c,param_2);
+      local_8c = 6;
+      std::string::string(extraout_ECX_04,local_5c,param_1);
+      local_8c = 5;
+      fVar5 = getSHValue(local_5c,local_4c,local_2c,param_3,param_5);
+      __YS = (double)fVar5;
+      local_8c = 6;
+      std::string::~string(this,local_5c);
+      local_8c = 7;
+      std::string::~string(this_00,local_4c);
+      local_8c = 8;
+      std::string::~string(this_01,local_2c);
+      std::allocator<char>::~allocator();
+      uVar4 = extraout_ECX_05;
+      if ((__YS == 0.0) && (!NAN(__YS))) {
+        _DAT_00448000 = -1.0;
+      }
+    }
+    else {
+      __YS = param_3;
+      uVar4 = extraout_ECX_01;
+    }
+    local_8c = 0xffffffff;
+    std::string::string(uVar4,local_5c,param_1);
+    local_8c = 4;
+    fVar5 = getWHCoeff(local_5c,__YS);
+    __n_coef0 = (double)fVar5;
+    local_8c = 0xffffffff;
+    std::string::~string(this_02,local_5c);
+    __U_Str = __n_coef0 / (1.0 - __n_coef0);
+    std::operator+(local_5c,"FStrA-",param_1);
+    local_8c = 3;
+    fVar5 = extractValue(this_03,local_5c);
+    local_8c = 0xffffffff;
+    std::string::~string(this_04,local_5c);
+    std::operator+(local_5c,"FStrB-",param_1);
+    local_8c = 2;
+    fVar6 = extractValue(this_05,local_5c);
+    local_8c = 0xffffffff;
+    std::string::~string(this_06,local_5c);
+    if (__YS != 0.0) {
+      _DAT_00448000 = (double)fVar5 * __U_Str + (double)fVar6;
+    }
+    local_8c = 0xffffffff;
+    std::string::string(extraout_ECX_06,local_5c,param_1);
+    local_8c = 1;
+    fVar5 = getWHCoeff(local_5c,__YS,param_5);
+    __n_coef = (double)fVar5;
+    local_8c = 0xffffffff;
+    std::string::~string(this_07,local_5c);
+    fVar5 = pow(0.002,__n_coef);
+    fVar6 = (float10)__YS;
+    fVar7 = (float10)param_6;
+    if ((float10)0.002 < fVar7) {
+      local_8c = 0xffffffff;
+      fVar7 = pow((double)(((float10)param_6 - (fVar6 / (float10)param_4) / (float10)1000.0) +
+                          (float10)0.002),__n_coef);
+      fVar5 = (fVar7 * (float10)(double)(fVar6 / fVar5)) / ((float10)param_6 + (float10)1.0);
+    }
+    else {
+      fVar5 = ((float10)1000.0 * (float10)param_4 * fVar7) / (fVar7 + (float10)1.0);
+    }
+    __dStress = (double)fVar5;
+    dVar1 = __dStress;
+    _bFracture = _DAT_00448000 < param_6;
+    __Unwind_SjLj_Unregister(&local_90);
+    return (float10)dVar1;
+  }
+  local_8c = 0xffffffff;
+  psVar3 = std::operator<<((sentry *)&std::cout,"Error! Input values should be larger than zero.");
+  std::ostream::operator<<(extraout_ECX_00,psVar3,std::endl<char,std::char_traits<char>>);
+                    /* WARNING: Subroutine does not return */
+  exit(1);
+}

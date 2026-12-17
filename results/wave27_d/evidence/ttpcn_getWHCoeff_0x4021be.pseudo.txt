@@ -1,0 +1,27 @@
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* getWHCoeff(std::string, double) */
+float10 __cdecl getWHCoeff(void)
+{
+  string *this;
+  string *this_00;
+  float10 fVar1;
+  float10 fVar2;
+  char local_3c [24];
+  double local_24;
+  __Unwind_SjLj_Register();
+  local_24 = 0.0;
+  std::operator+(local_3c,(string *)"CoefA-");
+  fVar1 = (float10)extractValue();
+  __coefA = (double)fVar1;
+  std::string::~string(this);
+  std::operator+(local_3c,(string *)"CoefB-");
+  fVar1 = (float10)extractValue();
+  __coefB = (double)fVar1;
+  std::string::~string(this_00);
+  fVar2 = (float10)exp();
+  fVar1 = (float10)__coefA;
+  local_24 = (double)(fVar2 * fVar1);
+  __Unwind_SjLj_Unregister();
+  return (float10)(double)(fVar2 * fVar1);
+}
