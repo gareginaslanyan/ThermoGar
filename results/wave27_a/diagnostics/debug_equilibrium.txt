@@ -1,0 +1,24 @@
+[15:53:26] loading
+[15:53:55] loaded 28.7
+[15:53:55] mole {'C': 0.0010654668957424307, 'CR': 0.18512601797662392, 'FE': 0.6421103971429291, 'MN': 0.01762250712620429, 'MO': 0.015426706398685685, 'NI': 0.12418704088880059, 'SI': 0.014461863571014033}
+[15:53:55] phases 27 ['B2_BCC', 'BCC_A2', 'BCC_A2__ALPHA_CR', 'CEMENTITE', 'CEMENTITE__FE3B', 'CEMENTITE__KSI_CARBIDE', 'CHI_A12', 'DELTA', 'ETA', 'FCC_A1', 'FCC_A1__CU', 'FCC_A1__MC_SHP', 'FCC_A1__MN', 'FCC_A1__M_C_N', 'FE4N', 'GRAPHITE', 'G_PHASE', 'HCP_A3', 'LAVES', 'LIQUID', 'M23C6', 'M3C2', 'M6C', 'M7C3', 'MU_PHASE', 'R_PHASE', 'SIGMA']
+[15:53:55] Model FCC_A1 ok warnings 0 []
+[15:53:55]   GM expr length 26854 has nan? False
+[15:53:56]   calculate pdens50 FCC_A1 n 3612 finite 3612 minmax (np.float64(-101061.08832592116), np.float64(-11612.67532046263)) t 0.9 warn 0 []
+[15:53:56] Model BCC_A2 ok warnings 0 []
+[15:53:56]   GM expr length 22202 has nan? False
+[15:53:57]   calculate pdens50 BCC_A2 n 3612 finite 3612 minmax (np.float64(-100006.4141887073), np.float64(71700.45770494844)) t 0.6 warn 0 []
+[15:53:57] Model LIQUID ok warnings 0 []
+[15:53:57]   GM expr length 9829 has nan? False
+[15:53:58]   calculate pdens50 LIQUID n 1357 finite 1357 minmax (np.float64(-106270.43070757936), np.float64(60381.986230333365)) t 0.7 warn 0 []
+[15:54:00] eq_FCC_only done 1.8 warnings 0 []
+[15:54:00] eq_FCC_only GM [-80787.99174842] rows 8 finite amounts [('FCC_A1', 0.9999999999968263)]
+[15:54:03] eq_3phases_pdens60 done 3.3 warnings 0 []
+[15:54:03] eq_3phases_pdens60 GM [-80787.99174866] rows 8 finite amounts [('FCC_A1', 1.0000000000000706)]
+[15:54:30] eq_all_pdens60 done 26.4 warnings 0 []
+[15:54:30] eq_all_pdens60 GM [-80787.99174813] rows 8 finite amounts [('FCC_A1', 0.9999999999931509)]
+[15:54:59] eq_all_pdens500 done 29.1 warnings 0 []
+[15:54:59] eq_all_pdens500 GM [nan] rows 8 finite amounts []
+[15:55:27] eq_all_pdens200 done 28.2 warnings 0 []
+[15:55:27] eq_all_pdens200 GM [nan] rows 8 finite amounts []
+exit=0

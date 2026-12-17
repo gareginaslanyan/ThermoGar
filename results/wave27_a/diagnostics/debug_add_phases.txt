@@ -1,0 +1,23 @@
+[16:03:48] loaded
+[16:04:03] plus_BCC_A2 T 1373.15 nph 12 t 15.1 GM [-80787.99174792] present [('FCC_A1', 0.9999999999911217)] warn 0
+[16:04:03]   result plus BCC_A2 ok True
+[16:04:18] plus_LIQUID T 1373.15 nph 13 t 15.1 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:04:18]   result plus LIQUID ok True
+[16:04:34] plus_CEMENTITE T 1373.15 nph 14 t 15.4 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:04:34]   result plus CEMENTITE ok True
+[16:04:49] plus_M3C2 T 1373.15 nph 15 t 15.7 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:04:49]   result plus M3C2 ok True
+[16:05:06] plus_HCP_A3 T 1373.15 nph 16 t 16.9 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:05:06]   result plus HCP_A3 ok True
+[16:05:27] plus_DELTA T 1373.15 nph 17 t 20.9 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:05:27]   result plus DELTA ok True
+[16:05:47] plus_FE4N T 1373.15 nph 18 t 19.7 GM [nan] present [] warn 0
+[16:05:47]   result plus FE4N ok False
+[16:06:04] plus_GRAPHITE T 1373.15 nph 18 t 16.9 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:06:04]   result plus GRAPHITE ok True
+[16:06:23] plus_B2_BCC T 1373.15 nph 19 t 18.9 GM [-80787.99174912] present [('FCC_A1', 1.0000000000048397)] warn 0
+[16:06:23]   result plus B2_BCC ok True
+[16:06:23] max working set 19 ['FCC_A1', 'M23C6', 'M6C', 'M7C3', 'SIGMA', 'CHI_A12', 'LAVES', 'G_PHASE', 'MU_PHASE', 'R_PHASE', 'ETA', 'BCC_A2', 'LIQUID', 'CEMENTITE', 'M3C2', 'HCP_A3', 'DELTA', 'GRAPHITE', 'B2_BCC']
+[16:06:37] base_at_1173K T 1173.15 nph 11 t 14.1 GM [-63870.58074391] present [('M23C6', 0.0013621631242565707), ('CHI_A12', 0.018868550940179227), ('FCC_A1', 0.9797692878729919)] warn 0
+[16:06:51] base_at_1073K T 1073.15 nph 11 t 14.2 GM [-55870.29827315] present [('M23C6', 0.004036857554842143), ('FCC_A1', 0.9494997394344514), ('CHI_A12', 0.046463403320735557)] warn 0
+exit=0

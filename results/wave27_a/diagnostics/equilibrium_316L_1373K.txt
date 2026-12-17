@@ -1,0 +1,10 @@
+[15:50:13] start T=1373.15 K (1100 C) pdens=500 PYTHONHASHSEED=0 pycalphad=0.11.2
+[15:50:42] Database loaded: wall=28.93s cpu=28.88s phases=52 params=7980
+[15:50:42] mole fractions: {"C": 0.0010654668957424307, "CR": 0.18512601797662392, "FE": 0.6421103971429291, "MN": 0.01762250712620429, "MO": 0.015426706398685685, "NI": 0.12418704088880059, "SI": 0.014461863571014033}
+[15:50:42] active phases (27): B2_BCC, BCC_A2, BCC_A2__ALPHA_CR, CEMENTITE, CEMENTITE__FE3B, CEMENTITE__KSI_CARBIDE, CHI_A12, DELTA, ETA, FCC_A1, FCC_A1__CU, FCC_A1__MC_SHP, FCC_A1__MN, FCC_A1__M_C_N, FE4N, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[15:51:09] equilibrium done wall=26.87s total_wall=55.80s total_cpu=55.89s peak_rss=1110.0MB error=None
+[15:51:09] phase amounts (NP): []
+[15:51:09] GM=nan J/mol
+[15:51:09] site_fractions extraction failed: AttributeError: 'Dataset' object has no attribute 'site_fractions'
+[15:51:09] written D:\Pets\ThermoGar-w27a\results\wave27_a\equilibrium_316L_1373.15K.json
+exit=0

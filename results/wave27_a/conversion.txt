@@ -1,0 +1,12 @@
+Converted 11 systems: phases=459 emitted G=11907 L=45086 TC=736 BMAGN=509 total=58238 bytes=8820264
+  Al     phases=69 elements=25 G= 378 L=  866 TC=  0 BMAGN=  0 issues=0
+  ci     phases=20 elements=21 G= 733 L= 1732 TC=107 BMAGN= 76 issues=0
+  Co     phases=23 elements=23 G=2116 L= 9394 TC=108 BMAGN= 73 issues=0
+  Fe     phases=52 elements=21 G=1864 L= 5893 TC=132 BMAGN= 91 issues=0
+  gs     phases=35 elements=21 G=1160 L= 2622 TC=108 BMAGN= 77 issues=0
+  Mg     phases=45 elements=17 G= 315 L=  514 TC=  2 BMAGN=  2 issues=0
+  Ni     phases=56 elements=23 G=2810 L=14338 TC=148 BMAGN=100 issues=0
+  Solder phases=91 elements=11 G= 331 L=  867 TC=  0 BMAGN=  0 issues=0
+  ss     phases=31 elements=21 G=1426 L= 5336 TC=131 BMAGN= 90 issues=0
+  Ti     phases=20 elements=21 G= 614 L= 3115 TC=  0 BMAGN=  0 issues=0
+  Zr     phases=17 elements=12 G= 160 L=  409 TC=  0 BMAGN=  0 issues=0

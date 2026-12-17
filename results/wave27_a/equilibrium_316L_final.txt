@@ -1,0 +1,15 @@
+[16:07:30] start T=[1373.15, 1173.15, 1073.15] K pdens=500 PYTHONHASHSEED=0 pycalphad=0.11.2
+[16:07:57] Database loaded: wall=27.09s cpu=27.08s phases=52 params=7980
+[16:07:57] mole fractions: {"C": 0.0010654668957424307, "CR": 0.18512601797662392, "FE": 0.6421103971429291, "MN": 0.01762250712620429, "MO": 0.015426706398685685, "NI": 0.12418704088880059, "SI": 0.014461863571014033}
+[16:07:57] all active phases (27): B2_BCC, BCC_A2, BCC_A2__ALPHA_CR, CEMENTITE, CEMENTITE__FE3B, CEMENTITE__KSI_CARBIDE, CHI_A12, DELTA, ETA, FCC_A1, FCC_A1__CU, FCC_A1__MC_SHP, FCC_A1__MN, FCC_A1__M_C_N, FE4N, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[16:07:57] excluded duplicate-name phases (7): BCC_A2__ALPHA_CR, CEMENTITE__FE3B, CEMENTITE__KSI_CARBIDE, FCC_A1__CU, FCC_A1__MC_SHP, FCC_A1__MN, FCC_A1__M_C_N
+[16:07:57] excluded for pycalphad minimizer: {'FE4N': 'pycalphad 0.11.2 hyperplane returns NaN at pdens>=100 when FE4N is included'}
+[16:07:57] calculation phases (19): B2_BCC, BCC_A2, CEMENTITE, CHI_A12, DELTA, ETA, FCC_A1, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[16:08:15] T=1373.15 K (1100 C) wall=17.96s cpu=17.92s GM=-80787.991749 J/mol phases=[{"phase": "FCC_A1", "NP": 1.0000000000048397}]
+[16:08:15] written D:\Pets\ThermoGar-w27a\results\wave27_a\equilibrium_316L_1373.15K.json
+[16:08:34] T=1173.15 K (900 C) wall=18.38s cpu=18.53s GM=-63870.580480 J/mol phases=[{"phase": "FCC_A1", "NP": 0.9797692875965259}, {"phase": "CHI_A12", "NP": 0.018868547164495573}, {"phase": "M23C6", "NP": 0.0013621630431519813}]
+[16:08:34] written D:\Pets\ThermoGar-w27a\results\wave27_a\equilibrium_316L_1173.15K.json
+[16:08:52] T=1073.15 K (800 C) wall=18.38s cpu=18.39s GM=-55870.298188 J/mol phases=[{"phase": "FCC_A1", "NP": 0.9494997394844803}, {"phase": "CHI_A12", "NP": 0.046463402163688536}, {"phase": "M23C6", "NP": 0.004036857125398611}]
+[16:08:52] written D:\Pets\ThermoGar-w27a\results\wave27_a\equilibrium_316L_1073.15K.json
+[16:08:52] all done total_wall=81.82s total_cpu=81.92s peak_rss=1696.5MB error=None
+exit=0

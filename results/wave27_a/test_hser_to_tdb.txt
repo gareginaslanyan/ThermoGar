@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w27a
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 21 items
+
+tools/test_hser_to_tdb.py::test_sgte_slot_order_and_term_rendering PASSED [  4%]
+tools/test_hser_to_tdb.py::test_polynomial_value_matches_direct_formula[1] PASSED [  9%]
+tools/test_hser_to_tdb.py::test_polynomial_value_matches_direct_formula[7] PASSED [ 14%]
+tools/test_hser_to_tdb.py::test_polynomial_value_matches_direct_formula[42] PASSED [ 19%]
+tools/test_hser_to_tdb.py::test_piecewise_ranges_and_extension_to_tmax PASSED [ 23%]
+tools/test_hser_to_tdb.py::test_parameter_key_from_numeric_arrays_not_abbreviated_name PASSED [ 28%]
+tools/test_hser_to_tdb.py::test_synthetic_hser_to_tdb_roundtrip PASSED   [ 33%]
+tools/test_hser_to_tdb.py::test_manifest_totals_and_hser_summary PASSED  [ 38%]
+tools/test_hser_to_tdb.py::test_phase_name_mapping_complete_and_unique PASSED [ 42%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Al] PASSED [ 47%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[ci] PASSED [ 52%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Co] PASSED [ 57%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Fe] PASSED [ 61%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[gs] PASSED [ 66%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Mg] PASSED [ 71%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Ni] PASSED [ 76%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Solder] PASSED [ 80%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[ss] PASSED [ 85%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Ti] PASSED [ 90%]
+tools/test_hser_to_tdb.py::test_tdb_loads_matches_hser_and_numeric_sample[Zr] PASSED [ 95%]
+tools/test_hser_to_tdb.py::test_equilibrium_316l_900c_fcc_a1_chi_m23c6 PASSED [100%]
+
+======================= 21 passed in 254.08s (0:04:14) ========================
+exit=0

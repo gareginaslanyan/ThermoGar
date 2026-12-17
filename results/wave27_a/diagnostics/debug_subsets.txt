@@ -1,0 +1,9 @@
+[15:58:27] loaded
+[15:58:27] active 27 aliases active ['BCC_A2__ALPHA_CR', 'CEMENTITE__FE3B', 'CEMENTITE__KSI_CARBIDE', 'FCC_A1__CU', 'FCC_A1__MC_SHP', 'FCC_A1__MN', 'FCC_A1__M_C_N']
+[15:58:27] primaries 20 ['B2_BCC', 'BCC_A2', 'CEMENTITE', 'CHI_A12', 'DELTA', 'ETA', 'FCC_A1', 'FE4N', 'GRAPHITE', 'G_PHASE', 'HCP_A3', 'LAVES', 'LIQUID', 'M23C6', 'M3C2', 'M6C', 'M7C3', 'MU_PHASE', 'R_PHASE', 'SIGMA']
+[15:58:47] primaries_pdens500 nph 20 t 20.6 GM [nan] present [] warn 0
+[15:59:13] active_pdens100 nph 27 t 25.7 GM [nan] present [] warn 0
+[15:59:41] active_pdens150 nph 27 t 27.8 GM [nan] present [] warn 0
+[16:00:02] core19_pdens500 nph 19 t 21.1 GM [nan] present [] warn 0
+[16:00:29] all_pdens500 nph 27 t 27.5 GM [nan] present [] warn 0
+exit=0

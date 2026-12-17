@@ -1,0 +1,12 @@
+Al     ok=True phases=69 elements=26 (incl VA) params= 1244 wall=4.80s cpu=4.80s rss=173MB warnings=0
+ci     ok=True phases=20 elements=22 (incl VA) params= 2648 wall=10.39s cpu=10.39s rss=186MB warnings=0
+Co     ok=True phases=23 elements=24 (incl VA) params=11691 wall=39.32s cpu=39.20s rss=230MB warnings=0
+Fe     ok=True phases=52 elements=22 (incl VA) params= 7980 wall=27.83s cpu=27.73s rss=226MB warnings=0
+gs     ok=True phases=35 elements=22 (incl VA) params= 3967 wall=15.11s cpu=15.11s rss=204MB warnings=0
+Mg     ok=True phases=45 elements=18 (incl VA) params=  833 wall=3.16s cpu=3.16s rss=207MB warnings=0
+Ni     ok=True phases=56 elements=24 (incl VA) params=17396 wall=51.16s cpu=51.14s rss=254MB warnings=0
+Solder ok=True phases=91 elements=12 (incl VA) params= 1198 wall=4.36s cpu=4.36s rss=212MB warnings=0
+ss     ok=True phases=31 elements=22 (incl VA) params= 6983 wall=23.29s cpu=23.23s rss=222MB warnings=0
+Ti     ok=True phases=20 elements=22 (incl VA) params= 3729 wall=13.51s cpu=13.34s rss=215MB warnings=0
+Zr     ok=True phases=17 elements=13 (incl VA) params=  569 wall=1.77s cpu=1.78s rss=216MB warnings=0
+all_ok= True -> D:\Pets\ThermoGar-w27a\results\wave27_a\tdb_load.json
