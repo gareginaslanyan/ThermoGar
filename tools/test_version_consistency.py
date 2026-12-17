@@ -110,7 +110,10 @@ def test_payload_list_is_complete() -> None:
     # +app/thermogar_jmatpro_fatigue.py и семь JSON в configs/jmatpro_sfe/
     # (apb, sfe, _manifest), configs/jmatpro_coarsening/ (coarsening,
     # _manifest), configs/jmatpro_fatigue/ (fatigue, _manifest) — 117 -> 127.
-    assert len(payload) == 127, len(payload)
+    # 27-Ж: +app/thermogar_jmatpro_temper.py и три JSON отпуска
+    # JMatPro в configs/jmatpro_temper/ (sh_cfg, temper_model, _manifest)
+    # — 127 -> 131.
+    assert len(payload) == 131, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

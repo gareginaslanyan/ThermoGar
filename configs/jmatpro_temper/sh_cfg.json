@@ -1,0 +1,1072 @@
+{
+  "schema": "thermogar-jmatpro-temper-sh-cfg-1",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/sh.cfg, temper.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the temper.exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2). The binary was not executed.",
+  "title_ru": "configs/sh.cfg JMatPro 7: коэффициенты пересчёта прочности/твёрдости, FStr и верхние пределы",
+  "source": {
+    "file": "configs/sh.cfg",
+    "origin": "D:\\JMatPro7\\configs\\sh.cfg",
+    "bytes": 4346,
+    "sha256": "f902d609b7f52fc6260ee20b98e2a9e417c6a7f49be73cda28299762b81e9208",
+    "lines": 120,
+    "newline": "CRLF"
+  },
+  "entry_count": 100,
+  "counts": {
+    "entries": 100,
+    "groups": 8,
+    "comments": 6,
+    "blank": 14
+  },
+  "comments": [
+    {
+      "line": 2,
+      "text": "#Coeffs for Strength/Hardness conversion"
+    },
+    {
+      "line": 3,
+      "text": "#when the input is Yield Stress"
+    },
+    {
+      "line": 4,
+      "text": "# For ncoef: A:constant term B:linear term C: log term, D: coef before T, E: coef before T^2"
+    },
+    {
+      "line": 5,
+      "text": "# Slight changes made on 18July2011 for the CoefE in Ni groups and Co alloy."
+    },
+    {
+      "line": 66,
+      "text": "#Fracture strain"
+    },
+    {
+      "line": 88,
+      "text": "#Upperlimits"
+    }
+  ],
+  "entries": [
+    {
+      "line": 6,
+      "key": "CoefA-Martensitic Stainless Steel",
+      "group": "CoefA",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "0.1634",
+      "value_float": 0.1634,
+      "raw": "[CoefA-Martensitic Stainless Steel]=0.1634"
+    },
+    {
+      "line": 7,
+      "key": "CoefB-Martensitic Stainless Steel",
+      "group": "CoefB",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "-0.0005",
+      "value_float": -0.0005,
+      "raw": "[CoefB-Martensitic Stainless Steel]=-0.0005"
+    },
+    {
+      "line": 8,
+      "key": "CoefC-Martensitic Stainless Steel",
+      "group": "CoefC",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "3.3",
+      "value_float": 3.3,
+      "raw": "[CoefC-Martensitic Stainless Steel]=3.3"
+    },
+    {
+      "line": 9,
+      "key": "CoefD-Martensitic Stainless Steel",
+      "group": "CoefD",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefD-Martensitic Stainless Steel]=0.0"
+    },
+    {
+      "line": 10,
+      "key": "CoefE-Martensitic Stainless Steel",
+      "group": "CoefE",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefE-Martensitic Stainless Steel]=0.0"
+    },
+    {
+      "line": 12,
+      "key": "CoefA-Austenitic Stainless Steel",
+      "group": "CoefA",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "0.3254",
+      "value_float": 0.3254,
+      "raw": "[CoefA-Austenitic Stainless Steel]=0.3254"
+    },
+    {
+      "line": 13,
+      "key": "CoefB-Austenitic Stainless Steel",
+      "group": "CoefB",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "-0.0015",
+      "value_float": -0.0015,
+      "raw": "[CoefB-Austenitic Stainless Steel]=-0.0015"
+    },
+    {
+      "line": 14,
+      "key": "CoefC-Austenitic Stainless Steel",
+      "group": "CoefC",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "3.5",
+      "value_float": 3.5,
+      "raw": "[CoefC-Austenitic Stainless Steel]=3.5"
+    },
+    {
+      "line": 15,
+      "key": "CoefD-Austenitic Stainless Steel",
+      "group": "CoefD",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "4.50e-04",
+      "value_float": 0.00045,
+      "raw": "[CoefD-Austenitic Stainless Steel]=4.50e-04"
+    },
+    {
+      "line": 16,
+      "key": "CoefE-Austenitic Stainless Steel",
+      "group": "CoefE",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "-9.38e-07",
+      "value_float": -9.38e-07,
+      "raw": "[CoefE-Austenitic Stainless Steel]=-9.38e-07"
+    },
+    {
+      "line": 18,
+      "key": "CoefA-Ferritic Stainless Steel",
+      "group": "CoefA",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "0.1634",
+      "value_float": 0.1634,
+      "raw": "[CoefA-Ferritic Stainless Steel]=0.1634"
+    },
+    {
+      "line": 19,
+      "key": "CoefB-Ferritic Stainless Steel",
+      "group": "CoefB",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "-0.0005",
+      "value_float": -0.0005,
+      "raw": "[CoefB-Ferritic Stainless Steel]=-0.0005"
+    },
+    {
+      "line": 20,
+      "key": "CoefC-Ferritic Stainless Steel",
+      "group": "CoefC",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "3.3",
+      "value_float": 3.3,
+      "raw": "[CoefC-Ferritic Stainless Steel]=3.3"
+    },
+    {
+      "line": 21,
+      "key": "CoefD-Ferritic Stainless Steel",
+      "group": "CoefD",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefD-Ferritic Stainless Steel]=0.0"
+    },
+    {
+      "line": 22,
+      "key": "CoefE-Ferritic Stainless Steel",
+      "group": "CoefE",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefE-Ferritic Stainless Steel]=0.0"
+    },
+    {
+      "line": 24,
+      "key": "CoefA-Duplex Stainless Steel",
+      "group": "CoefA",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "0.174",
+      "value_float": 0.174,
+      "raw": "[CoefA-Duplex Stainless Steel]=0.174"
+    },
+    {
+      "line": 25,
+      "key": "CoefB-Duplex Stainless Steel",
+      "group": "CoefB",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "-0.001",
+      "value_float": -0.001,
+      "raw": "[CoefB-Duplex Stainless Steel]=-0.001"
+    },
+    {
+      "line": 26,
+      "key": "CoefC-Duplex Stainless Steel",
+      "group": "CoefC",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "3.2",
+      "value_float": 3.2,
+      "raw": "[CoefC-Duplex Stainless Steel]=3.2"
+    },
+    {
+      "line": 27,
+      "key": "CoefD-Duplex Stainless Steel",
+      "group": "CoefD",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefD-Duplex Stainless Steel]=0.0"
+    },
+    {
+      "line": 28,
+      "key": "CoefE-Duplex Stainless Steel",
+      "group": "CoefE",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefE-Duplex Stainless Steel]=0.0"
+    },
+    {
+      "line": 30,
+      "key": "CoefA-General Steel",
+      "group": "CoefA",
+      "alloy_or_property": "General Steel",
+      "value_text": "0.1675",
+      "value_float": 0.1675,
+      "raw": "[CoefA-General Steel]=0.1675"
+    },
+    {
+      "line": 31,
+      "key": "CoefB-General Steel",
+      "group": "CoefB",
+      "alloy_or_property": "General Steel",
+      "value_text": "-0.0007",
+      "value_float": -0.0007,
+      "raw": "[CoefB-General Steel]=-0.0007"
+    },
+    {
+      "line": 32,
+      "key": "CoefC-General Steel",
+      "group": "CoefC",
+      "alloy_or_property": "General Steel",
+      "value_text": "2.9",
+      "value_float": 2.9,
+      "raw": "[CoefC-General Steel]=2.9"
+    },
+    {
+      "line": 33,
+      "key": "CoefD-General Steel",
+      "group": "CoefD",
+      "alloy_or_property": "General Steel",
+      "value_text": "4.50e-04",
+      "value_float": 0.00045,
+      "raw": "[CoefD-General Steel]=4.50e-04"
+    },
+    {
+      "line": 34,
+      "key": "CoefE-General Steel",
+      "group": "CoefE",
+      "alloy_or_property": "General Steel",
+      "value_text": "-9.38e-07",
+      "value_float": -9.38e-07,
+      "raw": "[CoefE-General Steel]=-9.38e-07"
+    },
+    {
+      "line": 36,
+      "key": "CoefA-Cobalt Alloy",
+      "group": "CoefA",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "0.2887",
+      "value_float": 0.2887,
+      "raw": "[CoefA-Cobalt Alloy]=0.2887"
+    },
+    {
+      "line": 37,
+      "key": "CoefB-Cobalt Alloy",
+      "group": "CoefB",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "-0.00105",
+      "value_float": -0.00105,
+      "raw": "[CoefB-Cobalt Alloy]=-0.00105"
+    },
+    {
+      "line": 38,
+      "key": "CoefC-Cobalt Alloy",
+      "group": "CoefC",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "2.5",
+      "value_float": 2.5,
+      "raw": "[CoefC-Cobalt Alloy]=2.5"
+    },
+    {
+      "line": 39,
+      "key": "CoefD-Cobalt Alloy",
+      "group": "CoefD",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "4.50e-04",
+      "value_float": 0.00045,
+      "raw": "[CoefD-Cobalt Alloy]=4.50e-04"
+    },
+    {
+      "line": 40,
+      "key": "CoefE-Cobalt Alloy",
+      "group": "CoefE",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "-1.15e-06",
+      "value_float": -1.15e-06,
+      "raw": "[CoefE-Cobalt Alloy]=-1.15e-06"
+    },
+    {
+      "line": 42,
+      "key": "CoefA-Nickel Based Superalloy",
+      "group": "CoefA",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "0.2887",
+      "value_float": 0.2887,
+      "raw": "[CoefA-Nickel Based Superalloy]=0.2887"
+    },
+    {
+      "line": 43,
+      "key": "CoefB-Nickel Based Superalloy",
+      "group": "CoefB",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "-0.00105",
+      "value_float": -0.00105,
+      "raw": "[CoefB-Nickel Based Superalloy]=-0.00105"
+    },
+    {
+      "line": 44,
+      "key": "CoefC-Nickel Based Superalloy",
+      "group": "CoefC",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "2.5",
+      "value_float": 2.5,
+      "raw": "[CoefC-Nickel Based Superalloy]=2.5"
+    },
+    {
+      "line": 45,
+      "key": "CoefD-Nickel Based Superalloy",
+      "group": "CoefD",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "4.50e-04",
+      "value_float": 0.00045,
+      "raw": "[CoefD-Nickel Based Superalloy]=4.50e-04"
+    },
+    {
+      "line": 46,
+      "key": "CoefE-Nickel Based Superalloy",
+      "group": "CoefE",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "-1.15e-06",
+      "value_float": -1.15e-06,
+      "raw": "[CoefE-Nickel Based Superalloy]=-1.15e-06"
+    },
+    {
+      "line": 48,
+      "key": "CoefA-NiFe Based Superalloy",
+      "group": "CoefA",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "0.2887",
+      "value_float": 0.2887,
+      "raw": "[CoefA-NiFe Based Superalloy]=0.2887"
+    },
+    {
+      "line": 49,
+      "key": "CoefB-NiFe Based Superalloy",
+      "group": "CoefB",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "-0.00105",
+      "value_float": -0.00105,
+      "raw": "[CoefB-NiFe Based Superalloy]=-0.00105"
+    },
+    {
+      "line": 50,
+      "key": "CoefC-NiFe Based Superalloy",
+      "group": "CoefC",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "2.5",
+      "value_float": 2.5,
+      "raw": "[CoefC-NiFe Based Superalloy]=2.5"
+    },
+    {
+      "line": 51,
+      "key": "CoefD-NiFe Based Superalloy",
+      "group": "CoefD",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "4.50e-04",
+      "value_float": 0.00045,
+      "raw": "[CoefD-NiFe Based Superalloy]=4.50e-04"
+    },
+    {
+      "line": 52,
+      "key": "CoefE-NiFe Based Superalloy",
+      "group": "CoefE",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "-1.15e-06",
+      "value_float": -1.15e-06,
+      "raw": "[CoefE-NiFe Based Superalloy]=-1.15e-06"
+    },
+    {
+      "line": 54,
+      "key": "CoefA-Single Crystal",
+      "group": "CoefA",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "0.2887",
+      "value_float": 0.2887,
+      "raw": "[CoefA-Single Crystal]=0.2887"
+    },
+    {
+      "line": 55,
+      "key": "CoefB-Single Crystal",
+      "group": "CoefB",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "-0.00105",
+      "value_float": -0.00105,
+      "raw": "[CoefB-Single Crystal]=-0.00105"
+    },
+    {
+      "line": 56,
+      "key": "CoefC-Single Crystal",
+      "group": "CoefC",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "2.5",
+      "value_float": 2.5,
+      "raw": "[CoefC-Single Crystal]=2.5"
+    },
+    {
+      "line": 57,
+      "key": "CoefD-Single Crystal",
+      "group": "CoefD",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "4.50e-04",
+      "value_float": 0.00045,
+      "raw": "[CoefD-Single Crystal]=4.50e-04"
+    },
+    {
+      "line": 58,
+      "key": "CoefE-Single Crystal",
+      "group": "CoefE",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "-1.15e-06",
+      "value_float": -1.15e-06,
+      "raw": "[CoefE-Single Crystal]=-1.15e-06"
+    },
+    {
+      "line": 60,
+      "key": "CoefA-Titanium Alloy",
+      "group": "CoefA",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "0.0843",
+      "value_float": 0.0843,
+      "raw": "[CoefA-Titanium Alloy]=0.0843"
+    },
+    {
+      "line": 61,
+      "key": "CoefB-Titanium Alloy",
+      "group": "CoefB",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "-0.0008",
+      "value_float": -0.0008,
+      "raw": "[CoefB-Titanium Alloy]=-0.0008"
+    },
+    {
+      "line": 62,
+      "key": "CoefC-Titanium Alloy",
+      "group": "CoefC",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "3.1",
+      "value_float": 3.1,
+      "raw": "[CoefC-Titanium Alloy]=3.1"
+    },
+    {
+      "line": 63,
+      "key": "CoefD-Titanium Alloy",
+      "group": "CoefD",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefD-Titanium Alloy]=0.0"
+    },
+    {
+      "line": 64,
+      "key": "CoefE-Titanium Alloy",
+      "group": "CoefE",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "0.0",
+      "value_float": 0.0,
+      "raw": "[CoefE-Titanium Alloy]=0.0"
+    },
+    {
+      "line": 67,
+      "key": "FStrA-Martensitic Stainless Steel",
+      "group": "FStrA",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "0.7253",
+      "value_float": 0.7253,
+      "raw": "[FStrA-Martensitic Stainless Steel]=0.7253"
+    },
+    {
+      "line": 68,
+      "key": "FStrB-Martensitic Stainless Steel",
+      "group": "FStrB",
+      "alloy_or_property": "Martensitic Stainless Steel",
+      "value_text": "0.0768",
+      "value_float": 0.0768,
+      "raw": "[FStrB-Martensitic Stainless Steel]=0.0768"
+    },
+    {
+      "line": 69,
+      "key": "FStrA-Austenitic Stainless Steel",
+      "group": "FStrA",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "1.0244",
+      "value_float": 1.0244,
+      "raw": "[FStrA-Austenitic Stainless Steel]=1.0244"
+    },
+    {
+      "line": 70,
+      "key": "FStrB-Austenitic Stainless Steel",
+      "group": "FStrB",
+      "alloy_or_property": "Austenitic Stainless Steel",
+      "value_text": "0.0656",
+      "value_float": 0.0656,
+      "raw": "[FStrB-Austenitic Stainless Steel]=0.0656"
+    },
+    {
+      "line": 71,
+      "key": "FStrA-Ferritic Stainless Steel",
+      "group": "FStrA",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "0.7253",
+      "value_float": 0.7253,
+      "raw": "[FStrA-Ferritic Stainless Steel]=0.7253"
+    },
+    {
+      "line": 72,
+      "key": "FStrB-Ferritic Stainless Steel",
+      "group": "FStrB",
+      "alloy_or_property": "Ferritic Stainless Steel",
+      "value_text": "0.0768",
+      "value_float": 0.0768,
+      "raw": "[FStrB-Ferritic Stainless Steel]=0.0768"
+    },
+    {
+      "line": 73,
+      "key": "FStrA-Duplex Stainless Steel",
+      "group": "FStrA",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "2.0",
+      "value_float": 2.0,
+      "raw": "[FStrA-Duplex Stainless Steel]=2.0"
+    },
+    {
+      "line": 74,
+      "key": "FStrB-Duplex Stainless Steel",
+      "group": "FStrB",
+      "alloy_or_property": "Duplex Stainless Steel",
+      "value_text": "0.0402",
+      "value_float": 0.0402,
+      "raw": "[FStrB-Duplex Stainless Steel]=0.0402"
+    },
+    {
+      "line": 75,
+      "key": "FStrA-General Steel",
+      "group": "FStrA",
+      "alloy_or_property": "General Steel",
+      "value_text": "1.8328",
+      "value_float": 1.8328,
+      "raw": "[FStrA-General Steel]=1.8328"
+    },
+    {
+      "line": 76,
+      "key": "FStrB-General Steel",
+      "group": "FStrB",
+      "alloy_or_property": "General Steel",
+      "value_text": "-0.0079",
+      "value_float": -0.0079,
+      "raw": "[FStrB-General Steel]=-0.0079"
+    },
+    {
+      "line": 77,
+      "key": "FStrA-Nickel Based Superalloy",
+      "group": "FStrA",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "2.3544",
+      "value_float": 2.3544,
+      "raw": "[FStrA-Nickel Based Superalloy]=2.3544"
+    },
+    {
+      "line": 78,
+      "key": "FStrB-Nickel Based Superalloy",
+      "group": "FStrB",
+      "alloy_or_property": "Nickel Based Superalloy",
+      "value_text": "-0.0628",
+      "value_float": -0.0628,
+      "raw": "[FStrB-Nickel Based Superalloy]=-0.0628"
+    },
+    {
+      "line": 79,
+      "key": "FStrA-Cobalt Alloy",
+      "group": "FStrA",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "2.3544",
+      "value_float": 2.3544,
+      "raw": "[FStrA-Cobalt Alloy]=2.3544"
+    },
+    {
+      "line": 80,
+      "key": "FStrB-Cobalt Alloy",
+      "group": "FStrB",
+      "alloy_or_property": "Cobalt Alloy",
+      "value_text": "-0.0628",
+      "value_float": -0.0628,
+      "raw": "[FStrB-Cobalt Alloy]=-0.0628"
+    },
+    {
+      "line": 81,
+      "key": "FStrA-NiFe Based Superalloy",
+      "group": "FStrA",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "2.3544",
+      "value_float": 2.3544,
+      "raw": "[FStrA-NiFe Based Superalloy]=2.3544"
+    },
+    {
+      "line": 82,
+      "key": "FStrB-NiFe Based Superalloy",
+      "group": "FStrB",
+      "alloy_or_property": "NiFe Based Superalloy",
+      "value_text": "-0.0628",
+      "value_float": -0.0628,
+      "raw": "[FStrB-NiFe Based Superalloy]=-0.0628"
+    },
+    {
+      "line": 83,
+      "key": "FStrA-Single Crystal",
+      "group": "FStrA",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "2.3544",
+      "value_float": 2.3544,
+      "raw": "[FStrA-Single Crystal]=2.3544"
+    },
+    {
+      "line": 84,
+      "key": "FStrB-Single Crystal",
+      "group": "FStrB",
+      "alloy_or_property": "Single Crystal",
+      "value_text": "-0.0628",
+      "value_float": -0.0628,
+      "raw": "[FStrB-Single Crystal]=-0.0628"
+    },
+    {
+      "line": 85,
+      "key": "FStrA-Titanium Alloy",
+      "group": "FStrA",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "3.6901",
+      "value_float": 3.6901,
+      "raw": "[FStrA-Titanium Alloy]=3.6901"
+    },
+    {
+      "line": 86,
+      "key": "FStrB-Titanium Alloy",
+      "group": "FStrB",
+      "alloy_or_property": "Titanium Alloy",
+      "value_text": "-0.0308",
+      "value_float": -0.0308,
+      "raw": "[FStrB-Titanium Alloy]=-0.0308"
+    },
+    {
+      "line": 89,
+      "key": "maxValue-Yield Stress-Martensitic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Martensitic Stainless Steel",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-Martensitic Stainless Steel]=2000"
+    },
+    {
+      "line": 90,
+      "key": "maxValue-Yield Stress-Austenitic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Austenitic Stainless Steel",
+      "value_text": "800",
+      "value_float": 800.0,
+      "raw": "[maxValue-Yield Stress-Austenitic Stainless Steel]=800"
+    },
+    {
+      "line": 91,
+      "key": "maxValue-Yield Stress-Ferritic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Ferritic Stainless Steel",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-Ferritic Stainless Steel]=2000"
+    },
+    {
+      "line": 92,
+      "key": "maxValue-Yield Stress-Duplex Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Duplex Stainless Steel",
+      "value_text": "1500",
+      "value_float": 1500.0,
+      "raw": "[maxValue-Yield Stress-Duplex Stainless Steel]=1500"
+    },
+    {
+      "line": 93,
+      "key": "maxValue-Yield Stress-General Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-General Steel",
+      "value_text": "3500",
+      "value_float": 3500.0,
+      "raw": "[maxValue-Yield Stress-General Steel]=3500"
+    },
+    {
+      "line": 94,
+      "key": "maxValue-Yield Stress-Nickel Based Superalloy",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Nickel Based Superalloy",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-Nickel Based Superalloy]=2000"
+    },
+    {
+      "line": 95,
+      "key": "maxValue-Yield Stress-Cobalt Alloy",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Cobalt Alloy",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-Cobalt Alloy]=2000"
+    },
+    {
+      "line": 96,
+      "key": "maxValue-Yield Stress-NiFe Based Superalloy",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-NiFe Based Superalloy",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-NiFe Based Superalloy]=2000"
+    },
+    {
+      "line": 97,
+      "key": "maxValue-Yield Stress-Single Crystal",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Single Crystal",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-Single Crystal]=2000"
+    },
+    {
+      "line": 98,
+      "key": "maxValue-Yield Stress-Titanium Alloy",
+      "group": "maxValue",
+      "alloy_or_property": "Yield Stress-Titanium Alloy",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Yield Stress-Titanium Alloy]=2000"
+    },
+    {
+      "line": 100,
+      "key": "maxValue-Hardness-Martensitic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Martensitic Stainless Steel",
+      "value_text": "700",
+      "value_float": 700.0,
+      "raw": "[maxValue-Hardness-Martensitic Stainless Steel]=700"
+    },
+    {
+      "line": 101,
+      "key": "maxValue-Hardness-Austenitic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Austenitic Stainless Steel",
+      "value_text": "350",
+      "value_float": 350.0,
+      "raw": "[maxValue-Hardness-Austenitic Stainless Steel]=350"
+    },
+    {
+      "line": 102,
+      "key": "maxValue-Hardness-Ferritic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Ferritic Stainless Steel",
+      "value_text": "700",
+      "value_float": 700.0,
+      "raw": "[maxValue-Hardness-Ferritic Stainless Steel]=700"
+    },
+    {
+      "line": 103,
+      "key": "maxValue-Hardness-Duplex Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Duplex Stainless Steel",
+      "value_text": "500",
+      "value_float": 500.0,
+      "raw": "[maxValue-Hardness-Duplex Stainless Steel]=500"
+    },
+    {
+      "line": 104,
+      "key": "maxValue-Hardness-General Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-General Steel",
+      "value_text": "1000",
+      "value_float": 1000.0,
+      "raw": "[maxValue-Hardness-General Steel]=1000"
+    },
+    {
+      "line": 105,
+      "key": "maxValue-Hardness-Nickel Based Superalloy",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Nickel Based Superalloy",
+      "value_text": "600",
+      "value_float": 600.0,
+      "raw": "[maxValue-Hardness-Nickel Based Superalloy]=600"
+    },
+    {
+      "line": 106,
+      "key": "maxValue-Hardness-Cobalt Alloy",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Cobalt Alloy",
+      "value_text": "600",
+      "value_float": 600.0,
+      "raw": "[maxValue-Hardness-Cobalt Alloy]=600"
+    },
+    {
+      "line": 107,
+      "key": "maxValue-Hardness-NiFe Based Superalloy",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-NiFe Based Superalloy",
+      "value_text": "600",
+      "value_float": 600.0,
+      "raw": "[maxValue-Hardness-NiFe Based Superalloy]=600"
+    },
+    {
+      "line": 108,
+      "key": "maxValue-Hardness-Single Crystal",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Single Crystal",
+      "value_text": "600",
+      "value_float": 600.0,
+      "raw": "[maxValue-Hardness-Single Crystal]=600"
+    },
+    {
+      "line": 109,
+      "key": "maxValue-Hardness-Titanium Alloy",
+      "group": "maxValue",
+      "alloy_or_property": "Hardness-Titanium Alloy",
+      "value_text": "650",
+      "value_float": 650.0,
+      "raw": "[maxValue-Hardness-Titanium Alloy]=650"
+    },
+    {
+      "line": 111,
+      "key": "maxValue-Tensile Stress-Martensitic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Martensitic Stainless Steel",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Tensile Stress-Martensitic Stainless Steel]=2000"
+    },
+    {
+      "line": 112,
+      "key": "maxValue-Tensile Stress-Austenitic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Austenitic Stainless Steel",
+      "value_text": "1000",
+      "value_float": 1000.0,
+      "raw": "[maxValue-Tensile Stress-Austenitic Stainless Steel]=1000"
+    },
+    {
+      "line": 113,
+      "key": "maxValue-Tensile Stress-Ferritic Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Ferritic Stainless Steel",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Tensile Stress-Ferritic Stainless Steel]=2000"
+    },
+    {
+      "line": 114,
+      "key": "maxValue-Tensile Stress-Duplex Stainless Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Duplex Stainless Steel",
+      "value_text": "2000",
+      "value_float": 2000.0,
+      "raw": "[maxValue-Tensile Stress-Duplex Stainless Steel]=2000"
+    },
+    {
+      "line": 115,
+      "key": "maxValue-Tensile Stress-General Steel",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-General Steel",
+      "value_text": "4000",
+      "value_float": 4000.0,
+      "raw": "[maxValue-Tensile Stress-General Steel]=4000"
+    },
+    {
+      "line": 116,
+      "key": "maxValue-Tensile Stress-Nickel Based Superalloy",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Nickel Based Superalloy",
+      "value_text": "2500",
+      "value_float": 2500.0,
+      "raw": "[maxValue-Tensile Stress-Nickel Based Superalloy]=2500"
+    },
+    {
+      "line": 117,
+      "key": "maxValue-Tensile Stress-Cobalt Alloy",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Cobalt Alloy",
+      "value_text": "2500",
+      "value_float": 2500.0,
+      "raw": "[maxValue-Tensile Stress-Cobalt Alloy]=2500"
+    },
+    {
+      "line": 118,
+      "key": "maxValue-Tensile Stress-NiFe Based Superalloy",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-NiFe Based Superalloy",
+      "value_text": "2500",
+      "value_float": 2500.0,
+      "raw": "[maxValue-Tensile Stress-NiFe Based Superalloy]=2500"
+    },
+    {
+      "line": 119,
+      "key": "maxValue-Tensile Stress-Single Crystal",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Single Crystal",
+      "value_text": "2500",
+      "value_float": 2500.0,
+      "raw": "[maxValue-Tensile Stress-Single Crystal]=2500"
+    },
+    {
+      "line": 120,
+      "key": "maxValue-Tensile Stress-Titanium Alloy",
+      "group": "maxValue",
+      "alloy_or_property": "Tensile Stress-Titanium Alloy",
+      "value_text": "2500",
+      "value_float": 2500.0,
+      "raw": "[maxValue-Tensile Stress-Titanium Alloy]=2500"
+    }
+  ],
+  "by_group": {
+    "CoefA": {
+      "Martensitic Stainless Steel": 0.1634,
+      "Austenitic Stainless Steel": 0.3254,
+      "Ferritic Stainless Steel": 0.1634,
+      "Duplex Stainless Steel": 0.174,
+      "General Steel": 0.1675,
+      "Cobalt Alloy": 0.2887,
+      "Nickel Based Superalloy": 0.2887,
+      "NiFe Based Superalloy": 0.2887,
+      "Single Crystal": 0.2887,
+      "Titanium Alloy": 0.0843
+    },
+    "CoefB": {
+      "Martensitic Stainless Steel": -0.0005,
+      "Austenitic Stainless Steel": -0.0015,
+      "Ferritic Stainless Steel": -0.0005,
+      "Duplex Stainless Steel": -0.001,
+      "General Steel": -0.0007,
+      "Cobalt Alloy": -0.00105,
+      "Nickel Based Superalloy": -0.00105,
+      "NiFe Based Superalloy": -0.00105,
+      "Single Crystal": -0.00105,
+      "Titanium Alloy": -0.0008
+    },
+    "CoefC": {
+      "Martensitic Stainless Steel": 3.3,
+      "Austenitic Stainless Steel": 3.5,
+      "Ferritic Stainless Steel": 3.3,
+      "Duplex Stainless Steel": 3.2,
+      "General Steel": 2.9,
+      "Cobalt Alloy": 2.5,
+      "Nickel Based Superalloy": 2.5,
+      "NiFe Based Superalloy": 2.5,
+      "Single Crystal": 2.5,
+      "Titanium Alloy": 3.1
+    },
+    "CoefD": {
+      "Martensitic Stainless Steel": 0.0,
+      "Austenitic Stainless Steel": 0.00045,
+      "Ferritic Stainless Steel": 0.0,
+      "Duplex Stainless Steel": 0.0,
+      "General Steel": 0.00045,
+      "Cobalt Alloy": 0.00045,
+      "Nickel Based Superalloy": 0.00045,
+      "NiFe Based Superalloy": 0.00045,
+      "Single Crystal": 0.00045,
+      "Titanium Alloy": 0.0
+    },
+    "CoefE": {
+      "Martensitic Stainless Steel": 0.0,
+      "Austenitic Stainless Steel": -9.38e-07,
+      "Ferritic Stainless Steel": 0.0,
+      "Duplex Stainless Steel": 0.0,
+      "General Steel": -9.38e-07,
+      "Cobalt Alloy": -1.15e-06,
+      "Nickel Based Superalloy": -1.15e-06,
+      "NiFe Based Superalloy": -1.15e-06,
+      "Single Crystal": -1.15e-06,
+      "Titanium Alloy": 0.0
+    },
+    "FStrA": {
+      "Martensitic Stainless Steel": 0.7253,
+      "Austenitic Stainless Steel": 1.0244,
+      "Ferritic Stainless Steel": 0.7253,
+      "Duplex Stainless Steel": 2.0,
+      "General Steel": 1.8328,
+      "Nickel Based Superalloy": 2.3544,
+      "Cobalt Alloy": 2.3544,
+      "NiFe Based Superalloy": 2.3544,
+      "Single Crystal": 2.3544,
+      "Titanium Alloy": 3.6901
+    },
+    "FStrB": {
+      "Martensitic Stainless Steel": 0.0768,
+      "Austenitic Stainless Steel": 0.0656,
+      "Ferritic Stainless Steel": 0.0768,
+      "Duplex Stainless Steel": 0.0402,
+      "General Steel": -0.0079,
+      "Nickel Based Superalloy": -0.0628,
+      "Cobalt Alloy": -0.0628,
+      "NiFe Based Superalloy": -0.0628,
+      "Single Crystal": -0.0628,
+      "Titanium Alloy": -0.0308
+    },
+    "maxValue": {
+      "Yield Stress-Martensitic Stainless Steel": 2000.0,
+      "Yield Stress-Austenitic Stainless Steel": 800.0,
+      "Yield Stress-Ferritic Stainless Steel": 2000.0,
+      "Yield Stress-Duplex Stainless Steel": 1500.0,
+      "Yield Stress-General Steel": 3500.0,
+      "Yield Stress-Nickel Based Superalloy": 2000.0,
+      "Yield Stress-Cobalt Alloy": 2000.0,
+      "Yield Stress-NiFe Based Superalloy": 2000.0,
+      "Yield Stress-Single Crystal": 2000.0,
+      "Yield Stress-Titanium Alloy": 2000.0,
+      "Hardness-Martensitic Stainless Steel": 700.0,
+      "Hardness-Austenitic Stainless Steel": 350.0,
+      "Hardness-Ferritic Stainless Steel": 700.0,
+      "Hardness-Duplex Stainless Steel": 500.0,
+      "Hardness-General Steel": 1000.0,
+      "Hardness-Nickel Based Superalloy": 600.0,
+      "Hardness-Cobalt Alloy": 600.0,
+      "Hardness-NiFe Based Superalloy": 600.0,
+      "Hardness-Single Crystal": 600.0,
+      "Hardness-Titanium Alloy": 650.0,
+      "Tensile Stress-Martensitic Stainless Steel": 2000.0,
+      "Tensile Stress-Austenitic Stainless Steel": 1000.0,
+      "Tensile Stress-Ferritic Stainless Steel": 2000.0,
+      "Tensile Stress-Duplex Stainless Steel": 2000.0,
+      "Tensile Stress-General Steel": 4000.0,
+      "Tensile Stress-Nickel Based Superalloy": 2500.0,
+      "Tensile Stress-Cobalt Alloy": 2500.0,
+      "Tensile Stress-NiFe Based Superalloy": 2500.0,
+      "Tensile Stress-Single Crystal": 2500.0,
+      "Tensile Stress-Titanium Alloy": 2500.0
+    }
+  },
+  "notes_ru": [
+    "Это единственный конфиг, который calcTemper передаёт в readConfigFile (строка 'configs/sh.cfg').",
+    "Ключей TaylorFactor/BurgersVector/NumberNucleationSite/D0/Q/GasConstant/MolarVolume/InterfacialEnergy/Delta/Coherency в sh.cfg НЕТ. Эти глобалы берутся из .data temper.exe (см. temper_model.json → global_defaults).",
+    "CoefA..E — коэффициенты пересчёта YS→Hv (комментарий файла: A — constant, B — linear, C — log, D — T, E — T^2); смысл T и точную формулу даёт getSHValue (см. temper_model.json).",
+    "FStrA/FStrB и maxValue-* используются getSHValue для пересчёта YS→TS и ограничения сверху; точная формула — в temper_model.json."
+  ]
+}

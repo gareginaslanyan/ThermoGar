@@ -1,0 +1,484 @@
+{
+  "schema": "thermogar-jmatpro-temper-model-1",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/sh.cfg, temper.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the temper.exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2). The binary was not executed.",
+  "title_ru": "Отпуск JMatPro 7 (temper.exe): восстановленная модель, константы с адресами",
+  "binary": {
+    "file": "temper.exe",
+    "origin": "D:\\JMatPro7\\temper.exe",
+    "bytes": 2340234,
+    "sha256": "d67100312ee87ef74ad267b70120869163203f0f9cc8391af8d67362663c9d73",
+    "format": "PE32 x86, MinGW GCC, COFF-символы и x87",
+    "analysis": "REA 6.9.0 + Ghidra 12.2 (статически, без запуска), 17.12.2026"
+  },
+  "addresses": {
+    "calcTemper": "0x425b2e",
+    "iniCoarsenParams": "0x42577a",
+    "dCemStrength": "0x403cec",
+    "dOrowan": "0x403c4e",
+    "getEqMFraM3C": "0x425b0e",
+    "getSHValue": "0x4013de",
+    "getSHValue_second_overload": "0x4015ce",
+    "ys_to_ts": "0x401fc4",
+    "ys_to_ts_second_overload": "0x4020ac",
+    "ys_to_h": "0x4020d0",
+    "getYS": "0x4280ee",
+    "readIn": "0x42b9ee",
+    "readConfigFile": "0x40272e",
+    "_main": "0x42b76e"
+  },
+  "global_defaults": {
+    "TaylorFactor": {
+      "address": "0x4e8010",
+      "value": 3.1,
+      "hex_ieee754_le": "cdcccccccccc0840",
+      "meaning_ru": "M — фактор Тейлора (сдвиг↔растяжение) [В]",
+      "authority": "H"
+    },
+    "BurgersVector": {
+      "address": "0x4e8018",
+      "value": 2.51e-10,
+      "hex_ieee754_le": "7f04a881a33ff13d",
+      "meaning_ru": "b — вектор Бюргерса, м [В]",
+      "authority": "H"
+    },
+    "NumberNucleationSite": {
+      "address": "0x4e8020",
+      "value": 5e+21,
+      "hex_ieee754_le": "92d54d06cff07044",
+      "meaning_ru": "число мест зародышеобразования, м^-3 [В]",
+      "authority": "H"
+    },
+    "D0_CarbonDiffusion": {
+      "address": "0x4e8028",
+      "value": 4.25e-08,
+      "hex_ieee754_le": "fd9453d027d1663e",
+      "meaning_ru": "D0 диффузии C, м²/с [В]",
+      "authority": "H"
+    },
+    "Q_CarbonDiffusion": {
+      "address": "0x4e8030",
+      "value": -85000.0,
+      "hex_ieee754_le": "0000000080c0f4c0",
+      "meaning_ru": "Q диффузии C со знаком минус, Дж/моль [В]",
+      "authority": "H"
+    },
+    "GasConstant": {
+      "address": "0x4e8038",
+      "value": 8.3145,
+      "hex_ieee754_le": "1b2fdd2406a12040",
+      "meaning_ru": "R, Дж/(моль·К) [В]",
+      "authority": "H"
+    },
+    "MolarVolumeCementite": {
+      "address": "0x4e8040",
+      "value": 7.16e-06,
+      "hex_ieee754_le": "19e44fd0fd07de3e",
+      "meaning_ru": "Vm цементита, м³/моль [В]",
+      "authority": "H"
+    },
+    "InterfacialEnergyCementite": {
+      "address": "0x4e8048",
+      "value": 1.0,
+      "hex_ieee754_le": "000000000000f03f",
+      "meaning_ru": "σ цементита (литерал; размерность в коде не выяснена) [В]",
+      "authority": "H"
+    },
+    "DeltaCementite": {
+      "address": "0x4e8050",
+      "value": 0.03096,
+      "hex_ieee754_le": "a4c7ef6dfab39f3f",
+      "meaning_ru": "Δ движущая сила цементита [В]",
+      "authority": "H"
+    },
+    "CoherencyCementite": {
+      "address": "0x4e8058",
+      "value": 0.89,
+      "hex_ieee754_le": "7b14ae47e17aec3f",
+      "meaning_ru": "когерентность цементита [В]",
+      "authority": "H"
+    }
+  },
+  "literals": {
+    "calcTemper": {
+      "pow_exponent_1_over_3": {
+        "address": "0x4ef210",
+        "value": 0.3333333333333333,
+        "hex_ieee754_le": "555555555555d53f",
+        "authority": "H"
+      },
+      "initial_radius_prefactor": {
+        "address": "0x4ef218",
+        "value": 0.2387318563789152,
+        "hex_ieee754_le": "6a95d4f5c38ece3f",
+        "authority": "H"
+      },
+      "metres_to_nanometres": {
+        "address": "0x4ef220",
+        "value": 1000000000.0,
+        "hex_ieee754_le": "0000000065cdcd41",
+        "authority": "H"
+      },
+      "growth_exponent_per_K": {
+        "address": "0x4ef228",
+        "value": 0.0069,
+        "hex_ieee754_le": "6c787aa52c437c3f",
+        "authority": "H"
+      },
+      "growth_prefactor_s_per_m": {
+        "address": "0x4ef230",
+        "value": 5e-06,
+        "hex_ieee754_le": "f168e388b5f8d43e",
+        "authority": "H"
+      },
+      "three": {
+        "address": "0x4ef238",
+        "value": 3.0,
+        "hex_ieee754_le": "0000000000000840",
+        "authority": "H"
+      },
+      "five": {
+        "address": "0x4ef240",
+        "value": 5.0,
+        "hex_ieee754_le": "0000000000001440",
+        "authority": "H"
+      },
+      "eight": {
+        "address": "0x4ef248",
+        "value": 8.0,
+        "hex_ieee754_le": "0000000000002040",
+        "authority": "H"
+      },
+      "nine": {
+        "address": "0x4ef250",
+        "value": 9.0,
+        "hex_ieee754_le": "0000000000002240",
+        "authority": "H"
+      },
+      "kelvin_offset_273_15": {
+        "address": "0x4ef258",
+        "value": 273.15,
+        "hex_ieee754_le": "6666666666127140",
+        "authority": "H"
+      },
+      "ferrite_strength_slope_per_K": {
+        "address": "0x4ef260",
+        "value": 0.15,
+        "hex_ieee754_le": "333333333333c33f",
+        "authority": "H"
+      },
+      "ferrite_strength_at_273K_MPa": {
+        "address": "0x4ef268",
+        "value": 630.0,
+        "hex_ieee754_le": "0000000000b08340",
+        "authority": "H"
+      },
+      "MPa_to_Pa": {
+        "address": "0x4ef270",
+        "value": 1000000.0,
+        "hex_ieee754_le": "0000000080842e41",
+        "authority": "H"
+      },
+      "HRc_sqrt_offset_Hv": {
+        "address": "0x4ef278",
+        "value": 20.0,
+        "hex_ieee754_le": "0000000000003440",
+        "authority": "H"
+      },
+      "square_root_exponent": {
+        "address": "0x4ef280",
+        "value": 0.5,
+        "hex_ieee754_le": "000000000000e03f",
+        "authority": "H"
+      },
+      "HRc_numerator_1659_2": {
+        "address": "0x4ef288",
+        "value": 1659.2,
+        "hex_ieee754_le": "cdccccccccec9940",
+        "authority": "H"
+      },
+      "HRc_intercept_122": {
+        "address": "0x4ef290",
+        "value": 122.0,
+        "hex_ieee754_le": "0000000000805e40",
+        "authority": "H"
+      }
+    },
+    "dCemStrength": {
+      "two": {
+        "address": "0x4ec308",
+        "value": 2.0,
+        "hex_ieee754_le": "0000000000000040",
+        "authority": "H"
+      },
+      "three": {
+        "address": "0x4ec310",
+        "value": 3.0,
+        "hex_ieee754_le": "0000000000000840",
+        "authority": "H"
+      },
+      "three_halves": {
+        "address": "0x4ec318",
+        "value": 1.5,
+        "hex_ieee754_le": "000000000000f83f",
+        "authority": "H"
+      },
+      "one_half": {
+        "address": "0x4ec320",
+        "value": 0.5,
+        "hex_ieee754_le": "000000000000e03f",
+        "authority": "H"
+      },
+      "three_over_two_pi": {
+        "address": "0x4ec328",
+        "value": 0.477464829275686,
+        "hex_ieee754_le": "c4acaea4c88ede3f",
+        "authority": "H"
+      }
+    },
+    "dOrowan": {
+      "two": {
+        "address": "0x4ec2d0",
+        "value": 2.0,
+        "hex_ieee754_le": "0000000000000040",
+        "authority": "H"
+      },
+      "two_pi_over_three": {
+        "address": "0x4ec2d8",
+        "value": 2.0943953333333334,
+        "hex_ieee754_le": "557e2c5752c10040",
+        "authority": "H"
+      },
+      "one_point_two_three": {
+        "address": "0x4ec2e0",
+        "value": 1.23,
+        "hex_ieee754_le": "ae47e17a14aef33f",
+        "authority": "H"
+      },
+      "sqrt_eight_over_three": {
+        "address": "0x4ec2e8",
+        "value": 1.632993161855452,
+        "hex_ieee754_le": "3e2c0c70bd20fa3f",
+        "authority": "H"
+      },
+      "one_point_two": {
+        "address": "0x4ec2f0",
+        "value": 1.2,
+        "hex_ieee754_le": "333333333333f33f",
+        "authority": "H"
+      },
+      "two_pi_digits_6_283186": {
+        "address": "0x4ec2f8",
+        "value": 6.283186,
+        "hex_ieee754_le": "7fbdc282fb211940",
+        "authority": "H"
+      },
+      "zero_point_eight_four": {
+        "address": "0x4ec300",
+        "value": 0.84,
+        "hex_ieee754_le": "e17a14ae47e1ea3f",
+        "authority": "H"
+      }
+    },
+    "getEqMFraM3C": {
+      "m3c_per_carbon": {
+        "address": "0x4eef50",
+        "value": 0.15575,
+        "hex_ieee754_le": "560e2db29defc33f",
+        "authority": "H"
+      },
+      "hundred": {
+        "address": "0x4eef58",
+        "value": 100.0,
+        "hex_ieee754_le": "0000000000005940",
+        "authority": "H"
+      },
+      "m3c_intercept": {
+        "address": "0x4eef60",
+        "value": -0.0025,
+        "hex_ieee754_le": "7b14ae47e17a64bf",
+        "authority": "H"
+      }
+    },
+    "getSHValue_wrapper": {
+      "temperature_K_298_15": {
+        "address": "0x4ec000",
+        "value": 298.15,
+        "hex_ieee754_le": "6666666666a27240",
+        "authority": "H"
+      }
+    },
+    "ys_to_ts": {
+      "reference_temperature_K_298_15": {
+        "address": "0x4ec0e8",
+        "value": 298.15,
+        "hex_ieee754_le": "6666666666a27240",
+        "authority": "H"
+      },
+      "fraction_lower_floor_0_0001": {
+        "address": "0x4ec0f0",
+        "value": 0.0001,
+        "hex_ieee754_le": "2d431cebe2361a3f",
+        "authority": "H"
+      },
+      "base_40": {
+        "address": "0x4ec0f8",
+        "value": 40.0,
+        "hex_ieee754_le": "0000000000004440",
+        "authority": "H"
+      },
+      "numerator_12_5": {
+        "address": "0x4ec100",
+        "value": 12.5,
+        "hex_ieee754_le": "0000000000002940",
+        "authority": "H"
+      }
+    },
+    "ys_to_h": {
+      "reference_temperature_K_298_15": {
+        "address": "0x4ec110",
+        "value": 298.15,
+        "hex_ieee754_le": "6666666666a27240",
+        "authority": "H"
+      },
+      "fraction_lower_floor_0_0001": {
+        "address": "0x4ec118",
+        "value": 0.0001,
+        "hex_ieee754_le": "2d431cebe2361a3f",
+        "authority": "H"
+      },
+      "base_40": {
+        "address": "0x4ec120",
+        "value": 40.0,
+        "hex_ieee754_le": "0000000000004440",
+        "authority": "H"
+      },
+      "divide_9_8": {
+        "address": "0x4ec128",
+        "value": 9.8,
+        "hex_ieee754_le": "9a99999999992340",
+        "authority": "H"
+      }
+    }
+  },
+  "globals": {
+    "dMatYS": {
+      "address": "0x4f7110",
+      "meaning_ru": "YS матрицы при RT, Па; getYS читает из coldfire.out в МПа и умножает на 1e6; calcTemper напрямую не использует"
+    },
+    "dEqMFraM3C0": {
+      "address": "0x4f7148",
+      "meaning_ru": "равновесная мольная доля M3C (результат getEqMFraM3C)"
+    },
+    "dMatSM": {
+      "address": "0x4f7118",
+      "meaning_ru": "SM (сдвиговый модуль G) матрицы при RT, Па; getYS 0x4280ee читает из coldfire.out для FERRITE в ГПа и умножает на 1e9; параметр G модели"
+    },
+    "dMatYM": {
+      "address": "0x4f7120",
+      "meaning_ru": "YM (модуль Юнга E) матрицы при RT, Па; getYS: ×1e9 из ГПа"
+    },
+    "dMatBM": {
+      "address": "0x4f7128",
+      "meaning_ru": "BM (объёмный модуль B) матрицы при RT, Па; getYS: ×1e9 из ГПа"
+    },
+    "dMatPR": {
+      "address": "0x4f7130",
+      "meaning_ru": "PR (коэффициент Пуассона ν) матрицы при RT, безразмерный; getYS без масштаба"
+    },
+    "nCalType": {
+      "address": "0x4f71a0",
+      "meaning_ru": "0 — сетка T×t, 1 — шаги отпуска"
+    },
+    "sAlloyName": {
+      "address": "0x4f71ac",
+      "meaning_ru": "имя сплава для temper.out"
+    },
+    "nTpTempStep": {
+      "address": "0x4f71e8",
+      "meaning_ru": "число температур"
+    },
+    "nTpTimeStep": {
+      "address": "0x4f71ec",
+      "meaning_ru": "число времён"
+    },
+    "dTpTemp": {
+      "address": "0x4f7218",
+      "meaning_ru": "std::vector<double> температур, K"
+    },
+    "dTpTime": {
+      "address": "0x4f7224",
+      "meaning_ru": "std::vector<double> времён, с"
+    },
+    "dCarbonWT": {
+      "address": "0x4f7230",
+      "meaning_ru": "массовая доля C в стали (0..1), НЕ масс.%; mass.% = value*100"
+    },
+    "coefA": {
+      "address": "0x4f7010",
+      "meaning_ru": "текущий CoefA сплава (getSHValue 0x4015ce), используется ys_to_ts/ys_to_h"
+    },
+    "coefB": {
+      "address": "0x4f7018",
+      "meaning_ru": "текущий CoefB сплава"
+    },
+    "coefC": {
+      "address": "0x4f7020",
+      "meaning_ru": "текущий CoefC сплава; ys_to_h"
+    },
+    "coefD": {
+      "address": "0x4f7028",
+      "meaning_ru": "текущий CoefD сплава"
+    },
+    "coefE": {
+      "address": "0x4f7030",
+      "meaning_ru": "текущий CoefE сплава"
+    }
+  },
+  "formulas_ru": {
+    "x_C": "В calcTemper __dCarbonWT передаётся прямо в getEqMFraM3C и там умножается на 100.0; это массовая ДОЛЯ (0..1), не масс.%. mass.% = x_C*100. readIn (0x42b9ee) присваивает __dCarbonWT значение C из temp/GUI.dat без масштабирования; следовательно, состав в GUI.dat — массовые доли [В по формуле getEq].",
+    "equilibrium_m3c": "f = (x_C*0.15575)*100.0 + (-0.0025)  [getEqMFraM3C 0x425b0e; литералы 0x4eef50/58/60]",
+    "initial_radius": "r0 = pow(0.2387318563789152*(f/NumberNucleationSite), 1/3), м; N=5e21 [calcTemper 0x425de7..0x425e14]",
+    "diffusivity": "D = exp((Q/GasConstant)/T)*D0; Q=-85000, D0=4.25e-8, R=8.3145; T в K [0x4263ef..0x426464]",
+    "growth_factor": "g(T) = 5e-6*exp(0.0069*T) [0x4263ef..0x426429]; физический смысл g не подписан [?]",
+    "radius_step": "A = 5.0*(r0/r)^3 + sigma; B = 8.0*D*A*g*Vm; x = B/(9.0*R*T); r_new = pow(pow(pow(x,1/3),3.0)+pow(r,3.0),1/3) [0x4264de..0x4265e5]. Внешний r0 в A — радиус на начало температуры (local_154); r — текущий; шаг k=1..floor(t), k стартует с 1 для каждой пары (T,t); r перед каждой парой сбрасывается в r0.",
+    "ferrite_strength": "FerStr = (630.0 - 0.15*(T - 273.15))*1e6, Па [0x42666e..0x4266ac]",
+    "d_orowan": "r=two_radius/2; A=(1.23*sqrt(2.0943953333333334/f)-1.632993161855452)*r; ln(max(r,b)/b)*((G*1.2*b)/(A*6.283186)*0.84)*M [dOrowan 0x403c4e]",
+    "d_cem_strength": "c=max(r_cur,b); L=(B*3*dG)/(B*3+2*E/(nu+1)); result=dOrowan(2*r_cur,f,b,G,M)+sqrt(f)*((r_ref/c)*coh)^1.5*M*G*L^1.5*sqrt(c/b)*sqrt(0.477464829275686), где r_ref — 11-й аргумент (r0, local_94 после сброса), r_cur=two_radius/2 [dCemStrength 0x403cec]",
+    "getSHValue": "getSHValue(0x4013de) конструирует std::string и зовёт 0x4015ce(alloy, from, to, value, 298.15 [0x4ec000]); загружает CoefA..E через extractValue('CoefX-'+alloy); для from='Yield Stress' и to='Tensile Stress' зовёт ys_to_ts(value,298.15), для to='Hardness' — ys_to_h(value,298.15). В calcTemper alloy всегда 'General Steel' (строка 0x4ef034).",
+    "ys_to_ts": "f=coefA*exp(coefB*YS)*((T-298.15)^2*coefE+(T-298.15)*coefD+1); при T<298.15 f=coefA*exp(coefB*YS); f=max(f,0.0001); TS=pow(f*12.5/(1-f),f)*(1-f)*YS*pow(40.0,f) [ys_to_ts 0x401fc4]",
+    "ys_to_h": "то же f (CoefA,B,D,E); Hv=coefC*YS*pow(40.0,f)/9.8 [ys_to_h 0x4020d0]",
+    "hrc_from_hv": "HRc = 122.0 - 1659.2/sqrt(Hv+20.0) [calcTemper 0x426e89..0x426ebb]",
+    "outputs": "matrix A=R (м), B=FerStr (Па), C=CohStr=dCemStrength (Па), D=TotYS=FerStr+CohStr (Па), E=TS (Па), F=Hv, G=HRc; печать: Temp(K), Time(s) [для nCalType=0], R(nm), FerStr/1e6, CohStr/1e6, TotYS/1e6, TS/1e6, Hv, HRc."
+  },
+  "authority_legend": {
+    "H": "наблюдаемо в инструкциях/данных PE (адреса указаны)",
+    "V": "вывод/физическая интерпретация, не подписано в exe",
+    "?": "не установлено"
+  },
+  "open_questions_ru": [
+    "sigma (InterfacialEnergyCementite, 1.0) складывается с безразмерным 5*(r0/r)^3 и входит множителем в рост r^3; единицы/физический смысл слагаемого в коде не подписаны [?].",
+    "g(T)=5e-6*exp(0.0069*T) — эмпирическая величина, в коде без имени; физический смысл [?].",
+    "DeltaCementite=0.03096 и CoherencyCementite=0.89 — значения по умолчанию из .data; единицы/смысл [В]/[?].",
+    "dCemStrength — название 'CohStr' в печати; отдельные слагаемые (dOrowan и второй член) не подписаны в exe; разложение на Orowan/coherency — [В].",
+    "Время в _dTpTime сек; внутренний цикл делает floor(t) шагов по 1 с; при t<1 local_9c не инициализирован [Н], поэтому модуль отказывает t<1.",
+    "iniCoarsenParams (0x42577a) вызывается не из calcTemper; это инициализация строк/векторов структуры параметров, в _main temper.exe не вызывается; в модели не используется.",
+    "Обратные переходы getSHValue (TS→YS, H→YS и т.п.) идут через Newton; модуль реализует только прямые YS→TS и YS→H, которые вызывает calcTemper."
+  ],
+  "in_sh_cfg": [
+    "CoefA..E (10 сплавов × 5)",
+    "FStrA, FStrB (10 сплавов)",
+    "maxValue-{Yield Stress,Hardness,Tensile Stress} (10 сплавов × 3)"
+  ],
+  "not_in_sh_cfg": [
+    "TaylorFactor",
+    "BurgersVector",
+    "NumberNucleationSite",
+    "D0_CarbonDiffusion",
+    "Q_CarbonDiffusion",
+    "GasConstant",
+    "MolarVolumeCementite",
+    "InterfacialEnergyCementite",
+    "DeltaCementite",
+    "CoherencyCementite"
+  ]
+}

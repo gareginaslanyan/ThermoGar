@@ -1,0 +1,11 @@
+0x425b0e: PUSH EBP
+0x425b0f: MOV EBP, ESP
+0x425b11: FLD double ptr [EBP + 0x8]
+0x425b14: FLD double ptr [0x004eef50]
+0x425b1a: FMULP
+0x425b1c: FLD double ptr [0x004eef58]
+0x425b22: FMULP
+0x425b24: FLD double ptr [0x004eef60]
+0x425b2a: FADDP
+0x425b2c: POP EBP
+0x425b2d: RET

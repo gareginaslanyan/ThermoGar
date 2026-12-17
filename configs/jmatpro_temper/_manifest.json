@@ -1,0 +1,34 @@
+{
+  "schema": "thermogar-jmatpro-temper-manifest-1",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/sh.cfg, temper.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the temper.exe constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2). The binary was not executed.",
+  "exporter": "tools/jmatpro_temper_export.py",
+  "exporter_version": "1.0",
+  "counts": {
+    "sh_cfg_entries": 100,
+    "sh_cfg_groups": 8,
+    "global_defaults": 10,
+    "literal_groups": 7
+  },
+  "files": [
+    {
+      "name": "sh_cfg.json",
+      "bytes": 33735,
+      "sha256": "45709d13acf37e882cf602a8343094d3d0cdf8bc3c3436d9124e1b6cef69abdc"
+    },
+    {
+      "name": "temper_model.json",
+      "bytes": 18697,
+      "sha256": "4e1d0924439aee04639e425cd7fd3b0182a74b6bf8063a4ce6afbfc0dbdff959"
+    }
+  ],
+  "raw_sources": {
+    "sh.cfg": {
+      "sha256": "f902d609b7f52fc6260ee20b98e2a9e417c6a7f49be73cda28299762b81e9208",
+      "bytes": 4346
+    },
+    "temper.exe": {
+      "sha256": "d67100312ee87ef74ad267b70120869163203f0f9cc8391af8d67362663c9d73",
+      "bytes": 2340234
+    }
+  }
+}
