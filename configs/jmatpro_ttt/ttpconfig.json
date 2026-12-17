@@ -1,0 +1,312 @@
+{
+ "schema": "thermogar-jmatpro-ttpconfig-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/tttconfig.def, configs/ttpconfig.def, configs/tcconfig.def, hslattt.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the hslattt.exe constants are transcribed from static analysis (Ghidra 12.2).",
+ "source": {
+  "file": "ttpconfig.def",
+  "bytes": 1164,
+  "sha256": "71a8bacb04120fd4de20dc2e3dc0c9987558e1861920fe3580d26a41e128ded8",
+  "lines": 26
+ },
+ "entry_count": 18,
+ "comment_count": 5,
+ "blank_count": 3,
+ "comments": [
+  {
+   "line": 1,
+   "text": "#ttpconfig.def for M(CN) precipitation in austenite"
+  },
+  {
+   "line": 2,
+   "text": "#DG flag: 0: normal (constant), 1:unnormal (decreasing)"
+  },
+  {
+   "line": 4,
+   "text": "#To have two types of M(C,N), one GB, the other matrix"
+  },
+  {
+   "line": 8,
+   "text": "#GB M(C,N)"
+  },
+  {
+   "line": 18,
+   "text": "#Matrix M(C,N) 0.40 corresponds to IFE 1.2 J/m2 at 1000oC for Iparr"
+  }
+ ],
+ "alloy_order": [
+  "Austenitic Stainless Steel"
+ ],
+ "alloys": {
+  "Austenitic Stainless Steel": {
+   "nPhases": null,
+   "phases": [],
+   "phase_bases": [
+    "M(C,N)"
+   ],
+   "models": {
+    "M(C,N) GB": {
+     "base_phase": "M(C,N)",
+     "Name-1": "M(C,N) GB",
+     "_source_lines": {
+      "Name-1": 9,
+      "n": 10,
+      "Nv": 11,
+      "theta": 12,
+      "k": 13,
+      "alpha": 14,
+      "L0": 15,
+      "DG": 16
+     },
+     "n": 2.25,
+     "_raw": {
+      "n": "2.25",
+      "Nv": "2.0e+17",
+      "theta": "10",
+      "k": "4.5e7",
+      "alpha": "0.40",
+      "L0": "50e-9",
+      "DG": "1"
+     },
+     "Nv": 2e+17,
+     "theta": 10.0,
+     "k": 45000000.0,
+     "alpha": 0.4,
+     "L0": 5e-08,
+     "DG": 1.0
+    },
+    "M(C,N) Matrix": {
+     "base_phase": "M(C,N)",
+     "Name-2": "M(C,N) Matrix",
+     "_source_lines": {
+      "Name-2": 19,
+      "n": 20,
+      "Nv": 21,
+      "theta": 22,
+      "k": 23,
+      "alpha": 24,
+      "L0": 25,
+      "DG": 26
+     },
+     "n": 2.25,
+     "_raw": {
+      "n": "2.25",
+      "Nv": "3.0e+21",
+      "theta": "35",
+      "k": "9.0e7",
+      "alpha": "0.40",
+      "L0": "10e-9",
+      "DG": "1"
+     },
+     "Nv": 3e+21,
+     "theta": 35.0,
+     "k": 90000000.0,
+     "alpha": 0.4,
+     "L0": 1e-08,
+     "DG": 1.0
+    }
+   },
+   "phase_level": {
+    "M(C,N)": {
+     "nCalc": {
+      "value": "2",
+      "float": 2.0,
+      "line": 5
+     },
+     "IFE": {
+      "value": "0.50",
+      "float": 0.5,
+      "line": 6
+     }
+    }
+   },
+   "entry_count": 18
+  }
+ },
+ "counts": {
+  "alloys": 1,
+  "phases_declared": 0,
+  "models": 2
+ },
+ "entries": [
+  {
+   "line": 5,
+   "key": "Austenitic Stainless Steel,M(C,N)-nCalc",
+   "value": "2",
+   "value_float": 2.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N)-nCalc]=2",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N)-nCalc"
+  },
+  {
+   "line": 6,
+   "key": "Austenitic Stainless Steel,M(C,N)-IFE",
+   "value": "0.50",
+   "value_float": 0.5,
+   "raw": "[Austenitic Stainless Steel,M(C,N)-IFE]=0.50",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N)-IFE"
+  },
+  {
+   "line": 9,
+   "key": "Austenitic Stainless Steel,M(C,N)-Name-1",
+   "value": "M(C,N) GB",
+   "value_float": null,
+   "raw": "[Austenitic Stainless Steel,M(C,N)-Name-1]=M(C,N) GB",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N)-Name-1"
+  },
+  {
+   "line": 10,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-n",
+   "value": "2.25",
+   "value_float": 2.25,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-n]=2.25",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-n"
+  },
+  {
+   "line": 11,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-Nv",
+   "value": "2.0e+17",
+   "value_float": 2e+17,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-Nv]=2.0e+17",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-Nv"
+  },
+  {
+   "line": 12,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-theta",
+   "value": "10",
+   "value_float": 10.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-theta]=10",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-theta"
+  },
+  {
+   "line": 13,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-k",
+   "value": "4.5e7",
+   "value_float": 45000000.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-k]=4.5e7",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-k"
+  },
+  {
+   "line": 14,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-alpha",
+   "value": "0.40",
+   "value_float": 0.4,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-alpha]=0.40",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-alpha"
+  },
+  {
+   "line": 15,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-L0",
+   "value": "50e-9",
+   "value_float": 5e-08,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-L0]=50e-9",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-L0"
+  },
+  {
+   "line": 16,
+   "key": "Austenitic Stainless Steel,M(C,N) GB-DG",
+   "value": "1",
+   "value_float": 1.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N) GB-DG]=1",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) GB-DG"
+  },
+  {
+   "line": 19,
+   "key": "Austenitic Stainless Steel,M(C,N)-Name-2",
+   "value": "M(C,N) Matrix",
+   "value_float": null,
+   "raw": "[Austenitic Stainless Steel,M(C,N)-Name-2]=M(C,N) Matrix",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N)-Name-2"
+  },
+  {
+   "line": 20,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-n",
+   "value": "2.25",
+   "value_float": 2.25,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-n]=2.25",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-n"
+  },
+  {
+   "line": 21,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-Nv",
+   "value": "3.0e+21",
+   "value_float": 3e+21,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-Nv]=3.0e+21",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-Nv"
+  },
+  {
+   "line": 22,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-theta",
+   "value": "35",
+   "value_float": 35.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-theta]=35",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-theta"
+  },
+  {
+   "line": 23,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-k",
+   "value": "9.0e7",
+   "value_float": 90000000.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-k]=9.0e7",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-k"
+  },
+  {
+   "line": 24,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-alpha",
+   "value": "0.40",
+   "value_float": 0.4,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-alpha]=0.40",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-alpha"
+  },
+  {
+   "line": 25,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-L0",
+   "value": "10e-9",
+   "value_float": 1e-08,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-L0]=10e-9",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-L0"
+  },
+  {
+   "line": 26,
+   "key": "Austenitic Stainless Steel,M(C,N) Matrix-DG",
+   "value": "1",
+   "value_float": 1.0,
+   "raw": "[Austenitic Stainless Steel,M(C,N) Matrix-DG]=1",
+   "has_comma": true,
+   "area": "Austenitic Stainless Steel",
+   "param": "M(C,N) Matrix-DG"
+  }
+ ],
+ "notes": "tttconfig.def/ttpconfig.def — конфиги KWN/JMA-осаждения JMatPro (n,Nv,theta,k,alpha,L0,DG,IFE), не стальовая модель Киркалди. DG flag: 0 normal (constant), 1 unnormal (decreasing) — комментарий ttpconfig.def."
+}

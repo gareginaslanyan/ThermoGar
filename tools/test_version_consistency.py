@@ -100,7 +100,10 @@ def test_payload_list_is_complete() -> None:
     # 27-В: +app/thermogar_jmatpro_creep.py и четыре JSON ползучести
     # JMatPro в configs/jmatpro_creep/ (creep, diffusion, model_constants,
     # _manifest) — 99 -> 104.
-    assert len(payload) == 104, len(payload)
+    # 27-Г: +app/thermogar_jmatpro_ttt.py и пять JSON TTT/CCT JMatPro в
+    # configs/jmatpro_ttt/ (tttconfig, ttpconfig, tcconfig, steel_model,
+    # _manifest) — 104 -> 110.
+    assert len(payload) == 110, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

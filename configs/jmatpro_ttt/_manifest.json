@@ -1,0 +1,57 @@
+{
+ "schema": "thermogar-jmatpro-ttt-manifest-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/tttconfig.def, configs/ttpconfig.def, configs/tcconfig.def, hslattt.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the hslattt.exe constants are transcribed from static analysis (Ghidra 12.2).",
+ "exporter": "tools/jmatpro_ttt_export.py",
+ "exporter_version": "1.0",
+ "source_directory": "D:\\JMatPro7\\configs",
+ "files": [
+  {
+   "name": "tttconfig.json",
+   "bytes": 274769,
+   "sha256": "d02e7caf6e7468bc7dc33d36769c9f56893e0ec4572e46d361427c87a5f012ba"
+  },
+  {
+   "name": "ttpconfig.json",
+   "bytes": 8033,
+   "sha256": "46cba7a9c25ad98be6551d4276a5e85207c2fc76d31c55ed9bc318bf07ba8c2d"
+  },
+  {
+   "name": "tcconfig.json",
+   "bytes": 2020,
+   "sha256": "d1e207e3406bcab240eeab46a381e0b5155f8d6fb9e9df9d9454f44eb5bfdd9e"
+  },
+  {
+   "name": "steel_model.json",
+   "bytes": 9983,
+   "sha256": "db5404e02b96685ef4d0ff6720bca153ed88572337b3851462e2f8d23ddce21c"
+  }
+ ],
+ "raw_sources": {
+  "tttconfig.def": {
+   "sha256": "990ee89be9b21757c1965a7ee2cc67031fd2484db0241bd6020ac7efd9e0ab94",
+   "bytes": 34426
+  },
+  "ttpconfig.def": {
+   "sha256": "71a8bacb04120fd4de20dc2e3dc0c9987558e1861920fe3580d26a41e128ded8",
+   "bytes": 1164
+  },
+  "tcconfig.def": {
+   "sha256": "a5453411795bdf8aaf1be9eff2c8bf382fe73fc83f1c5bae0cf0889e61319455",
+   "bytes": 48
+  }
+ },
+ "binary_hslattt": {
+  "file": "hslattt.exe",
+  "bytes": 1427083,
+  "sha256": "295c111c72ef09c03efa5de2516d03290db350ed5dcf96b6607b608f93f85625"
+ },
+ "counts": {
+  "tttconfig_entries": 843,
+  "tttconfig_alloys": 10,
+  "tttconfig_models": 86,
+  "ttpconfig_entries": 18,
+  "ttpconfig_models": 2,
+  "tcconfig_entries": 2
+ },
+ "notes_ru": "Данные JMatPro 7 перенесены с атрибуцией. tttconfig/ttpconfig — параметры осаждения (KWN/JMA); steel_model.json — транскрипт констант hslattt.exe (Kirkaldy F/P/B, Ms, Bs, CCT additivity)."
+}

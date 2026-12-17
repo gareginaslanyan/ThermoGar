@@ -1,0 +1,49 @@
+{
+ "schema": "thermogar-jmatpro-tcconfig-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/tttconfig.def, configs/ttpconfig.def, configs/tcconfig.def, hslattt.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Configuration values are copied unchanged from the JMatPro 7 files; the hslattt.exe constants are transcribed from static analysis (Ghidra 12.2).",
+ "source": {
+  "file": "tcconfig.def",
+  "bytes": 48,
+  "sha256": "a5453411795bdf8aaf1be9eff2c8bf382fe73fc83f1c5bae0cf0889e61319455",
+  "lines": 2
+ },
+ "entry_count": 2,
+ "parameters": {
+  "n-param-value": {
+   "value": "1.0",
+   "float": 1.0,
+   "line": 1,
+   "raw": "[n-param-value]=1.0"
+  },
+  "excess-param-value": {
+   "value": "22.5",
+   "float": 22.5,
+   "line": 2,
+   "raw": "[excess-param-value]=22.5"
+  }
+ },
+ "entries": [
+  {
+   "line": 1,
+   "key": "n-param-value",
+   "value": "1.0",
+   "value_float": 1.0,
+   "raw": "[n-param-value]=1.0",
+   "has_comma": false,
+   "area": null,
+   "param": null
+  },
+  {
+   "line": 2,
+   "key": "excess-param-value",
+   "value": "22.5",
+   "value_float": 22.5,
+   "raw": "[excess-param-value]=22.5",
+   "has_comma": false,
+   "area": null,
+   "param": null
+  }
+ ],
+ "usage": "hslattt.exe не читает tcconfig.def и не ссылается на n-param-value/excess-param-value: в hslattt.exe нет строки tcconfig (поиск по PE и Ghidra). Смысл ключей в PDF TTT_CCT_Steels.pdf не описан. В модели сталей эти два числа НЕ используются; они сохранены дословно.",
+ "derived_guess": "В OTCHET_DOKI.md §3.2 указано [выведено]: n-param-value связан с q-экспонентой, excess-param-value — с избыточным членом. Это гипотеза, в бинаре hslattt не подтверждена: qf=3.0-(W*1.62+Cr*0.5+Mo*0.5+Si)*0.05 и qp им не равны."
+}
