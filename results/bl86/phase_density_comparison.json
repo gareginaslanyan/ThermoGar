@@ -1,0 +1,574 @@
+{
+  "pdens": 50,
+  "before": "results\\bl86\\overrides_before_bl86.json",
+  "before_applied": [
+    "DTCRBCC",
+    "D0BCC_N",
+    "DP(LAVES_PHASE,NI:MO)",
+    "DP(LAVES_PHASE,SI:MO)",
+    "DP(HCP_A3,FE:C)",
+    "DP(HCP_A3,FE:N)",
+    "DP(HCP_A3,CR:C)",
+    "DP(HCP_A3,MO:N)",
+    "DP(HCP_A3,NI:C)",
+    "DP(HCP_A3,NI:N)"
+  ],
+  "after_applied": [
+    "DTCRBCC",
+    "D0BCC_N",
+    "DP(LAVES_PHASE,NI:MO)",
+    "DP(LAVES_PHASE,SI:MO)",
+    "DP(HCP_A3,FE:C)",
+    "DP(HCP_A3,FE:N)",
+    "DP(HCP_A3,CR:C)",
+    "DP(HCP_A3,MO:N)",
+    "DP(HCP_A3,NI:C)",
+    "DP(HCP_A3,NI:N)",
+    "DP(HCP_A3,CR:N)"
+  ],
+  "temperatures_k": [
+    298.15,
+    473.15,
+    673.15,
+    873.15,
+    1073.15
+  ],
+  "alloys": {
+    "316L": {
+      "points": [
+        {
+          "T_K": 298.15,
+          "T_C": 25.0,
+          "seconds_equilibrium": 16.118694100005087,
+          "removed_by_detector": {},
+          "phases_in_calc": 43,
+          "compared": 6,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "H_BCC",
+              "before_kg_m3": 7876.155356110706,
+              "after_kg_m3": 7876.155356110706,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 8604.62982108212,
+              "after_kg_m3": 8604.62982108212,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 7181.939517413483,
+              "after_kg_m3": 7181.939517413483,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "SIGMA",
+              "before_kg_m3": 8798.380824786645,
+              "after_kg_m3": 8798.380824786645,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "FCC_A1",
+              "before_kg_m3": 6961.702531923833,
+              "after_kg_m3": 6961.702531923833,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "BCC_DISL",
+              "before_kg_m3": 7403.272489330582,
+              "after_kg_m3": 7403.272489330582,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": false
+            }
+          ]
+        },
+        {
+          "T_K": 473.15,
+          "T_C": 200.0,
+          "seconds_equilibrium": 44.85256020000088,
+          "removed_by_detector": {},
+          "phases_in_calc": 43,
+          "compared": 5,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 7661.474962682315,
+              "after_kg_m3": 7661.474962682315,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 8451.531500367919,
+              "after_kg_m3": 8451.531500367919,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "SIGMA",
+              "before_kg_m3": 8676.9728008726,
+              "after_kg_m3": 8676.9728008726,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "FCC_A1",
+              "before_kg_m3": 6924.13328097867,
+              "after_kg_m3": 6924.13328097867,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "BCC_DISL",
+              "before_kg_m3": 7312.063850921502,
+              "after_kg_m3": 7312.063850921502,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": false
+            }
+          ]
+        },
+        {
+          "T_K": 673.15,
+          "T_C": 400.0,
+          "seconds_equilibrium": 16.266104000002088,
+          "removed_by_detector": {},
+          "phases_in_calc": 43,
+          "compared": 4,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 7725.090815176379,
+              "after_kg_m3": 7725.090815176379,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 7827.802952501501,
+              "after_kg_m3": 7827.802952501501,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "SIGMA",
+              "before_kg_m3": 8543.30445466435,
+              "after_kg_m3": 8543.30445466435,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "M23C6",
+              "before_kg_m3": 7067.212960996512,
+              "after_kg_m3": 7067.212960996512,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        },
+        {
+          "T_K": 873.15,
+          "T_C": 600.0,
+          "seconds_equilibrium": 24.662321900003008,
+          "removed_by_detector": {},
+          "phases_in_calc": 43,
+          "compared": 4,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "FCC_A1",
+              "before_kg_m3": 7823.959786936417,
+              "after_kg_m3": 7823.959786936417,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "CHI_A12",
+              "before_kg_m3": 7941.921936895132,
+              "after_kg_m3": 7941.921936895132,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "SIGMA",
+              "before_kg_m3": 7576.863956934509,
+              "after_kg_m3": 7576.863956934509,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "M23C6",
+              "before_kg_m3": 6986.777373241567,
+              "after_kg_m3": 6986.777373241567,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        },
+        {
+          "T_K": 1073.15,
+          "T_C": 800.0000000000001,
+          "seconds_equilibrium": 14.74160899999697,
+          "removed_by_detector": {},
+          "phases_in_calc": 43,
+          "compared": 3,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "FCC_A1",
+              "before_kg_m3": 7730.771404259535,
+              "after_kg_m3": 7730.771404259535,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "CHI_A12",
+              "before_kg_m3": 7939.372696738116,
+              "after_kg_m3": 7939.372696738116,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "M23C6",
+              "before_kg_m3": 6882.093968366988,
+              "after_kg_m3": 6882.093968366988,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        }
+      ],
+      "composition_mole_fractions": {
+        "C": 0.0006991009416078069,
+        "CR": 0.19378955480386265,
+        "FE": 0.6546711207381514,
+        "MO": 0.015314828000927457,
+        "N": 0.001998263108838764,
+        "NI": 0.13352713240661201
+      }
+    },
+    "18Ni300": {
+      "points": [
+        {
+          "T_K": 298.15,
+          "T_C": 25.0,
+          "seconds_equilibrium": 42.996230099997774,
+          "removed_by_detector": {},
+          "phases_in_calc": 57,
+          "compared": 5,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 8028.800246087842,
+              "after_kg_m3": 8028.800246087842,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 8464.852930720268,
+              "after_kg_m3": 8464.852930720268,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "LAVES_PHASE",
+              "before_kg_m3": 8665.438616717429,
+              "after_kg_m3": 8665.438616717429,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": false
+            },
+            {
+              "phase": "MU_PHASE",
+              "before_kg_m3": 9294.670893556146,
+              "after_kg_m3": 9294.670893556146,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "BCC_DISL",
+              "before_kg_m3": 7506.764326481221,
+              "after_kg_m3": 7506.764326481221,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        },
+        {
+          "T_K": 473.15,
+          "T_C": 200.0,
+          "seconds_equilibrium": 55.16475480000372,
+          "removed_by_detector": {},
+          "phases_in_calc": 57,
+          "compared": 5,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 8021.3576105928005,
+              "after_kg_m3": 8021.3576105928005,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 8367.03195944146,
+              "after_kg_m3": 8367.03195944146,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "MU_PHASE",
+              "before_kg_m3": 9252.370678546575,
+              "after_kg_m3": 9252.370678546575,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "LAVES_PHASE",
+              "before_kg_m3": 8508.829860071422,
+              "after_kg_m3": 8508.829860071422,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": false
+            },
+            {
+              "phase": "BCC_DISL",
+              "before_kg_m3": 7303.788324527129,
+              "after_kg_m3": 7303.788324527129,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        },
+        {
+          "T_K": 673.15,
+          "T_C": 400.0,
+          "seconds_equilibrium": 45.431917599999,
+          "removed_by_detector": {},
+          "phases_in_calc": 57,
+          "compared": 5,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 8029.888803100614,
+              "after_kg_m3": 8029.888803100614,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 8245.310286885353,
+              "after_kg_m3": 8245.310286885353,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "MU_PHASE",
+              "before_kg_m3": 9201.48363652999,
+              "after_kg_m3": 9201.48363652999,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "LAVES_PHASE",
+              "before_kg_m3": 8356.658281756012,
+              "after_kg_m3": 8356.658281756012,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": false
+            },
+            {
+              "phase": "M6C",
+              "before_kg_m3": 10896.294219118206,
+              "after_kg_m3": 10896.294219118206,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        },
+        {
+          "T_K": 873.15,
+          "T_C": 600.0,
+          "seconds_equilibrium": 38.96697580000182,
+          "removed_by_detector": {},
+          "phases_in_calc": 57,
+          "compared": 6,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "BCC_B2",
+              "before_kg_m3": 8117.516581716688,
+              "after_kg_m3": 8117.516581716688,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "FCC_A1",
+              "before_kg_m3": 8125.4742544580795,
+              "after_kg_m3": 8125.4742544580795,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 7962.814230259119,
+              "after_kg_m3": 7962.814230259119,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "MU_PHASE",
+              "before_kg_m3": 9144.38356018216,
+              "after_kg_m3": 9144.38356018216,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "LAVES_PHASE",
+              "before_kg_m3": 8185.310671469058,
+              "after_kg_m3": 8185.310671469058,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": false
+            },
+            {
+              "phase": "M6C",
+              "before_kg_m3": 10824.656383722206,
+              "after_kg_m3": 10824.656383722206,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        },
+        {
+          "T_K": 1073.15,
+          "T_C": 800.0000000000001,
+          "seconds_equilibrium": 38.624229100001685,
+          "removed_by_detector": {},
+          "phases_in_calc": 57,
+          "compared": 3,
+          "changed": 0,
+          "rows": [
+            {
+              "phase": "FCC_A1",
+              "before_kg_m3": 8172.884816698048,
+              "after_kg_m3": 8172.884816698048,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "GAMMA_PRIME",
+              "before_kg_m3": 7539.8841366014085,
+              "after_kg_m3": 7539.8841366014085,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            },
+            {
+              "phase": "MU_PHASE",
+              "before_kg_m3": 9071.408281006023,
+              "after_kg_m3": 9071.408281006023,
+              "delta_kg_m3": 0.0,
+              "identical": true,
+              "in_wave25_40": true
+            }
+          ]
+        }
+      ],
+      "composition_mole_fractions": {
+        "AL": 0.0021365435823375097,
+        "C": 0.0007199427891761388,
+        "CO": 0.08803793637650825,
+        "FE": 0.6882791651415885,
+        "MN": 0.0005246661594764159,
+        "MO": 0.02974035265724042,
+        "NI": 0.1817068560756253,
+        "SI": 0.0010263168762440925,
+        "TI": 0.007828220341803319
+      }
+    }
+  },
+  "wave25_finite_comparison_keys": 40,
+  "total_comparisons": 46,
+  "total_changed": 0,
+  "in_wave25_40_comparisons": 40,
+  "in_wave25_40_changed": 0,
+  "hcp_a3_rows": [
+    {
+      "alloy": "316L",
+      "T_K": 673.15,
+      "state": "before",
+      "density_kg_m3": 8997.398215766985
+    },
+    {
+      "alloy": "316L",
+      "T_K": 673.15,
+      "state": "after",
+      "density_kg_m3": 6638.163178045472
+    },
+    {
+      "alloy": "316L",
+      "T_K": 873.15,
+      "state": "before",
+      "density_kg_m3": 8818.659174922339
+    },
+    {
+      "alloy": "316L",
+      "T_K": 873.15,
+      "state": "after",
+      "density_kg_m3": 6603.329529479107
+    }
+  ]
+}

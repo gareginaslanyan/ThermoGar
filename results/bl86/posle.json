@@ -1,0 +1,82 @@
+{
+  "pdens": 50,
+  "before": "wave26 (файл поправок без hcp-crn-jmatpro-molar-volume)",
+  "after": "wave27 (штатный файл, 11 записей)",
+  "points": [
+    {
+      "T_C": 400,
+      "alloy_before_kg_m3": 7820.248772039932,
+      "alloy_after_kg_m3": 7809.911863225236,
+      "alloy_delta_kg_m3": -10.336908814696471,
+      "alloy_delta_pct": -0.13218132972514507,
+      "HCP_A3_before_kg_m3": 8997.398215766985,
+      "HCP_A3_after_kg_m3": 6638.163178045472,
+      "HCP_A3_delta_kg_m3": -2359.2350377215134,
+      "HCP_A3_delta_pct": -26.22130288272897,
+      "DP_HCP_A3_CR_N_after_kg_m3": 6623.692820393784,
+      "mol_pct": 0.6031933133195981,
+      "mass_pct": 0.42846725833129,
+      "mole_coverage_pct": 100.0
+    },
+    {
+      "T_C": 450,
+      "alloy_before_kg_m3": 7808.169758716407,
+      "alloy_after_kg_m3": 7797.872049049619,
+      "alloy_delta_kg_m3": -10.29770966678825,
+      "alloy_delta_pct": -0.13188378307595894,
+      "HCP_A3_before_kg_m3": 8952.472212419658,
+      "HCP_A3_after_kg_m3": 6621.288057285022,
+      "HCP_A3_delta_kg_m3": -2331.184155134636,
+      "HCP_A3_delta_pct": -26.039557563782346,
+      "DP_HCP_A3_CR_N_after_kg_m3": 6615.18288246161,
+      "mol_pct": 0.6047210262049278,
+      "mass_pct": 0.4300551698031239,
+      "mole_coverage_pct": 100.0
+    },
+    {
+      "T_C": 500,
+      "alloy_before_kg_m3": 7819.597561294683,
+      "alloy_after_kg_m3": 7809.417883624632,
+      "alloy_delta_kg_m3": -10.179677670051205,
+      "alloy_delta_pct": -0.13018160577007443,
+      "HCP_A3_before_kg_m3": 8882.549457538942,
+      "HCP_A3_after_kg_m3": 6594.959552066878,
+      "HCP_A3_delta_kg_m3": -2287.589905472064,
+      "HCP_A3_delta_pct": -25.753753653806044,
+      "DP_HCP_A3_CR_N_after_kg_m3": 6606.467719022354,
+      "mol_pct": 0.5991468790845971,
+      "mass_pct": 0.426876808239167,
+      "mole_coverage_pct": 100.0
+    },
+    {
+      "T_C": 550,
+      "alloy_before_kg_m3": 7827.753379332111,
+      "alloy_after_kg_m3": 7818.448581395619,
+      "alloy_delta_kg_m3": -9.304797936491923,
+      "alloy_delta_pct": -0.11886932923895754,
+      "HCP_A3_before_kg_m3": 8828.031697171058,
+      "HCP_A3_after_kg_m3": 6588.676809738594,
+      "HCP_A3_delta_kg_m3": -2239.3548874324642,
+      "HCP_A3_delta_pct": -25.366411950583114,
+      "DP_HCP_A3_CR_N_after_kg_m3": 6597.551305769289,
+      "mol_pct": 0.5514271452258388,
+      "mass_pct": 0.3949011436672987,
+      "mole_coverage_pct": 100.0
+    },
+    {
+      "T_C": 600,
+      "alloy_before_kg_m3": 7814.6345900990755,
+      "alloy_after_kg_m3": 7805.813145832547,
+      "alloy_delta_kg_m3": -8.821444266528488,
+      "alloy_delta_pct": -0.11288364369211878,
+      "HCP_A3_before_kg_m3": 8818.659174922339,
+      "HCP_A3_after_kg_m3": 6603.329529479107,
+      "HCP_A3_delta_kg_m3": -2215.329645443232,
+      "HCP_A3_delta_pct": -25.120935070752882,
+      "DP_HCP_A3_CR_N_after_kg_m3": 6588.43762610013,
+      "mol_pct": 0.5283034125933866,
+      "mass_pct": 0.380136908006425,
+      "mole_coverage_pct": 100.0
+    }
+  ]
+}

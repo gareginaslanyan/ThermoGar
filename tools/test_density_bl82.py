@@ -3,16 +3,18 @@
 
 Проверяется поведение, а не факт вызова:
 
-* в файле поправок шесть записей ``kind: density_parameter`` на фазу ``HCP_A3``,
-  каждая с источником, DOI и неопределённостью; все помечены ``estimate``,
-  потому что плотность гексагональной фазы не измерена, а посчитана из
-  параметра решётки соединения той же стехиометрии;
+* в файле поправок шесть записей ``kind: density_parameter`` на фазу ``HCP_A3``
+  с источником, DOI и неопределённостью; все помечены ``estimate``, потому что
+  плотность гексагональной фазы не измерена, а посчитана из параметра решётки
+  соединения той же стехиометрии; седьмая запись ``HCP_A3`` — замена
+  ``DP(HCP_A3,CR:N)`` по JMatPro 7 (волна 27, BL-86) — проверяется отдельно в
+  ``tools/test_density_bl86.py``;
 * плотность каждого члена равна арифметике ρ = Z·M/(N_A·V) по параметрам
   решётки источника — числа пересчитаны в тесте заново, а не списаны;
 * у 316L при 400–600 °C до поправки плотности сплава нет (покрытие 99,397 %,
   дыра — ``HCP_A3``), после — покрытие 100 % и закреплённые числа;
 * фаза получает статус «оценка эндмемберов модели», а предупреждение о поправке
-  показывается один раз, а не шесть;
+  показывается один раз, а не на каждую из семи записей HCP_A3;
 * механизм отвергает запись на несуществующую фазу и не то число подрешёток;
 * с выключенными поправками поведение прежнее.
 
@@ -169,6 +171,14 @@ def test_override_file_has_six_hcp_estimates_with_sources() -> None:
         entry for entry in overrides.entries
         if entry.kind == "density_parameter" and entry.phase == "HCP_A3"
     ]
+    # Волна 27 (BL-86) добавила седьмую запись HCP_A3 — замену существующей
+    # DP(HCP_A3,CR:N) молярным объёмом JMatPro; шесть оценок 26-А остались.
+    assert len(entries) == 7
+    assert any(entry.identifier == "hcp-crn-jmatpro-molar-volume" for entry in entries)
+    entries = [
+        entry for entry in entries
+        if entry.identifier != "hcp-crn-jmatpro-molar-volume"
+    ]
     assert len(entries) == 6
     for entry in entries:
         assert entry.phase == "HCP_A3"
@@ -287,15 +297,17 @@ def test_316l_hcp_a3_closes_by_estimates() -> None:
     assert after.missing_table.empty
     assert after.mole_coverage_pct == pytest.approx(100.0, abs=1e-3)
     assert after.mass_coverage_pct == pytest.approx(100.0, abs=1e-3)
-    assert after.alloy_density_kg_m3 == pytest.approx(7820.2, rel=5.0e-5)
+    # Волна 27 (BL-86): DP(HCP_A3,CR:N) переведён с плотности Mo2C на
+    # CrN0,5 по JMatPro 7; было 7820,2 (pdens=50) / 7820,25 (pdens=500).
+    assert after.alloy_density_kg_m3 == pytest.approx(7809.9, rel=5.0e-5)
     row = after.phase_table.set_index("Фаза").loc["HCP_A3"]
-    assert row["Плотность фазы, кг/м³"] == pytest.approx(8997.4, rel=5.0e-5)
+    assert row["Плотность фазы, кг/м³"] == pytest.approx(6638.2, rel=5.0e-5)
     assert row["Статус данных"] == "оценка эндмемберов модели"
-    # Поправка названа один раз, а не шесть.
+    # Поправка названа один раз, а не на каждую из семи записей HCP_A3.
     notes = [
         note
         for note in after.warnings
-        if "поправкой проекта ThermoGar" in note and "HCP_A3" in note
+        if "поправками проекта ThermoGar" in note and "HCP_A3" in note
     ]
     assert len(notes) == 1, after.warnings
 
@@ -303,11 +315,11 @@ def test_316l_hcp_a3_closes_by_estimates() -> None:
 @pytest.mark.parametrize(
     ("temperature_c", "expected_density"),
     [
-        (400, 7820.2),
-        (450, 7808.2),
-        (500, 7824.6),
-        (550, 7829.4),
-        (600, 7814.6),
+        (400, 7809.9),
+        (450, 7797.9),
+        (500, 7814.4),
+        (550, 7819.7),
+        (600, 7805.8),
     ],
 )
 def test_316l_density_between_400_and_600_is_pinned(
@@ -318,8 +330,10 @@ def test_316l_density_between_400_and_600_is_pinned(
     Волна 26-А закрепляла числа на ``pdens=50`` (results/wave26_a/posle.txt):
     7820,2 / 7808,2 / 7819,6 / 7827,8 / 7814,6. Сетка 50 даёт два почти
     вырожденных равновесия, выбор между ними зависит от PYTHONHASHSEED (BL-51),
-    поэтому закреплены числа сошедшейся сетки 500: 400, 450 и 600 °C совпали
-    со старыми в пределах допуска, 500 и 550 °C сдвинулись на 0,06 и 0,02 %.
+    поэтому закреплены числа сошедшейся сетки 500. Волна 27 (BL-86) заменила
+    DP(HCP_A3,CR:N) плотностью Cr2N по JMatPro 7: было 7820,2 / 7808,2 /
+    7824,6 / 7829,4 / 7814,6, стало 7809,9 / 7797,9 / 7814,4 / 7819,7 / 7805,8
+    кг/м³ (results/bl86/posle_pdens500.txt).
     """
 
     temperature_k = temperature_c + 273.15

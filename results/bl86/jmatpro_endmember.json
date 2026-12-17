@@ -1,0 +1,239 @@
+{
+  "question": "BL-86: DP(HCP_A3,CR:N) в физической базе = D0_MO2C+DTFEBCC (Mo2C), а не Cr2N",
+  "jmatpro_file": "configs/jmatpro_properties/Molar_Volume.json",
+  "jmatpro_json_sha256": "d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b",
+  "jmatpro_source_sha256": "50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+  "jmatpro_attribution": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.",
+  "phase_record": "PHASE HCP_A3 U 2 1.0 0.5",
+  "par_record": {
+    "phase": "HCP_A3",
+    "constituents": [
+      [
+        "CR"
+      ],
+      [
+        "N"
+      ]
+    ],
+    "degree": 0,
+    "tlow": 273.15,
+    "thigh": 6000.0,
+    "raw_expression": "+8.7845E-6+137.0375E-12*T+0.07028E-12*T**2-4.0994E-18*T**3",
+    "expression": "+8.7845E-6+137.0375E-12*T+0.07028E-12*T**2-4.0994E-18*T**3",
+    "polynomial": [
+      [
+        0,
+        8.7845e-06
+      ],
+      [
+        1,
+        1.370375e-10
+      ],
+      [
+        2,
+        7.028e-14
+      ],
+      [
+        3,
+        -4.0994e-18
+      ]
+    ],
+    "raw_par_from_full_cdb": {
+      "property": "M_V",
+      "phase": "HCP_A3",
+      "constituent": "CR:N",
+      "degree": "0",
+      "raw": {
+        "tlow": "273.15",
+        "expression": "+8.7845E-6+137.0375E-12*T+0.07028E-12*T**2-4.0994E-18*T**3",
+        "thigh": "6000.00",
+        "note": null
+      },
+      "parsed": {
+        "a0": 8.7845e-06,
+        "a1": 1.370375e-10,
+        "a2": 7.028e-14,
+        "a3": -4.0994e-18,
+        "a4": null,
+        "a_neg1": null,
+        "refs": [],
+        "terms": [
+          {
+            "term": "+8.7845E-6",
+            "kind": "const",
+            "coeff": 8.7845e-06
+          },
+          {
+            "term": "+137.0375E-12*T",
+            "kind": "T",
+            "power": 1,
+            "coeff": 1.370375e-10
+          },
+          {
+            "term": "+0.07028E-12*T**2",
+            "kind": "T",
+            "power": 2,
+            "coeff": 7.028e-14
+          },
+          {
+            "term": "-4.0994E-18*T**3",
+            "kind": "T",
+            "power": 3,
+            "coeff": -4.0994e-18
+          }
+        ]
+      }
+    }
+  },
+  "formula_mass_kg_per_mol": 0.0589995,
+  "formula_mass_note": "M(CrN0.5)=51.996+0.5*14.007=58.9995 г/моль; _ATOMIC_MASSES проекта",
+  "density_expression_in_overrides": "0.0589995/(8.7845e-6+137.0375e-12*T+0.07028e-12*T**2-4.0994e-18*T**3)",
+  "old_expression": "D0_MO2C+DTFEBCC",
+  "rows": [
+    {
+      "T_C": 25,
+      "T_K": 298.15,
+      "Vm_m3_per_mol": 8.83149651160738e-06,
+      "rho_kg_m3": 6680.577852514124,
+      "rho_g_cm3": 6.680577852514124,
+      "old_DP_HCP_A3_CR_N_kg_m3": 9182.155356110707,
+      "delta_kg_m3": -2501.5775035965826,
+      "delta_pct": -27.243903055199205,
+      "new_model_kg_m3": 6680.577852514124,
+      "D0_CR2N_kg_m3": 6510.0,
+      "difference_from_D0_CR2N_pct": 2.620243510201603
+    },
+    {
+      "T_C": 400,
+      "T_K": 673.15,
+      "Vm_m3_per_mol": 8.907342414543378e-06,
+      "rho_kg_m3": 6623.692820393784,
+      "rho_g_cm3": 6.623692820393784,
+      "old_DP_HCP_A3_CR_N_kg_m3": 9060.294219118206,
+      "delta_kg_m3": -2436.6013987244223,
+      "delta_pct": -26.893181830485467,
+      "new_model_kg_m3": 6623.692820393784,
+      "D0_CR2N_kg_m3": 6510.0,
+      "difference_from_D0_CR2N_pct": 1.7464334929920833
+    },
+    {
+      "T_C": 450,
+      "T_K": 723.15,
+      "Vm_m3_per_mol": 8.918801044249497e-06,
+      "rho_kg_m3": 6615.18288246161,
+      "rho_g_cm3": 6.6151828824616095,
+      "old_DP_HCP_A3_CR_N_kg_m3": 9042.818144769206,
+      "delta_kg_m3": -2427.6352623075963,
+      "delta_pct": -26.84600335252628,
+      "new_model_kg_m3": 6615.18288246161,
+      "D0_CR2N_kg_m3": 6510.0,
+      "difference_from_D0_CR2N_pct": 1.6157124802090639
+    },
+    {
+      "T_C": 500,
+      "T_K": 773.15,
+      "Vm_m3_per_mol": 8.93056660673897e-06,
+      "rho_kg_m3": 6606.467719022354,
+      "rho_g_cm3": 6.606467719022354,
+      "old_DP_HCP_A3_CR_N_kg_m3": 9025.053147420207,
+      "delta_kg_m3": -2418.5854283978533,
+      "delta_pct": -26.798572694158608,
+      "new_model_kg_m3": 6606.467719022354,
+      "D0_CR2N_kg_m3": 6510.0,
+      "difference_from_D0_CR2N_pct": 1.4818390018794814
+    },
+    {
+      "T_C": 550,
+      "T_K": 823.15,
+      "Vm_m3_per_mol": 8.942636027461787e-06,
+      "rho_kg_m3": 6597.551305769289,
+      "rho_g_cm3": 6.597551305769289,
+      "old_DP_HCP_A3_CR_N_kg_m3": 9006.999227071206,
+      "delta_kg_m3": -2409.4479213019176,
+      "delta_pct": -26.750839658786052,
+      "new_model_kg_m3": 6597.551305769289,
+      "D0_CR2N_kg_m3": 6510.0,
+      "difference_from_D0_CR2N_pct": 1.3448741285605026
+    },
+    {
+      "T_C": 600,
+      "T_K": 873.15,
+      "Vm_m3_per_mol": 8.955006231867959e-06,
+      "rho_kg_m3": 6588.43762610013,
+      "rho_g_cm3": 6.58843762610013,
+      "old_DP_HCP_A3_CR_N_kg_m3": 8988.656383722206,
+      "delta_kg_m3": -2400.218757622076,
+      "delta_pct": -26.70275350572634,
+      "new_model_kg_m3": 6588.43762610013,
+      "D0_CR2N_kg_m3": 6510.0,
+      "difference_from_D0_CR2N_pct": 1.204879049157137
+    }
+  ],
+  "six_other_endmembers_vs_wave26": [
+    {
+      "endmember": "CR:C",
+      "jmatpro_Vm_m3_per_mol": 9.263936651607545e-06,
+      "jmatpro_rho_kg_m3": 6260.999203824992,
+      "wave26_rho_kg_m3": 6507.1,
+      "difference_pct": -3.7820349491326177
+    },
+    {
+      "endmember": "FE:C",
+      "jmatpro_Vm_m3_per_mol": 8.662800341928925e-06,
+      "jmatpro_rho_kg_m3": 7139.781313051467,
+      "wave26_rho_kg_m3": 7086.6,
+      "difference_pct": 0.7504489184018581
+    },
+    {
+      "endmember": "FE:N",
+      "jmatpro_Vm_m3_per_mol": 8.230272467431474e-06,
+      "jmatpro_rho_kg_m3": 7636.259947492836,
+      "wave26_rho_kg_m3": 7011.3,
+      "difference_pct": 8.913610136391759
+    },
+    {
+      "endmember": "MO:C",
+      "jmatpro_Vm_m3_per_mol": 1.1165218660483678e-05,
+      "jmatpro_rho_kg_m3": 9131.527388786784,
+      "wave26_rho_kg_m3": 9182.155356110707,
+      "difference_pct": -0.5513734560179229
+    },
+    {
+      "endmember": "MO:N",
+      "jmatpro_Vm_m3_per_mol": 1.0732670647653153e-05,
+      "jmatpro_rho_kg_m3": 9592.53324544271,
+      "wave26_rho_kg_m3": 9421.2,
+      "difference_pct": 1.818592593753543
+    },
+    {
+      "endmember": "NI:C",
+      "jmatpro_Vm_m3_per_mol": 8.370976081923888e-06,
+      "jmatpro_rho_kg_m3": 7728.907521275636,
+      "wave26_rho_kg_m3": 7536.0,
+      "difference_pct": 2.5598131804091873
+    },
+    {
+      "endmember": "NI:N",
+      "jmatpro_Vm_m3_per_mol": 7.938468441393917e-06,
+      "jmatpro_rho_kg_m3": 8275.714703032107,
+      "wave26_rho_kg_m3": 7512.6,
+      "difference_pct": 10.157797607114794
+    }
+  ],
+  "literature_check": {
+    "reference": "Lee T.-H., Kim S.-J., Shin E., Takaki S. // Acta Cryst. B 62 (2006) 979-986",
+    "doi": "10.1107/S0108768106034173",
+    "a_A": 4.8,
+    "c_A": 4.472,
+    "space_group": "P-31m (ordered Cr2N; trigonal)",
+    "Z": 3,
+    "cell_volume_A3": 89.23082355588117,
+    "rho_ideal_Cr2N_kg_m3": 6587.699460088607,
+    "N_per_cell_from_occupancies": 2.7199999999999998,
+    "rho_with_measured_N_occupancy_kg_m3": 6514.713830903927,
+    "jmatpro_vs_ideal_pct": 1.4098759815656114,
+    "jmatpro_vs_measured_occupancy_pct": 2.5459909048251017,
+    "note": "DOI получен через Crossref API 17.12.2026; a, c, P-31m и занятости N — из аннотации статьи. Плотность посчитана здесь; это ориентир порядка величины, а не источник поправки."
+  },
+  "conclusion": "JMatPro Molar_Volume.CDB содержит PHASE HCP_A3 U 2 1.0 0.5 и запись M_V(HCP_A3,CR:N;0)=+8.7845E-6+137.0375E-12*T+0.07028E-12*T**2-4.0994E-18*T**3 м³/моль. Плотность (M(Cr)+0.5*M(N))/Vm: 6680.6 кг/м³ при 25 C, 6623.7 при 400 C, 6588.4 при 600 C. Старая запись базы давала 9182.2 / 9060.3 / 8988.7 кг/м³ — завышение на 37.5 % / 36.8 % / 36.4 %."
+}

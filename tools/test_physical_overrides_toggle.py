@@ -47,9 +47,10 @@ SINGLE_STATE = "_thermogar_vlb_b4b_result_property_density_single"
 SCAN_STATE = "_thermogar_vlb_b4b_result_property_density_temperature"
 USER_OFF_PREFIX = "Поправки проекта ThermoGar к физической базе выключены: плотность посчитана строго по данным базы"
 CR_OVERRIDE_PREFIX = "Плотность хрома посчитана по поправке проекта ThermoGar"
-# Волна 25-В и 26-А: заполненных поправок проекта стало десять (хром, азот,
-# два конечных члена LAVES_PHASE и шесть членов HCP_A3), поэтому перед прочими
-# строками результата идёт столько же текстов поправок. Проверки «остальное от
+# Волны 25-В, 26-А и 27 (BL-86): заполненных поправок проекта стало одиннадцать
+# (хром, азот, два конечных члена LAVES_PHASE, шесть членов HCP_A3 и замена
+# записи базы DP(HCP_A3,CR:N) на молярный объём JMatPro 7), поэтому перед
+# прочими строками результата идут тексты поправок. Проверки «остальное от
 # галочки не зависит» сравнивают warnings без них — тексты берутся у самого
 # разбора файла поправок (25-В), чтобы список не пришлось править при каждой
 # новой записи, а вдобавок отсекаются любые строки о поправках по их виду (26-А).
@@ -118,9 +119,10 @@ def test_user_switch_matches_plain_database_and_names_the_override() -> None:
     assert user_off.functions != corrected.functions
     assert not user_off.applied_overrides
     # Волна 25-В добавила три записи (плотность азота и два конечных члена
-    # LAVES_PHASE), 26-А — шесть конечных членов HCP_A3. Порядок — как в файле
-    # поправок: сперва подмена FUNCTION, затем функция-добавка, затем
-    # дописанные конечные члены.
+    # LAVES_PHASE), 26-А — шесть конечных членов HCP_A3, волна 27 (BL-86) —
+    # замену существующей записи DP(HCP_A3,CR:N) молярным объёмом JMatPro.
+    # Порядок — как в файле поправок: сперва подмена FUNCTION, затем
+    # функция-добавка, затем дописанные конечные члены.
     suppressed = [entry.name for entry in user_off.suppressed_overrides]
     assert suppressed[:4] == [
         "DTCRBCC",
@@ -130,13 +132,15 @@ def test_user_switch_matches_plain_database_and_names_the_override() -> None:
     ], suppressed
     assert sorted(suppressed[4:]) == [
         "DP(HCP_A3,CR:C)",
+        "DP(HCP_A3,CR:N)",
         "DP(HCP_A3,FE:C)",
         "DP(HCP_A3,FE:N)",
         "DP(HCP_A3,MO:N)",
         "DP(HCP_A3,NI:C)",
         "DP(HCP_A3,NI:N)",
     ], suppressed
-    assert len(suppressed) == 10, suppressed
+    assert suppressed[10:] == ["DP(HCP_A3,CR:N)"], suppressed
+    assert len(suppressed) == 11, suppressed
 
     notes = user_off.override_notes
     assert len(notes) == 1
