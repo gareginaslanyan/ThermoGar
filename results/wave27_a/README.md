@@ -17,7 +17,7 @@ Solder, ss, Ti, Zr`).  Все файлы получены в worktree `D:\Pets\T
   число параметров совпали с HSER/манифестом (`tdb_load.txt`, `tdb_load.json`).
 * Тест конвертера: **21 passed in 254.08s (0:04:14)** —
   `test_hser_to_tdb.txt`.
-* `tools/test_version_consistency.py`: **106 passed in 1.86s** —
+* `tools/test_version_consistency.py`: **106 passed in 0.59s** —
   `test_version_consistency.txt`.  Новые TDB лежат вне нагрузки установщика
   (`databases/converted/` не менялся), поэтому счётчик поставки 89 не сдвинут.
 
