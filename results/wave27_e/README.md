@@ -20,7 +20,7 @@ ThermoGar; JMatPro exe/GUI не запускались.
 | `test_jmatpro_fatigue.txt` | `17 passed in 0.46s` |
 | `test_version_consistency.txt` | `144 passed in 2.23s` (нагрузка 117 → 127) |
 | `test_joint_with_previous.txt` | `276 passed in 9.30s` (27-Е + 27-В/Г/Д + consistency) |
-| `hashes.sha256` | sha256 всех файлов этого каталога (кроме самого `hashes.sha256`) |
+| `hashes.sha256` | 35 записей: все файлы этого каталога (кроме самого `hashes.sha256`) + новые `app/`, `tools/`, `configs/` волны 27-Е |
 
 ## Команды
 
