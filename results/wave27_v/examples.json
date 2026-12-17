@@ -1,0 +1,741 @@
+{
+ "schema": "thermogar-wave27v-examples-1",
+ "notes": [
+  "SFE=0.05 J/m2 — тестовый вход, не значение из JMatPro/литературы для 316L.",
+  "sigma_p=0 — нижняя оценка: предел текучести выделений в 27-Б не считается.",
+  "Числа — расчёт ThermoGar по модели, восстановленной из creep.exe; не выгрузка JMatPro.",
+  "elementary inputs: E,G — 27-Б/изотропная связь; D — diffusion.def; b, n, A, поправки — creep.def+creep.exe."
+ ],
+ "constants": {
+  "R_J_mol_K": 8.3144,
+  "b_steel_m": 2.48e-10,
+  "b_titanium_m": 2.86e-10,
+  "b_default_m": 2.54e-10,
+  "FCC-FE": {
+   "Creep-ISRatio": 3.0,
+   "NCreep-A": 4.0,
+   "AIndex-A": 25.3,
+   "DRatio-A": 15000000.0,
+   "ACorr-A": 0.010667,
+   "BCorr-A": 0.841369,
+   "ARupture-A": 0.4,
+   "BRupture-A": -0.875,
+   "C-A": 1.0,
+   "Si-A": 1.0,
+   "Mn-A": 1.0,
+   "Cr-A": 1.0,
+   "Mo-A": 1.0,
+   "Ni-A": 1.0,
+   "Co-A": 1.0,
+   "Cu-A": 1.0,
+   "Ti-A": 1.0,
+   "Nb-A": 1.0,
+   "N-A": 1.0,
+   "Al-A": 1.0,
+   "Zr-A": 1.0,
+   "W-A": 1.0,
+   "Fe-A": 1.0
+  }
+ },
+ "pure_fe_FCC_FE_1000K": [
+  {
+   "sigma_MPa": 80.0,
+   "rate": {
+    "structure": "FCC-FE",
+    "T_K": 1000.0,
+    "sigma_MPa": 80.0,
+    "sigma_back_MPa": 0.0,
+    "sigma_p_MPa": 0.0,
+    "n": 4.0,
+    "A": 3.99052462993777e+27,
+    "c_el": 1.0,
+    "matrix_fraction": 1.0,
+    "total_precip_fraction": 0.0,
+    "Vf_prec_group": 0.0,
+    "sfe_J_m2_input": 0.05,
+    "E_GPa": 150.0,
+    "G_GPa": 60.0,
+    "b_m": 2.48e-10,
+    "diffusion_structure": "FCC-FE",
+    "D0_avg_m2_s": 0.0003,
+    "Q_avg_J_mol": 274600.0,
+    "D_m2_s": 1.36038284192045e-18,
+    "D_ratio_term_m2_s": 1.34679018010501e-18,
+    "D_eff_m2_s": 2.70717302202546e-18,
+    "covered_fraction": 1.0,
+    "shape_factor": 3.79403400790942e-08,
+    "rate_uncorrected_per_s": 3.31621088335789e-11,
+    "rate_correction_applied": true,
+    "rate_per_s": 7.73787681885813e-11,
+    "rate_10_7_per_s": 0.000773787681885813
+   },
+   "rupture": {
+    "a": 0.4,
+    "b": -0.875,
+    "parameter_keys": [
+     "ARupture-A",
+     "BRupture-A"
+    ],
+    "has_precipitates": false,
+    "rupture_seconds": 281524312.130946,
+    "rupture_hours": 78201.1978141517
+   }
+  },
+  {
+   "sigma_MPa": 100.0,
+   "rate": {
+    "structure": "FCC-FE",
+    "T_K": 1000.0,
+    "sigma_MPa": 100.0,
+    "sigma_back_MPa": 0.0,
+    "sigma_p_MPa": 0.0,
+    "n": 4.0,
+    "A": 3.99052462993777e+27,
+    "c_el": 1.0,
+    "matrix_fraction": 1.0,
+    "total_precip_fraction": 0.0,
+    "Vf_prec_group": 0.0,
+    "sfe_J_m2_input": 0.05,
+    "E_GPa": 150.0,
+    "G_GPa": 60.0,
+    "b_m": 2.48e-10,
+    "diffusion_structure": "FCC-FE",
+    "D0_avg_m2_s": 0.0003,
+    "Q_avg_J_mol": 274600.0,
+    "D_m2_s": 1.36038284192045e-18,
+    "D_ratio_term_m2_s": 1.34679018010501e-18,
+    "D_eff_m2_s": 2.70717302202546e-18,
+    "covered_fraction": 1.0,
+    "shape_factor": 3.79403400790942e-08,
+    "rate_uncorrected_per_s": 8.09621797694796e-11,
+    "rate_correction_applied": true,
+    "rate_per_s": 2.23535853945424e-10,
+    "rate_10_7_per_s": 0.00223535853945424
+   },
+   "rupture": {
+    "a": 0.4,
+    "b": -0.875,
+    "parameter_keys": [
+     "ARupture-A",
+     "BRupture-A"
+    ],
+    "has_precipitates": false,
+    "rupture_seconds": 111270796.984795,
+    "rupture_hours": 30908.5547179986
+   }
+  },
+  {
+   "sigma_MPa": 120.0,
+   "rate": {
+    "structure": "FCC-FE",
+    "T_K": 1000.0,
+    "sigma_MPa": 120.0,
+    "sigma_back_MPa": 0.0,
+    "sigma_p_MPa": 0.0,
+    "n": 4.0,
+    "A": 3.99052462993777e+27,
+    "c_el": 1.0,
+    "matrix_fraction": 1.0,
+    "total_precip_fraction": 0.0,
+    "Vf_prec_group": 0.0,
+    "sfe_J_m2_input": 0.05,
+    "E_GPa": 150.0,
+    "G_GPa": 60.0,
+    "b_m": 2.48e-10,
+    "diffusion_structure": "FCC-FE",
+    "D0_avg_m2_s": 0.0003,
+    "Q_avg_J_mol": 274600.0,
+    "D_m2_s": 1.36038284192045e-18,
+    "D_ratio_term_m2_s": 1.34679018010501e-18,
+    "D_eff_m2_s": 2.70717302202546e-18,
+    "covered_fraction": 1.0,
+    "shape_factor": 3.79403400790942e-08,
+    "rate_uncorrected_per_s": 1.67883175969993e-10,
+    "rate_correction_applied": true,
+    "rate_per_s": 5.31847640061978e-10,
+    "rate_10_7_per_s": 0.00531847640061978
+   },
+   "rupture": {
+    "a": 0.4,
+    "b": -0.875,
+    "parameter_keys": [
+     "ARupture-A",
+     "BRupture-A"
+    ],
+    "has_precipitates": false,
+    "rupture_seconds": 52119010.2017244,
+    "rupture_hours": 14477.5028338123
+   }
+  },
+  {
+   "sigma_MPa": 150.0,
+   "rate": {
+    "structure": "FCC-FE",
+    "T_K": 1000.0,
+    "sigma_MPa": 150.0,
+    "sigma_back_MPa": 0.0,
+    "sigma_p_MPa": 0.0,
+    "n": 4.0,
+    "A": 3.99052462993777e+27,
+    "c_el": 1.0,
+    "matrix_fraction": 1.0,
+    "total_precip_fraction": 0.0,
+    "Vf_prec_group": 0.0,
+    "sfe_J_m2_input": 0.05,
+    "E_GPa": 150.0,
+    "G_GPa": 60.0,
+    "b_m": 2.48e-10,
+    "diffusion_structure": "FCC-FE",
+    "D0_avg_m2_s": 0.0003,
+    "Q_avg_J_mol": 274600.0,
+    "D_m2_s": 1.36038284192045e-18,
+    "D_ratio_term_m2_s": 1.34679018010501e-18,
+    "D_eff_m2_s": 2.70717302202546e-18,
+    "covered_fraction": 1.0,
+    "shape_factor": 3.79403400790942e-08,
+    "rate_uncorrected_per_s": 4.09871035082991e-10,
+    "rate_correction_applied": true,
+    "rate_per_s": 1.53642942596826e-09,
+    "rate_10_7_per_s": 0.0153642942596826
+   },
+   "rupture": {
+    "a": 0.4,
+    "b": -0.875,
+    "parameter_keys": [
+     "ARupture-A",
+     "BRupture-A"
+    ],
+    "has_precipitates": false,
+    "rupture_seconds": 20599726.3941705,
+    "rupture_hours": 5722.14622060291
+   }
+  }
+ ],
+ "temperature_series_pure_fe": [
+  {
+   "T_K": 900.0,
+   "rate_per_s": 1.31532239753698e-11,
+   "D_eff_m2_s": 2.49670443272756e-19
+  },
+  {
+   "T_K": 1000.0,
+   "rate_per_s": 2.23535853945424e-10,
+   "D_eff_m2_s": 2.70717302202546e-18
+  },
+  {
+   "T_K": 1100.0,
+   "rate_per_s": 4.43456943978325e-09,
+   "D_eff_m2_s": 3.34345807787074e-17
+  }
+ ],
+ "316L_wave27b_equilibrium": [
+  {
+   "temperature_K": 1173.15,
+   "temperature_C": 900.0,
+   "phases": [
+    {
+     "phase": "CHI_A12",
+     "fraction": 0.0188685471644956
+    },
+    {
+     "phase": "FCC_A1",
+     "fraction": 0.979769287596526
+    },
+    {
+     "phase": "M23C6",
+     "fraction": 0.00136216304315198
+    }
+   ],
+   "matrix_phase": "FCC_A1",
+   "matrix_composition_substitutional": {
+    "CR": 0.183361559012403,
+    "FE": 0.645852074630959,
+    "MN": 0.0179916249640108,
+    "MO": 0.0123108589583628,
+    "NI": 0.12635708852605,
+    "SI": 0.0141267939082141
+   },
+   "matrix_fraction": 0.979769287596526,
+   "total_precip_fraction": 0.0202307102076476,
+   "elastic_from_27b": {
+    "E_GPa": 127.640827235387,
+    "nu": 0.337428815955872,
+    "G_GPa": 47.7187367703606,
+    "coverage_E": 1.0,
+    "coverage_nu": 1.0
+   },
+   "inputs": {
+    "sfe_J_m2": 0.05,
+    "sigma_p_MPa": 0.0,
+    "material_type": "Austenitic Stainless Steel"
+   },
+   "stress_series": [
+    {
+     "sigma_MPa": 80.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1173.15,
+      "sigma_MPa": 80.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 7.90807034377929e+26,
+      "c_el": 1.0,
+      "matrix_fraction": 0.979769287596526,
+      "total_precip_fraction": 0.0202307102076476,
+      "Vf_prec_group": 0.0202307102520707,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 127.640827235387,
+      "G_GPa": 47.7187367703606,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241901122717941,
+      "Q_avg_J_mol": 273640.6667621,
+      "D_m2_s": 1.58453394372327e-16,
+      "D_ratio_term_m2_s": 1.30520418150886e-17,
+      "D_eff_m2_s": 1.71505436187416e-16,
+      "covered_fraction": 0.982008375035989,
+      "shape_factor": 7.5420282627548e-08,
+      "rate_uncorrected_per_s": 1.57847634140073e-09,
+      "rate_correction_applied": true,
+      "rate_per_s": 7.62974930328304e-09,
+      "rate_10_7_per_s": 0.0762974930328304
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 5068313.92413715,
+      "rupture_hours": 1407.86497892699
+     }
+    },
+    {
+     "sigma_MPa": 100.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1173.15,
+      "sigma_MPa": 100.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 7.90807034377929e+26,
+      "c_el": 1.0,
+      "matrix_fraction": 0.979769287596526,
+      "total_precip_fraction": 0.0202307102076476,
+      "Vf_prec_group": 0.0202307102520707,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 127.640827235387,
+      "G_GPa": 47.7187367703606,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241901122717941,
+      "Q_avg_J_mol": 273640.6667621,
+      "D_m2_s": 1.58453394372327e-16,
+      "D_ratio_term_m2_s": 1.30520418150886e-17,
+      "D_eff_m2_s": 1.71505436187416e-16,
+      "covered_fraction": 0.982008375035989,
+      "shape_factor": 7.5420282627548e-08,
+      "rate_uncorrected_per_s": 3.85370200537288e-09,
+      "rate_correction_applied": true,
+      "rate_per_s": 2.20412209424466e-08,
+      "rate_10_7_per_s": 0.220412209424466
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 2003220.70033355,
+      "rupture_hours": 556.450194537097
+     }
+    },
+    {
+     "sigma_MPa": 120.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1173.15,
+      "sigma_MPa": 120.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 7.90807034377929e+26,
+      "c_el": 1.0,
+      "matrix_fraction": 0.979769287596526,
+      "total_precip_fraction": 0.0202307102076476,
+      "Vf_prec_group": 0.0202307102520707,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 127.640827235387,
+      "G_GPa": 47.7187367703606,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241901122717941,
+      "Q_avg_J_mol": 273640.6667621,
+      "D_m2_s": 1.58453394372327e-16,
+      "D_ratio_term_m2_s": 1.30520418150886e-17,
+      "D_eff_m2_s": 1.71505436187416e-16,
+      "covered_fraction": 0.982008375035989,
+      "shape_factor": 7.5420282627548e-08,
+      "rate_uncorrected_per_s": 7.99103647834119e-09,
+      "rate_correction_applied": true,
+      "rate_per_s": 5.24415709400556e-08,
+      "rate_10_7_per_s": 0.524415709400556
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 938304.415409702,
+      "rupture_hours": 260.640115391584
+     }
+    },
+    {
+     "sigma_MPa": 150.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1173.15,
+      "sigma_MPa": 150.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 7.90807034377929e+26,
+      "c_el": 1.0,
+      "matrix_fraction": 0.979769287596526,
+      "total_precip_fraction": 0.0202307102076476,
+      "Vf_prec_group": 0.0202307102520707,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 127.640827235387,
+      "G_GPa": 47.7187367703606,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241901122717941,
+      "Q_avg_J_mol": 273640.6667621,
+      "D_m2_s": 1.58453394372327e-16,
+      "D_ratio_term_m2_s": 1.30520418150886e-17,
+      "D_eff_m2_s": 1.71505436187416e-16,
+      "covered_fraction": 0.982008375035989,
+      "shape_factor": 7.5420282627548e-08,
+      "rate_uncorrected_per_s": 1.95093664022002e-08,
+      "rate_correction_applied": true,
+      "rate_per_s": 1.51495967391928e-07,
+      "rate_10_7_per_s": 1.51495967391928
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 370859.196233209,
+      "rupture_hours": 103.016443398114
+     }
+    }
+   ],
+   "example_sigma_p_50MPa": {
+    "structure": "FCC-FE",
+    "T_K": 1173.15,
+    "sigma_MPa": 100.0,
+    "sigma_back_MPa": 50.0,
+    "sigma_p_MPa": 50.0,
+    "n": 4.0,
+    "A": 7.90807034377929e+26,
+    "c_el": 1.0,
+    "matrix_fraction": 0.979769287596526,
+    "total_precip_fraction": 0.0202307102076476,
+    "Vf_prec_group": 0.0202307102520707,
+    "sfe_J_m2_input": 0.05,
+    "E_GPa": 127.640827235387,
+    "G_GPa": 47.7187367703606,
+    "b_m": 2.48e-10,
+    "diffusion_structure": "FCC-FE",
+    "D0_avg_m2_s": 0.000241901122717941,
+    "Q_avg_J_mol": 273640.6667621,
+    "D_m2_s": 1.58453394372327e-16,
+    "D_ratio_term_m2_s": 1.30520418150886e-17,
+    "D_eff_m2_s": 1.71505436187416e-16,
+    "covered_fraction": 0.982008375035989,
+    "shape_factor": 7.5420282627548e-08,
+    "rate_uncorrected_per_s": 2.40856375335805e-10,
+    "rate_correction_applied": true,
+    "rate_per_s": 8.16755187865292e-10,
+    "rate_10_7_per_s": 0.00816755187865292
+   }
+  },
+  {
+   "temperature_K": 1373.15,
+   "temperature_C": 1100.0,
+   "phases": [
+    {
+     "phase": "FCC_A1",
+     "fraction": 1.00000000000484
+    }
+   ],
+   "matrix_phase": "FCC_A1",
+   "matrix_composition_substitutional": {
+    "CR": 0.18532347400005,
+    "FE": 0.642795274229087,
+    "MN": 0.0176413033509733,
+    "MO": 0.0154431605744894,
+    "NI": 0.124319499201838,
+    "SI": 0.0144772886435622
+   },
+   "matrix_fraction": 1.00000000000484,
+   "total_precip_fraction": 0,
+   "elastic_from_27b": {
+    "E_GPa": 111.661796553746,
+    "nu": 0.345948100282754,
+    "G_GPa": 41.4807214818643,
+    "coverage_E": 1.0,
+    "coverage_nu": 1.0
+   },
+   "inputs": {
+    "sfe_J_m2": 0.05,
+    "sigma_p_MPa": 0.0,
+    "material_type": "Austenitic Stainless Steel"
+   },
+   "stress_series": [
+    {
+     "sigma_MPa": 80.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1373.15,
+      "sigma_MPa": 80.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 3.99052462993777e+27,
+      "c_el": 1.0,
+      "matrix_fraction": 1.00000000000484,
+      "total_precip_fraction": 0.0,
+      "Vf_prec_group": 0.0,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 111.661796553746,
+      "G_GPa": 41.4807214818643,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241494771986584,
+      "Q_avg_J_mol": 273616.018254923,
+      "D_m2_s": 9.43357801149492e-15,
+      "D_ratio_term_m2_s": 1.00623826886824e-16,
+      "D_eff_m2_s": 9.53420183838175e-15,
+      "covered_fraction": 0.982358696649027,
+      "shape_factor": 1.14819609601587e-07,
+      "rate_uncorrected_per_s": 1.15099094511137e-06,
+      "rate_correction_applied": true,
+      "rate_per_s": 1.92797042917788e-05,
+      "rate_10_7_per_s": 192.797042917788
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 5340.68752560967,
+      "rupture_hours": 1.48352431266935
+     }
+    },
+    {
+     "sigma_MPa": 100.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1373.15,
+      "sigma_MPa": 100.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 3.99052462993777e+27,
+      "c_el": 1.0,
+      "matrix_fraction": 1.00000000000484,
+      "total_precip_fraction": 0.0,
+      "Vf_prec_group": 0.0,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 111.661796553746,
+      "G_GPa": 41.4807214818643,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241494771986584,
+      "Q_avg_J_mol": 273616.018254923,
+      "D_m2_s": 9.43357801149492e-15,
+      "D_ratio_term_m2_s": 1.00623826886824e-16,
+      "D_eff_m2_s": 9.53420183838175e-15,
+      "covered_fraction": 0.982358696649027,
+      "shape_factor": 1.14819609601587e-07,
+      "rate_uncorrected_per_s": 2.81003648708832e-06,
+      "rate_correction_applied": true,
+      "rate_per_s": 5.56962234417427e-05,
+      "rate_10_7_per_s": 556.962234417427
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 2110.87473377763,
+      "rupture_hours": 0.586354092716008
+     }
+    },
+    {
+     "sigma_MPa": 120.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1373.15,
+      "sigma_MPa": 120.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 3.99052462993777e+27,
+      "c_el": 1.0,
+      "matrix_fraction": 1.00000000000484,
+      "total_precip_fraction": 0.0,
+      "Vf_prec_group": 0.0,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 111.661796553746,
+      "G_GPa": 41.4807214818643,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241494771986584,
+      "Q_avg_J_mol": 273616.018254923,
+      "D_m2_s": 9.43357801149492e-15,
+      "D_ratio_term_m2_s": 1.00623826886824e-16,
+      "D_eff_m2_s": 9.53420183838175e-15,
+      "covered_fraction": 0.982358696649027,
+      "shape_factor": 1.14819609601587e-07,
+      "rate_uncorrected_per_s": 5.82689165962633e-06,
+      "rate_correction_applied": true,
+      "rate_per_s": 0.00013251522954831,
+      "rate_10_7_per_s": 1325.1522954831
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 988.729341080861,
+      "rupture_hours": 0.274647039189128
+     }
+    },
+    {
+     "sigma_MPa": 150.0,
+     "rate": {
+      "structure": "FCC-FE",
+      "T_K": 1373.15,
+      "sigma_MPa": 150.0,
+      "sigma_back_MPa": 0.0,
+      "sigma_p_MPa": 0.0,
+      "n": 4.0,
+      "A": 3.99052462993777e+27,
+      "c_el": 1.0,
+      "matrix_fraction": 1.00000000000484,
+      "total_precip_fraction": 0.0,
+      "Vf_prec_group": 0.0,
+      "sfe_J_m2_input": 0.05,
+      "E_GPa": 111.661796553746,
+      "G_GPa": 41.4807214818643,
+      "b_m": 2.48e-10,
+      "diffusion_structure": "FCC-FE",
+      "D0_avg_m2_s": 0.000241494771986584,
+      "Q_avg_J_mol": 273616.018254923,
+      "D_m2_s": 9.43357801149492e-15,
+      "D_ratio_term_m2_s": 1.00623826886824e-16,
+      "D_eff_m2_s": 9.53420183838175e-15,
+      "covered_fraction": 0.982358696649027,
+      "shape_factor": 1.14819609601587e-07,
+      "rate_uncorrected_per_s": 1.42258097158846e-05,
+      "rate_correction_applied": true,
+      "rate_per_s": 0.000382816962473005,
+      "rate_10_7_per_s": 3828.16962473005
+     },
+     "rupture": {
+      "a": 0.4,
+      "b": -0.875,
+      "parameter_keys": [
+       "ARupture-A",
+       "BRupture-A"
+      ],
+      "has_precipitates": false,
+      "rupture_seconds": 390.789345870584,
+      "rupture_hours": 0.108552596075162
+     }
+    }
+   ]
+  }
+ ],
+ "rupture_selection": {
+  "FCC-FE": {
+   "a": 0.4,
+   "b": -0.875,
+   "parameter_keys": [
+    "ARupture-A",
+    "BRupture-A"
+   ],
+   "has_precipitates": false,
+   "rupture_seconds": 29995768.3732982,
+   "rupture_hours": 8332.15788147173
+  },
+  "FCC-NI_no_precip_T1100": {
+   "a": 0.2,
+   "b": -1.0,
+   "parameter_keys": [
+    "ARupture-A",
+    "BRupture-A"
+   ],
+   "has_precipitates": false,
+   "rupture_seconds": 20000000.0,
+   "rupture_hours": 5555.55555555556
+  },
+  "FCC-NI_precip_T1100_ge1034": {
+   "a": 0.4,
+   "b": -0.85,
+   "parameter_keys": [
+    "ARupture-P",
+    "BRupture-P"
+   ],
+   "has_precipitates": true,
+   "rupture_seconds": 2523829.37792077,
+   "rupture_hours": 701.063716089103
+  },
+  "FCC-NI_precip_T1000_lt1034": {
+   "a": 1.07,
+   "b": -0.85,
+   "parameter_keys": [
+    "ARupture-T",
+    "BRupture-T"
+   ],
+   "has_precipitates": true,
+   "rupture_seconds": 6751243.58593807,
+   "rupture_hours": 1875.34544053835
+  },
+  "SingleCrystal": {
+   "a": 0.52,
+   "b": -0.8,
+   "parameter_keys": [
+    "single_crystal.ARupture",
+    "single_crystal.BRupture"
+   ],
+   "has_precipitates": false,
+   "rupture_seconds": 1306180.94438498,
+   "rupture_hours": 362.82804010694
+  }
+ }
+}

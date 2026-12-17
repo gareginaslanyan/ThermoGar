@@ -1,0 +1,54 @@
+{
+ "schema": "thermogar-jmatpro-creep-manifest-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/creep.def, configs/diffusion.def, creep.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are copied unchanged from the JMatPro 7 files; the creep.exe constants are transcribed from static analysis (Ghidra 12.2).",
+ "exporter": "tools/jmatpro_creep_export.py",
+ "exporter_version": "1.0",
+ "source_directory": "D:\\JMatPro7\\configs",
+ "binary": {
+  "file": "creep.exe",
+  "origin": "D:\\JMatPro7\\creep.exe",
+  "bytes": 1542903,
+  "sha256": "e56001fc0ddb96245b8bf7753cdf012982aeaad15944ecb6e20052a7c7c79c72",
+  "format": "PE32 x86, MinGW, COFF/STABS",
+  "analysis": "REA 6.9.0 + Ghidra 12.2 (read-only, ephemeral), 17.12.2026"
+ },
+ "files": [
+  {
+   "name": "creep.json",
+   "bytes": 21964,
+   "sha256": "bbd3b5e3b7d23b67930bfe3c6a9e5020257478a86945cf1b2f1cef9cd9f02c19"
+  },
+  {
+   "name": "diffusion.json",
+   "bytes": 20316,
+   "sha256": "f9ebef7895c169728513f787e252be946c706354845e56359046a6cfad266022"
+  },
+  {
+   "name": "model_constants.json",
+   "bytes": 9175,
+   "sha256": "403995ecb1c9adc42587636650768dcb6cb52930bb475e14c5209e2308c5a7c6"
+  }
+ ],
+ "counts": {
+  "creep_alloy_map": 14,
+  "creep_structures": 10,
+  "creep_parameter_entries": 189,
+  "diffusion_alloy_map": 18,
+  "diffusion_structures": 11,
+  "diffusion_d0_q_pairs": 100
+ },
+ "raw_sources": {
+  "creep.def": {
+   "sha256": "3a0ca43bb33b975d8279b67b1b5c306e026169bfa19367d4a46385fcbd5e082a",
+   "bytes": 5108
+  },
+  "diffusion.def": {
+   "sha256": "007f0573f93d236d8e7711f53dbb2350c19ed364096b01d5b7f4ec6ccad54025",
+   "bytes": 6611
+  },
+  "creep.exe": {
+   "sha256": "e56001fc0ddb96245b8bf7753cdf012982aeaad15944ecb6e20052a7c7c79c72",
+   "bytes": 1542903
+  }
+ }
+}

@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w27v
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 27 items
+
+tools/test_jmatpro_creep.py::test_configs_load_with_expected_counts_and_attribution PASSED [  3%]
+tools/test_jmatpro_creep.py::test_manifest_hashes_match_committed_json PASSED [  7%]
+tools/test_jmatpro_creep.py::test_creep_parameters_match_creep_def PASSED [ 11%]
+tools/test_jmatpro_creep.py::test_diffusion_parameters_match_diffusion_def PASSED [ 14%]
+tools/test_jmatpro_creep.py::test_hard_coded_constants_from_creep_exe PASSED [ 18%]
+tools/test_jmatpro_creep.py::test_export_is_reproducible_from_raw_jmatpro_configs PASSED [ 22%]
+tools/test_jmatpro_creep.py::test_resolve_structure_and_diffusion_mapping PASSED [ 25%]
+tools/test_jmatpro_creep.py::test_burgers_vector_selection_follows_readCreepIn PASSED [ 29%]
+tools/test_jmatpro_creep.py::test_elastic_moduli_from_27b_for_316l_fcc PASSED [ 33%]
+tools/test_jmatpro_creep.py::test_effective_diffusivity_pure_fe_and_extra_term PASSED [ 37%]
+tools/test_jmatpro_creep.py::test_effective_diffusivity_weighted_and_missing_elements PASSED [ 40%]
+tools/test_jmatpro_creep.py::test_back_stress_relation PASSED            [ 44%]
+tools/test_jmatpro_creep.py::test_precipitate_back_stress_weights PASSED [ 48%]
+tools/test_jmatpro_creep.py::test_prefactor_A_composition_and_precipitate_terms PASSED [ 51%]
+tools/test_jmatpro_creep.py::test_rate_correction_and_ni_co_composition_factor PASSED [ 55%]
+tools/test_jmatpro_creep.py::test_creep_rate_pure_fe_control_number_and_formula PASSED [ 59%]
+tools/test_jmatpro_creep.py::test_creep_rate_stress_and_temperature_monotonic PASSED [ 62%]
+tools/test_jmatpro_creep.py::test_back_stress_lowers_rate PASSED         [ 66%]
+tools/test_jmatpro_creep.py::test_bcc_path_uses_Gb_over_RT_and_does_not_need_sfe PASSED [ 70%]
+tools/test_jmatpro_creep.py::test_single_crystal_overrides_rate_and_rupture PASSED [ 74%]
+tools/test_jmatpro_creep.py::test_general_steel_merge_helpers_and_structure_path PASSED [ 77%]
+tools/test_jmatpro_creep.py::test_unsupported_and_invalid_inputs PASSED  [ 81%]
+tools/test_jmatpro_creep.py::test_rupture_time_relation_and_hours_conversion PASSED [ 85%]
+tools/test_jmatpro_creep.py::test_rupture_ni_co_selection_by_precipitates_and_temperature PASSED [ 88%]
+tools/test_jmatpro_creep.py::test_316l_900c_control_numbers PASSED       [ 92%]
+tools/test_jmatpro_creep.py::test_316l_1100c_control_numbers PASSED      [ 96%]
+tools/test_jmatpro_creep.py::test_316l_backstress_and_rupture_trends_with_sigma PASSED [100%]
+
+============================= 27 passed in 0.86s ==============================

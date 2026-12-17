@@ -97,7 +97,10 @@ def test_payload_list_is_complete() -> None:
     # паспорта configs/databases/*.json — 82 -> 89.
     # 27-Б: +app/thermogar_jmatpro_properties.py и девять таблиц свойств
     # JMatPro в configs/jmatpro_properties/ (8 JSON + _manifest.json) — 89 -> 99.
-    assert len(payload) == 99, len(payload)
+    # 27-В: +app/thermogar_jmatpro_creep.py и четыре JSON ползучести
+    # JMatPro в configs/jmatpro_creep/ (creep, diffusion, model_constants,
+    # _manifest) — 99 -> 104.
+    assert len(payload) == 104, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

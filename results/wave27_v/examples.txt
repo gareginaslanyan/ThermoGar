@@ -1,0 +1,31 @@
+ThermoGar wave 27-V — контрольные числа модели ползучести JMatPro 7
+SFE=0.05 J/m2 и sigma_p=0 — тестовые входы, не свойства 316L из JMatPro.
+Числа — расчёт ThermoGar по модели из creep.exe, не выгрузка JMatPro.
+
+FCC-FE, чистое Fe, T=1000 K, E=150 GPa, G=60 GPa, b=2.48e-10 m:
+  sigma= 80.0 MPa: D_eff=2.707173e-18 m2/s, A=3.990525e+27, rate_unc=3.316210883e-11 1/s, rate=7.737876819e-11 1/s, t_r=78201.2 h
+  sigma=100.0 MPa: D_eff=2.707173e-18 m2/s, A=3.990525e+27, rate_unc=8.096217977e-11 1/s, rate=2.235358539e-10 1/s, t_r=30908.6 h
+  sigma=120.0 MPa: D_eff=2.707173e-18 m2/s, A=3.990525e+27, rate_unc=1.678831760e-10 1/s, rate=5.318476401e-10 1/s, t_r=14477.5 h
+  sigma=150.0 MPa: D_eff=2.707173e-18 m2/s, A=3.990525e+27, rate_unc=4.098710351e-10 1/s, rate=1.536429426e-09 1/s, t_r=5722.15 h
+
+316L @ 900 C (1173.15 K): matrix FCC_A1 f=0.979769288, total_precip=0.020230710
+  E=127.640827 GPa, nu=0.337429, G=47.718737 GPa (27-Б)
+  sigma= 80.0 MPa: A=7.908070e+26, D_eff=1.715054e-16 m2/s, rate_unc=1.578476341e-09, rate=7.629749303e-09 1/s, t_r=1407.86 h
+  sigma=100.0 MPa: A=7.908070e+26, D_eff=1.715054e-16 m2/s, rate_unc=3.853702005e-09, rate=2.204122094e-08 1/s, t_r=556.45 h
+  sigma=120.0 MPa: A=7.908070e+26, D_eff=1.715054e-16 m2/s, rate_unc=7.991036478e-09, rate=5.244157094e-08 1/s, t_r=260.64 h
+  sigma=150.0 MPa: A=7.908070e+26, D_eff=1.715054e-16 m2/s, rate_unc=1.950936640e-08, rate=1.514959674e-07 1/s, t_r=103.016 h
+  sigma_p=50 MPa, sigma=100 MPa: sigma0=50.000 MPa, rate=8.167551879e-10 1/s
+
+316L @ 1100 C (1373.15 K): matrix FCC_A1 f=1.000000000, total_precip=0.000000000
+  E=111.661797 GPa, nu=0.345948, G=41.480721 GPa (27-Б)
+  sigma= 80.0 MPa: A=3.990525e+27, D_eff=9.534202e-15 m2/s, rate_unc=1.150990945e-06, rate=1.927970429e-05 1/s, t_r=1.48352 h
+  sigma=100.0 MPa: A=3.990525e+27, D_eff=9.534202e-15 m2/s, rate_unc=2.810036487e-06, rate=5.569622344e-05 1/s, t_r=0.586354 h
+  sigma=120.0 MPa: A=3.990525e+27, D_eff=9.534202e-15 m2/s, rate_unc=5.826891660e-06, rate=1.325152295e-04 1/s, t_r=0.274647 h
+  sigma=150.0 MPa: A=3.990525e+27, D_eff=9.534202e-15 m2/s, rate_unc=1.422580972e-05, rate=3.828169625e-04 1/s, t_r=0.108553 h
+
+Выбор a,b для t_r (rate в 1/с):
+  FCC-FE: a=0.4, b=-0.875, keys=['ARupture-A', 'BRupture-A'], t_r=8332.16 h при rate=1e-09 1/s
+  FCC-NI_no_precip_T1100: a=0.2, b=-1.0, keys=['ARupture-A', 'BRupture-A'], t_r=5555.56 h при rate=1e-08 1/s
+  FCC-NI_precip_T1100_ge1034: a=0.4, b=-0.85, keys=['ARupture-P', 'BRupture-P'], t_r=701.064 h при rate=1e-08 1/s
+  FCC-NI_precip_T1000_lt1034: a=1.07, b=-0.85, keys=['ARupture-T', 'BRupture-T'], t_r=1875.35 h при rate=1e-08 1/s
+  SingleCrystal: a=0.52, b=-0.8, keys=['single_crystal.ARupture', 'single_crystal.BRupture'], t_r=362.828 h при rate=1e-08 1/s
