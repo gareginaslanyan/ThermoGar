@@ -1,0 +1,19 @@
+{
+ "schema": "thermogar-jmatpro-fatigue-manifest-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (heist.exe dCalcAPBE; coarse.exe dCoarsenRateCal; configs/tttconfig.def, diffusion.def, creep.def; docs/pdf/CALPHAD-Ni-super.pdf, Coarsening.pdf, Strain_life_relationship.pdf, Creep.pdf). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are transcribed unchanged; exe constants are from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "generated_by": "tools/jmatpro_wave27e_export.py",
+ "file_count": 1,
+ "files": {
+  "fatigue.json": {
+   "bytes": 9090,
+   "sha256": "b396b51088b1f353adcb8993447c04bdf50ede619dd4ce0c62668d5234262f84"
+  }
+ },
+ "total_bytes": 9090,
+ "raw_sources": {
+  "Strain_life_relationship.pdf": {
+   "sha256": "04f44fdd3d5b899f7f0aa22a7afb7eb09fc8cc308c31e1178cd741e75f845c25",
+   "bytes": 259509
+  }
+ }
+}

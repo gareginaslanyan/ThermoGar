@@ -1,0 +1,32 @@
+{
+ "schema": "thermogar-jmatpro-sfe-manifest-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (heist.exe dCalcAPBE; coarse.exe dCoarsenRateCal; configs/tttconfig.def, diffusion.def, creep.def; docs/pdf/CALPHAD-Ni-super.pdf, Coarsening.pdf, Strain_life_relationship.pdf, Creep.pdf). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are transcribed unchanged; exe constants are from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "generated_by": "tools/jmatpro_wave27e_export.py",
+ "file_count": 2,
+ "files": {
+  "apb.json": {
+   "bytes": 4731,
+   "sha256": "ff5c9c2ba36a43159c3244b5b48fa82c643a6e1323d3b643977c39d58095dad0"
+  },
+  "sfe.json": {
+   "bytes": 3991,
+   "sha256": "891d646473b434edde2c02d456cd5462b74f4facf8592c4a3fb416fe88adea20"
+  }
+ },
+ "total_bytes": 8722,
+ "raw_sources": {
+  "heist.exe": {
+   "sha256": "7e23196bc8ed228c5f897d1cc4a2bdea8f621f860e2f3165e350ce60f4ee9209",
+   "bytes": 1814086
+  },
+  "CALPHAD-Ni-super.pdf": {
+   "sha256": "adee9f7c9dcd4a29fe3a8bbabddc7b6327c1d546ce76de87d73e44e38b8700b0"
+  },
+  "Creep.pdf": {
+   "sha256": "e56c4f78ec0930bfeca0d2c5f92b3b57b5e1fc81d1d45d9087c9f9e2bb0be3a8"
+  },
+  "Ni-overview.pdf": {
+   "sha256": "4ea9b4d09ba310478740b46efca6862afbff1ab6f4cfb3a9a02009acd2c4c0ae"
+  }
+ }
+}

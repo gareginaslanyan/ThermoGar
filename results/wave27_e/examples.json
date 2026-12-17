@@ -1,0 +1,175 @@
+{
+ "schema": "thermogar-wave27e-examples-1",
+ "warning": "All numbers are ThermoGar calculations; no JMatPro executable or GUI was run.",
+ "apb": {
+  "system": "Ni-25 at.% Al (stoichiometric Ni3Al, ordered L1₂), T=1000 K",
+  "energy_inputs_status": "[В] p3=E_form(FCC), p4=E_form(L1₂) from TDB Ni.tdb (pycalphad); the exe takes two unlabelled doubles from temp/strength.in",
+  "p3_energy_gamma_j_mol": -34123.27270496426,
+  "p4_energy_gamma_prime_j_mol": -36673.6684509798,
+  "w1_j_mol": 2205.4308459407657,
+  "w2_j_mol": 906.0217715336229,
+  "w3_j_mol": 367.57180765679425,
+  "dCalcAPBE_result_j_m2": 0.05890105116345474,
+  "eq3_from_code_W_j_m2": 0.02125263526565472,
+  "eq4_from_code_W_j_m2": 0.007229821289210128,
+  "ratio_code_to_eq3": 2.771470475411662,
+  "all_temperatures": [
+   {
+    "temperature_k": 800.0,
+    "apb_111_j_m2": 0.08915967265384667,
+    "energy_gamma_fcc_formation_j_mol": -33901.44409540773,
+    "energy_gamma_prime_formation_j_mol": -37292.25775561885
+   },
+   {
+    "temperature_k": 1000.0,
+    "apb_111_j_m2": 0.05890105116345474,
+    "energy_gamma_fcc_formation_j_mol": -34123.27270496426,
+    "energy_gamma_prime_formation_j_mol": -36673.6684509798
+   },
+   {
+    "temperature_k": 1200.0,
+    "apb_111_j_m2": 0.028556813824844835,
+    "energy_gamma_fcc_formation_j_mol": -34337.1638060352,
+    "energy_gamma_prime_formation_j_mol": -36044.53703658414
+   },
+   {
+    "temperature_k": 1400.0,
+    "apb_111_j_m2": -0.001814854398611164,
+    "energy_gamma_fcc_formation_j_mol": -34548.534740376126,
+    "energy_gamma_prime_formation_j_mol": -35412.05156227102
+   }
+  ]
+ },
+ "sfe": {
+  "system": "pure Ni, T=1000 K",
+  "status": "[В] gamma = coefficient*rho_111*(G_HCP-G_FCC); coefficient=1; PDF only names the Gibbs energy difference, gives no formula/coefficient",
+  "g_fcc_j_mol": -44814.72877641624,
+  "g_hcp_j_mol": -40363.52877641624,
+  "delta_g_hcp_minus_fcc_j_mol": 4451.199999999997,
+  "molar_volume_fcc_m3_mol": 6.806965e-06,
+  "lattice_parameter_m": 3.5624944970529857e-10,
+  "molar_area_111_m2_per_mol": 33094.813858930065,
+  "sfe_j_m2": 0.13449841473572505,
+  "sfe_mJ_per_m2": 134.49841473572505,
+  "config_example_j_m2": 0.13449841473572505,
+  "all_temperatures": [
+   {
+    "temperature_k": 800.0,
+    "delta_g_hcp_minus_fcc_j_mol": 4200.1600000000035,
+    "molar_volume_fcc_m3_mol": 6.738224352e-06,
+    "sfe_j_m2": 0.12777461831634676
+   },
+   {
+    "temperature_k": 1000.0,
+    "delta_g_hcp_minus_fcc_j_mol": 4451.199999999997,
+    "molar_volume_fcc_m3_mol": 6.806965e-06,
+    "sfe_j_m2": 0.13449841473572505
+   },
+   {
+    "temperature_k": 1200.0,
+    "delta_g_hcp_minus_fcc_j_mol": 4702.239999999991,
+    "molar_volume_fcc_m3_mol": 6.879070688e-06,
+    "sfe_j_m2": 0.14108927842472674
+   },
+   {
+    "temperature_k": 1400.0,
+    "delta_g_hcp_minus_fcc_j_mol": 4953.279999999999,
+    "molar_volume_fcc_m3_mol": 6.953352024000001e-06,
+    "sfe_j_m2": 0.14756129898562637
+   }
+  ],
+  "warning": "SFE in this toy model rises with T (127.8->147.6 mJ/m², 800->1400 K); common experiment sees the opposite trend. No magnetic/interface term. Not calibrated to JMatPro FaultBox."
+ },
+ "coarsening": {
+  "synthetic": {
+   "label": "synthetic tutorial inputs (not a JMatPro output)",
+   "sigma_j_m2": 0.2,
+   "d_eff_m2_s": 1e-17,
+   "vm_m3_mol": 7e-06,
+   "n_alpha": 0.05,
+   "n_beta": 0.18,
+   "temperature_k": 1173.15,
+   "phi": 2.0,
+   "k_m3_s": 1.7929491115484326e-27,
+   "dCoarsenRateCal_nm_h_minus_one_third": 37.30437956699999,
+   "radius_from_10nm_after_100h_m": 8.646644338205438e-08,
+   "radius_from_10nm_after_100h_nm": 86.46644338205438,
+   "k_roundtrip_from_code_rate": 1.792949111548438e-27
+  },
+  "illustrative_316l": {
+   "label": "[В]-иллюстрация: 316L@900°C, M23C6; входы 27-А/27-Б/27-В; НЕ выгрузка JMatPro и НЕ проверенный прогноз",
+   "alloy": "Austenitic Stainless Steel",
+   "phase": "M23C6",
+   "temperature_k": 1173.15,
+   "sigma_j_m2": 0.3,
+   "sigma_origin": "missing_ife_fallback_0.3",
+   "d_eff_coarse_diffcalc0_m2_s": 2.79511732540892e-16,
+   "vm_m23c6_m3_mol": 0.00019082240011610734,
+   "n_alpha_FeCrMoNi_matrix": 0.967881581127775,
+   "n_beta_FeCrMoNi_M23C6_20_3_6": 0.7865223653492182,
+   "k_m3_s": 6.890976964402824e-25,
+   "dCoarsenRateCal_nm_h_minus_one_third": 271.1718532478108,
+   "radius_from_10nm_after_100h_nm": 628.3404468029964,
+   "comment": "Vm(M23C6)=1.9e-4 м³/моль — молярный объём FORMULA UNIT (20+3+6 атомов); Nβ — сумма Fe,Cr,Mo,Ni по подрешёткам 20:3:6 из site_fractions 27-Б; такой вход в coarsening.in не проверен. sigma=0.3 — заглушка самого exe для Austenitic (IFE отсутствует)."
+  }
+ },
+ "fatigue": {
+  "status": "only the formula and Tables 1-3 of the PDF; no native exe code; b,c are user-defined in the JMatPro GUI",
+  "hastelloy_x_816c_N100_amplitude": 0.011851360447191494,
+  "hastelloy_x_816c_N100_range": 0.023702720894382988,
+  "ss304_430c_10cpm_row0_N100_amplitude": 0.03368917253578392,
+  "ss304_430c_10cpm_row0_N100_range": 0.06737834507156784,
+  "ss304_430c_10cpm_row0_amplitude_table": [
+   {
+    "reversals_2N": 2.0,
+    "cycles_N": 1.0,
+    "amplitude": 0.25241040195177744
+   },
+   {
+    "reversals_2N": 200.0,
+    "cycles_N": 100.0,
+    "amplitude": 0.03368917253578392
+   },
+   {
+    "reversals_2N": 2000.0,
+    "cycles_N": 1000.0,
+    "amplitude": 0.013045362581856854
+   },
+   {
+    "reversals_2N": 20000.0,
+    "cycles_N": 10000.0,
+    "amplitude": 0.005522427207742675
+   },
+   {
+    "reversals_2N": 200000.0,
+    "cycles_N": 100000.0,
+    "amplitude": 0.0026909404816082803
+   },
+   {
+    "reversals_2N": 2000000.0,
+    "cycles_N": 1000000.0,
+    "amplitude": 0.0015534963717765556
+   }
+  ],
+  "inverse_example": {
+   "parameters": "SS304 430C row0",
+   "amplitude": 0.01,
+   "cycles_to_failure": 1975.8585262632578,
+   "back_check_amplitude": 0.009999999999837712
+  },
+  "fit_exponents": {
+   "Hastelloy X": {
+    "b": -0.07,
+    "c": -0.75
+   },
+   "Haynes 230": {
+    "b": -0.07,
+    "c": -0.9
+   },
+   "Stainless Steel 304": {
+    "b": -0.087,
+    "c": -0.45
+   }
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "schema": "thermogar-jmatpro-sfe-apb-1",
+ "title_ru": "APB[111] L1₂: dCalcAPBE из heist.exe (JMatPro 7) — литеральный порт",
+ "attribution": "JMatPro 7, Sente Software Ltd. (heist.exe dCalcAPBE; coarse.exe dCoarsenRateCal; configs/tttconfig.def, diffusion.def, creep.def; docs/pdf/CALPHAD-Ni-super.pdf, Coarsening.pdf, Strain_life_relationship.pdf, Creep.pdf). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are transcribed unchanged; exe constants are from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "source": {
+  "exe": {
+   "file": "heist.exe",
+   "bytes": 1814086,
+   "sha256": "7e23196bc8ed228c5f897d1cc4a2bdea8f621f860e2f3165e350ce60f4ee9209"
+  },
+  "function": {
+   "name": "dCalcAPBE",
+   "mangled": "__Z9dCalcAPBESt6vectorISsSaISsEES_IdSaIdEEdd",
+   "ghidra_va": "0x4250fe",
+   "signature": "float10 dCalcAPBE(vector<string>, vector<double>, double, double)",
+   "caller": "runHighTemp (0x40d3ae), call sites 0x40f340 and 0x417f52"
+  },
+  "paper": {
+   "file": "docs/pdf/CALPHAD-Ni-super.pdf",
+   "title": "The application of CALPHAD calculations to Ni-based superalloys",
+   "authors": "N. Saunders, M. Fahrmann, C. J. Small",
+   "venue": "Superalloys 2000 (TMS), p. 803; eqs 1-4 on p. 5 of the PDF",
+   "sha256": "adee9f7c9dcd4a29fe3a8bbabddc7b6327c1d546ce76de87d73e44e38b8700b0"
+  },
+  "evidence": "results/wave27_e/evidence/heist_dCalcAPBE.c"
+ },
+ "constants": {
+  "p3_divisor": 1.075,
+  "term3": 3.0,
+  "w1_denominator": -199.54559999999998,
+  "w1_factor": 0.75,
+  "w2_denominator": 99.77279999999999,
+  "w3_factor": 0.125,
+  "w3_energy_factor": 4.0,
+  "w2_energy_factor": 3.0,
+  "numerator": 0.013806,
+  "geometry": 0.22446719999999998,
+  "scale": 1000.0
+ },
+ "raw_double_pool_in_rdata": {
+  "0x47bd70": 8.3144,
+  "0x47bd78": 0.36,
+  "0x47bd80": 1.075,
+  "0x47bd88": 3.0,
+  "0x47bd90": -24.0,
+  "0x47bd98": 0.75,
+  "0x47bda0": 12.0,
+  "0x47bda8": 0.125,
+  "0x47bdb0": 4.0,
+  "0x47bdb8": 0.013806,
+  "0x47bdc0": 1.732,
+  "0x47bdc8": 1000.0
+ },
+ "derived_identities": {
+  "w1_denominator": "-24.0 * 8.3144 = -199.5456",
+  "w2_denominator": "12.0 * 8.3144 = 99.7728",
+  "geometry": "1.732 * 0.36^2 = 0.2244672",
+  "note": "0.2244672 = (приближённая sqrt3) * a^2 при a = 0.36 нм; 0.36 и 8.3144 в пуле есть, но отдельно в формуле не используются."
+ },
+ "inputs_semantics": {
+  "elements": "имена элементов как в вызове; NI/CO/FE (без учёта регистра) исключаются из x",
+  "energy_gamma_j_mol": "первый double p3 (в runHighTemp читается из temp/strength.in)",
+  "energy_gamma_prime_j_mol": "второй double p4 (тот же поток)",
+  "warning": "смысл p3/p4 в коде не подписан; по статье это energy of formation of the gamma phase и subsequent ordering energy to gamma' — назначение [В], не [Н]"
+ },
+ "paper_equations": {
+  "1": "W1 = W_AB - (W_AA - W_BB)/2",
+  "2": "APB[hkl] = W1*a^-2*h/sqrt(h^2+k^2+l^2)",
+  "3": "APB[111] = a^-2*(1/3)^(-1/2)*[W1 - 3W2 + 4W3 - ...]",
+  "4": "APB[001] = a^-2*[-W2 + 4W3 - ...]",
+  "read_from": "rendered PDF page 5 (6000x7765 px); text layer OCR garbles the fonts"
+ },
+ "example_1000K_from_TDB": {
+  "description": "Ni3Al (Ni-25 at.% Al), T=1000 K; G из databases/jmatpro/Ni.tdb через pycalphad 0.11.2 (calculate, points=site fractions); p3 = G_form(FCC) = G_FCC(0.25) - 0.75*G_Ni^FCC - 0.25*G_Al^FCC; p4 = G_form(GAMMA_PRIME) тем же способом; назначение [В]",
+  "g_fcc_ni_pure_j_mol": -44814.72877641624,
+  "g_fcc_al_pure_j_mol": -41915.275886138406,
+  "g_fcc_x_al_0p25_j_mol": -78213.13825881104,
+  "g_gamma_prime_ordered_j_mol": -80763.53400482658,
+  "energy_gamma_j_mol": -34123.27270496426,
+  "energy_gamma_prime_j_mol": -36673.6684509798,
+  "ordering_energy_gamma_prime_minus_gamma_j_mol": -2550.395746015536,
+  "w1_j_mol": 2205.4308459407657,
+  "w2_j_mol": 906.0217715336229,
+  "w3_j_mol": 367.57180765679425,
+  "apb_111_j_m2": 0.05890105116345474
+ },
+ "notes_ru": [
+  "dCalcAPBE возвращает ТОЛЬКО APB[111]-комбинацию; APB[001] и [hkl] в exe не считаются.",
+  "W3/W1 в коде = 0.125/0.75 = 1/6 — жёсткая замыкающая связь, в статье её нет.",
+  "Множитель 0.013806/0.2244672/1000 не разлагается в a^-2(1/3)^(-1/2) статьи; функции apb_l12_* реализуют ур. 3-4 отдельно в Дж/м² через N_A.",
+  "Пример 1000K — расчёт ThermoGar, НЕ выгрузка JMatPro GUI."
+ ]
+}

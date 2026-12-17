@@ -1,0 +1,277 @@
+{
+ "schema": "thermogar-jmatpro-fatigue-1",
+ "title_ru": "Малоцикловая усталость Coffin–Manson: формула и таблицы из PDF (без кода exe)",
+ "attribution": "JMatPro 7, Sente Software Ltd. (heist.exe dCalcAPBE; coarse.exe dCoarsenRateCal; configs/tttconfig.def, diffusion.def, creep.def; docs/pdf/CALPHAD-Ni-super.pdf, Coarsening.pdf, Strain_life_relationship.pdf, Creep.pdf). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Values are transcribed unchanged; exe constants are from static analysis (REA 6.9.0 + Ghidra 12.2, 17.12.2026).",
+ "source": {
+  "pdf": {
+   "file": "docs/pdf/Strain_life_relationship.pdf",
+   "title": "Modelling the strain-life relationship of commercial alloys",
+   "authors": "Z. Guo, N. Saunders, P. Miodownik, J.-P. Schille",
+   "venue": "CREEP8 / PVP2007-26074, San Antonio, 2007",
+   "bytes": 259509,
+   "sha256": "04f44fdd3d5b899f7f0aa22a7afb7eb09fc8cc308c31e1178cd741e75f845c25"
+  },
+  "help": {
+   "fatiguebox.html": "First a calculation is made on the same basis as for the High Temperature Strength calculations ... Then inputs: Strain amplitude (%), Loading frequency (Hz), Temperature",
+   "fatigueplot.html": "The plot simulation tab ... taking into account the remaining b and c parameters which remain user-defined. The values of these parameters can be set in the bottom toolbar."
+  },
+  "code_search": "строки fatigue/Coffin/Manson есть только в JMatPro.exe (Excelsior JET native image; классы FatiguePlot/FatigueTweaker/fatigueCalc); нативные модули её не содержат. Не декомпилировался."
+ },
+ "formula": {
+  "strain_life": "Δε/2 = (σf'/E)*(2N)^b + εf'*(2N)^c",
+  "cyclic": "Δε/2 = Δσ/(2E) + (Δσ/(2K'))^(1/n')",
+  "units": "σf', σu, E в МПа (в коде E ГПа→МПа×1000); Δε, εf' безразмерные; N циклы; 2N обращения"
+ },
+ "parameter_rules_from_pdf": {
+  "sigma_f_prime": "в расчётах статьи σf' = σu (предел прочности) — текст стр. 3-4; в таблицах 1-2 сноска '* calculated from high temperature yield stress' противоречит тексту",
+  "epsilon_f_prime": "εf' = εf (пластичность разрушения, fracture ductility)",
+  "b_c": "константы-фиты для сплава, независимы от T и скорости в рамках статьи",
+  "b_c_are_user_defined_in_GUI": "да — fatigueplot.html: b and c remain user-defined, set in bottom toolbar; JMatPro их не подбирает",
+  "equivalent_strain_rate": "в статье '2∆ε/ν', ν — частота; из примеров (Δε=0.01, 1 Гц -> 0.02 с^-1) следует 2·Δε·ν; в модуль не входит"
+ },
+ "fit_exponents": {
+  "Hastelloy X": {
+   "b": -0.07,
+   "c": -0.75
+  },
+  "Haynes 230": {
+   "b": -0.07,
+   "c": -0.9
+  },
+  "Stainless Steel 304": {
+   "b": -0.087,
+   "c": -0.45
+  }
+ },
+ "presets": {
+  "Hastelloy X": {
+   "source": "Table 1 (p. 4); sigma_f' in MPa, E GPa, eps_f' -, b,c -",
+   "rows": [
+    {
+     "temperature_c": 816.0,
+     "sigma_f_prime_mpa": 578.7,
+     "youngs_modulus_gpa": 151.4,
+     "epsilon_f_prime": 0.49,
+     "b": -0.07,
+     "c": -0.75
+    },
+    {
+     "temperature_c": 871.0,
+     "sigma_f_prime_mpa": 515.1,
+     "youngs_modulus_gpa": 145.9,
+     "epsilon_f_prime": 0.81,
+     "b": -0.07,
+     "c": -0.75
+    },
+    {
+     "temperature_c": 927.0,
+     "sigma_f_prime_mpa": 369.8,
+     "youngs_modulus_gpa": 141.8,
+     "epsilon_f_prime": 0.81,
+     "b": -0.07,
+     "c": -0.75
+    },
+    {
+     "temperature_c": 982.0,
+     "sigma_f_prime_mpa": 256.7,
+     "youngs_modulus_gpa": 137.8,
+     "epsilon_f_prime": 0.81,
+     "b": -0.07,
+     "c": -0.75
+    }
+   ]
+  },
+  "Haynes 230": {
+   "source": "Table 2 (p. 4)",
+   "rows": [
+    {
+     "temperature_c": 816.0,
+     "sigma_f_prime_mpa": 608.5,
+     "youngs_modulus_gpa": 173.9,
+     "epsilon_f_prime": 0.48,
+     "b": -0.07,
+     "c": -0.9
+    },
+    {
+     "temperature_c": 871.0,
+     "sigma_f_prime_mpa": 512.9,
+     "youngs_modulus_gpa": 166.1,
+     "epsilon_f_prime": 0.77,
+     "b": -0.07,
+     "c": -0.9
+    },
+    {
+     "temperature_c": 927.0,
+     "sigma_f_prime_mpa": 362.0,
+     "youngs_modulus_gpa": 162.5,
+     "epsilon_f_prime": 0.77,
+     "b": -0.07,
+     "c": -0.9
+    },
+    {
+     "temperature_c": 982.0,
+     "sigma_f_prime_mpa": 254.7,
+     "youngs_modulus_gpa": 158.9,
+     "epsilon_f_prime": 0.77,
+     "b": -0.07,
+     "c": -0.9
+    }
+   ]
+  },
+  "Stainless Steel 304": {
+   "source": "Table 3 (p. 4-5), 12 rows in printed order",
+   "rows": [
+    {
+     "frequency_cpm": 10.0,
+     "temperature_c": 430.0,
+     "total_strain_percent": 0.06,
+     "cycles_at_total_strain": 100.0,
+     "strain_rate_per_s": 0.02,
+     "youngs_modulus_gpa": 166.4,
+     "sigma_f_prime_mpa": 621.4,
+     "epsilon_f_prime": 0.34,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 10.0,
+     "temperature_c": 430.0,
+     "total_strain_percent": 0.0025,
+     "cycles_at_total_strain": 1000000.0,
+     "strain_rate_per_s": 0.0008,
+     "youngs_modulus_gpa": 166.4,
+     "sigma_f_prime_mpa": 579.6,
+     "epsilon_f_prime": 0.35,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 10.0,
+     "temperature_c": 650.0,
+     "total_strain_percent": 0.06,
+     "cycles_at_total_strain": 100.0,
+     "strain_rate_per_s": 0.02,
+     "youngs_modulus_gpa": 150.0,
+     "sigma_f_prime_mpa": 482.8,
+     "epsilon_f_prime": 0.36,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 10.0,
+     "temperature_c": 650.0,
+     "total_strain_percent": 0.0011,
+     "cycles_at_total_strain": 1000000.0,
+     "strain_rate_per_s": 0.0004,
+     "youngs_modulus_gpa": 150.0,
+     "sigma_f_prime_mpa": 438.4,
+     "epsilon_f_prime": 0.37,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 10.0,
+     "temperature_c": 816.0,
+     "total_strain_percent": 0.06,
+     "cycles_at_total_strain": 100.0,
+     "strain_rate_per_s": 0.02,
+     "youngs_modulus_gpa": 137.5,
+     "sigma_f_prime_mpa": 370.9,
+     "epsilon_f_prime": 0.36,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 10.0,
+     "temperature_c": 816.0,
+     "total_strain_percent": 0.0011,
+     "cycles_at_total_strain": 1000000.0,
+     "strain_rate_per_s": 0.0004,
+     "youngs_modulus_gpa": 137.5,
+     "sigma_f_prime_mpa": 217.8,
+     "epsilon_f_prime": 0.51,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 0.001,
+     "temperature_c": 430.0,
+     "total_strain_percent": 0.05,
+     "cycles_at_total_strain": 100.0,
+     "strain_rate_per_s": 2e-06,
+     "youngs_modulus_gpa": 166.4,
+     "sigma_f_prime_mpa": 505.9,
+     "epsilon_f_prime": 0.37,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 0.001,
+     "temperature_c": 430.0,
+     "total_strain_percent": 0.0025,
+     "cycles_at_total_strain": 1000000.0,
+     "strain_rate_per_s": 8e-08,
+     "youngs_modulus_gpa": 166.4,
+     "sigma_f_prime_mpa": 464.6,
+     "epsilon_f_prime": 0.37,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 0.001,
+     "temperature_c": 650.0,
+     "total_strain_percent": 0.02,
+     "cycles_at_total_strain": 100.0,
+     "strain_rate_per_s": 7e-07,
+     "youngs_modulus_gpa": 150.0,
+     "sigma_f_prime_mpa": 210.3,
+     "epsilon_f_prime": 0.22,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 0.001,
+     "temperature_c": 650.0,
+     "total_strain_percent": 0.0005,
+     "cycles_at_total_strain": 1000000.0,
+     "strain_rate_per_s": 2e-08,
+     "youngs_modulus_gpa": 150.0,
+     "sigma_f_prime_mpa": 120.1,
+     "epsilon_f_prime": 0.09,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 0.001,
+     "temperature_c": 816.0,
+     "total_strain_percent": 0.01,
+     "cycles_at_total_strain": 100.0,
+     "strain_rate_per_s": 3e-07,
+     "youngs_modulus_gpa": 137.5,
+     "sigma_f_prime_mpa": 50.1,
+     "epsilon_f_prime": 0.18,
+     "b": -0.087,
+     "c": -0.45
+    },
+    {
+     "frequency_cpm": 0.001,
+     "temperature_c": 816.0,
+     "total_strain_percent": 0.0005,
+     "cycles_at_total_strain": 1000000.0,
+     "strain_rate_per_s": 2e-08,
+     "youngs_modulus_gpa": 137.5,
+     "sigma_f_prime_mpa": 31.7,
+     "epsilon_f_prime": 0.09,
+     "b": -0.087,
+     "c": -0.45
+    }
+   ]
+  }
+ },
+ "notes_ru": [
+  "Никакого кода Coffin–Manson в нативных exe нет: модель — только формула/таблицы PDF.",
+  "b,c — фиты пользователя; пресеты — только иллюстрации из PDF, не свойства конкретной марки.",
+  "σf'=σu, εf'=εf — подход статьи; самостоятельного расчёта σu/εf здесь нет.",
+  "Таблица 3 содержит строки разных частот (10 и 0.001 cpm) при одних T; row 0-based."
+ ]
+}
