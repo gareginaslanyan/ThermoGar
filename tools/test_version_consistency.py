@@ -95,7 +95,9 @@ def test_payload_list_is_complete() -> None:
     # 24-А (BL-6): +app/thermogar_database_catalog.py, +app/thermogar_phase_preset.py,
     # +app/thermogar_database_issues.py, +app/thermogar_tab_databases.py и три
     # паспорта configs/databases/*.json — 82 -> 89.
-    assert len(payload) == 89, len(payload)
+    # 27-Б: +app/thermogar_jmatpro_properties.py и девять таблиц свойств
+    # JMatPro в configs/jmatpro_properties/ (8 JSON + _manifest.json) — 89 -> 99.
+    assert len(payload) == 99, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

@@ -1,0 +1,4550 @@
+{
+ "schema": "thermogar-jmatpro-property-1",
+ "name": "Hall_Petch",
+ "cdb_property": "H_P_K",
+ "title_ru": "коэффициент Холла–Петча k",
+ "units": "MPa*m^(1/2)",
+ "attribution": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.",
+ "source": {
+  "file": "dbs/property/Hall_Petch.CDB",
+  "decrypted_copy": "D:\\Pets\\JMatPro Reverse\\extract\\decrypted\\property\\Hall_Petch.CDB",
+  "sha256": "0b2f2c424f4016ce36baedc7067bd15e74ad2d065817104e50dfd14e32ea045d",
+  "bytes": 13968
+ },
+ "header": [
+  "$ !",
+  "$PHASE BCC_A2 U 2 1.0 3.0 !",
+  "$CONST BCC_A2 : AL,CO,CR,CU,FE,MN,MO,NB,NI,SI,SN,TI,V,W,ZR : C,N,O,VA : !",
+  "$PHASE FCC_A1 U 2 1.0 1.0 !",
+  "$CONST FCC_A1 : AL,CO,CR,CU,FE,MN,MO,NB,NI,SI,SN,TI,V,W,ZR : C,N,O,VA : !",
+  "$PHASE HCP_A3 U 2 1.0 0.5 !",
+  "$CONST HCP_A3 : AL,CO,CR,CU,FE,MN,MO,NB,NI,SI,SN,TI,V,W,ZR : C,N,O,VA : !"
+ ],
+ "functions": [
+  {
+   "kind": "FUN",
+   "name": "ZERO",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "HP_UN_ASS",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "parameters": [
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.91",
+   "expression": "+0.91",
+   "polynomial": [
+    [
+     0,
+     0.91
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.6",
+   "expression": "+0.6",
+   "polynomial": [
+    [
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+1.8",
+   "expression": "+1.8",
+   "polynomial": [
+    [
+     0,
+     1.8
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.041",
+   "expression": "+0.041",
+   "polynomial": [
+    [
+     0,
+     0.041
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.6",
+   "expression": "+0.6",
+   "polynomial": [
+    [
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "SI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "SN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.5",
+   "expression": "+0.5",
+   "polynomial": [
+    [
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.5",
+   "expression": "+0.5",
+   "polynomial": [
+    [
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.5",
+   "expression": "+0.5",
+   "polynomial": [
+    [
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.5",
+   "expression": "+0.5",
+   "polynomial": [
+    [
+     0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.4",
+   "expression": "+0.4",
+   "polynomial": [
+    [
+     0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+2.4",
+   "expression": "+2.4",
+   "polynomial": [
+    [
+     0,
+     2.4
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.06",
+   "expression": "+0.06",
+   "polynomial": [
+    [
+     0,
+     0.06
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.12",
+   "expression": "+0.12",
+   "polynomial": [
+    [
+     0,
+     0.12
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "SI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "SN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "SI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "SN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.27",
+   "expression": "+0.27",
+   "polynomial": [
+    [
+     0,
+     0.27
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.27",
+   "expression": "+0.27",
+   "polynomial": [
+    [
+     0,
+     0.27
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.27",
+   "expression": "+0.27",
+   "polynomial": [
+    [
+     0,
+     0.27
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.27",
+   "expression": "+0.27",
+   "polynomial": [
+    [
+     0,
+     0.27
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22",
+   "expression": "+0.22",
+   "polynomial": [
+    [
+     0,
+     0.22
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+HP_UN_ASS",
+   "expression": "+HP_UN_ASS",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3",
+   "expression": "+0.3",
+   "polynomial": [
+    [
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3",
+   "expression": "+0.3",
+   "polynomial": [
+    [
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "N"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3",
+   "expression": "+0.3",
+   "polynomial": [
+    [
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "H_P_K",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "O"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3",
+   "expression": "+0.3",
+   "polynomial": [
+    [
+     0,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "counts": {
+  "FUN": 2,
+  "PAR": 187,
+  "END": 1
+ },
+ "duplicates_merged": [],
+ "normalizations": []
+}

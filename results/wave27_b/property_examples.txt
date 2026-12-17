@@ -1,0 +1,96 @@
+Контрольные значения phase_property (по умолчанию: теплопроводность — PAR-база)
+state      T_K     property                  value           unit
+FCC_Al     300.00 thermal_conductivity              76.27  W/(m*K)
+FCC_Al     300.00 viscosity                 1.7143795e+19  mPa*s
+FCC_Al     300.00 youngs_modulus                    67.32  GPa
+FCC_Al     300.00 poissons_ratio                 0.340137  1 (безразмерный)
+FCC_Al     300.00 molar_volume              9.9993558e-06  m^3/mol
+FCC_Al     300.00 hall_petch                         0.06  MPa*m^(1/2)
+FCC_Al     600.00 thermal_conductivity             103.08  W/(m*K)
+FCC_Al     600.00 viscosity                      37033817  mPa*s
+FCC_Al     600.00 youngs_modulus                    55.68  GPa
+FCC_Al     600.00 poissons_ratio                 0.355128  1 (безразмерный)
+FCC_Al     600.00 molar_volume              1.0229485e-05  m^3/mol
+FCC_Al     600.00 hall_petch                         0.06  MPa*m^(1/2)
+FCC_Al     900.00 thermal_conductivity          117.09667  W/(m*K)
+FCC_Al     900.00 viscosity                     4787.3552  mPa*s
+FCC_Al     900.00 youngs_modulus                    40.08  GPa
+FCC_Al     900.00 poissons_ratio                 0.377373  1 (безразмерный)
+FCC_Al     900.00 molar_volume              1.0518772e-05  m^3/mol
+FCC_Al     900.00 hall_petch                         0.06  MPa*m^(1/2)
+FCC_Ni     300.00 thermal_conductivity              18.42  W/(m*K)
+FCC_Ni     300.00 viscosity                  2.049461e+44  mPa*s
+FCC_Ni     300.00 youngs_modulus                    208.7  GPa
+FCC_Ni     300.00 poissons_ratio                     0.32  1 (безразмерный)
+FCC_Ni     300.00 molar_volume              6.5889002e-06  m^3/mol
+FCC_Ni     300.00 hall_petch                         0.22  MPa*m^(1/2)
+FCC_Ni     600.00 thermal_conductivity              24.84  W/(m*K)
+FCC_Ni     600.00 viscosity                 1.2884345e+20  mPa*s
+FCC_Ni     600.00 youngs_modulus                    192.8  GPa
+FCC_Ni     600.00 poissons_ratio                    0.332  1 (безразмерный)
+FCC_Ni     600.00 molar_volume              6.6740381e-06  m^3/mol
+FCC_Ni     600.00 hall_petch                         0.22  MPa*m^(1/2)
+FCC_Ni     900.00 thermal_conductivity              31.26  W/(m*K)
+FCC_Ni     900.00 viscosity                 1.1037479e+12  mPa*s
+FCC_Ni     900.00 youngs_modulus                    173.3  GPa
+FCC_Ni     900.00 poissons_ratio                    0.344  1 (безразмерный)
+FCC_Ni     900.00 molar_volume              6.7720997e-06  m^3/mol
+FCC_Ni     900.00 hall_petch                         0.22  MPa*m^(1/2)
+BCC_Fe     300.00 thermal_conductivity               17.5  W/(m*K)
+BCC_Fe     300.00 viscosity                  7.185489e+35  mPa*s
+BCC_Fe     300.00 youngs_modulus                211.25117  GPa
+BCC_Fe     300.00 poissons_ratio                     0.29  1 (безразмерный)
+BCC_Fe     300.00 molar_volume              7.0966398e-06  m^3/mol
+BCC_Fe     300.00 hall_petch                          0.6  MPa*m^(1/2)
+BCC_Fe     600.00 thermal_conductivity               21.1  W/(m*K)
+BCC_Fe     600.00 viscosity                 1.8571577e+16  mPa*s
+BCC_Fe     600.00 youngs_modulus                191.60933  GPa
+BCC_Fe     600.00 poissons_ratio                    0.302  1 (безразмерный)
+BCC_Fe     600.00 molar_volume                7.18175e-06  m^3/mol
+BCC_Fe     600.00 hall_petch                          0.6  MPa*m^(1/2)
+BCC_Fe     900.00 thermal_conductivity               24.7  W/(m*K)
+BCC_Fe     900.00 viscosity                 5.4909346e+09  mPa*s
+BCC_Fe     900.00 youngs_modulus                154.53706  GPa
+BCC_Fe     900.00 poissons_ratio                    0.314  1 (безразмерный)
+BCC_Fe     900.00 molar_volume              7.2807444e-06  m^3/mol
+BCC_Fe     900.00 hall_petch                          0.6  MPa*m^(1/2)
+LIQ_Al    1000.00 thermal_conductivity               92.4  W/(m*K)
+LIQ_Al    1000.00 viscosity                     1.1276814  mPa*s
+LIQ_Al    1000.00 surface_tension                  890.55  mN/m
+LIQ_Al    1000.00 youngs_modulus                        0  GPa
+LIQ_Al    1000.00 bulk_modulus                         50  GPa
+LIQ_Al    1000.00 poissons_ratio                      0.5  1 (безразмерный)
+LIQ_Al    1000.00 molar_volume                 1.1396e-05  m^3/mol
+LIQ_Ni    1800.00 thermal_conductivity              48.52  W/(m*K)
+LIQ_Ni    1800.00 viscosity                     4.7602513  mPa*s
+LIQ_Ni    1800.00 surface_tension                 1749.88  mN/m
+LIQ_Ni    1800.00 youngs_modulus                        0  GPa
+LIQ_Ni    1800.00 bulk_modulus                     134.38  GPa
+LIQ_Ni    1800.00 poissons_ratio                      0.5  1 (безразмерный)
+LIQ_Ni    1800.00 molar_volume                 7.4924e-06  m^3/mol
+LIQ_Ag    1000.00 thermal_conductivity                166  W/(m*K)
+LIQ_Ag    1000.00 viscosity                     6.4347481  mPa*s
+LIQ_Ag    1000.00 surface_tension                 1010.46  mN/m
+LIQ_Ag    1000.00 youngs_modulus                        0  GPa
+LIQ_Ag    1000.00 bulk_modulus                       50.9  GPa
+LIQ_Ag    1000.00 poissons_ratio                      0.5  1 (безразмерный)
+LIQ_Ag    1000.00 molar_volume                 1.1259e-05  m^3/mol
+LIQ_Ag    1000.00 surface_tension                 1010.46  mN/m
+LIQ_Ag    1235.00 surface_tension                  965.81  mN/m
+
+Полный вариант теплопроводности FUN+PAR+XFN+XPR (thermal_excess=True), W/(m*K)
+FCC_Al    T= 300.0  PAR=  76.27000  XPR-избыток= 161.56333  полный= 237.83333
+FCC_Al    T= 600.0  PAR= 103.08000  XPR-избыток= 128.08667  полный= 231.16667
+FCC_Al    T= 900.0  PAR= 117.09667  XPR-избыток=  91.84778  полный= 208.94444
+FCC_Ni    T= 300.0  PAR=  18.42000  XPR-избыток=  38.40000  полный=  56.82000
+FCC_Ni    T= 600.0  PAR=  24.84000  XPR-избыток=  38.40000  полный=  63.24000
+FCC_Ni    T= 900.0  PAR=  31.26000  XPR-избыток=  38.40000  полный=  69.66000
+BCC_Fe    T= 300.0  PAR=  17.50000  XPR-избыток=  63.26314  полный=  80.76314
+BCC_Fe    T= 600.0  PAR=  21.10000  XPR-избыток=  32.47312  полный=  53.57312
+BCC_Fe    T= 900.0  PAR=  24.70000  XPR-избыток=  13.27078  полный=  37.97078
+
+Вязкость: η = A*exp(Q/(R*T)), R=8.31446261815324; A в мПа*с, Q в Дж/моль
+LIQ_Al T=1000.0: eta=1.12768143 mPa*s, A=0.155, Q=16500.0
+  check: 0.155*exp(16500.0/(R*1000.0)) = 1.12768143
+LIQ_Ni T=1800.0: eta=4.76025126 mPa*s, A=0.1663, Q=50200.0
+  check: 0.1663*exp(50200.0/(R*1800.0)) = 4.76025126

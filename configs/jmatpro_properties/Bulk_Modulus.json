@@ -1,0 +1,1712 @@
+{
+ "schema": "thermogar-jmatpro-property-1",
+ "name": "Bulk_Modulus",
+ "cdb_property": "BULK_MODULUS",
+ "title_ru": "объёмный модуль K",
+ "units": "GPa",
+ "attribution": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.",
+ "source": {
+  "file": "dbs/property/Bulk_Modulus.CDB",
+  "decrypted_copy": "D:\\Pets\\JMatPro Reverse\\extract\\decrypted\\property\\Bulk_Modulus.CDB",
+  "sha256": "80a74c7a0eecb14a3f5762dab214cea2060fa475db9b1ad1061ceb8ba4cb4354",
+  "bytes": 5040
+ },
+ "header": [
+  "$ VERSION 1 (14/11/02)  Assuming liquid K is 0.85* solid K !"
+ ],
+ "functions": [
+  {
+   "kind": "FUN",
+   "name": "ZERO",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "UN_ASS",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQAG",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+114-0.0631*T",
+   "expression": "+114-0.0631*T",
+   "polynomial": [
+    [
+     0,
+     114.0
+    ],
+    [
+     1,
+     -0.0631
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQAL",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+62.44-0.01244*T",
+   "expression": "+62.44-0.01244*T",
+   "polynomial": [
+    [
+     0,
+     62.44
+    ],
+    [
+     1,
+     -0.01244
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQAU",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+166-0.068*T",
+   "expression": "+166-0.068*T",
+   "polynomial": [
+    [
+     0,
+     166.0
+    ],
+    [
+     1,
+     -0.068
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQBI",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+37-0.0296*T",
+   "expression": "+37-0.0296*T",
+   "polynomial": [
+    [
+     0,
+     37.0
+    ],
+    [
+     1,
+     -0.0296
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQCA",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+20.88-0.0084*T",
+   "expression": "+20.88-0.0084*T",
+   "polynomial": [
+    [
+     0,
+     20.88
+    ],
+    [
+     1,
+     -0.0084
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQCE",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+26.70-0.0107*T",
+   "expression": "+26.70-0.0107*T",
+   "polynomial": [
+    [
+     0,
+     26.7
+    ],
+    [
+     1,
+     -0.0107
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQCO",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+180-0.0279*T",
+   "expression": "+180-0.0279*T",
+   "polynomial": [
+    [
+     0,
+     180.0
+    ],
+    [
+     1,
+     -0.0279
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQCR",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+200-0.0494*T",
+   "expression": "+200-0.0494*T",
+   "polynomial": [
+    [
+     0,
+     200.0
+    ],
+    [
+     1,
+     -0.0494
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQCU",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+200-0.0935*T",
+   "expression": "+200-0.0935*T",
+   "polynomial": [
+    [
+     0,
+     200.0
+    ],
+    [
+     1,
+     -0.0935
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQFE",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+166-0.0355*T",
+   "expression": "+166-0.0355*T",
+   "polynomial": [
+    [
+     0,
+     166.0
+    ],
+    [
+     1,
+     -0.0355
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQGD",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+32-0.0130*T",
+   "expression": "+32-0.0130*T",
+   "polynomial": [
+    [
+     0,
+     32.0
+    ],
+    [
+     1,
+     -0.013
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQHF",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+171-0.0492*T",
+   "expression": "+171-0.0492*T",
+   "polynomial": [
+    [
+     0,
+     171.0
+    ],
+    [
+     1,
+     -0.0492
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQIN",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+53-0.0771*T",
+   "expression": "+53-0.0771*T",
+   "polynomial": [
+    [
+     0,
+     53.0
+    ],
+    [
+     1,
+     -0.0771
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQLA",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+44.43-0.0178*T",
+   "expression": "+44.43-0.0178*T",
+   "polynomial": [
+    [
+     0,
+     44.43
+    ],
+    [
+     1,
+     -0.0178
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQLI",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+5",
+   "expression": "+5",
+   "polynomial": [
+    [
+     0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQMG",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+37-0.0135*T",
+   "expression": "+37-0.0135*T",
+   "polynomial": [
+    [
+     0,
+     37.0
+    ],
+    [
+     1,
+     -0.0135
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQMN",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+160-0.0559*T",
+   "expression": "+160-0.0559*T",
+   "polynomial": [
+    [
+     0,
+     160.0
+    ],
+    [
+     1,
+     -0.0559
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQMO",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+252-0.0531*T",
+   "expression": "+252-0.0531*T",
+   "polynomial": [
+    [
+     0,
+     252.0
+    ],
+    [
+     1,
+     -0.0531
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQNB",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+129-0.0304*T",
+   "expression": "+129-0.0304*T",
+   "polynomial": [
+    [
+     0,
+     129.0
+    ],
+    [
+     1,
+     -0.0304
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQND",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+24.5-0.0098*T",
+   "expression": "+24.5-0.0098*T",
+   "polynomial": [
+    [
+     0,
+     24.5
+    ],
+    [
+     1,
+     -0.0098
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQNI",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+181-0.0259*T",
+   "expression": "+181-0.0259*T",
+   "polynomial": [
+    [
+     0,
+     181.0
+    ],
+    [
+     1,
+     -0.0259
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQPB",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+53-0.0524*T",
+   "expression": "+53-0.0524*T",
+   "polynomial": [
+    [
+     0,
+     53.0
+    ],
+    [
+     1,
+     -0.0524
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQPT",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+343-0.1389*T",
+   "expression": "+343-0.1389*T",
+   "polynomial": [
+    [
+     0,
+     343.0
+    ],
+    [
+     1,
+     -0.1389
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQRE",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+413-0.0833*T",
+   "expression": "+413-0.0833*T",
+   "polynomial": [
+    [
+     0,
+     413.0
+    ],
+    [
+     1,
+     -0.0833
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQRU",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+388-0.0833*T",
+   "expression": "+388-0.0833*T",
+   "polynomial": [
+    [
+     0,
+     388.0
+    ],
+    [
+     1,
+     -0.0833
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQSB",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+51-0.0181*T",
+   "expression": "+51-0.0181*T",
+   "polynomial": [
+    [
+     0,
+     51.0
+    ],
+    [
+     1,
+     -0.0181
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQSC",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+53-0.0191*T",
+   "expression": "+53-0.0191*T",
+   "polynomial": [
+    [
+     0,
+     53.0
+    ],
+    [
+     1,
+     -0.0191
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQSI",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQAL",
+   "expression": "+BLIQAL",
+   "polynomial": [
+    [
+     0,
+     62.44
+    ],
+    [
+     1,
+     -0.01244
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQSN",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+79-0.0876*T",
+   "expression": "+79-0.0876*T",
+   "polynomial": [
+    [
+     0,
+     79.0
+    ],
+    [
+     1,
+     -0.0876
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQSR",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+16-0.0088*T",
+   "expression": "+16-0.0088*T",
+   "polynomial": [
+    [
+     0,
+     16.0
+    ],
+    [
+     1,
+     -0.0088
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQTA",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+176-0.0283*T",
+   "expression": "+176-0.0283*T",
+   "polynomial": [
+    [
+     0,
+     176.0
+    ],
+    [
+     1,
+     -0.0283
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQTI",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+69-0.0149*T",
+   "expression": "+69-0.0149*T",
+   "polynomial": [
+    [
+     0,
+     69.0
+    ],
+    [
+     1,
+     -0.0149
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQV",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+163-0.0327*T",
+   "expression": "+163-0.0327*T",
+   "polynomial": [
+    [
+     0,
+     163.0
+    ],
+    [
+     1,
+     -0.0327
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQW",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+264-0.0331*T",
+   "expression": "+264-0.0331*T",
+   "polynomial": [
+    [
+     0,
+     264.0
+    ],
+    [
+     1,
+     -0.0331
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQY",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+63.8-0.0255*T",
+   "expression": "+63.8-0.0255*T",
+   "polynomial": [
+    [
+     0,
+     63.8
+    ],
+    [
+     1,
+     -0.0255
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQZR",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+50-0.0197*T",
+   "expression": "+50-0.0197*T",
+   "polynomial": [
+    [
+     0,
+     50.0
+    ],
+    [
+     1,
+     -0.0197
+    ]
+   ]
+  },
+  {
+   "kind": "FUN",
+   "name": "BLIQZN",
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+71-0.0606*T",
+   "expression": "+71-0.0606*T",
+   "polynomial": [
+    [
+     0,
+     71.0
+    ],
+    [
+     1,
+     -0.0606
+    ]
+   ]
+  }
+ ],
+ "parameters": [
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQAG",
+   "expression": "+BLIQAG",
+   "polynomial": [
+    [
+     0,
+     114.0
+    ],
+    [
+     1,
+     -0.0631
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQAL",
+   "expression": "+BLIQAL",
+   "polynomial": [
+    [
+     0,
+     62.44
+    ],
+    [
+     1,
+     -0.01244
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQAU",
+   "expression": "+BLIQAU",
+   "polynomial": [
+    [
+     0,
+     166.0
+    ],
+    [
+     1,
+     -0.068
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "B"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "BI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQBI",
+   "expression": "+BLIQBI",
+   "polynomial": [
+    [
+     0,
+     37.0
+    ],
+    [
+     1,
+     -0.0296
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "C"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQCE",
+   "expression": "+BLIQCE",
+   "polynomial": [
+    [
+     0,
+     26.7
+    ],
+    [
+     1,
+     -0.0107
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQCO",
+   "expression": "+BLIQCO",
+   "polynomial": [
+    [
+     0,
+     180.0
+    ],
+    [
+     1,
+     -0.0279
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQCR",
+   "expression": "+BLIQCR",
+   "polynomial": [
+    [
+     0,
+     200.0
+    ],
+    [
+     1,
+     -0.0494
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQCU",
+   "expression": "+BLIQCU",
+   "polynomial": [
+    [
+     0,
+     200.0
+    ],
+    [
+     1,
+     -0.0935
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQFE",
+   "expression": "+BLIQFE",
+   "polynomial": [
+    [
+     0,
+     166.0
+    ],
+    [
+     1,
+     -0.0355
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "HF"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQHF",
+   "expression": "+BLIQHF",
+   "polynomial": [
+    [
+     0,
+     171.0
+    ],
+    [
+     1,
+     -0.0492
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "IN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQIN",
+   "expression": "+BLIQIN",
+   "polynomial": [
+    [
+     0,
+     53.0
+    ],
+    [
+     1,
+     -0.0771
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "LA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQLA",
+   "expression": "+BLIQLA",
+   "polynomial": [
+    [
+     0,
+     44.43
+    ],
+    [
+     1,
+     -0.0178
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "LI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQLI",
+   "expression": "+BLIQLI",
+   "polynomial": [
+    [
+     0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQMG",
+   "expression": "+BLIQMG",
+   "polynomial": [
+    [
+     0,
+     37.0
+    ],
+    [
+     1,
+     -0.0135
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQMN",
+   "expression": "+BLIQMN",
+   "polynomial": [
+    [
+     0,
+     160.0
+    ],
+    [
+     1,
+     -0.0559
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQMO",
+   "expression": "+BLIQMO",
+   "polynomial": [
+    [
+     0,
+     252.0
+    ],
+    [
+     1,
+     -0.0531
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "N"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQNB",
+   "expression": "+BLIQNB",
+   "polynomial": [
+    [
+     0,
+     129.0
+    ],
+    [
+     1,
+     -0.0304
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ND"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQND",
+   "expression": "+BLIQND",
+   "polynomial": [
+    [
+     0,
+     24.5
+    ],
+    [
+     1,
+     -0.0098
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQNI",
+   "expression": "+BLIQNI",
+   "polynomial": [
+    [
+     0,
+     181.0
+    ],
+    [
+     1,
+     -0.0259
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "PB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQPB",
+   "expression": "+BLIQPB",
+   "polynomial": [
+    [
+     0,
+     53.0
+    ],
+    [
+     1,
+     -0.0524
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQRE",
+   "expression": "+BLIQRE",
+   "polynomial": [
+    [
+     0,
+     413.0
+    ],
+    [
+     1,
+     -0.0833
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQRU",
+   "expression": "+BLIQRU",
+   "polynomial": [
+    [
+     0,
+     388.0
+    ],
+    [
+     1,
+     -0.0833
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQSB",
+   "expression": "+BLIQSB",
+   "polynomial": [
+    [
+     0,
+     51.0
+    ],
+    [
+     1,
+     -0.0181
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SC"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQSC",
+   "expression": "+BLIQSC",
+   "polynomial": [
+    [
+     0,
+     53.0
+    ],
+    [
+     1,
+     -0.0191
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQSI",
+   "expression": "+BLIQSI",
+   "polynomial": [
+    [
+     0,
+     62.44
+    ],
+    [
+     1,
+     -0.01244
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQSN",
+   "expression": "+BLIQSN",
+   "polynomial": [
+    [
+     0,
+     79.0
+    ],
+    [
+     1,
+     -0.0876
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQSR",
+   "expression": "+BLIQSR",
+   "polynomial": [
+    [
+     0,
+     16.0
+    ],
+    [
+     1,
+     -0.0088
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "TA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQTA",
+   "expression": "+BLIQTA",
+   "polynomial": [
+    [
+     0,
+     176.0
+    ],
+    [
+     1,
+     -0.0283
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQTI",
+   "expression": "+BLIQTI",
+   "polynomial": [
+    [
+     0,
+     69.0
+    ],
+    [
+     1,
+     -0.0149
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQV",
+   "expression": "+BLIQV",
+   "polynomial": [
+    [
+     0,
+     163.0
+    ],
+    [
+     1,
+     -0.0327
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQW",
+   "expression": "+BLIQW",
+   "polynomial": [
+    [
+     0,
+     264.0
+    ],
+    [
+     1,
+     -0.0331
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ZN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQZN",
+   "expression": "+BLIQZN",
+   "polynomial": [
+    [
+     0,
+     71.0
+    ],
+    [
+     1,
+     -0.0606
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "BULK_MODULUS",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+BLIQZR",
+   "expression": "+BLIQZR",
+   "polynomial": [
+    [
+     0,
+     50.0
+    ],
+    [
+     1,
+     -0.0197
+    ]
+   ]
+  }
+ ],
+ "counts": {
+  "FUN": 39,
+  "PHASE": 1,
+  "CONST": 1,
+  "PAR": 36,
+  "END": 1
+ },
+ "duplicates_merged": [],
+ "normalizations": []
+}

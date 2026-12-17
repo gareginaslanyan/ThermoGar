@@ -1,0 +1,2262 @@
+{
+ "schema": "thermogar-jmatpro-property-1",
+ "name": "Viscosity",
+ "cdb_property": "A,Q",
+ "title_ru": "вязкость η = A*exp(Q/(R*T))",
+ "units": "A: mPa*s; Q: J/mol",
+ "attribution": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.",
+ "source": {
+  "file": "dbs/property/Viscosity.CDB",
+  "decrypted_copy": "D:\\Pets\\JMatPro Reverse\\extract\\decrypted\\property\\Viscosity.CDB",
+  "sha256": "ea3028df45555d8880de4d01defeba08e62ccf8c0c10722fffef6e641ab46073",
+  "bytes": 6176
+ },
+ "header": [
+  "#Viscosity ver.6 created March 2007 - inclusion of solid phases",
+  "$PAR A(LIQUID,SI:VA;0) 273.15 +0.46991;        6000.00 N !"
+ ],
+ "functions": [],
+ "parameters": [
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+22200",
+   "expression": "+22200",
+   "polynomial": [
+    [
+     0,
+     22200.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+16500",
+   "expression": "+16500",
+   "polynomial": [
+    [
+     0,
+     16500.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+15900",
+   "expression": "+15900",
+   "polynomial": [
+    [
+     0,
+     15900.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "BI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+6450",
+   "expression": "+6450",
+   "polynomial": [
+    [
+     0,
+     6450.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "C"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+22966.96",
+   "expression": "+22966.96",
+   "polynomial": [
+    [
+     0,
+     22966.96
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+21908.23",
+   "expression": "+21908.23",
+   "polynomial": [
+    [
+     0,
+     21908.23
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+44400",
+   "expression": "+44400",
+   "polynomial": [
+    [
+     0,
+     44400.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+50444.61",
+   "expression": "+50444.61",
+   "polynomial": [
+    [
+     0,
+     50444.61
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+30500",
+   "expression": "+30500",
+   "polynomial": [
+    [
+     0,
+     30500.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+44100",
+   "expression": "+44100",
+   "polynomial": [
+    [
+     0,
+     44100.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "GD"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+35080.51",
+   "expression": "+35080.51",
+   "polynomial": [
+    [
+     0,
+     35080.51
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "HF"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+60694.72",
+   "expression": "+60694.72",
+   "polynomial": [
+    [
+     0,
+     60694.72
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "IN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+6650",
+   "expression": "+6650",
+   "polynomial": [
+    [
+     0,
+     6650.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "LA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+24908.19",
+   "expression": "+24908.19",
+   "polynomial": [
+    [
+     0,
+     24908.19
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "LI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+5560",
+   "expression": "+5560",
+   "polynomial": [
+    [
+     0,
+     5560.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+18306.94",
+   "expression": "+18306.94",
+   "polynomial": [
+    [
+     0,
+     18306.94
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+33284.57",
+   "expression": "+33284.57",
+   "polynomial": [
+    [
+     0,
+     33284.57
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+72199.12",
+   "expression": "+72199.12",
+   "polynomial": [
+    [
+     0,
+     72199.12
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "N"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+67853.59",
+   "expression": "+67853.59",
+   "polynomial": [
+    [
+     0,
+     67853.59
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ND"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+27332.36",
+   "expression": "+27332.36",
+   "polynomial": [
+    [
+     0,
+     27332.36
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+50200",
+   "expression": "+50200",
+   "polynomial": [
+    [
+     0,
+     50200.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "PB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+8610",
+   "expression": "+8610",
+   "polynomial": [
+    [
+     0,
+     8610.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "PT"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+47472.32",
+   "expression": "+47472.32",
+   "polynomial": [
+    [
+     0,
+     47472.32
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+89354.06",
+   "expression": "+89354.06",
+   "polynomial": [
+    [
+     0,
+     89354.06
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+55730.72",
+   "expression": "+55730.72",
+   "polynomial": [
+    [
+     0,
+     55730.72
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+22000",
+   "expression": "+22000",
+   "polynomial": [
+    [
+     0,
+     22000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SC"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+41184.93",
+   "expression": "+41184.93",
+   "polynomial": [
+    [
+     0,
+     41184.93
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+23398.66",
+   "expression": "+23398.66",
+   "polynomial": [
+    [
+     0,
+     23398.66
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+5503.04",
+   "expression": "+5503.04",
+   "polynomial": [
+    [
+     0,
+     5503.04
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+21369.82",
+   "expression": "+21369.82",
+   "polynomial": [
+    [
+     0,
+     21369.82
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "TA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+84141.20",
+   "expression": "+84141.20",
+   "polynomial": [
+    [
+     0,
+     84141.2
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+44668.80",
+   "expression": "+44668.80",
+   "polynomial": [
+    [
+     0,
+     44668.8
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+51432.55",
+   "expression": "+51432.55",
+   "polynomial": [
+    [
+     0,
+     51432.55
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+96718.81",
+   "expression": "+96718.81",
+   "polynomial": [
+    [
+     0,
+     96718.81
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "Y"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+40776.60",
+   "expression": "+40776.60",
+   "polynomial": [
+    [
+     0,
+     40776.6
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ZN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+12700",
+   "expression": "+12700",
+   "polynomial": [
+    [
+     0,
+     12700.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+49881.51",
+   "expression": "+49881.51",
+   "polynomial": [
+    [
+     0,
+     49881.51
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AL",
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+37500",
+   "expression": "+37500",
+   "polynomial": [
+    [
+     0,
+     37500.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.4456",
+   "expression": "+0.4456",
+   "polynomial": [
+    [
+     0,
+     0.4456
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1550",
+   "expression": "+0.1550",
+   "polynomial": [
+    [
+     0,
+     0.155
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "AU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+1.1320",
+   "expression": "+1.1320",
+   "polynomial": [
+    [
+     0,
+     1.132
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "BI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.4326",
+   "expression": "+0.4326",
+   "polynomial": [
+    [
+     0,
+     0.4326
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "C"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1076",
+   "expression": "+0.1076",
+   "polynomial": [
+    [
+     0,
+     0.1076
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.24413",
+   "expression": "+0.24413",
+   "polynomial": [
+    [
+     0,
+     0.24413
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2039",
+   "expression": "+0.2039",
+   "polynomial": [
+    [
+     0,
+     0.2039
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.27612",
+   "expression": "+0.27612",
+   "polynomial": [
+    [
+     0,
+     0.27612
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "CU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2685",
+   "expression": "+0.2685",
+   "polynomial": [
+    [
+     0,
+     0.2685
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3518",
+   "expression": "+0.3518",
+   "polynomial": [
+    [
+     0,
+     0.3518
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "GD"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2535",
+   "expression": "+0.2535",
+   "polynomial": [
+    [
+     0,
+     0.2535
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "HF"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.34186",
+   "expression": "+0.34186",
+   "polynomial": [
+    [
+     0,
+     0.34186
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "IN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2942",
+   "expression": "+0.2942",
+   "polynomial": [
+    [
+     0,
+     0.2942
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "LA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.22728",
+   "expression": "+0.22728",
+   "polynomial": [
+    [
+     0,
+     0.22728
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "LI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1305",
+   "expression": "+0.1305",
+   "polynomial": [
+    [
+     0,
+     0.1305
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.12714",
+   "expression": "+0.12714",
+   "polynomial": [
+    [
+     0,
+     0.12714
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.26334",
+   "expression": "+0.26334",
+   "polynomial": [
+    [
+     0,
+     0.26334
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "MO"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.30509",
+   "expression": "+0.30509",
+   "polynomial": [
+    [
+     0,
+     0.30509
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "N"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0",
+   "expression": "+0.0",
+   "polynomial": [
+    [
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "NB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.27615",
+   "expression": "+0.27615",
+   "polynomial": [
+    [
+     0,
+     0.27615
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ND"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2465",
+   "expression": "+0.2465",
+   "polynomial": [
+    [
+     0,
+     0.2465
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1663",
+   "expression": "+0.1663",
+   "polynomial": [
+    [
+     0,
+     0.1663
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "PB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3043",
+   "expression": "+0.3043",
+   "polynomial": [
+    [
+     0,
+     0.3043
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "PT"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.4155",
+   "expression": "+0.4155",
+   "polynomial": [
+    [
+     0,
+     0.4155
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "RE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.41833",
+   "expression": "+0.41833",
+   "polynomial": [
+    [
+     0,
+     0.41833
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "RU"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3433",
+   "expression": "+0.3433",
+   "polynomial": [
+    [
+     0,
+     0.3433
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SB"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.0653",
+   "expression": "+0.0653",
+   "polynomial": [
+    [
+     0,
+     0.0653
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SC"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1628",
+   "expression": "+0.1628",
+   "polynomial": [
+    [
+     0,
+     0.1628
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2",
+   "expression": "+0.2",
+   "polynomial": [
+    [
+     0,
+     0.2
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.56831",
+   "expression": "+0.56831",
+   "polynomial": [
+    [
+     0,
+     0.56831
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "SR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1338",
+   "expression": "+0.1338",
+   "polynomial": [
+    [
+     0,
+     0.1338
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "TA"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.3717",
+   "expression": "+0.3717",
+   "polynomial": [
+    [
+     0,
+     0.3717
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2132",
+   "expression": "+0.2132",
+   "polynomial": [
+    [
+     0,
+     0.2132
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "V"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2496",
+   "expression": "+0.2496",
+   "polynomial": [
+    [
+     0,
+     0.2496
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "W"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.4049",
+   "expression": "+0.4049",
+   "polynomial": [
+    [
+     0,
+     0.4049
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "Y"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.1901",
+   "expression": "+0.1901",
+   "polynomial": [
+    [
+     0,
+     0.1901
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ZN"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.4248",
+   "expression": "+0.4248",
+   "polynomial": [
+    [
+     0,
+     0.4248
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "LIQUID",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+0.2383",
+   "expression": "+0.2383",
+   "polynomial": [
+    [
+     0,
+     0.2383
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+8.00E-05",
+   "expression": "+8.00E-05",
+   "polynomial": [
+    [
+     0,
+     8e-05
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "AL"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+134000",
+   "expression": "+134000",
+   "polynomial": [
+    [
+     0,
+     134000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+6.20E-05",
+   "expression": "+6.20E-05",
+   "polynomial": [
+    [
+     0,
+     6.2e-05
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+263000",
+   "expression": "+263000",
+   "polynomial": [
+    [
+     0,
+     263000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+8.10E-05",
+   "expression": "+8.10E-05",
+   "polynomial": [
+    [
+     0,
+     8.1e-05
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "FCC_A1",
+   "constituents": [
+    [
+     "NI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+278000",
+   "expression": "+278000",
+   "polynomial": [
+    [
+     0,
+     278000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+4.80E-04",
+   "expression": "+4.80E-04",
+   "polynomial": [
+    [
+     0,
+     0.00048
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "FE"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+225000",
+   "expression": "+225000",
+   "polynomial": [
+    [
+     0,
+     225000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+7.50E-02",
+   "expression": "+7.50E-02",
+   "polynomial": [
+    [
+     0,
+     0.075
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "TI"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+145000",
+   "expression": "+145000",
+   "polynomial": [
+    [
+     0,
+     145000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+2.20E-00",
+   "expression": "+2.20E-00",
+   "polynomial": [
+    [
+     0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "BCC_A2",
+   "constituents": [
+    [
+     "ZR"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+105000",
+   "expression": "+105000",
+   "polynomial": [
+    [
+     0,
+     105000.0
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "A",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+1.45E-04",
+   "expression": "+1.45E-04",
+   "polynomial": [
+    [
+     0,
+     0.000145
+    ]
+   ]
+  },
+  {
+   "kind": "PAR",
+   "property": "Q",
+   "phase": "HCP_A3",
+   "constituents": [
+    [
+     "MG"
+    ],
+    [
+     "VA"
+    ]
+   ],
+   "degree": 0,
+   "tlow": 273.15,
+   "thigh": 6000.0,
+   "raw_expression": "+124500",
+   "expression": "+124500",
+   "polynomial": [
+    [
+     0,
+     124500.0
+    ]
+   ]
+  }
+ ],
+ "counts": {
+  "PHASE": 4,
+  "CONST": 4,
+  "PAR": 93,
+  "END": 1
+ },
+ "duplicates_merged": [],
+ "normalizations": []
+}

@@ -1,0 +1,152 @@
+{
+ "schema": "thermogar-jmatpro-property-manifest-1",
+ "exporter": "tools/jmatpro_property_export.py",
+ "exporter_version": "1.0",
+ "attribution": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Coefficients are copied unchanged from the decrypted CDB unless listed in 'normalizations'.",
+ "source_directory": "D:\\Pets\\JMatPro Reverse\\extract\\decrypted\\property",
+ "properties": [
+  {
+   "name": "Youngs_Modulus",
+   "cdb_property": "YOUNGS_MODULUS",
+   "units": "GPa",
+   "json": "Youngs_Modulus.json",
+   "json_sha256": "b8586b3a644aa9e2c3bb80eb03bc4a3e526d898c9ed5c3bd7cdcb8ac08dcae75",
+   "source_sha256": "7ac45d8feb17388e8d2c715dc5b2ac64b8362016541fa74978b8990bf70da00d",
+   "counts": {
+    "FUN": 403,
+    "PAR": 4093,
+    "CONST": 137,
+    "PHASE": 135,
+    "END": 1
+   },
+   "functions": 403,
+   "parameters": 4093,
+   "normalizations": 0
+  },
+  {
+   "name": "Bulk_Modulus",
+   "cdb_property": "BULK_MODULUS",
+   "units": "GPa",
+   "json": "Bulk_Modulus.json",
+   "json_sha256": "a8d2b21ecfbc6746e9a1b1c90ca7ff6a8c20071e85271c1917755055cf914365",
+   "source_sha256": "80a74c7a0eecb14a3f5762dab214cea2060fa475db9b1ad1061ceb8ba4cb4354",
+   "counts": {
+    "FUN": 39,
+    "PHASE": 1,
+    "CONST": 1,
+    "PAR": 36,
+    "END": 1
+   },
+   "functions": 39,
+   "parameters": 36,
+   "normalizations": 0
+  },
+  {
+   "name": "Poissons_Ratio",
+   "cdb_property": "POISSONS_RATIO",
+   "units": "1 (безразмерный)",
+   "json": "Poissons_Ratio.json",
+   "json_sha256": "3e36fb31327dc7d42260b82c09d3cedfb41b80687c66b9a7a153eea36e623394",
+   "source_sha256": "3a6b3d9eef9ebc212e9db52424200a82c64c737a6706800a41f80006de236c0e",
+   "counts": {
+    "FUN": 280,
+    "PHASE": 237,
+    "CONST": 237,
+    "PAR": 4067,
+    "END": 1
+   },
+   "functions": 280,
+   "parameters": 4067,
+   "normalizations": 2
+  },
+  {
+   "name": "Molar_Volume",
+   "cdb_property": "M_V",
+   "units": "m^3/mol",
+   "json": "Molar_Volume.json",
+   "json_sha256": "d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b",
+   "source_sha256": "50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+   "counts": {
+    "FUN": 367,
+    "PHASE": 251,
+    "CONST": 251,
+    "PAR": 4415,
+    "END": 1
+   },
+   "functions": 367,
+   "parameters": 4415,
+   "normalizations": 14
+  },
+  {
+   "name": "Thermal_Conductivity",
+   "cdb_property": "TH_COND",
+   "units": "W/(m*K)",
+   "json": "Thermal_Conductivity.json",
+   "json_sha256": "0d935a0d5992aeaebfa5db7235005ed54be05f85b1abca4ef95eef1ddb908ab0",
+   "source_sha256": "41ff1977a4493f63a42c267eacddaf1e35a619d988abd5e222121d5dd19fd675",
+   "counts": {
+    "FUN": 342,
+    "XFN": 112,
+    "PAR": 4283,
+    "XPR": 3988,
+    "PHASE": 238,
+    "CONST": 238,
+    "END": 1
+   },
+   "functions": 454,
+   "parameters": 8271,
+   "normalizations": 1
+  },
+  {
+   "name": "Viscosity",
+   "cdb_property": "A,Q",
+   "units": "A: mPa*s; Q: J/mol",
+   "json": "Viscosity.json",
+   "json_sha256": "198ccb41c59acf525f599849f677496166beebbd36ac66108e67f6b27045ec86",
+   "source_sha256": "ea3028df45555d8880de4d01defeba08e62ccf8c0c10722fffef6e641ab46073",
+   "counts": {
+    "PHASE": 4,
+    "CONST": 4,
+    "PAR": 93,
+    "END": 1
+   },
+   "functions": 0,
+   "parameters": 93,
+   "normalizations": 0
+  },
+  {
+   "name": "Surface_Tension",
+   "cdb_property": "SURFACE_TENSION",
+   "units": "mN/m",
+   "json": "Surface_Tension.json",
+   "json_sha256": "48a2e3ec2498b97cb239d9a62ef6909e168ea29bfd8ce4b045690a9bc80f622f",
+   "source_sha256": "873299ade25f7211c40b0417b076784ef405de7cdb0c24a3f34c8cf6fe3c1884",
+   "counts": {
+    "FUN": 46,
+    "PHASE": 1,
+    "CONST": 1,
+    "PAR": 42,
+    "END": 1
+   },
+   "functions": 46,
+   "parameters": 42,
+   "normalizations": 0
+  },
+  {
+   "name": "Hall_Petch",
+   "cdb_property": "H_P_K",
+   "units": "MPa*m^(1/2)",
+   "json": "Hall_Petch.json",
+   "json_sha256": "140c544af3c1ea26acfa1e2beb59e23022b897de65137f722790adf625e6e71d",
+   "source_sha256": "0b2f2c424f4016ce36baedc7067bd15e74ad2d065817104e50dfd14e32ea045d",
+   "counts": {
+    "FUN": 2,
+    "PAR": 187,
+    "END": 1
+   },
+   "functions": 2,
+   "parameters": 187,
+   "normalizations": 0
+  }
+ ]
+}

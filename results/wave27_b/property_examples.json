@@ -1,0 +1,1878 @@
+{
+ "examples": [
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "thermal_conductivity",
+   "value": 76.27,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "viscosity",
+   "value": 1.7143795365805167e+19,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "youngs_modulus",
+   "value": 67.32,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "poissons_ratio",
+   "value": 0.34013699999999997,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "molar_volume",
+   "value": 9.99935576e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "hall_petch",
+   "value": 0.06,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "thermal_conductivity",
+   "value": 103.08,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "viscosity",
+   "value": 37033817.373643965,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "youngs_modulus",
+   "value": 55.68,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "poissons_ratio",
+   "value": 0.355128,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "molar_volume",
+   "value": 1.022948522e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "hall_petch",
+   "value": 0.06,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "thermal_conductivity",
+   "value": 117.09666666666668,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "viscosity",
+   "value": 4787.3551783149705,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "youngs_modulus",
+   "value": 40.080000000000005,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "poissons_ratio",
+   "value": 0.37737299999999996,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "molar_volume",
+   "value": 1.051877168e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "hall_petch",
+   "value": 0.06,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "thermal_conductivity",
+   "value": 121.0,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "viscosity",
+   "value": 798.7209633638836,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "youngs_modulus",
+   "value": 34.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "poissons_ratio",
+   "value": 0.38639999999999997,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "molar_volume",
+   "value": 1.0628896700000001e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "hall_petch",
+   "value": 0.06,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "thermal_conductivity",
+   "value": 124.72090909090909,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "viscosity",
+   "value": 184.5417436999244,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "youngs_modulus",
+   "value": 27.48,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "poissons_ratio",
+   "value": 0.39623299999999995,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "molar_volume",
+   "value": 1.074606632e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "hall_petch",
+   "value": 0.06,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "thermal_conductivity",
+   "value": 149.0533333333333,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "viscosity",
+   "value": 0.6188605774043113,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "youngs_modulus",
+   "value": -30.479999999999997,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "poissons_ratio",
+   "value": 0.48763199999999995,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "molar_volume",
+   "value": 1.177340606e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Al",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "hall_petch",
+   "value": 0.06,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "thermal_conductivity",
+   "value": 18.42,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "viscosity",
+   "value": 2.0494610262602084e+44,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "youngs_modulus",
+   "value": 208.7,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "poissons_ratio",
+   "value": 0.32,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "molar_volume",
+   "value": 6.588900167000001e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 300.0,
+   "property": "hall_petch",
+   "value": 0.22,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "thermal_conductivity",
+   "value": 24.84,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "viscosity",
+   "value": 1.2884344885444385e+20,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "youngs_modulus",
+   "value": 192.8,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "poissons_ratio",
+   "value": 0.332,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "molar_volume",
+   "value": 6.674038136e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 600.0,
+   "property": "hall_petch",
+   "value": 0.22,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "thermal_conductivity",
+   "value": 31.259999999999998,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "viscosity",
+   "value": 1103747926101.153,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "youngs_modulus",
+   "value": 173.3,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "poissons_ratio",
+   "value": 0.344,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "molar_volume",
+   "value": 6.772099709e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 900.0,
+   "property": "hall_petch",
+   "value": 0.22,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "thermal_conductivity",
+   "value": 33.4,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "viscosity",
+   "value": 26880132948.395893,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "youngs_modulus",
+   "value": 166.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "poissons_ratio",
+   "value": 0.348,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "molar_volume",
+   "value": 6.806965e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1000.0,
+   "property": "hall_petch",
+   "value": 0.22,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "thermal_conductivity",
+   "value": 35.54,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "viscosity",
+   "value": 1286309202.3435462,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "youngs_modulus",
+   "value": 158.3,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "poissons_ratio",
+   "value": 0.352,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "molar_volume",
+   "value": 6.842671551e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1100.0,
+   "property": "hall_petch",
+   "value": 0.22,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "thermal_conductivity",
+   "value": 50.519999999999996,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "viscosity",
+   "value": 9455.346742145071,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "youngs_modulus",
+   "value": 93.19999999999999,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "poissons_ratio",
+   "value": 0.38,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "molar_volume",
+   "value": 7.103684072000001e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "FCC_Ni",
+   "phase": "FCC_A1",
+   "T_K": 1800.0,
+   "property": "hall_petch",
+   "value": 0.22,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 300.0,
+   "property": "thermal_conductivity",
+   "value": 17.5,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 300.0,
+   "property": "viscosity",
+   "value": 7.18548898218258e+35,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 300.0,
+   "property": "youngs_modulus",
+   "value": 211.25116666666665,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 300.0,
+   "property": "poissons_ratio",
+   "value": 0.29000000000000004,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 300.0,
+   "property": "molar_volume",
+   "value": 7.09663979831e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 300.0,
+   "property": "hall_petch",
+   "value": 0.6,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 600.0,
+   "property": "thermal_conductivity",
+   "value": 21.1,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 600.0,
+   "property": "viscosity",
+   "value": 1.8571576969788104e+16,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 600.0,
+   "property": "youngs_modulus",
+   "value": 191.60933333333338,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 600.0,
+   "property": "poissons_ratio",
+   "value": 0.30200000000000005,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 600.0,
+   "property": "molar_volume",
+   "value": 7.1817500064800006e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 600.0,
+   "property": "hall_petch",
+   "value": 0.6,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 900.0,
+   "property": "thermal_conductivity",
+   "value": 24.700000000000003,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 900.0,
+   "property": "viscosity",
+   "value": 5490934555.225775,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 900.0,
+   "property": "youngs_modulus",
+   "value": 154.53705555555555,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 900.0,
+   "property": "poissons_ratio",
+   "value": 0.31400000000000006,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 900.0,
+   "property": "molar_volume",
+   "value": 7.2807444343700006e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 900.0,
+   "property": "hall_petch",
+   "value": 0.6,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1000.0,
+   "property": "thermal_conductivity",
+   "value": 25.9,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1000.0,
+   "property": "viscosity",
+   "value": 271522462.99646884,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1000.0,
+   "property": "youngs_modulus",
+   "value": 139.5,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1000.0,
+   "property": "poissons_ratio",
+   "value": 0.318,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1000.0,
+   "property": "molar_volume",
+   "value": 7.316847630000001e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1000.0,
+   "property": "hall_petch",
+   "value": 0.6,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1100.0,
+   "property": "thermal_conductivity",
+   "value": 27.1,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1100.0,
+   "property": "viscosity",
+   "value": 23194809.36656108,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1100.0,
+   "property": "youngs_modulus",
+   "value": 123.77395454545454,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1100.0,
+   "property": "poissons_ratio",
+   "value": 0.322,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1100.0,
+   "property": "molar_volume",
+   "value": 7.35451037743e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1100.0,
+   "property": "hall_petch",
+   "value": 0.6,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1800.0,
+   "property": "thermal_conductivity",
+   "value": 35.5,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1800.0,
+   "property": "viscosity",
+   "value": 1623.4680737570334,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1800.0,
+   "property": "youngs_modulus",
+   "value": 30.029777777777838,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1800.0,
+   "property": "poissons_ratio",
+   "value": 0.35000000000000003,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1800.0,
+   "property": "molar_volume",
+   "value": 7.66217113496e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "BCC_Fe",
+   "phase": "BCC_A2",
+   "T_K": 1800.0,
+   "property": "hall_petch",
+   "value": 0.6,
+   "unit": "MPa*m^(1/2)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "thermal_conductivity",
+   "value": 69.02,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "viscosity",
+   "value": 115.65936532408051,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "surface_tension",
+   "value": 1135.55,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "bulk_modulus",
+   "value": 58.708,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "molar_volume",
+   "value": 1.05238e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "thermal_conductivity",
+   "value": 79.03999999999999,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "viscosity",
+   "value": 4.2340526242871,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "surface_tension",
+   "value": 1030.55,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "bulk_modulus",
+   "value": 54.976,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "molar_volume",
+   "value": 1.08376e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "thermal_conductivity",
+   "value": 89.06,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "viscosity",
+   "value": 1.4058793989593508,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "surface_tension",
+   "value": 925.55,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "bulk_modulus",
+   "value": 51.244,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "molar_volume",
+   "value": 1.12414e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "thermal_conductivity",
+   "value": 92.4,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "viscosity",
+   "value": 1.1276814335714647,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "surface_tension",
+   "value": 890.55,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "bulk_modulus",
+   "value": 50.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "molar_volume",
+   "value": 1.1396e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "thermal_conductivity",
+   "value": 95.74000000000001,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "viscosity",
+   "value": 0.9415339835501543,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "surface_tension",
+   "value": 855.55,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "bulk_modulus",
+   "value": 48.756,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "molar_volume",
+   "value": 1.1560599999999999e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "thermal_conductivity",
+   "value": 119.12,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "viscosity",
+   "value": 0.46680971159424195,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "surface_tension",
+   "value": 610.55,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "bulk_modulus",
+   "value": 40.048,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Al",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "molar_volume",
+   "value": 1.2992799999999999e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "thermal_conductivity",
+   "value": 16.42,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "viscosity",
+   "value": 91478285.42905836,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "surface_tension",
+   "value": 2319.88,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "bulk_modulus",
+   "value": 173.23,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 300.0,
+   "property": "molar_volume",
+   "value": 6.6733999999999995e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "thermal_conductivity",
+   "value": 22.84,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "viscosity",
+   "value": 3900.3639403076745,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "surface_tension",
+   "value": 2205.88,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "bulk_modulus",
+   "value": 165.46,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 600.0,
+   "property": "molar_volume",
+   "value": 6.7436e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "thermal_conductivity",
+   "value": 29.259999999999998,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "viscosity",
+   "value": 136.25972397218231,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "surface_tension",
+   "value": 2091.88,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "bulk_modulus",
+   "value": 157.69,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 900.0,
+   "property": "molar_volume",
+   "value": 6.8606e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "thermal_conductivity",
+   "value": 31.4,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "viscosity",
+   "value": 69.66585624356787,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "surface_tension",
+   "value": 2053.88,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "bulk_modulus",
+   "value": 155.1,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "molar_volume",
+   "value": 6.91e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "thermal_conductivity",
+   "value": 33.54,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "viscosity",
+   "value": 40.23877316375355,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "surface_tension",
+   "value": 2015.88,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "bulk_modulus",
+   "value": 152.51,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1100.0,
+   "property": "molar_volume",
+   "value": 6.9646e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "thermal_conductivity",
+   "value": 48.519999999999996,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "viscosity",
+   "value": 4.76025126401684,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "surface_tension",
+   "value": 1749.88,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "bulk_modulus",
+   "value": 134.38,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ni",
+   "phase": "LIQUID",
+   "T_K": 1800.0,
+   "property": "molar_volume",
+   "value": 7.4924e-06,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "thermal_conductivity",
+   "value": 166.0,
+   "unit": "W/(m*K)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "viscosity",
+   "value": 6.434748078100672,
+   "unit": "mPa*s",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "surface_tension",
+   "value": 1010.46,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "youngs_modulus",
+   "value": 0.0,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "bulk_modulus",
+   "value": 50.9,
+   "unit": "GPa",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "poissons_ratio",
+   "value": 0.5,
+   "unit": "1 (безразмерный)",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "molar_volume",
+   "value": 1.1259000000000002e-05,
+   "unit": "m^3/mol",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1000.0,
+   "property": "surface_tension",
+   "value": 1010.46,
+   "unit": "mN/m",
+   "coverage": 1.0
+  },
+  {
+   "state": "LIQ_Ag",
+   "phase": "LIQUID",
+   "T_K": 1235.0,
+   "property": "surface_tension",
+   "value": 965.8100000000001,
+   "unit": "mN/m",
+   "coverage": 1.0
+  }
+ ],
+ "thermal_excess_variant": [
+  {
+   "state": "FCC_Al",
+   "T_K": 300.0,
+   "par_part": 76.27,
+   "xpr_excess_part": 161.56333333333333,
+   "full_with_excess": 237.83333333333331
+  },
+  {
+   "state": "FCC_Al",
+   "T_K": 600.0,
+   "par_part": 103.08,
+   "xpr_excess_part": 128.08666666666664,
+   "full_with_excess": 231.16666666666663
+  },
+  {
+   "state": "FCC_Al",
+   "T_K": 900.0,
+   "par_part": 117.09666666666668,
+   "xpr_excess_part": 91.84777777777776,
+   "full_with_excess": 208.94444444444446
+  },
+  {
+   "state": "FCC_Ni",
+   "T_K": 300.0,
+   "par_part": 18.42,
+   "xpr_excess_part": 38.4,
+   "full_with_excess": 56.82
+  },
+  {
+   "state": "FCC_Ni",
+   "T_K": 600.0,
+   "par_part": 24.84,
+   "xpr_excess_part": 38.4,
+   "full_with_excess": 63.239999999999995
+  },
+  {
+   "state": "FCC_Ni",
+   "T_K": 900.0,
+   "par_part": 31.259999999999998,
+   "xpr_excess_part": 38.4,
+   "full_with_excess": 69.66
+  },
+  {
+   "state": "BCC_Fe",
+   "T_K": 300.0,
+   "par_part": 17.5,
+   "xpr_excess_part": 63.26313999999999,
+   "full_with_excess": 80.76313999999999
+  },
+  {
+   "state": "BCC_Fe",
+   "T_K": 600.0,
+   "par_part": 21.1,
+   "xpr_excess_part": 32.473119999999994,
+   "full_with_excess": 53.573119999999996
+  },
+  {
+   "state": "BCC_Fe",
+   "T_K": 900.0,
+   "par_part": 24.700000000000003,
+   "xpr_excess_part": 13.270780000000002,
+   "full_with_excess": 37.970780000000005
+  }
+ ]
+}

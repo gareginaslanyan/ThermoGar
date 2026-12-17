@@ -1,0 +1,578 @@
+{
+  "composition_wt_percent": {
+    "CR": 17.3,
+    "NI": 13.1,
+    "MO": 2.66,
+    "MN": 1.74,
+    "SI": 0.73,
+    "C": 0.023,
+    "FE": 64.447
+  },
+  "composition_mole_fractions": {
+    "C": 0.0010654668957424307,
+    "CR": 0.18512601797662392,
+    "FE": 0.6421103971429291,
+    "MN": 0.01762250712620429,
+    "MO": 0.015426706398685685,
+    "NI": 0.12418704088880059,
+    "SI": 0.014461863571014033
+  },
+  "tdb": "databases/jmatpro/Fe.tdb",
+  "pdens": 500,
+  "pycalphad_version": "0.11.2",
+  "pythonhashseed": "0",
+  "calculation_phases": [
+    "B2_BCC",
+    "BCC_A2",
+    "CEMENTITE",
+    "CHI_A12",
+    "DELTA",
+    "ETA",
+    "FCC_A1",
+    "GRAPHITE",
+    "G_PHASE",
+    "HCP_A3",
+    "LAVES",
+    "LIQUID",
+    "M23C6",
+    "M3C2",
+    "M6C",
+    "M7C3",
+    "MU_PHASE",
+    "R_PHASE",
+    "SIGMA"
+  ],
+  "points": [
+    {
+      "temperature_k": 1373.15,
+      "temperature_c": 1100.0,
+      "GM_J_per_mol": -80787.99174911945,
+      "wall_s": 18.819572100001096,
+      "cpu_s": 18.953125,
+      "phases": [
+        {
+          "phase": "FCC_A1",
+          "phase_fraction": 1.0000000000048397,
+          "site_fractions": [
+            {
+              "CR": 0.18532347400004973,
+              "FE": 0.6427952742290873,
+              "MN": 0.017641303350973265,
+              "MO": 0.01544316057448937,
+              "NI": 0.12431949920183812,
+              "SI": 0.014477288643562247
+            },
+            {
+              "C": 0.001066603323269921,
+              "VA": 0.9989333966767301
+            }
+          ]
+        }
+      ],
+      "phase_properties": [
+        {
+          "phase": "FCC_A1",
+          "phase_fraction": 1.0000000000048397,
+          "properties": {
+            "youngs_modulus": {
+              "value": 111.66179655374644,
+              "unit": "GPa",
+              "coverage": 1.0,
+              "note": "",
+              "components": {}
+            },
+            "bulk_modulus": {
+              "value": null,
+              "unit": "GPa",
+              "coverage": 0.0,
+              "note": "фаза отсутствует в property-базе",
+              "components": {}
+            },
+            "poissons_ratio": {
+              "value": 0.3459481002827539,
+              "unit": "1 (безразмерный)",
+              "coverage": 1.0,
+              "note": "",
+              "components": {}
+            },
+            "molar_volume": {
+              "value": 7.472302955496735e-06,
+              "unit": "m^3/mol",
+              "coverage": 1.0,
+              "note": "",
+              "components": {}
+            },
+            "thermal_conductivity": {
+              "value": 27.794528542817407,
+              "unit": "W/(m*K)",
+              "coverage": 1.0,
+              "note": "базовая PAR-модель; слой XFN/XPR (XPR-часть=11.8697 W/(m*K)) не включён; thermal_excess=True — полный вариант",
+              "components": {
+                "par_part": 27.794528542817407,
+                "xpr_excess_part": 11.8696895713305,
+                "xpr_excess_included": 0.0,
+                "xpr_endmember_weight": 0.99893339667673
+              }
+            },
+            "viscosity": {
+              "value": 2722.5771890523333,
+              "unit": "mPa*s",
+              "coverage": 0.7662965662642546,
+              "note": "η = A * exp(Q/(R*T)); A и Q — CEF-смесь по CDB",
+              "components": {
+                "A_mPa_s": 4.986993820098979e-05,
+                "Q_J_mol": 203398.80042166158,
+                "eta_mPa_s": 2722.5771890523333
+              }
+            },
+            "surface_tension": {
+              "value": null,
+              "unit": "mN/m",
+              "coverage": 0.0,
+              "note": "SURFACE_TENSION описана только для LIQUID",
+              "components": {}
+            },
+            "hall_petch": {
+              "value": 0.2199888395048629,
+              "unit": "MPa*m^(1/2)",
+              "coverage": 0.9999845584758208,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {
+                "k_MPa_sqrt_m": 0.2199888395048629
+              }
+            }
+          },
+          "thermal_conductivity_with_excess": 39.66421811414791
+        }
+      ],
+      "alloy_properties": {
+        "youngs_modulus": {
+          "value": 111.66179655374644,
+          "unit": "GPa",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "bulk_modulus": {
+          "value": null,
+          "unit": "GPa",
+          "covered_fraction": 0.0,
+          "missing_phases": [
+            "FCC_A1"
+          ],
+          "note": "ни одной покрытой фазы"
+        },
+        "poissons_ratio": {
+          "value": 0.3459481002827539,
+          "unit": "1 (безразмерный)",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "molar_volume": {
+          "value": 7.472302955496735e-06,
+          "unit": "m^3/mol",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "thermal_conductivity": {
+          "value": 27.794528542817407,
+          "unit": "W/(m*K)",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "viscosity": {
+          "value": 2722.5771890523333,
+          "unit": "A: mPa*s; Q: J/mol",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "surface_tension": {
+          "value": null,
+          "unit": "mN/m",
+          "covered_fraction": 0.0,
+          "missing_phases": [
+            "FCC_A1"
+          ],
+          "note": "ни одной покрытой фазы"
+        },
+        "hall_petch": {
+          "value": 0.2199888395048629,
+          "unit": "MPa*m^(1/2)",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        }
+      },
+      "alloy_thermal_conductivity_with_excess": 39.66421811414791,
+      "ok": true
+    },
+    {
+      "temperature_k": 1173.15,
+      "temperature_c": 900.0000000000001,
+      "GM_J_per_mol": -63870.58048021588,
+      "wall_s": 18.730652900001587,
+      "cpu_s": 18.90625,
+      "phases": [
+        {
+          "phase": "CHI_A12",
+          "phase_fraction": 0.018868547164495573,
+          "site_fractions": [
+            {
+              "CR": 0.30847852470985865,
+              "FE": 0.6220590513949937,
+              "NI": 0.0287283108310105,
+              "SI": 0.04073411306413722
+            },
+            {
+              "MO": 1.0
+            },
+            {
+              "CR": 0.30857024294895513,
+              "FE": 0.6192255545359603,
+              "MO": 0.00120115906029769,
+              "NI": 0.030799483790668835,
+              "SI": 0.04020355966411815
+            }
+          ]
+        },
+        {
+          "phase": "FCC_A1",
+          "phase_fraction": 0.9797692875965259,
+          "site_fractions": [
+            {
+              "CR": 0.18336155901240303,
+              "FE": 0.6458520746309592,
+              "MN": 0.017991624964010845,
+              "MO": 0.012310858958362791,
+              "NI": 0.12635708852605004,
+              "SI": 0.014126793908214112
+            },
+            {
+              "C": 0.000800461244537607,
+              "VA": 0.9991995387554624
+            }
+          ]
+        },
+        {
+          "phase": "M23C6",
+          "phase_fraction": 0.0013621630431519813,
+          "site_fractions": [
+            {
+              "CR": 0.8266799698556829,
+              "FE": 0.14253727424524512,
+              "MN": 0.00933312454541513,
+              "NI": 0.0214496313536569
+            },
+            {
+              "CR": 0.16580972387479032,
+              "FE": 0.03573314647134549,
+              "MN": 0.0013963046547898824,
+              "MO": 0.7946425178033638,
+              "NI": 0.002418307195710444
+            },
+            {
+              "C": 1.0
+            }
+          ]
+        }
+      ],
+      "phase_properties": [
+        {
+          "phase": "CHI_A12",
+          "phase_fraction": 0.018868547164495573,
+          "properties": {
+            "youngs_modulus": {
+              "value": 153.69315605495262,
+              "unit": "GPa",
+              "coverage": 0.9206999836166839,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {}
+            },
+            "bulk_modulus": {
+              "value": null,
+              "unit": "GPa",
+              "coverage": 0.0,
+              "note": "фаза отсутствует в property-базе",
+              "components": {}
+            },
+            "poissons_ratio": {
+              "value": 0.3036219019913682,
+              "unit": "1 (безразмерный)",
+              "coverage": 0.9206999836166839,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {}
+            },
+            "molar_volume": {
+              "value": 0.0003966466288181509,
+              "unit": "m^3/mol",
+              "coverage": 0.9206999836166839,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {}
+            },
+            "thermal_conductivity": {
+              "value": 20.346043886279624,
+              "unit": "W/(m*K)",
+              "coverage": 0.9206999836166839,
+              "note": "базовая PAR-модель; слой XFN/XPR (XPR-часть=0 W/(m*K)) не включён; thermal_excess=True — полный вариант; покрыты не все конфигурации PAR; отсутствующие конечные члены дают 0",
+              "components": {
+                "par_part": 20.346043886279624,
+                "xpr_excess_part": 0.0,
+                "xpr_excess_included": 0.0,
+                "xpr_endmember_weight": 0.0
+              }
+            },
+            "viscosity": {
+              "value": null,
+              "unit": "A: mPa*s; Q: J/mol",
+              "coverage": 0.0,
+              "note": "фаза не описана в Viscosity.CDB",
+              "components": {}
+            },
+            "surface_tension": {
+              "value": null,
+              "unit": "mN/m",
+              "coverage": 0.0,
+              "note": "SURFACE_TENSION описана только для LIQUID",
+              "components": {}
+            },
+            "hall_petch": {
+              "value": null,
+              "unit": "MPa*m^(1/2)",
+              "coverage": 0.0,
+              "note": "фаза отсутствует в property-базе",
+              "components": {}
+            }
+          },
+          "thermal_conductivity_with_excess": 20.346043886279624
+        },
+        {
+          "phase": "FCC_A1",
+          "phase_fraction": 0.9797692875965259,
+          "properties": {
+            "youngs_modulus": {
+              "value": 127.64082723538657,
+              "unit": "GPa",
+              "coverage": 1.0,
+              "note": "",
+              "components": {}
+            },
+            "bulk_modulus": {
+              "value": null,
+              "unit": "GPa",
+              "coverage": 0.0,
+              "note": "фаза отсутствует в property-базе",
+              "components": {}
+            },
+            "poissons_ratio": {
+              "value": 0.33742881595587176,
+              "unit": "1 (безразмерный)",
+              "coverage": 1.0,
+              "note": "",
+              "components": {}
+            },
+            "molar_volume": {
+              "value": 7.361906144710694e-06,
+              "unit": "m^3/mol",
+              "coverage": 1.0,
+              "note": "",
+              "components": {}
+            },
+            "thermal_conductivity": {
+              "value": 25.204060488584314,
+              "unit": "W/(m*K)",
+              "coverage": 1.0,
+              "note": "базовая PAR-модель; слой XFN/XPR (XPR-часть=13.0665 W/(m*K)) не включён; thermal_excess=True — полный вариант",
+              "components": {
+                "par_part": 25.204060488584314,
+                "xpr_excess_part": 13.066453764323649,
+                "xpr_excess_included": 0.0,
+                "xpr_endmember_weight": 0.9991995387554624
+              }
+            },
+            "viscosity": {
+              "value": 66158.54439932905,
+              "unit": "mPa*s",
+              "coverage": 0.7715910396492253,
+              "note": "η = A * exp(Q/(R*T)); A и Q — CEF-смесь по CDB",
+              "components": {
+                "A_mPa_s": 5.02375074051525e-05,
+                "Q_J_mol": 204822.2825963519,
+                "eta_mPa_s": 66158.54439932905
+              }
+            },
+            "surface_tension": {
+              "value": null,
+              "unit": "mN/m",
+              "coverage": 0.0,
+              "note": "SURFACE_TENSION описана только для LIQUID",
+              "components": {}
+            },
+            "hall_petch": {
+              "value": 0.21999217593869422,
+              "unit": "MPa*m^(1/2)",
+              "coverage": 0.999988692048967,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {
+                "k_MPa_sqrt_m": 0.21999217593869422
+              }
+            }
+          },
+          "thermal_conductivity_with_excess": 38.270514252907965
+        },
+        {
+          "phase": "M23C6",
+          "phase_fraction": 0.0013621630431519813,
+          "properties": {
+            "youngs_modulus": {
+              "value": 262.80877399496114,
+              "unit": "GPa",
+              "coverage": 0.9999774296377534,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {}
+            },
+            "bulk_modulus": {
+              "value": null,
+              "unit": "GPa",
+              "coverage": 0.0,
+              "note": "фаза отсутствует в property-базе",
+              "components": {}
+            },
+            "poissons_ratio": {
+              "value": 0.2399945831130608,
+              "unit": "1 (безразмерный)",
+              "coverage": 0.9999774296377534,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {}
+            },
+            "molar_volume": {
+              "value": 0.00019082240011610734,
+              "unit": "m^3/mol",
+              "coverage": 0.9999774296377534,
+              "note": "покрыты не все конфигурации подрешёток",
+              "components": {}
+            },
+            "thermal_conductivity": {
+              "value": 30.703051044537407,
+              "unit": "W/(m*K)",
+              "coverage": 0.9999774296377534,
+              "note": "базовая PAR-модель; слой XFN/XPR (XPR-часть=0 W/(m*K)) не включён; thermal_excess=True — полный вариант; покрыты не все конфигурации PAR; отсутствующие конечные члены дают 0",
+              "components": {
+                "par_part": 30.703051044537407,
+                "xpr_excess_part": 0.0,
+                "xpr_excess_included": 0.0,
+                "xpr_endmember_weight": 0.0
+              }
+            },
+            "viscosity": {
+              "value": null,
+              "unit": "A: mPa*s; Q: J/mol",
+              "coverage": 0.0,
+              "note": "фаза не описана в Viscosity.CDB",
+              "components": {}
+            },
+            "surface_tension": {
+              "value": null,
+              "unit": "mN/m",
+              "coverage": 0.0,
+              "note": "SURFACE_TENSION описана только для LIQUID",
+              "components": {}
+            },
+            "hall_petch": {
+              "value": null,
+              "unit": "MPa*m^(1/2)",
+              "coverage": 0.0,
+              "note": "фаза отсутствует в property-базе",
+              "components": {}
+            }
+          },
+          "thermal_conductivity_with_excess": 30.703051044537407
+        }
+      ],
+      "alloy_properties": {
+        "youngs_modulus": {
+          "value": 128.31651761364185,
+          "unit": "GPa",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "bulk_modulus": {
+          "value": null,
+          "unit": "GPa",
+          "covered_fraction": 0.0,
+          "missing_phases": [
+            "CHI_A12",
+            "FCC_A1",
+            "M23C6"
+          ],
+          "note": "ни одной покрытой фазы"
+        },
+        "poissons_ratio": {
+          "value": 0.33665820729243806,
+          "unit": "1 (безразмерный)",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "molar_volume": {
+          "value": 1.4957046416335933e-05,
+          "unit": "m^3/mol",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "thermal_conductivity": {
+          "value": 25.119887294722957,
+          "unit": "W/(m*K)",
+          "covered_fraction": 1.0,
+          "missing_phases": [],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси)"
+        },
+        "viscosity": {
+          "value": 66158.54439932905,
+          "unit": "A: mPa*s; Q: J/mol",
+          "covered_fraction": 0.9797692897479293,
+          "missing_phases": [
+            "CHI_A12",
+            "M23C6"
+          ],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси); есть фазы без данных"
+        },
+        "surface_tension": {
+          "value": null,
+          "unit": "mN/m",
+          "covered_fraction": 0.0,
+          "missing_phases": [
+            "CHI_A12",
+            "FCC_A1",
+            "M23C6"
+          ],
+          "note": "ни одной покрытой фазы"
+        },
+        "hall_petch": {
+          "value": 0.21999217593869422,
+          "unit": "MPa*m^(1/2)",
+          "covered_fraction": 0.9797692897479293,
+          "missing_phases": [
+            "CHI_A12",
+            "M23C6"
+          ],
+          "note": "Σ f_p P_p по покрытым фазам (линейное правило смеси); есть фазы без данных"
+        }
+      },
+      "alloy_thermal_conductivity_with_excess": 37.9219974189185,
+      "ok": true
+    }
+  ],
+  "timing": {
+    "total_wall_s": 66.4121774999985,
+    "total_cpu_s": 66.734375,
+    "peak_rss_mb": 1339.9609375,
+    "load_wall_s": 26.939403600001242
+  },
+  "error": null
+}
