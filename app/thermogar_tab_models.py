@@ -118,11 +118,11 @@ def _render_ttt_block(
         return
     austenitisation_c = st.number_input(
         "Температура аустенитизации, °C", value=850.0, step=10.0,
-        key="models_ttt_aust",
+        format="%.0f", key="models_ttt_aust",
     )
     grain = st.number_input(
         "Grain (параметр hslattt.exe)", min_value=0.5, value=8.0, step=0.5,
-        key="models_ttt_grain",
+        format="%.1f", key="models_ttt_grain",
     )
     state_key = "_thermogar_models_ttt"
     if st.button("Рассчитать TTT/CCT", type="primary", key="models_ttt_calc"):
@@ -193,11 +193,11 @@ def _render_creep_block(
     )
     temperature_c = st.number_input(
         "Температура, °C", value=float(sidebar.definition["default_temperature"]),
-        step=10.0, key="models_creep_T",
+        step=10.0, format="%.0f", key="models_creep_T",
     )
     sigma_mpa = st.number_input(
         "Напряжение σ, МПа", min_value=0.1, value=100.0, step=10.0,
-        key="models_creep_sigma",
+        format="%.1f", key="models_creep_sigma",
     )
     if st.button("Рассчитать ползучесть", type="primary", key="models_creep_calc"):
         try:
@@ -241,7 +241,7 @@ def _render_flow_block(
     )
     temperature_c = st.number_input(
         "Температура, °C", value=float(sidebar.definition["default_temperature"]),
-        step=10.0, key="models_flow_T",
+        step=10.0, format="%.0f", key="models_flow_T",
     )
     strain = st.number_input("Деформация ε", min_value=0.0, value=0.1, step=0.01,
                              format="%.4f", key="models_flow_eps")
@@ -290,14 +290,16 @@ def _render_temper_block(
     st.caption("Упрочнение цементитом по мере отпуска: YS/TS/Hv/HRc и радиус частиц.")
     carbon_wt = float(composition_wt.get("C", 0.0))
     temperature_c = st.number_input(
-        "Температура отпуска, °C", value=500.0, step=10.0, key="models_temper_T",
+        "Температура отпуска, °C", value=500.0, step=10.0,
+        format="%.0f", key="models_temper_T",
     )
     time_h = st.number_input(
-        "Время отпуска, ч", min_value=0.001, value=1.0, step=0.5, key="models_temper_t",
+        "Время отпуска, ч", min_value=0.001, value=1.0, step=0.5,
+        format="%.1f", key="models_temper_t",
     )
     bulk_gpa = st.number_input(
         "Объёмный модуль матрицы B, ГПа (27-Б без B твёрдой фазы)", min_value=1.0,
-        value=170.0, step=10.0, key="models_temper_B",
+        value=170.0, step=10.0, format="%.1f", key="models_temper_B",
     )
     if st.button("Рассчитать отпуск", type="primary", key="models_temper_calc"):
         try:
@@ -401,7 +403,7 @@ def _render_sfe_lsw_fatigue_block(
     st.markdown("**SFE (оценка)**")
     temperature_c = st.number_input(
         "Температура, °C", value=float(sidebar.definition["default_temperature"]),
-        step=10.0, key="models_sfe_T",
+        step=10.0, format="%.0f", key="models_sfe_T",
     )
     if st.button("Рассчитать SFE", type="primary", key="models_sfe_calc"):
         try:
@@ -440,12 +442,12 @@ def _render_sfe_lsw_fatigue_block(
     )
     sigma_j_m2 = st.number_input(
         "Межфазная энергия σ, Дж/м²", min_value=0.01, value=0.3, step=0.05,
-        key="models_coarsen_sigma",
+        format="%.2f", key="models_coarsen_sigma",
     )
     r0_nm = st.number_input("Начальный радиус r0, нм", min_value=0.1, value=10.0,
-                            step=1.0, key="models_coarsen_r0")
+                            step=1.0, format="%.1f", key="models_coarsen_r0")
     time_h = st.number_input("Время, ч", min_value=0.1, value=100.0, step=10.0,
-                             key="models_coarsen_t")
+                             format="%.1f", key="models_coarsen_t")
     n_alpha = st.number_input("Nα (матрица)", min_value=1e-4, value=0.05, step=0.01,
                               format="%.4f", key="models_coarsen_na")
     n_beta = st.number_input("Nβ (выделение)", min_value=1e-4, value=0.18, step=0.01,
@@ -481,11 +483,11 @@ def _render_sfe_lsw_fatigue_block(
     # ---- усталость ----
     st.markdown("**Усталость Coffin–Manson**")
     sigma_u_mpa = st.number_input("Предел прочности σu, МПа", min_value=1.0, value=1000.0,
-                                  step=10.0, key="models_fatigue_su")
+                                  step=10.0, format="%.1f", key="models_fatigue_su")
     epsilon_f = st.number_input("Пластичность разрушения εf′", min_value=0.0, value=0.2,
                                 step=0.01, format="%.4f", key="models_fatigue_ef")
     E_gpa = st.number_input("Модуль Юнга E, ГПа", min_value=1.0, value=200.0,
-                            step=1.0, key="models_fatigue_E")
+                            step=1.0, format="%.1f", key="models_fatigue_E")
     b = st.number_input("b (пользовательский)", value=-0.07, step=0.005,
                         format="%.4f", key="models_fatigue_b")
     c = st.number_input("c (пользовательский)", value=-0.75, step=0.005,

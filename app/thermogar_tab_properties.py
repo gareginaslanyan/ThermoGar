@@ -1522,6 +1522,7 @@ def render_b4b_jmatpro_properties(
         "Температура, °C",
         value=float(default_temperature_c),
         step=10.0,
+        format="%.0f",
         key=f"jmatpro_temperature_{database_key}",
     )
     grain_size_um = st.number_input(
@@ -1529,6 +1530,7 @@ def render_b4b_jmatpro_properties(
         min_value=1e-6,
         value=10.0,
         step=1.0,
+        format="%.3g",
         key=f"jmatpro_grain_{database_key}",
     )
     # Черновик блока: набор фаз — автоматический; ручной выбор фаз и
