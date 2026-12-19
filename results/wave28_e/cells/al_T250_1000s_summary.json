@@ -1,0 +1,82 @@
+{
+ "tag": "al_T250_1000s",
+ "db": "al",
+ "seed": "0",
+ "tree": "D:\\Pets\\ThermoGar-w28e",
+ "module": "D:\\Pets\\ThermoGar-w28e\\app\\thermogar_precipitation.py",
+ "composition": "CU=4, MG=1",
+ "pair": "FCC_A1 / THETA_AL2CU",
+ "T_c": 250.0,
+ "duration_s": 1000.0,
+ "gamma": 0.15,
+ "matrix_vm_cm3_mol": 10.0,
+ "size_nm": [
+  0.2,
+  5.0
+ ],
+ "bins": 30,
+ "bulk_n0": 1e+30,
+ "rows": 325,
+ "t_end_s": 1000.0,
+ "fraction_pct": 6.357993023618732e-16,
+ "fraction_max_pct": 6.357993023618732e-16,
+ "radius_nm": 5.64962263085078,
+ "density_m3": 5576026.746056348,
+ "density_max_m3": 5576026.746056348,
+ "nuc_rate_max": 5879.523698375596,
+ "first_positive_fraction_i": 48,
+ "first_positive_fraction_t_s": 0.4919463779695414,
+ "first_positive_density_i": 3,
+ "first_positive_density_t_s": 0.03006004001,
+ "dt_first_s": 0.01001,
+ "dt_min_s": 0.01001,
+ "dt_max_s": 4.233162320008546,
+ "quality_ok": true,
+ "quality_failed": [],
+ "stop_note": "",
+ "stop_diagnostics": {},
+ "wall_s": 23.685791199997766,
+ "rss_gib": 0.2597236633300781,
+ "first_driving_force_J_m3": 357687799.6090843,
+ "first_Rcrit_nm": 0.838720248014802,
+ "first_Rnuc_nm": 0.0,
+ "first_steps": [
+  {
+   "step": 1,
+   "t_s": 0.01001,
+   "Rcrit_nm": 0.8387202480147897,
+   "beta_1_s": 131.29737931475847,
+   "Z": 0.01712154711579911,
+   "tau_s": 12.99056188221116,
+   "Gcrit_over_kT": 61.195378472148434,
+   "nucRate_1_m3_s": 0.0
+  },
+  {
+   "step": 2,
+   "t_s": 0.02003001,
+   "Rcrit_nm": 0.8387202480147994,
+   "beta_1_s": 131.2973793147649,
+   "Z": 0.01712154711579872,
+   "tau_s": 12.990561882211122,
+   "Gcrit_over_kT": 61.195378472149834,
+   "nucRate_1_m3_s": 1.2916752525089293e-278
+  },
+  {
+   "step": 3,
+   "t_s": 0.03006004001,
+   "Rcrit_nm": 0.8387202480147815,
+   "beta_1_s": 131.2973793147587,
+   "Z": 0.017121547115799447,
+   "tau_s": 12.99056188221063,
+   "Gcrit_over_kT": 61.19537847214723,
+   "nucRate_1_m3_s": 1.2386639506901252e-184
+  }
+ ],
+ "theta_matrix": 2.0,
+ "tracer_D_m2_s": [
+  2.1997124948460173e-18,
+  5.874300859063483e-18,
+  2.7571145232112905e-17
+ ],
+ "last_Gcrit_over_kT": 61.195378472154566
+}

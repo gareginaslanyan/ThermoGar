@@ -1,0 +1,82 @@
+{
+ "tag": "al_T265_100s",
+ "db": "al",
+ "seed": "0",
+ "tree": "D:\\Pets\\ThermoGar-w28e",
+ "module": "D:\\Pets\\ThermoGar-w28e\\app\\thermogar_precipitation.py",
+ "composition": "CU=4, MG=1",
+ "pair": "FCC_A1 / THETA_AL2CU",
+ "T_c": 265.0,
+ "duration_s": 100.0,
+ "gamma": 0.15,
+ "matrix_vm_cm3_mol": 10.0,
+ "size_nm": [
+  0.2,
+  5.0
+ ],
+ "bins": 30,
+ "bulk_n0": 1e+30,
+ "rows": 221,
+ "t_end_s": 100.0,
+ "fraction_pct": 1.7992301251384045e-20,
+ "fraction_max_pct": 1.7992301251384045e-20,
+ "radius_nm": 2.182381712244995,
+ "density_m3": 2476.2009181929852,
+ "density_max_m3": 2476.2009181929852,
+ "nuc_rate_max": 45.01313335232151,
+ "first_positive_fraction_i": 25,
+ "first_positive_fraction_t_s": 0.2532761501601085,
+ "first_positive_density_i": 2,
+ "first_positive_density_t_s": 0.02003001,
+ "dt_first_s": 0.01001,
+ "dt_min_s": 0.01001,
+ "dt_max_s": 1.6774405357546414,
+ "quality_ok": true,
+ "quality_failed": [],
+ "stop_note": "",
+ "stop_diagnostics": {},
+ "wall_s": 18.18654249998508,
+ "rss_gib": 0.2618064880371094,
+ "first_driving_force_J_m3": 336877286.60714084,
+ "first_Rcrit_nm": 0.890531988729337,
+ "first_Rnuc_nm": 0.0,
+ "first_steps": [
+  {
+   "step": 1,
+   "t_s": 0.01001,
+   "Rcrit_nm": 0.8905319887293106,
+   "beta_1_s": 424.1202458174432,
+   "Z": 0.014974062949099747,
+   "tau_s": 5.257771292800479,
+   "Gcrit_over_kT": 67.06660207979152,
+   "nucRate_1_m3_s": 3.6490640840856573e-227
+  },
+  {
+   "step": 2,
+   "t_s": 0.02003001,
+   "Rcrit_nm": 0.8905319887293027,
+   "beta_1_s": 424.12024581742884,
+   "Z": 0.01497406294910001,
+   "tau_s": 5.257771292800472,
+   "Gcrit_over_kT": 67.06660207979034,
+   "nucRate_1_m3_s": 4.7443582015608787e-113
+  },
+  {
+   "step": 3,
+   "t_s": 0.03006004001,
+   "Rcrit_nm": 0.8905319887293199,
+   "beta_1_s": 424.1202458174517,
+   "Z": 0.014974062949099433,
+   "tau_s": 5.257771292800594,
+   "Gcrit_over_kT": 67.06660207979293,
+   "nucRate_1_m3_s": 5.178016912580543e-75
+  }
+ ],
+ "theta_matrix": 2.0,
+ "tracer_D_m2_s": [
+  5.000217198799411e-18,
+  1.3569219347648631e-17,
+  5.791842656051589e-17
+ ],
+ "last_Gcrit_over_kT": 67.06660207979225
+}
