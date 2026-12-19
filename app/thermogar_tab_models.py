@@ -82,7 +82,8 @@ def _render_quality(block: dict[str, Any]) -> None:
         st.markdown("**Качество входов**")
         st.dataframe(
             pd.DataFrame(
-                [{"Вход": key, "Качество": value} for key, value in quality.items()],
+                [{"Вход": mr.QUALITY_LABELS.get(key, key), "Качество": value}
+                 for key, value in quality.items()],
                 columns=["Вход", "Качество"],
             ),
             width="stretch", hide_index=True, placeholder=EMPTY_CELL_TEXT,
@@ -105,14 +106,14 @@ def _show_unavailable(block: dict[str, Any]) -> None:
 def _render_ttt_block(
     composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
 ) -> None:
-    st.markdown("### TTT и CCT (сталь)")
+    st.markdown("### Диаграммы TTT и CCT (сталь)")
     st.caption(
-        "Кривые превращения аустенита по модели Киркалди: время до доли 0.1 % "
-        "и 99.9 % феррита, перлита и бейнита; Ms и Bs."
+        "Время до 0.1 % и 99.9 % превращения аустенита в феррит, перлит и "
+        "бейнит; температуры Ms и Bs."
     )
     if not mr.is_steel_composition(composition_wt):
         st.info(
-            "Модель TTT/CCT — стальная: нужен состав с Fe и C (мас.%). "
+            "Модель стальная: нужен состав с Fe и C. "
             "Для текущего состава блок недоступен."
         )
         return
@@ -121,7 +122,7 @@ def _render_ttt_block(
         format="%.0f", key="models_ttt_aust",
     )
     grain = st.number_input(
-        "Grain (параметр hslattt.exe)", min_value=0.5, value=8.0, step=0.5,
+        "Размер зерна (параметр модели), усл. ед.", min_value=0.5, value=8.0, step=0.5,
         format="%.1f", key="models_ttt_grain",
     )
     state_key = "_thermogar_models_ttt"
@@ -148,16 +149,16 @@ def _render_ttt_block(
         metric_columns = st.columns(4)
         metric_columns[0].metric("Ms, °C", f'{values["Ms_C"]:.2f}')
         metric_columns[1].metric("Bs, °C", f'{values["Bs_C"]:.2f}')
-        metric_columns[2].metric("TFs, °C", f'{values["TFs_C"]:.1f}')
-        metric_columns[3].metric("TPs, °C", f'{values["TPs_C"]:.1f}')
+        metric_columns[2].metric("Начало феррита, °C", f'{values["TFs_C"]:.1f}')
+        metric_columns[3].metric("Начало перлита, °C", f'{values["TPs_C"]:.1f}')
         nose = block["ttt_nose"]
         nose_rows = [
-            {"Фаза": "Феррит", "Нос: T, °C": mr.format_number(nose["ferrite"][0] - 273.15 if nose["ferrite"] else None),
-             "Нос: время, с": mr.format_number(nose["ferrite"][1] if nose["ferrite"] else None)},
-            {"Фаза": "Перлит", "Нос: T, °C": mr.format_number(nose["pearlite"][0] - 273.15 if nose["pearlite"] else None),
-             "Нос: время, с": mr.format_number(nose["pearlite"][1] if nose["pearlite"] else None)},
-            {"Фаза": "Бейнит", "Нос: T, °C": mr.format_number(nose["bainite"][0] - 273.15 if nose["bainite"] else None),
-             "Нос: время, с": mr.format_number(nose["bainite"][1] if nose["bainite"] else None)},
+            {"Фаза": "Феррит", "Температура носа, °C": mr.format_number(nose["ferrite"][0] - 273.15 if nose["ferrite"] else None),
+             "Время носа, с": mr.format_number(nose["ferrite"][1] if nose["ferrite"] else None)},
+            {"Фаза": "Перлит", "Температура носа, °C": mr.format_number(nose["pearlite"][0] - 273.15 if nose["pearlite"] else None),
+             "Время носа, с": mr.format_number(nose["pearlite"][1] if nose["pearlite"] else None)},
+            {"Фаза": "Бейнит", "Температура носа, °C": mr.format_number(nose["bainite"][0] - 273.15 if nose["bainite"] else None),
+             "Время носа, с": mr.format_number(nose["bainite"][1] if nose["bainite"] else None)},
         ]
         st.markdown("**Носы TTT (доля 0.1 %)**")
         st.dataframe(pd.DataFrame(nose_rows), width="stretch", hide_index=True,
@@ -166,12 +167,12 @@ def _render_ttt_block(
         for row in block["cct"]:
             cct_rows.append({
                 "Параметр охлаждения": f'{row["cooling_param"]:.5g}',
-                "Скорость, K/с": f'{row["cooling_rate_K_s"]:.6g}',
-                "F start, °C": mr.format_number(row["ferrite_start_K"] - 273.15 if row["ferrite_start_K"] is not None else None),
-                "P start, °C": mr.format_number(row["pearlite_start_K"] - 273.15 if row["pearlite_start_K"] is not None else None),
-                "B start, °C": mr.format_number(row["bainite_start_K"] - 273.15 if row["bainite_start_K"] is not None else None),
+                "Скорость охлаждения, К/с": f'{row["cooling_rate_K_s"]:.6g}',
+                "Феррит, °C": mr.format_number(row["ferrite_start_K"] - 273.15 if row["ferrite_start_K"] is not None else None),
+                "Перлит, °C": mr.format_number(row["pearlite_start_K"] - 273.15 if row["pearlite_start_K"] is not None else None),
+                "Бейнит, °C": mr.format_number(row["bainite_start_K"] - 273.15 if row["bainite_start_K"] is not None else None),
             })
-        st.markdown("**CCT: старты превращений**")
+        st.markdown("**CCT: начало превращений**")
         st.dataframe(pd.DataFrame(cct_rows), width="stretch", hide_index=True,
                      placeholder=EMPTY_CELL_TEXT)
         _render_quality(block)
@@ -186,10 +187,12 @@ def _render_creep_block(
     composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
 ) -> None:
     st.markdown("### Ползучесть")
-    st.caption("Вторичная скорость ε̇ и время до разрушения t_r.")
+    st.caption("Установившаяся скорость ползучести ε̇ и время до разрушения t_r.")
     alloy = st.selectbox(
-        "Семейство сплава (структура creep.def)", mr.ALLOY_PRESETS,
-        index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY), key="models_creep_alloy",
+        "Семейство сплава", mr.ALLOY_PRESETS,
+        index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY),
+        format_func=lambda key: mr.ALLOY_LABELS.get(key, key),
+        key="models_creep_alloy",
     )
     temperature_c = st.number_input(
         "Температура, °C", value=float(sidebar.definition["default_temperature"]),
@@ -221,7 +224,10 @@ def _render_creep_block(
         metric_columns = st.columns(3)
         metric_columns[0].metric("ε̇, 1/с", f'{values["rate_per_s"]:.6g}')
         metric_columns[1].metric("t_r, ч", f'{values["rupture_hours"]:.6g}')
-        metric_columns[2].metric("Структура", values["structure"])
+        metric_columns[2].metric(
+            "Тип решётки",
+            mr.STRUCTURE_LABELS.get(values["structure"], values["structure"]),
+        )
         _render_quality(block)
     elif isinstance(block, dict):
         _show_unavailable(block)
@@ -233,11 +239,16 @@ def _render_creep_block(
 def _render_flow_block(
     composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
 ) -> None:
-    st.markdown("### Кривая течения (DDG / DDC)")
-    st.caption("σ(ε) при заданных ε, ε̇ и T; DDG против DDC и что управляет.")
+    st.markdown("### Кривая течения")
+    st.caption(
+        "Напряжение σ(ε) при заданных деформации ε, скорости ε̇ и температуре T; "
+        "сравнение моделей деформации и ползучести."
+    )
     alloy = st.selectbox(
         "Семейство сплава", mr.ALLOY_PRESETS,
-        index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY), key="models_flow_alloy",
+        index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY),
+        format_func=lambda key: mr.ALLOY_LABELS.get(key, key),
+        key="models_flow_alloy",
     )
     temperature_c = st.number_input(
         "Температура, °C", value=float(sidebar.definition["default_temperature"]),
@@ -271,9 +282,13 @@ def _render_flow_block(
     if isinstance(block, dict) and block.get("available"):
         values = block["values"]
         metric_columns = st.columns(4)
-        metric_columns[0].metric("DDG σ(ε), МПа", f'{values["ddg_mpa"]:.4f}')
-        metric_columns[1].metric("DDC σ(ε̇), МПа", f'{values["ddc_mpa"]:.4f}')
-        metric_columns[2].metric("Управляет", values["mechanism"])
+        metric_columns[0].metric("σ по деформации, МПа", f'{values["ddg_mpa"]:.4f}')
+        metric_columns[1].metric("σ по ползучести, МПа", f'{values["ddc_mpa"]:.4f}')
+        metric_columns[2].metric(
+            "Определяет",
+            {"DDG/deform": "деформация", "DDC/creep": "ползучесть"}.get(
+                values["mechanism"], values["mechanism"]),
+        )
         metric_columns[3].metric("σ, МПа", f'{values["controlling_mpa"]:.4f}')
         _render_quality(block)
     elif isinstance(block, dict):
@@ -287,7 +302,10 @@ def _render_temper_block(
     composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
 ) -> None:
     st.markdown("### Отпуск")
-    st.caption("Упрочнение цементитом по мере отпуска: YS/TS/Hv/HRc и радиус частиц.")
+    st.caption(
+        "Упрочнение цементитом по мере отпуска: предел текучести и прочности, "
+        "твёрдость и радиус частиц."
+    )
     carbon_wt = float(composition_wt.get("C", 0.0))
     temperature_c = st.number_input(
         "Температура отпуска, °C", value=500.0, step=10.0,
@@ -298,7 +316,7 @@ def _render_temper_block(
         format="%.1f", key="models_temper_t",
     )
     bulk_gpa = st.number_input(
-        "Объёмный модуль матрицы B, ГПа (27-Б без B твёрдой фазы)", min_value=1.0,
+        "Объёмный модуль матрицы B, ГПа", min_value=1.0,
         value=170.0, step=10.0, format="%.1f", key="models_temper_B",
     )
     if st.button("Рассчитать отпуск", type="primary", key="models_temper_calc"):
@@ -322,14 +340,15 @@ def _render_temper_block(
     if isinstance(block, dict) and block.get("available"):
         values = block["values"]
         metric_columns = st.columns(5)
-        metric_columns[0].metric("YS, МПа", f'{values["yield_strength_mpa"]:.3f}')
-        metric_columns[1].metric("TS, МПа", f'{values["tensile_strength_mpa"]:.3f}')
-        metric_columns[2].metric("Hv", f'{values["hardness_hv"]:.3f}')
-        metric_columns[3].metric("HRc", f'{values["hardness_hrc"]:.3f}')
-        metric_columns[4].metric("r цементита, нм", f'{values["radius_nm"]:.4f}')
+        metric_columns[0].metric("Предел текучести, МПа", f'{values["yield_strength_mpa"]:.3f}')
+        metric_columns[1].metric("Предел прочности, МПа", f'{values["tensile_strength_mpa"]:.3f}')
+        metric_columns[2].metric("Твёрдость HV", f'{values["hardness_hv"]:.3f}')
+        metric_columns[3].metric("Твёрдость HRC", f'{values["hardness_hrc"]:.3f}')
+        metric_columns[4].metric("Радиус цементита, нм", f'{values["radius_nm"]:.4f}')
         st.caption(
             f'C = {values["carbon_wt_percent"]:.3f} мас.%; '
-            f'f_M3C = {values["m3c_fraction"]:.5f}; r0 = {values["initial_radius_nm"]:.4f} нм.'
+            f'доля цементита = {values["m3c_fraction"]:.5f}; '
+            f'начальный радиус = {values["initial_radius_nm"]:.4f} нм.'
         )
         _render_quality(block)
     elif isinstance(block, dict):
@@ -344,11 +363,12 @@ def _render_reaus_block(
 ) -> None:
     st.markdown("### Реаустенитизация")
     st.caption(
-        "Равновесная доля аустенита Aeq(T), температуры Ae1 и полного аустенита."
+        "Равновесная доля аустенита Aeq(T), температура начала Ae1 и температура "
+        "полного аустенита."
     )
     if not mr.is_steel_composition(composition_wt):
         st.info(
-            "Модель реаустенитизации — стальная: нужен состав с Fe и C (мас.%). "
+            "Модель стальная: нужен состав с Fe и C. "
             "Для текущего состава блок недоступен."
         )
         return
@@ -397,15 +417,15 @@ def _render_reaus_block(
 def _render_sfe_lsw_fatigue_block(
     composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
 ) -> None:
-    st.markdown("### SFE, укрупнение и усталость")
+    st.markdown("### Энергия дефектов упаковки, укрупнение и усталость")
 
     # ---- SFE ----
-    st.markdown("**SFE (оценка)**")
+    st.markdown("**Энергия дефектов упаковки (оценка)**")
     temperature_c = st.number_input(
         "Температура, °C", value=float(sidebar.definition["default_temperature"]),
         step=10.0, format="%.0f", key="models_sfe_T",
     )
-    if st.button("Рассчитать SFE", type="primary", key="models_sfe_calc"):
+    if st.button("Рассчитать ЭДУ", type="primary", key="models_sfe_calc"):
         try:
             with st.spinner("SFE из равновесия…"):
                 inputs = _equilibrium(composition_wt, float(temperature_c) + 273.15,
@@ -425,32 +445,34 @@ def _render_sfe_lsw_fatigue_block(
     if isinstance(block, dict):
         values = block["values"]
         metric_columns = st.columns(2)
-        metric_columns[0].metric("SFE γ, мДж/м²", f'{values["sfe_mJ_m2"]:.3f}')
-        metric_columns[1].metric("ΔG = G_HCP−G_FCC, Дж/моль", f'{values["delta_g_j_mol"]:.2f}')
+        metric_columns[0].metric("ЭДУ γ, мДж/м²", f'{values["sfe_mJ_m2"]:.3f}')
+        metric_columns[1].metric("ΔG = G(ГПУ)−G(ГЦК), Дж/моль", f'{values["delta_g_j_mol"]:.2f}')
         with st.expander("Источники и ограничения", expanded=False):
             st.caption(block["note"])
             for key, value in block["sources"].items():
-                st.caption(f"• {key}: {value}")
+                st.caption(f"• {mr.QUALITY_LABELS.get(key, key)}: {value}")
 
     st.divider()
 
     # ---- LSW ----
-    st.markdown("**LSW-укрупнение r(t)**")
+    st.markdown("**Укрупнение частиц r(t)**")
     alloy = st.selectbox(
-        "Семейство сплава (diffusion.def)", mr.ALLOY_PRESETS,
-        index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY), key="models_coarsen_alloy",
+        "Семейство сплава", mr.ALLOY_PRESETS,
+        index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY),
+        format_func=lambda key: mr.ALLOY_LABELS.get(key, key),
+        key="models_coarsen_alloy",
     )
     sigma_j_m2 = st.number_input(
         "Межфазная энергия σ, Дж/м²", min_value=0.01, value=0.3, step=0.05,
         format="%.2f", key="models_coarsen_sigma",
     )
-    r0_nm = st.number_input("Начальный радиус r0, нм", min_value=0.1, value=10.0,
+    r0_nm = st.number_input("Начальный радиус, нм", min_value=0.1, value=10.0,
                             step=1.0, format="%.1f", key="models_coarsen_r0")
     time_h = st.number_input("Время, ч", min_value=0.1, value=100.0, step=10.0,
                              format="%.1f", key="models_coarsen_t")
-    n_alpha = st.number_input("Nα (матрица)", min_value=1e-4, value=0.05, step=0.01,
+    n_alpha = st.number_input("Растворимость в матрице Nα", min_value=1e-4, value=0.05, step=0.01,
                               format="%.4f", key="models_coarsen_na")
-    n_beta = st.number_input("Nβ (выделение)", min_value=1e-4, value=0.18, step=0.01,
+    n_beta = st.number_input("Растворимость в частице Nβ", min_value=1e-4, value=0.18, step=0.01,
                              format="%.4f", key="models_coarsen_nb")
     v_molar = st.number_input("Молярный объём Vm, м³/моль", min_value=1e-9,
                               value=7.0e-6, step=1e-6, format="%.2e", key="models_coarsen_vm")
@@ -473,27 +495,27 @@ def _render_sfe_lsw_fatigue_block(
     if isinstance(block, dict) and block.get("available"):
         values = block["values"]
         metric_columns = st.columns(3)
-        metric_columns[0].metric("r(t), нм", f'{values["radius_nm"]:.4f}')
-        metric_columns[1].metric("k, м³/с", f'{values["k_m3_s"]:.4g}')
-        metric_columns[2].metric("K_code, нм·ч⁻¹ᐟ³", f'{values["code_rate_nm_h_minus_one_third"]:.4g}')
+        metric_columns[0].metric("Радиус r(t), нм", f'{values["radius_nm"]:.4f}')
+        metric_columns[1].metric("Коэффициент k, м³/с", f'{values["k_m3_s"]:.4g}')
+        metric_columns[2].metric("Показатель модели, нм·ч⁻¹ᐟ³", f'{values["code_rate_nm_h_minus_one_third"]:.4g}')
         _render_quality(block)
 
     st.divider()
 
     # ---- усталость ----
-    st.markdown("**Усталость Coffin–Manson**")
+    st.markdown("**Усталость (Coffin–Manson)**")
     sigma_u_mpa = st.number_input("Предел прочности σu, МПа", min_value=1.0, value=1000.0,
                                   step=10.0, format="%.1f", key="models_fatigue_su")
     epsilon_f = st.number_input("Пластичность разрушения εf′", min_value=0.0, value=0.2,
                                 step=0.01, format="%.4f", key="models_fatigue_ef")
     E_gpa = st.number_input("Модуль Юнга E, ГПа", min_value=1.0, value=200.0,
                             step=1.0, format="%.1f", key="models_fatigue_E")
-    b = st.number_input("b (пользовательский)", value=-0.07, step=0.005,
+    b = st.number_input("Показатель b", value=-0.07, step=0.005,
                         format="%.4f", key="models_fatigue_b")
-    c = st.number_input("c (пользовательский)", value=-0.75, step=0.005,
+    c = st.number_input("Показатель c", value=-0.75, step=0.005,
                         format="%.4f", key="models_fatigue_c")
     strain_range_input = st.number_input(
-        "Размах деформации Δε (доли единицы)", min_value=0.0001, value=0.02,
+        "Размах деформации Δε", min_value=0.0001, value=0.02,
         step=0.005, format="%.5f", key="models_fatigue_de",
     )
     if st.button("Рассчитать усталость", type="primary", key="models_fatigue_calc"):
@@ -510,9 +532,9 @@ def _render_sfe_lsw_fatigue_block(
     if isinstance(block, dict) and block.get("available"):
         values = block["values"]
         metric_columns = st.columns(3)
-        metric_columns[0].metric("N (циклы)", f'{values["cycles_N"]:.4g}')
-        metric_columns[1].metric("2N (обращения)", f'{values["reversals_2n"]:.4g}')
-        metric_columns[2].metric("Δε", f'{values["total_strain_range"]:.5g}')
+        metric_columns[0].metric("Число циклов N", f'{values["cycles_N"]:.4g}')
+        metric_columns[1].metric("Число обращений 2N", f'{values["reversals_2n"]:.4g}')
+        metric_columns[2].metric("Размах Δε", f'{values["total_strain_range"]:.5g}')
         _render_quality(block)
 
 
@@ -524,14 +546,15 @@ def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None
     database_key = sidebar.database_key
     st.subheader("Расчётные модели по равновесию")
     st.caption(
-        "Шесть моделей по текущему составу и температуре: TTT/CCT, ползучесть, "
-        "кривая течения, отпуск, реаустенитизация, SFE/укрупнение/усталость. "
-        "Источник данных и атрибуция — в руководстве пользователя."
+        "Здесь модели по текущему составу и температуре: превращения стали, "
+        "ползучесть, кривая течения, отпуск, реаустенитизация и энергия дефектов "
+        "упаковки. Источник данных и атрибуция — в руководстве пользователя."
     )
     if not is_jmatpro_database(database_key):
         st.info(
-            "Для этой базы данных таблиц и моделей нет — выберите базу из "
-            "каталога «данных сплавов» (префикс jm_ в списке баз)."
+            "Для этой базы данных моделей нет — выберите базу в списке "
+            "«База материалов» (имена новых баз начинаются с «Железо…», "
+            "«Никель…», «Алюминий…»)."
         )
         return
     try:

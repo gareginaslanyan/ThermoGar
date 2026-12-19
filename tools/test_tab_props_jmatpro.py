@@ -113,7 +113,7 @@ def test_liquid_only_properties_dash_for_solid_phase():
     r = report.build_jmatpro_report([fcc_al()], 300.0)
     props = r["phases"][0]["properties"]
     for name, reason_word in (
-        ("bulk_modulus", "LIQUID"),
+        ("bulk_modulus", "жидкой"),
         ("viscosity", "жидкой"),
         ("surface_tension", "жидкой"),
     ):

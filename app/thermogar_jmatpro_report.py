@@ -93,9 +93,9 @@ PROPERTY_UNITS: Mapping[str, str] = {
 #: Reason shown next to a dash for a solid phase where the property is
 #: liquid-only.  Draft text, to be confirmed with the owner.
 LIQUID_ONLY_REASONS: Mapping[str, str] = {
-    "bulk_modulus": "объёмный модуль K в таблицах есть только для LIQUID",
-    "viscosity": "вязкость считается только для жидкой фазы (LIQUID)",
-    "surface_tension": "поверхностное натяжение считается только для жидкой фазы (LIQUID)",
+    "bulk_modulus": "объёмный модуль K в таблицах есть только для жидкой фазы",
+    "viscosity": "вязкость считается только для жидкой фазы",
+    "surface_tension": "поверхностное натяжение считается только для жидкой фазы",
 }
 
 
@@ -223,7 +223,7 @@ def build_jmatpro_report(
                     mixed.unit,
                     share,
                     mixed.missing_phases,
-                    mixed.note + f"; только жидкая фаза (доля LIQUID {100.0 * share:.2f} % от сплава)",
+                    mixed.note + f"; только жидкая фаза (доля жидкой фазы {100.0 * share:.2f} % от сплава)",
                 )
             else:
                 base = AlloyPropertyValue(
@@ -232,7 +232,7 @@ def build_jmatpro_report(
                     base.unit,
                     0.0,
                     (),
-                    "нет жидкой фазы в равновесии",
+                    "в равновесии нет жидкой фазы",
                 )
         alloy[name] = _alloy_record(base)
 

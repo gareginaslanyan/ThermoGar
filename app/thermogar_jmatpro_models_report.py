@@ -110,21 +110,78 @@ def coarsen_alloy_name(alloy: str) -> str:
 #: Их ползучесть не считается — прочерк с причиной, а не число.
 UNSUPPORTED_CREEP_STRUCTURES = ("HCP-ZR", "BCC-ZR")
 
-#: Источники входов, общие для блоков (совпадают с 28-Г).
+#: Источники входов, общие для блоков. Интерфейс чистый: без имён волн,
+#: exe и файлов — полные сведения в руководстве пользователя.
 SOURCES = {
-    "E": "27-Б phase_property YOUNGS_MODULUS (CDB JMatPro)",
-    "nu": "27-Б phase_property POISSONS_RATIO (CDB JMatPro)",
-    "G": "G = E/(2(1+ν)) из E, ν (27-Б; как в 27-В)",
-    "sigma_y": "27-Д dHTSol на F_S (Flow_Stress.CDB, CEF)",
-    "sigma_p": "27-В precipitate_back_stress; без YS выделений = 0 (нижняя оценка)",
-    "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
-    "phase_fractions": "pycalphad equilibrium на выбранной TDB",
+    "E": "Модуль Юнга (таблица свойств)",
+    "nu": "Коэффициент Пуассона (таблица свойств)",
+    "G": "Модуль сдвига: G = E/(2(1+ν))",
+    "sigma_y": "Предел текучести (модель производителя)",
+    "sigma_p": "Обратное напряжение выделений (оценка)",
+    "sfe": "Энергия дефектов упаковки из разности энергий ГЦК/ГПУ (оценка)",
+    "phase_fractions": "Равновесие по термодинамической базе",
 }
 
 SFE_NOTE = (
-    "[В] 27-Е: γ = coefficient·(G_HCP − G_FCC)/A_111, coefficient=1.0. "
-    "Численной формулы JMatPro в PDF нет, модель не калибрована."
+    "Энергия дефектов упаковки считается из разности энергий ГЦК и ГПУ по "
+    "термодинамической базе; численной формулы производителя нет, модель "
+    "не калибрована."
 )
+
+#: Русские подписи семейств сплавов (ключ конфига остаётся английским).
+ALLOY_LABELS: dict[str, str] = {
+    "General Steel": "Сталь общего назначения",
+    "Ferritic Stainless Steel": "Ферритная нержавеющая сталь",
+    "Duplex Stainless Steel": "Дуплексная нержавеющая сталь",
+    "Austenitic Stainless Steel": "Аустенитная нержавеющая сталь",
+    "Cobalt Alloy": "Кобальтовый сплав",
+    "Nickel Based Superalloy": "Никелевый суперсплав",
+    "NiFe Based Superalloy": "Железо-никелевый суперсплав",
+    "Single Crystal": "Монокристалл",
+    "Titanium Alloy": "Титановый сплав",
+}
+
+#: Русские подписи ключей таблицы «Качество входов» (ключи кода не меняются).
+QUALITY_LABELS: dict[str, str] = {
+    "Ms": "Ms", "Bs": "Bs",
+    "TFs": "Начало феррита", "TPs": "Начало перлита",
+    "times": "Времена превращений",
+    "rate": "Скорость ε̇", "rupture": "Время t_r",
+    "E": "Модуль Юнга E", "G": "Модуль сдвига G", "nu": "Коэффициент Пуассона ν",
+    "sfe": "Энергия дефектов упаковки",
+    "sigma_p": "Обратное напряжение выделений",
+    "sigma_y": "Предел текучести",
+    "ddg": "Напряжение по деформации", "ddc": "Напряжение по ползучести",
+    "ys": "Предел текучести", "ts": "Предел прочности",
+    "hv": "Твёрдость HV", "hrc": "Твёрдость HRC",
+    "radius": "Радиус частиц",
+    "m3c": "Доля цементита",
+    "matrix": "Свойства матрицы",
+    "ae1": "Температура Ae1", "full_austenite": "Полный аустенит",
+    "a_eq": "Доля аустенита",
+    "pearlite_fraction": "Доля перлита", "ferrite_fraction": "Доля феррита",
+    "dG": "Движущая сила ΔG",
+    "sigma": "Межфазная энергия", "d_eff": "Эффективная диффузия",
+    "k": "Коэффициент укрупнения",
+    "n": "Число циклов", "b": "Показатель b", "c": "Показатель c",
+    "tensile": "Прочность",
+    "delta_g": "Разность энергий ΔG",
+}
+
+#: Русские подписи типов решётки (значение метрики «Тип решётки»).
+STRUCTURE_LABELS: dict[str, str] = {
+    "FCC-FE": "ГЦК (Fe)",
+    "BCC-FE": "ОЦК (Fe)",
+    "FCC-FE-GS": "ГЦК (сталь)",
+    "BCC-FE-GS": "ОЦК (сталь)",
+    "FCC-NI": "ГЦК (Ni)",
+    "FCC-CO": "ГЦК (Co)",
+    "BCC-TI": "ОЦК (Ti)",
+    "HCP-TI": "ГПУ (Ti)",
+    "HCP-ZR": "ГПУ (Zr)",
+    "BCC-ZR": "ОЦК (Zr)",
+    "single_crystal": "Монокристалл",
+}
 
 
 def format_number(value: float | None, *, digits: int = 6) -> str:
@@ -176,8 +233,7 @@ def build_ttt_report(
         return {
             "available": False,
             "reason": (
-                "Модель TTT/CCT — стальная (hslattt.exe): нужен состав с "
-                "Fe и C (мас.%)."
+                "Модель стальная: нужен состав с Fe и C (мас.%)."
             ),
             "quality": {}, "sources": {}, "values": {}, "note": "",
         }
@@ -223,11 +279,11 @@ def build_ttt_report(
             "times": QUALITY_DATA,
         }),
         "sources": {
-            "Ms": "hslattt.exe calculateMs(std::string) (27-Г, транскрипт)",
-            "Bs": "hslattt.exe _main (27-Г, транскрипт)",
-            "TFs": "pycalphad-адаптер на JMatPro Fe.tdb (эвристика, не JMatPro)",
-            "TPs": "pycalphad-адаптер на JMatPro Fe.tdb (эвристика, не JMatPro)",
-            "times": "hslattt.exe calculateTTT/calculateCCT (Kirkaldy, 27-Г)",
+            "Ms": "Температура мартенситного старта (модель производителя)",
+            "Bs": "Температура бейнитного старта (модель производителя)",
+            "TFs": "Начало феррита (оценка по термодинамической базе)",
+            "TPs": "Начало перлита (оценка по термодинамической базе)",
+            "times": "Диаграммы TTT/CCT (модель Киркалди)",
         },
         "values": {
             "Ms_C": ms_k, "Bs_C": bs_k - 273.15,
@@ -240,9 +296,8 @@ def build_ttt_report(
         },
         "cct": cct_rows,
         "note": (
-            "TFs/TPs/VeqF — эвристика pycalphad-адаптера (не выгрузка JMatPro); "
-            "Grain — параметр hslattt.exe (2^((Grain−1)/2)), не ASTM N. "
-            "Модель — стали (hslattt.exe), диффузия — его, не diffusion.def."
+            "Начало феррита и перлита — оценка по термодинамической базе; "
+            "размер зерна — параметр модели, не номер ASTM."
         ),
     }
 
@@ -272,8 +327,7 @@ def build_creep_report(
         return {
             "available": False,
             "reason": (
-                f"Структура {structure} не поддержана ползучестью: в creep.def "
-                "нет ARupture/BRupture."
+                f"Структура {structure} не поддержана моделью ползучести."
             ),
             "quality": {}, "sources": {}, "values": {}, "note": "",
         }
@@ -291,8 +345,8 @@ def build_creep_report(
             "sfe": QUALITY_ESTIMATE, "sigma_p": QUALITY_ESTIMATE,
         }),
         "sources": {
-            "rate": "creep.exe runCreepCalc2 (27-В, creep.def/diffusion.def)",
-            "rupture": "creep.exe t_r = a·ε̇^b / 3600 (27-В)",
+            "rate": "Скорость ползучести (модель производителя)",
+            "rupture": "Время до разрушения (пересчёт модели)",
             "E": SOURCES["E"], "G": SOURCES["G"],
             "sfe": SOURCES["sfe"],
             "sigma_p": SOURCES["sigma_p"],
@@ -305,9 +359,9 @@ def build_creep_report(
             "sfe_J_m2": sfe_J_m2, "sigma_p_mpa": sigma_p_mpa,
         },
         "note": (
-            "ε̇ — вторичная скорость; t_r — время до разрушения. SFE для FCC — "
-            "оценка [В]; σp без данных о пределе текучести выделений = 0 "
-            "(нижняя оценка)."
+            "ε̇ — установившаяся скорость; t_r — время до разрушения. Энергия "
+            "дефектов упаковки для ГЦК — оценка; обратное напряжение выделений "
+            "без данных = 0 (нижняя оценка)."
         ),
     }
 
@@ -354,8 +408,8 @@ def build_flow_report(
             "sfe": QUALITY_ESTIMATE, "sigma_p": QUALITY_ESTIMATE,
         }),
         "sources": {
-            "ddg": "ttpcn.exe dStressStrain (27-Д, DDG)",
-            "ddc": "обращение вторичной ползучести 27-В (27-Д, DDC)",
+            "ddg": "Напряжение по деформации (модель производителя)",
+            "ddc": "Напряжение по ползучести (обращение модели)",
             "sigma_y": SOURCES["sigma_y"], "E": SOURCES["E"],
             "sfe": SOURCES["sfe"], "sigma_p": SOURCES["sigma_p"],
         },
@@ -368,9 +422,8 @@ def build_flow_report(
             "deform_mpa": ctrl.deform_mpa, "creep_mpa": ctrl.creep_mpa,
         },
         "note": (
-            "DDG = σ(ε, ε̇, T) по ttpcn.exe; DDC = σ, при которой вторичная "
-            "скорость ползучести 27-В равна ε̇; управляет меньшая из двух "
-            "(min, как в runHighTemp). σ0.2 — σ_y из 27-Д."
+            "Одна кривая — по деформации, другая — по ползучести; управляет "
+            "меньшая из двух. σ0.2 — предел текучести."
         ),
     }
 
@@ -407,13 +460,13 @@ def build_temper_report(
             "matrix": QUALITY_DATA,
         }),
         "sources": {
-            "ys": "temper.exe calcTemper TotYS = FerStr + dCemStrength (27-Ж)",
-            "ts": "temper.exe getSHValue Yield→Tensile (sh.cfg General Steel)",
-            "hv": "temper.exe getSHValue Yield→Hardness (sh.cfg General Steel)",
-            "hrc": "temper.exe HRc = 122 − 1659.2/√(Hv+20) (27-Ж)",
-            "radius": "temper.exe шаг роста r³+=B/(9RT), r0 из f_M3C (27-Ж)",
-            "m3c": "temper.exe getEqMFraM3C (масс. доля M3C, 27-Ж)",
-            "matrix": "E/ν из 27-Б; G = E/(2(1+ν)); B — ручной ввод (27-Б без B твёрдой фазы)",
+            "ys": "Упрочнение цементитом (модель производителя)",
+            "ts": "Пересчёт предела текучести в предел прочности",
+            "hv": "Пересчёт предела текучести в твёрдость HV",
+            "hrc": "Пересчёт твёрдости HV в HRC",
+            "radius": "Рост частиц цементита (модель)",
+            "m3c": "Доля цементита по углероду",
+            "matrix": "Модули матрицы: E и ν — таблица, G = E/(2(1+ν)), B — ручной ввод",
         },
         "values": {
             "carbon_wt_percent": carbon_wt_percent,
@@ -429,10 +482,9 @@ def build_temper_report(
             "hardness_hrc": point["hardness_hrc"],
         },
         "note": (
-            "Модель calcTemper (temper.exe): f_M3C по углероду, LSW-укрупнение "
-            "цементита, FerStr = 630 − 0.15·(T−273.15) МПа. Пересчёт YS→TS/Hv — "
-            "sh.cfg «General Steel». Матричные модули — входы (в JMatPro из "
-            "temp/coldfire.out, феррит RT)."
+            "Модель упрочнения цементитом: доля цементита по углероду, укрупнение "
+            "частиц, прочность феррита 630 − 0.15·(T−273.15) МПа. Модули матрицы — "
+            "входы."
         ),
     }
 
@@ -520,12 +572,12 @@ def build_reaus_report(
             "dG": QUALITY_ESTIMATE,
         }),
         "sources": {
-            "ae1": "эвристика по доле FCC_A1 (порог), как TPs в 27-Г",
-            "full_austenite": "эвристика по доле FCC_A1 >= порога",
-            "a_eq": "равновесная мольная доля FCC_A1 (pycalphad)",
-            "pearlite_fraction": "равновесная доля CEMENTITE ниже Ae1 (pycalphad)",
-            "ferrite_fraction": "равновесная доля BCC_A2 ниже Ae1 (pycalphad)",
-            "dG": "reaus.exe createIN (закрытая библиотека JMatPro) — НЕ восстановлены; ручной ввод",
+            "ae1": "Температура Ae1 (оценка по доле аустенита)",
+            "full_austenite": "Температура полного аустенита (оценка по доле аустенита)",
+            "a_eq": "Равновесная доля аустенита (термодинамическая база)",
+            "pearlite_fraction": "Равновесная доля цементита ниже Ae1",
+            "ferrite_fraction": "Равновесная доля феррита ниже Ae1",
+            "dG": "Движущие силы не восстановлены; ручной ввод",
         },
         "values": {
             "ae1_K": ae1_K, "full_austenite_K": full_austenite_K,
@@ -535,10 +587,10 @@ def build_reaus_report(
         "a_eq": a_eq,
         "kinetic": kinetic,
         "note": (
-            "Движущие силы ΔG(P→A) и ΔG(F+A→A) восстанавливаются только через "
-            "закрытую термобиблиотеку JMatPro (createIN) и в ThermoGar не "
-            "восстановлены — кинетика KJMA/Avrami считается только при ручных "
-            "ΔG; здесь показана равновесная доля аустенита Aeq(T)."
+            "Движущие силы превращения восстанавливаются только через закрытую "
+            "термобиблиотеку производителя и в ThermoGar не восстановлены — "
+            "кинетика считается только при ручных ΔG; здесь показана равновесная "
+            "доля аустенита Aeq(T)."
         ),
     }
 
@@ -559,7 +611,7 @@ def sfe_summary(
         "quality": _quality({"sfe": QUALITY_ESTIMATE, "delta_g": QUALITY_ESTIMATE}),
         "sources": {
             "sfe": SOURCES["sfe"],
-            "delta_g": "27-Е [В]: ΔG = G_HCP − G_FCC из TDB (pycalphad)",
+            "delta_g": "Разность энергий ГЦК и ГПУ из термодинамической базы",
         },
         "values": {
             "temperature_k": temperature_k,
@@ -606,10 +658,10 @@ def build_coarsen_report(
             "sigma": QUALITY_ESTIMATE, "d_eff": QUALITY_DATA,
         }),
         "sources": {
-            "radius": "coarse.exe r³ = r0³ + k·t (27-Е, K_code — диаметр)",
-            "k": "coarse.exe dCoarsenRateCal k = 8σD_eff·Nα(1−Nα)Vm/(9φ(Nβ−Nα)²RT)",
-            "sigma": "сталь — заглушка exe 0.3 Дж/м² (IFE нет в tttconfig); Ni — 7e-6·Hm",
-            "d_eff": "coarse.exe diffCalc0 по diffusion.def/creep.def (27-Е)",
+            "radius": "Укрупнение частиц (модель LSW)",
+            "k": "Коэффициент укрупнения (модель LSW)",
+            "sigma": "Межфазная энергия (оценка)",
+            "d_eff": "Эффективная диффузия",
         },
         "values": {
             "temperature_k": temperature_k, "sigma_j_m2": sigma_j_m2,
@@ -621,9 +673,8 @@ def build_coarsen_report(
             "radius_nm": result["radius_m"] * 1e9,
         },
         "note": (
-            "σ для сталей — заглушка coarse.exe 0.3 Дж/м² (в tttconfig.def IFE "
-            "есть только у Martensitic, в ветвях _main её нет); коэффициент "
-            "0.3333 — литерал exe, не 1/3. K_code — диаметр (×2)."
+            "Межфазная энергия стали — 0.3 Дж/м² (оценка); показатель модели — "
+            "диаметр частицы."
         ),
     }
 
@@ -668,16 +719,15 @@ def build_fatigue_report(
             "tensile": QUALITY_ESTIMATE,
         }),
         "sources": {
-            "n": "Strain_life_relationship.pdf ур.2 (Coffin–Manson, 27-Е)",
-            "b": "пользовательский фит (JMatPro: b остаётся user-defined)",
-            "c": "пользовательский фит (JMatPro: c остаётся user-defined)",
-            "tensile": "σf'=σu, εf'=εf — подход статьи; ручной ввод",
+            "n": "Усталость (соотношение Coffin–Manson)",
+            "b": "Показатель b (пользовательский)",
+            "c": "Показатель c (пользовательский)",
+            "tensile": "Прочность и пластичность — ручной ввод",
         },
         "values": values,
         "note": (
-            "b и c — пользовательские (JMatPro их не подбирает, справка "
-            "fatigueplot.html); σf'=σu, εf'=εf — подход статьи. Численного "
-            "кода Coffin–Manson в нативных exe нет (27-Е)."
+            "Показатели b и c — пользовательские; прочность и пластичность — "
+            "ручной ввод."
         ),
     }
 
@@ -685,6 +735,7 @@ def build_fatigue_report(
 __all__ = [
     "QUALITY_DATA", "QUALITY_ESTIMATE", "ATTRIBUTION",
     "ALLOY_PRESETS", "DEFAULT_ALLOY", "UNSUPPORTED_CREEP_STRUCTURES",
+    "ALLOY_LABELS", "QUALITY_LABELS", "STRUCTURE_LABELS",
     "SOURCES", "SFE_NOTE",
     "format_number", "is_steel_composition", "resolve_structure",
     "coarsen_alloy_name", "MatrixProperties", "CoffinMansonParameters",

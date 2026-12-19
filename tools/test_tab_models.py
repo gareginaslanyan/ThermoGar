@@ -283,7 +283,7 @@ def test_fatigue_report_life_and_quality():
     assert values["reversals_2n"] == pytest.approx(2.0 * values["cycles_N"], rel=1e-9)
     assert block["quality"]["b"] == "оценка"
     assert block["quality"]["c"] == "оценка"
-    assert "user-defined" in block["sources"]["b"]
+    assert "пользовательск" in block["sources"]["b"]
 
 
 def test_fatigue_invalid_b_raises():
