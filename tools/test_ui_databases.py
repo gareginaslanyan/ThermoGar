@@ -1,9 +1,9 @@
 """Раздел «Базы» рисуется из паспортов (BL-6, 24-А, шаг 4).
 
 Проверяется не функция, а экран: Streamlit прогоняет модуль раздела так же, как
-это делает приложение. Ожидания — числа и строки из паспортов: три базы в
-порядке каталога, 99/195/132 фазы, обе лицензии, происхождение; по кнопке
-открывается текст лицензий.
+это делает приложение. Ожидания — числа и строки из паспортов: четырнадцать баз
+в порядке каталога, 99/195/132/… фаз, лицензии (ODbL+DbCL у прежних, атрибуция
+JMatPro у новых), происхождение; по кнопке открывается текст лицензий.
 """
 
 from __future__ import annotations
@@ -25,25 +25,32 @@ from thermogar_tab_databases import render_databases_section
 render_databases_section({str(ROOT)!r})
 """
 
+EXPECTED_PHASES = ["99", "195", "132", "52", "31", "35", "20", "56", "69", "45", "20", "17", "23", "91"]
+EXPECTED_ELEMENTS = ["22", "12", "25", "21", "21", "21", "21", "23", "25", "17", "21", "12", "23", "11"]
+
 
 def run_section() -> AppTest:
-    return AppTest.from_string(SCRIPT, default_timeout=180).run()
+    # 28-А: загрузка 14 баз в overview (в т.ч. Ni ~51 с, Co ~39 с) занимает
+    # дольше прежних 180 с; лимит поднят, чтобы первый прогон не срывался.
+    return AppTest.from_string(SCRIPT, default_timeout=900).run()
 
 
 class DatabasesSectionTest(unittest.TestCase):
-    def test_001_three_bases_with_numbers_from_passports(self) -> None:
+    def test_001_fourteen_bases_with_numbers_from_passports(self) -> None:
         screen = run_section()
         self.assertFalse(screen.exception, screen.exception)
         self.assertEqual([item.value for item in screen.subheader], ["Базы данных"])
         self.assertEqual(len(screen.dataframe), 1)
         frame = screen.dataframe[0].value
-        self.assertEqual(len(frame), 3)
+        self.assertEqual(len(frame), 14)
         self.assertEqual(list(frame["База"])[0][:12], "Никелевые сп")
-        self.assertEqual(list(frame["Фаз"]), ["99", "195", "132"])
-        self.assertEqual(list(frame["Элементов"]), ["22", "12", "25"])
-        for cell in frame["Лицензия"]:
+        self.assertEqual(list(frame["Фаз"]), EXPECTED_PHASES)
+        self.assertEqual(list(frame["Элементов"]), EXPECTED_ELEMENTS)
+        for cell in frame["Лицензия"][:3]:
             self.assertIn("ODbL-1.0", cell)
             self.assertIn("DbCL-1.0", cell)
+        for cell in frame["Лицензия"][3:]:
+            self.assertIn("JMatPro 7 attribution", cell)
         for cell in frame["Происхождение"]:
             self.assertTrue(cell)
 

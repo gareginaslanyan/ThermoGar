@@ -274,14 +274,21 @@ def db(case: Case) -> Database:
 
 
 def test_preset_file_shape(presets: Any) -> None:
-    """Ключи — базы выпуска, имена — непустые, без повторов и без C15."""
+    """Ключи — подмножество баз выпуска; имена — непустые, без повторов, без C15.
 
-    assert set(presets) == set(RELEASE_DATABASE_KEYS)
+    С 28-А в каталоге 14 баз; быстрый набор — переопределение только для
+    прежних трёх (ni/al/fe), база без записи получает автонабор в
+    ``preset_phases`` (24-А). Файл обязан не называть чужих баз и не иметь
+    пустых/повторных/запрещённых наборов.
+    """
+
     payload = json.loads(
         (ROOT / PHASE_PRESETS_RELATIVE_PATH).read_text(encoding="utf-8")
     )
-    assert set(payload) == set(RELEASE_DATABASE_KEYS)
-    for key in RELEASE_DATABASE_KEYS:
+    assert set(presets) == set(payload)
+    assert set(payload) == set(DB_KEYS)
+    assert set(payload) <= set(RELEASE_DATABASE_KEYS)
+    for key in payload:
         names = list(presets[key])
         assert names, f"Пустой набор базы {key}"
         assert len(names) == len(set(names)), f"Повторы в наборе базы {key}"

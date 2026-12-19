@@ -1,0 +1,48 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "jm_mg",
+  "order": 10,
+  "label": "Магниевые сплавы — база Mg",
+  "database_filename": "Mg.tdb",
+  "relative_path": "databases/jmatpro/Mg.tdb",
+  "sha256": "457c7416ed6eab43c98d6e85bd7024bebca531ccb664e22ba606c69ad82e71e4",
+  "size_bytes": 166393,
+  "elements": [
+    "AL",
+    "CA",
+    "CE",
+    "CU",
+    "FE",
+    "GD",
+    "LA",
+    "MG",
+    "MN",
+    "ND",
+    "SC",
+    "SI",
+    "SN",
+    "SR",
+    "Y",
+    "ZN",
+    "ZR"
+  ],
+  "licenses": [
+    {
+      "name": "JMatPro 7 attribution",
+      "relative_path": "licenses/jmatpro-attribution.txt"
+    }
+  ],
+  "provenance": {
+    "upstream": "JMatPro 7 (Sente Software)",
+    "version": "7",
+    "converted_by": "tools/hser_to_tdb.py",
+    "note": "Разрешено владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе"
+  },
+  "restrictions": [
+    "Без mobility: база содержит только G / L / TC / BMAGN, подвижность не конвертировалась (диффузия и кинетика недоступны).",
+    "H298 и S298 отсутствуют в исходных данных и положены нулями; на расчёт равновесий это не влияет.",
+    "Данные JMatPro 7 разрешены владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе."
+  ],
+  "patches": [],
+  "excluded_phases": []
+}

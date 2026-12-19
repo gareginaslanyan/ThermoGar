@@ -51,6 +51,7 @@ $PayloadSets = @(
     @{ Source = 'app';                 Dest = 'app';                 Include = 'style.css';   Recurse = $false; Required = $true }
     @{ Source = 'configs';             Dest = 'configs';             Include = '*';           Recurse = $true;  Required = $true }
     @{ Source = 'databases\converted'; Dest = 'databases\converted'; Include = '*';           Recurse = $true;  Required = $true }
+    @{ Source = 'databases\jmatpro';   Dest = 'databases\jmatpro';   Include = '*';           Recurse = $true;  Required = $true }
     @{ Source = 'databases\physical';  Dest = 'databases\physical';  Include = '*';           Recurse = $true;  Required = $true }
     @{ Source = 'licenses';            Dest = 'licenses';            Include = '*';           Recurse = $true;  Required = $true }
     @{ Source = '.streamlit';          Dest = '.streamlit';          Include = 'config.toml'; Recurse = $false; Required = $true }

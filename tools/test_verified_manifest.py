@@ -26,7 +26,9 @@ if str(ROOT / "app") not in sys.path:
 import thermogar_database_catalog as catalog  # noqa: E402
 import thermogar_verified_loaders as loaders  # noqa: E402
 
-MANIFEST_SHA256 = "7387735eb6a13f5e41d1e47ad19c179bd91fdb71aec8a3a27a7194031e6eac77"
+# 28-А: в манифест вошли 11 баз JMatPro (jm_*), дайджест пересчитан от
+# канонической записи; содержимое прежних трёх баз не изменилось.
+MANIFEST_SHA256 = "eaea78622e631ffbffccf52021e580b65f09535eaa8ae1244321eb541d2b4dc4"
 
 
 class VerifiedManifestTest(unittest.TestCase):

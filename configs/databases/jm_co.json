@@ -1,0 +1,54 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "jm_co",
+  "order": 13,
+  "label": "Кобальтовые сплавы — база Co",
+  "database_filename": "Co.tdb",
+  "relative_path": "databases/jmatpro/Co.tdb",
+  "sha256": "28494aced273ceb16a72e094cb56dc092564e3968840a1173e94ad9c3167b747",
+  "size_bytes": 1691624,
+  "elements": [
+    "AL",
+    "B",
+    "C",
+    "CO",
+    "CR",
+    "CU",
+    "FE",
+    "HF",
+    "MN",
+    "MO",
+    "N",
+    "NB",
+    "NI",
+    "O",
+    "PT",
+    "RE",
+    "RU",
+    "SI",
+    "TA",
+    "TI",
+    "V",
+    "W",
+    "ZR"
+  ],
+  "licenses": [
+    {
+      "name": "JMatPro 7 attribution",
+      "relative_path": "licenses/jmatpro-attribution.txt"
+    }
+  ],
+  "provenance": {
+    "upstream": "JMatPro 7 (Sente Software)",
+    "version": "7",
+    "converted_by": "tools/hser_to_tdb.py",
+    "note": "Разрешено владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе"
+  },
+  "restrictions": [
+    "Без mobility: база содержит только G / L / TC / BMAGN, подвижность не конвертировалась (диффузия и кинетика недоступны).",
+    "H298 и S298 отсутствуют в исходных данных и положены нулями; на расчёт равновесий это не влияет.",
+    "Данные JMatPro 7 разрешены владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе."
+  ],
+  "patches": [],
+  "excluded_phases": []
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "jm_ci",
+  "order": 7,
+  "label": "Чугуны — база ci",
+  "database_filename": "ci.tdb",
+  "relative_path": "databases/jmatpro/ci.tdb",
+  "sha256": "a93814076b322455abb7116de9afc9cf050f18cb4e072d0ebef92e5815a1ea8d",
+  "size_bytes": 484334,
+  "elements": [
+    "AL",
+    "B",
+    "C",
+    "CO",
+    "CR",
+    "CU",
+    "FE",
+    "MG",
+    "MN",
+    "MO",
+    "N",
+    "NB",
+    "NI",
+    "O",
+    "P",
+    "S",
+    "SI",
+    "TA",
+    "TI",
+    "V",
+    "W"
+  ],
+  "licenses": [
+    {
+      "name": "JMatPro 7 attribution",
+      "relative_path": "licenses/jmatpro-attribution.txt"
+    }
+  ],
+  "provenance": {
+    "upstream": "JMatPro 7 (Sente Software)",
+    "version": "7",
+    "converted_by": "tools/hser_to_tdb.py",
+    "note": "Разрешено владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе"
+  },
+  "restrictions": [
+    "Без mobility: база содержит только G / L / TC / BMAGN, подвижность не конвертировалась (диффузия и кинетика недоступны).",
+    "H298 и S298 отсутствуют в исходных данных и положены нулями; на расчёт равновесий это не влияет.",
+    "Данные JMatPro 7 разрешены владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе."
+  ],
+  "patches": [],
+  "excluded_phases": []
+}

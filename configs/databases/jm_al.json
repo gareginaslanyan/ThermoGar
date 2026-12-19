@@ -1,0 +1,56 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "jm_al",
+  "order": 9,
+  "label": "Алюминиевые сплавы — база Al",
+  "database_filename": "Al.tdb",
+  "relative_path": "databases/jmatpro/Al.tdb",
+  "sha256": "385c2011bb266289ca734bf330775be0387649d816ec88460fb6cc42a482c1e6",
+  "size_bytes": 224327,
+  "elements": [
+    "AL",
+    "B",
+    "BI",
+    "C",
+    "CA",
+    "CO",
+    "CR",
+    "CU",
+    "FE",
+    "H",
+    "LA",
+    "LI",
+    "MG",
+    "MN",
+    "MO",
+    "NI",
+    "PB",
+    "SC",
+    "SI",
+    "SN",
+    "SR",
+    "TI",
+    "V",
+    "ZN",
+    "ZR"
+  ],
+  "licenses": [
+    {
+      "name": "JMatPro 7 attribution",
+      "relative_path": "licenses/jmatpro-attribution.txt"
+    }
+  ],
+  "provenance": {
+    "upstream": "JMatPro 7 (Sente Software)",
+    "version": "7",
+    "converted_by": "tools/hser_to_tdb.py",
+    "note": "Разрешено владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе"
+  },
+  "restrictions": [
+    "Без mobility: база содержит только G / L / TC / BMAGN, подвижность не конвертировалась (диффузия и кинетика недоступны).",
+    "H298 и S298 отсутствуют в исходных данных и положены нулями; на расчёт равновесий это не влияет.",
+    "Данные JMatPro 7 разрешены владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе."
+  ],
+  "patches": [],
+  "excluded_phases": []
+}

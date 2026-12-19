@@ -489,6 +489,17 @@ _DISPLAY_LABELS = {
 }
 
 
+def _display_label(key: str) -> str:
+    """Подпись базы для контекста/манифеста; у новых баз — из паспорта.
+
+    До 28-А подписи трёх баз были вписаны вручную; у баз JMatPro (28-А)
+    подпись берётся из паспорта (``passport.label``), чтобы не повторять её
+    здесь второй раз и не менять код при добавлении базы.
+    """
+
+    return _DISPLAY_LABELS.get(key, _CATALOG[key].label)
+
+
 def canonical_release_manifest() -> dict[str, Any]:
     def artifact(spec: _ArtifactSpec) -> dict[str, Any]:
         return spec.evidence().to_dict()
@@ -500,7 +511,7 @@ def canonical_release_manifest() -> dict[str, Any]:
             if item.get("patch_id")
         ]
         return {
-            "display_label": _DISPLAY_LABELS.get(key, passport.label),
+            "display_label": _display_label(key),
             "profile_key": _FE_PROFILE_KEY if key == "fe" else None,
             "patch_id": patches[0] if patches else None,
             "tdb": artifact(_TDB_SPECS[key]),
@@ -692,7 +703,7 @@ def _validate_database_selection(
     database_key: object, profile_key: object
 ) -> tuple[str, str | None]:
     if type(database_key) is not str or database_key not in _TDB_SPECS:
-        _fail(ReasonCode.DATABASE_KEY_REJECTED, "Database key is outside ni/al/fe allowlist.")
+        _fail(ReasonCode.DATABASE_KEY_REJECTED, "Database key is outside the catalog allowlist.")
     if database_key == "fe":
         token = str(profile_key).casefold() if type(profile_key) is str else ""
         if any(part in token for part in ("upstream", "unpatched", "diagnostic", "original")):
@@ -701,7 +712,7 @@ def _validate_database_selection(
             _fail(ReasonCode.PROFILE_KEY_REJECTED, "Fe requires thermogar_patch.")
         return database_key, profile_key
     if profile_key is not None:
-        _fail(ReasonCode.PROFILE_KEY_REJECTED, "Ni/Al do not admit a profile key.")
+        _fail(ReasonCode.PROFILE_KEY_REJECTED, "Only Fe admits a profile key.")
     return database_key, None
 
 
@@ -840,7 +851,7 @@ class BoundDatabaseContext:
         if self.schema != SCHEMA_BOUND_CONTEXT:
             _fail(ReasonCode.SCHEMA_INVALID, "Bound context schema mismatch.")
         _validate_database_selection(self.database_key, self.profile_key)
-        if self.display_label != _DISPLAY_LABELS[self.database_key]:
+        if self.display_label != _display_label(self.database_key):
             _fail(ReasonCode.BINDING_IDENTITY_MISMATCH, "Display label is not catalog-bound.")
         if self.patch_id != (FE_PATCH_ID if self.database_key == "fe" else None):
             _fail(ReasonCode.PATCH_ID_MISMATCH, "Context patch identity mismatch.")
@@ -1050,7 +1061,7 @@ def bind_selected_database(
     provisional = {
         "schema": SCHEMA_BOUND_CONTEXT,
         "database_key": database_key,
-        "display_label": _DISPLAY_LABELS[database_key],
+        "display_label": _display_label(database_key),
         "profile_key": profile_key,
         "patch_id": FE_PATCH_ID if database_key == "fe" else None,
         "tdb": tdb.evidence.to_dict(),
@@ -1064,7 +1075,7 @@ def bind_selected_database(
     context = BoundDatabaseContext(
         schema=SCHEMA_BOUND_CONTEXT,
         database_key=database_key,
-        display_label=_DISPLAY_LABELS[database_key],
+        display_label=_display_label(database_key),
         profile_key=profile_key,
         patch_id=FE_PATCH_ID if database_key == "fe" else None,
         tdb=tdb.evidence,

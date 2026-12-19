@@ -115,8 +115,16 @@ def _read_phase_presets(path: Path) -> dict[str, tuple[str, ...]]:
         )
 
     presets: dict[str, tuple[str, ...]] = {}
-    for database_key in RELEASE_DATABASE_KEYS:
-        names = payload.get(database_key)
+    # 28-А: перебор по ключам файла, а не по RELEASE_DATABASE_KEYS. Быстрый
+    # набор — переопределение, а не обязанность: база без записи в этом файле
+    # получает автонабор (все фазы, кроме исключённых паспортом) в
+    # ``preset_phases``. Прежние ni/al/fe по-прежнему обязаны быть здесь.
+    unknown = sorted(set(payload) - set(RELEASE_DATABASE_KEYS))
+    if unknown:
+        raise PhasePresetError(
+            "Неизвестные базы в быстрых наборах фаз: " + ", ".join(unknown)
+        )
+    for database_key, names in payload.items():
         if not isinstance(names, Sequence) or isinstance(names, (str, bytes)):
             raise PhasePresetError(
                 f"Для базы {database_key} нужен список имён фаз."
@@ -135,11 +143,6 @@ def _read_phase_presets(path: Path) -> dict[str, tuple[str, ...]]:
             cleaned.append(name.strip().upper())
         presets[database_key] = tuple(dict.fromkeys(cleaned))
 
-    unknown = sorted(set(payload) - set(RELEASE_DATABASE_KEYS))
-    if unknown:
-        raise PhasePresetError(
-            "Неизвестные базы в быстрых наборах фаз: " + ", ".join(unknown)
-        )
     return presets
 
 

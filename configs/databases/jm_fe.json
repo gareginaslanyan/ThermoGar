@@ -1,0 +1,52 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "jm_fe",
+  "order": 4,
+  "label": "Железо и сплавы — база Fe",
+  "database_filename": "Fe.tdb",
+  "relative_path": "databases/jmatpro/Fe.tdb",
+  "sha256": "48d25e8db5fdd494c00b2f2d0693fc370e77cd4f19751b0642161126a81dbb9d",
+  "size_bytes": 1319677,
+  "elements": [
+    "AL",
+    "B",
+    "C",
+    "CO",
+    "CR",
+    "CU",
+    "FE",
+    "MG",
+    "MN",
+    "MO",
+    "N",
+    "NB",
+    "NI",
+    "O",
+    "P",
+    "S",
+    "SI",
+    "TA",
+    "TI",
+    "V",
+    "W"
+  ],
+  "licenses": [
+    {
+      "name": "JMatPro 7 attribution",
+      "relative_path": "licenses/jmatpro-attribution.txt"
+    }
+  ],
+  "provenance": {
+    "upstream": "JMatPro 7 (Sente Software)",
+    "version": "7",
+    "converted_by": "tools/hser_to_tdb.py",
+    "note": "Разрешено владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе"
+  },
+  "restrictions": [
+    "Без mobility: база содержит только G / L / TC / BMAGN, подвижность не конвертировалась (диффузия и кинетика недоступны).",
+    "H298 и S298 отсутствуют в исходных данных и положены нулями; на расчёт равновесий это не влияет.",
+    "Данные JMatPro 7 разрешены владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе."
+  ],
+  "patches": [],
+  "excluded_phases": []
+}

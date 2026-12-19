@@ -1,0 +1,42 @@
+{
+  "schema_version": "THERMOGAR-DATABASE-PASSPORT-1",
+  "id": "jm_solder",
+  "order": 14,
+  "label": "Припои — база Solder",
+  "database_filename": "Solder.tdb",
+  "relative_path": "databases/jmatpro/Solder.tdb",
+  "sha256": "ebba1b8d505af2cb13e5a3d0fea322b03b095a581f026249ce9d8b7250c0afa6",
+  "size_bytes": 221868,
+  "elements": [
+    "AG",
+    "AL",
+    "AU",
+    "BI",
+    "CU",
+    "IN",
+    "NI",
+    "PB",
+    "SB",
+    "SN",
+    "ZN"
+  ],
+  "licenses": [
+    {
+      "name": "JMatPro 7 attribution",
+      "relative_path": "licenses/jmatpro-attribution.txt"
+    }
+  ],
+  "provenance": {
+    "upstream": "JMatPro 7 (Sente Software)",
+    "version": "7",
+    "converted_by": "tools/hser_to_tdb.py",
+    "note": "Разрешено владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе"
+  },
+  "restrictions": [
+    "Без mobility: база содержит только G / L / TC / BMAGN, подвижность не конвертировалась (диффузия и кинетика недоступны).",
+    "H298 и S298 отсутствуют в исходных данных и положены нулями; на расчёт равновесий это не влияет.",
+    "Данные JMatPro 7 разрешены владельцем 16.12.2026; атрибуция — в руководстве пользователя, не в интерфейсе."
+  ],
+  "patches": [],
+  "excluded_phases": []
+}

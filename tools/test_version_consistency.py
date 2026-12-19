@@ -41,7 +41,7 @@ if str(ROOT / "app") not in sys.path:
 from thermogar_release_policy import APP_VERSION  # noqa: E402
 
 # Источники нагрузки — packaging/stage_payload.ps1.
-PAYLOAD_TREES = ("app", "configs", "databases/converted", "databases/physical", "licenses", ".streamlit")
+PAYLOAD_TREES = ("app", "configs", "databases/converted", "databases/jmatpro", "databases/physical", "licenses", ".streamlit")
 PAYLOAD_FILES = (
     "packaging/launcher.pyw",
     "packaging/stop.pyw",
@@ -116,7 +116,11 @@ def test_payload_list_is_complete() -> None:
     # 27-З: +app/thermogar_jmatpro_reaus.py и три JSON реаустенитизации
     # JMatPro в configs/jmatpro_reaus/ (reaconfig, reaus_model, _manifest)
     # — 131 -> 135.
-    assert len(payload) == 135, len(payload)
+    # 28-А: +12 файлов databases/jmatpro/ (11 TDB + _manifest.json, дерево
+    # добавлено в нагрузку установщика), +11 паспортов
+    # configs/databases/jm_*.json и +licenses/jmatpro-attribution.txt
+    # — 135 -> 159.
+    assert len(payload) == 159, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

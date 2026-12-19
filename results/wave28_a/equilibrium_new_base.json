@@ -1,0 +1,128 @@
+{
+  "Al": {
+    "system": "Al",
+    "tdb": "databases/jmatpro/Al.tdb",
+    "balance": "AL",
+    "mole_fractions": {
+      "CU": 0.04,
+      "AL": 0.96
+    },
+    "components": [
+      "AL",
+      "CU",
+      "VA"
+    ],
+    "active_phases": [
+      "AL2CU",
+      "AL2CU__THETA_PRIME",
+      "AL3FE",
+      "AL3M_L12",
+      "AL3NI2",
+      "AL6MN",
+      "ALLI",
+      "FCC_A1",
+      "FCC_A1__GP",
+      "FCC_A1__ZN_FCC",
+      "HCP_A3__ZN_HCP",
+      "LIQUID",
+      "LIQUID__LIQ_2",
+      "MGZN2",
+      "MGZN2__MGZN2"
+    ],
+    "results": [
+      {
+        "temperature_k": 773.15,
+        "temperature_c": 500.0,
+        "GM_J_per_mol": -30631.867801510227,
+        "phase_fractions_sum": 0.9999999999996365,
+        "phases": [
+          {
+            "phase": "FCC_A1",
+            "NP": 0.9219966075241361,
+            "X": {
+              "AL": 0.9837841295921034,
+              "CU": 0.016215870407896748
+            }
+          },
+          {
+            "phase": "AL2CU",
+            "NP": 0.07800339247550035,
+            "X": {
+              "AL": 0.6788726528312924,
+              "CU": 0.3211273471687077
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "Ni": {
+    "system": "Ni",
+    "tdb": "databases/jmatpro/Ni.tdb",
+    "balance": "NI",
+    "mole_fractions": {
+      "AL": 0.15,
+      "CR": 0.1,
+      "NI": 0.75
+    },
+    "components": [
+      "AL",
+      "CR",
+      "NI",
+      "VA"
+    ],
+    "active_phases": [
+      "AL3PT5",
+      "ALPT",
+      "ALPT3",
+      "B2_BCC",
+      "BCC_A2",
+      "CUB_A15",
+      "DELTA",
+      "DELTA_PRIME",
+      "ETA",
+      "FCC_A1",
+      "FCC_A1__MC",
+      "FCC_A1__MN",
+      "GAMMA_PRIME",
+      "HCP_A3",
+      "HCP_A3__COBALT_HCP",
+      "HCP_A3__HCP_A3",
+      "L10",
+      "LAVES",
+      "LIQUID",
+      "LIQUID__LIQUID_O",
+      "MB_ORTH",
+      "NI2M",
+      "SIGMA"
+    ],
+    "results": [
+      {
+        "temperature_k": 973.15,
+        "temperature_c": 700.0,
+        "GM_J_per_mol": -67018.50983845594,
+        "phase_fractions_sum": 0.9999999999995811,
+        "phases": [
+          {
+            "phase": "GAMMA_PRIME",
+            "NP": 0.8802960013517354,
+            "X": {
+              "AL": 0.16407380242696654,
+              "CR": 0.09011799007674756,
+              "NI": 0.7458082074962861
+            }
+          },
+          {
+            "phase": "FCC_A1",
+            "NP": 0.1197039986478458,
+            "X": {
+              "AL": 0.04650210391651538,
+              "CR": 0.1726717062741399,
+              "NI": 0.7808261898093449
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
