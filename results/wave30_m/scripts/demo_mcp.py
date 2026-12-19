@@ -121,6 +121,35 @@ def main() -> None:
             print("creep rate_per_s:", creep["rate_per_s"],
                   "rupture_hours:", creep["rupture_hours"])
 
+        flow, is_error = client.call("flow_stress", {
+            "database": "jm_fe", "composition": COMP_316L,
+            "units": "wt", "temperature_c": 900.0,
+            "strain": 0.1, "strain_rate_per_s": 3.33e-5,
+        })
+        print("flow_stress is_error:", is_error)
+        if not is_error:
+            print("flow DDG/DDC:", flow["ddg_mpa"], flow["ddc_mpa"],
+                  "controlling:", flow["controlling_mpa"], flow["mechanism"])
+
+        temper, is_error = client.call("temper", {
+            "database": "jm_fe", "composition": COMP_316L,
+            "units": "wt", "temperature_c": 500.0, "time_h": 1.0,
+        })
+        print("temper is_error:", is_error)
+        if not is_error:
+            print("temper YS/TS/Hv/HRc:", temper["yield_strength_mpa"],
+                  temper["tensile_strength_mpa"], temper["hardness_hv"],
+                  temper["hardness_hrc"])
+
+        sfe, is_error = client.call("sfe_lsw_fatigue", {
+            "database": "jm_fe", "composition": COMP_316L,
+            "units": "wt", "temperature_c": 900.0,
+        })
+        print("sfe_lsw_fatigue is_error:", is_error)
+        if not is_error:
+            print("SFE gamma/DeltaG:", sfe["sfe"]["values"]["sfe_mJ_m2"],
+                  sfe["sfe"]["values"]["delta_g_j_mol"])
+
         bad, is_error = client.call("equilibrium", {
             "database": "no_such_db", "composition": COMP_316L,
             "units": "wt", "temperature_c": 900.0,
