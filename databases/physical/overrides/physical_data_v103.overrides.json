@@ -3,7 +3,7 @@
   "format_version": 1,
   "notice": "ЭТО ПРАВКА ПРОЕКТА ThermoGar, А НЕ ДАННЫЕ ИСТОЧНИКА. Файл physical_data_v103.pdb не изменён ни на байт; перечисленные ниже величины подменяются поверх него при расчёте. Каждая применённая подмена обязана быть видна пользователю в результате расчёта плотности.",
   "enabled": true,
-  "enabled_note": "Включено в волне 11M-2: перекрытие по хрому заполнено и прослеживается до первоисточника самой базы (REF 14). В волне 26-А (BL-82) добавлены плотности шести конечных членов модели HCP_A3 (Fe2C, Fe2N, Cr2C, Mo2N, Ni2C, Ni2N) — оценка из параметров решётки, чтобы у 316L при 400–600 °C вообще появилась плотность. В волне 27 (BL-86) существующая запись базы DP(HCP_A3,CR:N) = D0_MO2C+DTFEBCC (плотность Mo2C) заменена плотностью того же эндмембера по молярному объёму JMatPro 7 Molar_Volume.CDB — оценка модели, не измерение (6680,6 кг/м³ при 25 °C, 6588,4 при 600 °C). Байты physical_data_v103.pdb не менялись. Чтобы считать по чистой базе, см. disable_how внизу файла. В волне 27 (BL-85) существующая запись базы DP(LAVES_PHASE,FE:MO) = 0.66*D0BCC_FE+0.34*D0BCC_MO+DTFEBCC (8675,1 кг/м³ при 25 °C) заменена плотностью того же эндмембера по молярному объёму JMatPro 7 Molar_Volume.CDB — оценка модели, не измерение (9297,3 кг/м³ при 25 °C, 9053,5 при 600 °C); база занижала на 7,5 % против DFT C14 Fe2Mo 9,38 г/см³ (Vasilyev 2021).",
+  "enabled_note": "Включено в волне 11M-2: перекрытие по хрому заполнено и прослеживается до первоисточника самой базы (REF 14). В волне 26-А (BL-82) добавлены плотности шести конечных членов модели HCP_A3 (Fe2C, Fe2N, Cr2C, Mo2N, Ni2C, Ni2N) — оценка из параметров решётки, чтобы у 316L при 400–600 °C вообще появилась плотность. В волне 27 (BL-86) существующая запись базы DP(HCP_A3,CR:N) = D0_MO2C+DTFEBCC (плотность Mo2C) заменена плотностью того же эндмембера по молярному объёму JMatPro 7 Molar_Volume.CDB — оценка модели, не измерение (6680,6 кг/м³ при 25 °C, 6588,4 при 600 °C). Байты physical_data_v103.pdb не менялись. Чтобы считать по чистой базе, см. disable_how внизу файла. В волне 27 (BL-85) существующая запись базы DP(LAVES_PHASE,FE:MO) = 0.66*D0BCC_FE+0.34*D0BCC_MO+DTFEBCC (8675,1 кг/м³ при 25 °C) заменена плотностью того же эндмембера по молярному объёму JMatPro 7 Molar_Volume.CDB — оценка модели, не измерение (9297,3 кг/м³ при 25 °C, 9053,5 при 600 °C); база занижала на 7,5 % против DFT C14 Fe2Mo 9,38 г/см³ (Vasilyev 2021). В волне 28-Д (BL-85) на молярный объём JMatPro 7 Molar_Volume.CDB переведены и остальные конечные члены LAVES_PHASE — семь записей базы (CR:MO, CR:NB, CR:TI, CR:W, FE:NB, FE:TI, FE:W) и две достройки 25-В (NI:MO, SI:MO): ρ(T) = M(A2B)/Vm(T), оценка модели, не измерение. Байты physical_data_v103.pdb не менялись.",
   "applies_to": {
     "file": "databases/physical/original/physical_data_v103.pdb",
     "database_version": "1.03",
@@ -148,7 +148,7 @@
     {
       "id": "laves-nimo-endmember",
       "status": "filled",
-      "status_note": "Заполнено в волне 25-В (BL-50) по решению владельца 11.12.2026. Недостающий конечный член DP(LAVES_PHASE,NI:MO) достраивается формулой самой физической базы. Это ОЦЕНКА, а не измерение: соединения Ni2Mo в структуре фазы Лавеса не существует (реальное Ni2Mo — структура Pt2Mo), поэтому измеренной плотности у такого конечного члена быть не может.",
+      "status_note": "Заполнено в волне 25-В (BL-50) по решению владельца 11.12.2026. Недостающий конечный член достроен формулой самой физической базы (оценка, не измерение). В волне 28-Д (BL-85) заменён более поздней записью laves-nimo-jmatpro-molar-volume по молярному объёму JMatPro 7 Molar_Volume.CDB.",
       "kind": "density_parameter",
       "phase": "LAVES_PHASE",
       "constituents": [
@@ -199,13 +199,13 @@
       },
       "date": "2026-12-11",
       "wave": "25-В (BL-50), решение владельца",
-      "user_message": "Плотность конечного члена NI:MO фазы Лавеса у 18Ni300 достроена ОЦЕНКОЙ, а не измерением: соединения Ni2Mo в структуре Лавеса не существует (реальное Ni2Mo — Pt2Mo), измеренной плотности у такого члена нет. Взята формула самой базы 0,66·D0(Ni)+0,34·D0(Mo)+DTFEBCC = 9361,5 кг/м³ (при 25 °C). После замены FE:MO по JMatPro 7 (волна 27, BL-85) плотность сплава 18Ni300 при 25 °C равна 8232,0 кг/м³, это +1,63 % к паспортным 8,1 г/см³; остаточную разницу объясняет оценка NI:MO и SI:MO по формуле базы, а не измерение.",
+      "user_message": "Плотность конечного члена NI:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES NI:MO (Sente Software Ltd.; запись +2*MVLAVNI+MVLAVMO), а не по линейной формуле прежней оценки 25-В 0,66·D0(Ni)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 9799,4 кг/м³ при 25 °C, 9683,3 при 400 °C, 9614,4 при 600 °C против 9361,5 / 9239,6 / 9168,0 кг/м³ у прежней оценки 25-В. Δ при 25 °C: +438,0 кг/м³ (+4.68 %); при 400 °C +4.80 %, при 600 °C +4.87 %. ρ(T) = 0.213336/(2.16016e-05+4.995507e-10*T+2.3289e-13*T**2-3.92582e-17*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
       "name": "DP(LAVES_PHASE,NI:MO)"
     },
     {
       "id": "laves-simo-endmember",
       "status": "filled",
-      "status_note": "Заполнено в волне 25-В (BL-50) по решению владельца 11.12.2026. Недостающий конечный член DP(LAVES_PHASE,SI:MO) достраивается формулой самой базы. Это ОЦЕНКА: «Si2Mo» в структуре фазы Лавеса не существует (по составу это MoSi2 со структурой C11b), измеренной плотности у конечного члена нет.",
+      "status_note": "Заполнено в волне 25-В (BL-50) по решению владельца 11.12.2026. Недостающий конечный член достроен формулой самой физической базы (оценка, не измерение). В волне 28-Д (BL-85) заменён более поздней записью laves-simo-jmatpro-molar-volume по молярному объёму JMatPro 7 Molar_Volume.CDB.",
       "kind": "density_parameter",
       "phase": "LAVES_PHASE",
       "constituents": [
@@ -253,7 +253,7 @@
       },
       "date": "2026-12-11",
       "wave": "25-В (BL-50), решение владельца",
-      "user_message": "Плотность конечного члена SI:MO фазы Лавеса — ОЦЕНКА по формуле самой базы 0,66·D0(Si)+0,34·D0(Mo)+DTFEBCC = 5015,4 кг/м³, а не измерение: «Si2Mo» в структуре Лавеса не существует, измеренной плотности у него нет. Вклад этого члена в плотность сплава 18Ni300 мал (вес 0,036); итоговая плотность сплава с достройкой 8232,0 кг/м³, +1,63 % к паспортным 8,1 г/см³, и разницу объясняет оценка.",
+      "user_message": "Плотность конечного члена SI:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES SI:MO (Sente Software Ltd.; запись +2*MVLAVSI+MVLAVMO), а не по линейной формуле прежней оценки 25-В 0,66·D0(Si)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 6062,6 кг/м³ при 25 °C, 5937,9 при 400 °C, 5859,0 при 600 °C против 5015,4 / 4893,6 / 4821,9 кг/м³ у прежней оценки 25-В. Δ при 25 °C: +1047,2 кг/м³ (+20.88 %); при 400 °C +21.34 %, при 600 °C +21.51 %. ρ(T) = 0.15212/(2.47762e-05+9.110815e-10*T+4.7867e-13*T**2+4.00858e-17*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе».",
       "name": "DP(LAVES_PHASE,SI:MO)"
     },
     {
@@ -616,8 +616,7 @@
         "Плотность фазы LAVES_PHASE у 18Ni300 при 25–600 °C и вслед за ней плотность сплава"
       ],
       "not_affected": [
-        "Остальные семь записей LAVES_PHASE базы (CR:MO, CR:NB, CR:TI, CR:W, FE:NB, FE:TI, FE:W) — не меняются",
-        "Два дописанных в 25-В конечных члена NI:MO и SI:MO — остаются как есть (оценка по формуле базы)",
+        "Остальные конечные члены LAVES_PHASE в волне 28-Д (BL-85) переведены на JMatPro 7 Molar_Volume.CDB отдельными записями; эта запись их не меняет",
         "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
         "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
       ],
@@ -657,7 +656,565 @@
       },
       "date": "2026-12-17",
       "wave": "27 (BL-85)",
-      "user_message": "Плотность конечного члена FE:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES FE:MO (Sente Software Ltd.; запись +2*MVLAVFE+MVLAVMO), а не по линейной формуле физической базы 0,66·D0(Fe)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 9297,3 кг/м³ при 25 °C, 9138,1 при 400 °C, 9053,5 при 600 °C против 8675,1 / 8553,2 / 8481,6 кг/м³ у базы. JMatPro согласуется с открытым DFT-расчётом C14 Fe2Mo 9,38 г/см³ (Vasilyev 2021, doi:10.1088/1742-6596/1942/1/012017) и экспериментальными параметрами решётки ≈9,2 г/см³; расхождение базы 7,5 % — её референс DP. ρ(T) = 0,20764/(2,20314e-5 + 1,0039523e-9·T + 2,777e-14·T² + 8,5658e-18·T³) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE27_REST_REPORT.md, docs/DATABASES.md §8.9. Остальные конечные члены LAVES_PHASE (NI:MO, SI:MO) по-прежнему оценка по формуле базы. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+      "user_message": "Плотность конечного члена FE:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES FE:MO (Sente Software Ltd.; запись +2*MVLAVFE+MVLAVMO), а не по линейной формуле физической базы 0,66·D0(Fe)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 9297,3 кг/м³ при 25 °C, 9138,1 при 400 °C, 9053,5 при 600 °C против 8675,1 / 8553,2 / 8481,6 кг/м³ у базы. JMatPro согласуется с открытым DFT-расчётом C14 Fe2Mo 9,38 г/см³ (Vasilyev 2021, doi:10.1088/1742-6596/1942/1/012017) и экспериментальными параметрами решётки ≈9,2 г/см³; расхождение базы 7,5 % — её референс DP. ρ(T) = 0,20764/(2,20314e-5 + 1,0039523e-9·T + 2,777e-14·T² + 8,5658e-18·T³) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE27_REST_REPORT.md, docs/DATABASES.md §8.9. Волна 28-Д (BL-85) перевела на JMatPro 7 и остальные конечные члены LAVES_PHASE (CR:MO, CR:NB, CR:TI, CR:W, FE:NB, FE:TI, FE:W, NI:MO, SI:MO); см. docs/DATABASES.md §8.9.2 и tasks/WAVE28_D_OTCHET_RUKOVODITELU.md. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-crmo-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "CR"
+        ],
+        [
+          "MO"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,CR:MO)",
+      "quantity": "Плотность конечного члена CR:MO модели LAVES_PHASE (LAVES 2:1, формульная единица CR2MO). В базе запись есть: 0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC = 8230.25 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли CR2MO), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +3.40 %.",
+      "affects": [
+        "DP(LAVES_PHASE,CR:MO) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит CR в первую подрешётку и MO во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC",
+      "original_note": "Строка 356 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,CR:MO) 2.98150E+02 0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC; 6.00000E+03 N. При 298,15 K 8230.2474, при 673,15 K 8108.3862, при 873,15 K 8036.7484 кг/м³.",
+      "expression": "0.199942/(2.3379e-05+3.307077e-10*T+1.8059e-13*T**2-1.488e-18*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля CR2MO: 2·51.996 + 95.95 = 199.942 г/моль = 0.199942 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,CR:MO;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 CR + 1 MO = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 8510.48 кг/м³; при 673,15 K 8442.43; при 873,15 K 8399.35 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,CR:MO;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.3379e-05], [1, 3.307077e-10], [2, 1.8059e-13], [3, -1.488e-18]]. В CDB запись задана как +2*MVLAVCR+MVLAVMO; polynomial совпадает с 2*MVLAVCR+MVLAVMO (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (CR2MO): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера CR:MO в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[CR],[MO]] и degree 0 — +2*MVLAVCR+MVLAVMO. Полином даёт 8510.48 кг/м³ при 25 °C против 8230.25 кг/м³ у записи базы (+3.40 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC = 8230.25 / 8108.39 / 8036.75 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 8510.48 / 8442.43 / 8399.35; Δ +280.24 кг/м³ (+3.40 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[CR],[MO]], degree 0, raw_expression +2*MVLAVCR+MVLAVMO, polynomial [[0, 2.3379e-05], [1, 3.307077e-10], [2, 1.8059e-13], [3, -1.488e-18]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[CR],[MO]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,CR:MO;0) = +2*MVLAVCR+MVLAVMO = 2.3379e-05+3.307077e-10*T+1.8059e-13*T**2-1.488e-18*T**3 м³/моль; polynomial [[0, 2.3379e-05], [1, 3.307077e-10], [2, 1.8059e-13], [3, -1.488e-18]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVCR=+7.1812E-6+103.4099E-12*T+0.08617E-12*T**2-5.0269E-18*T**3; FUN MVLAVMO=+9.0166E-6+123.8879E-12*T+0.00825E-12*T**2+8.5658E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер CR:MO = CR2MO; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,CR:MO) физической базы.",
+        "пересчёт": "M(CR2MO) = 2·51.996 + 95.95 = 199.942 г/моль = 0.199942 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.3493614327e-05 м³/моль, ρ = 8510.48 кг/м³. При 673,15 K: Vm = 2.3682992924e-05, ρ = 8442.43. При 873,15 K: Vm = 2.3804447071e-05, ρ = 8399.35 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +3.40 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,CR:MO)=0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли CR2MO), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES CR:MO с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена CR:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES CR:MO (Sente Software Ltd.; запись +2*MVLAVCR+MVLAVMO), а не по линейной формуле физической базы 0,66·D0(Cr)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 8510,5 кг/м³ при 25 °C, 8442,4 при 400 °C, 8399,4 при 600 °C против 8230,2 / 8108,4 / 8036,7 кг/м³ у записи базы. Δ при 25 °C: +280,2 кг/м³ (+3.40 %); при 400 °C +4.12 %, при 600 °C +4.51 %. ρ(T) = 0.199942/(2.3379e-05+3.307077e-10*T+1.8059e-13*T**2-1.488e-18*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-crnb-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "CR"
+        ],
+        [
+          "NB"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,CR:NB)",
+      "quantity": "Плотность конечного члена CR:NB модели LAVES_PHASE (LAVES 2:1, формульная единица CR2NB). В базе запись есть: 0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC = 7672.72 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли CR2NB), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +3.06 %.",
+      "affects": [
+        "DP(LAVES_PHASE,CR:NB) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит CR в первую подрешётку и NB во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC",
+      "original_note": "Строка 357 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,CR:NB) 2.98150E+02 0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC; 6.00000E+03 N. При 298,15 K 7672.7154, при 673,15 K 7550.8542, при 873,15 K 7479.2164 кг/м³.",
+      "expression": "0.196898/(2.47597e-05+4.095669e-10*T+2.1601e-13*T**2-1.62922e-17*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля CR2NB: 2·51.996 + 92.906 = 196.898 г/моль = 0.196898 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,CR:NB;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 CR + 1 NB = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 7907.37 кг/м³; при 673,15 K 7835.70; при 873,15 K 7791.41 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,CR:NB;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.47597e-05], [1, 4.095669e-10], [2, 2.1601e-13], [3, -1.62922e-17]]. В CDB запись задана как +2*MVLAVCR+MVLAVNB; polynomial совпадает с 2*MVLAVCR+MVLAVNB (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (CR2NB): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера CR:NB в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[CR],[NB]] и degree 0 — +2*MVLAVCR+MVLAVNB. Полином даёт 7907.37 кг/м³ при 25 °C против 7672.72 кг/м³ у записи базы (+3.06 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC = 7672.72 / 7550.85 / 7479.22 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 7907.37 / 7835.70 / 7791.41; Δ +234.65 кг/м³ (+3.06 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[CR],[NB]], degree 0, raw_expression +2*MVLAVCR+MVLAVNB, polynomial [[0, 2.47597e-05], [1, 4.095669e-10], [2, 2.1601e-13], [3, -1.62922e-17]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[CR],[NB]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,CR:NB;0) = +2*MVLAVCR+MVLAVNB = 2.47597e-05+4.095669e-10*T+2.1601e-13*T**2-1.62922e-17*T**3 м³/моль; polynomial [[0, 2.47597e-05], [1, 4.095669e-10], [2, 2.1601e-13], [3, -1.62922e-17]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVCR=+7.1812E-6+103.4099E-12*T+0.08617E-12*T**2-5.0269E-18*T**3; FUN MVLAVNB=+10.3973E-6+202.7471E-12*T+0.04367E-12*T**2-6.2384E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер CR:NB = CR2NB; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,CR:NB) физической базы.",
+        "пересчёт": "M(CR2NB) = 2·51.996 + 92.906 = 196.898 г/моль = 0.196898 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.4900582438e-05 м³/моль, ρ = 7907.37 кг/м³. При 673,15 K: Vm = 2.5128311240e-05, ρ = 7835.70. При 873,15 K: Vm = 2.5271151984e-05, ρ = 7791.41 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +3.06 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,CR:NB)=0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли CR2NB), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES CR:NB с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена CR:NB фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES CR:NB (Sente Software Ltd.; запись +2*MVLAVCR+MVLAVNB), а не по линейной формуле физической базы 0,66·D0(Cr)+0,34·D0(Nb)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 7907,4 кг/м³ при 25 °C, 7835,7 при 400 °C, 7791,4 при 600 °C против 7672,7 / 7550,9 / 7479,2 кг/м³ у записи базы. Δ при 25 °C: +234,6 кг/м³ (+3.06 %); при 400 °C +3.77 %, при 600 °C +4.17 %. ρ(T) = 0.196898/(2.47597e-05+4.095669e-10*T+2.1601e-13*T**2-1.62922e-17*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-crti-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "CR"
+        ],
+        [
+          "TI"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,CR:TI)",
+      "quantity": "Плотность конечного члена CR:TI модели LAVES_PHASE (LAVES 2:1, формульная единица CR2TI). В базе запись есть: 0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC = 6283.82 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли CR2TI), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C -2.18 %.",
+      "affects": [
+        "DP(LAVES_PHASE,CR:TI) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит CR в первую подрешётку и TI во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC",
+      "original_note": "Строка 358 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,CR:TI) 2.98150E+02 0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC; 6.00000E+03 N. При 298,15 K 6283.8154, при 673,15 K 6161.9542, при 873,15 K 6090.3164 кг/м³.",
+      "expression": "0.151859/(2.45514e-05+4.421851e-10*T+2.4417e-13*T**2-1.8205e-17*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля CR2TI: 2·51.996 + 47.867 = 151.859 г/моль = 0.151859 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,CR:TI;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 CR + 1 TI = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 6147.03 кг/м³; при 673,15 K 6085.52; при 873,15 K 6047.38 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,CR:TI;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.45514e-05], [1, 4.421851e-10], [2, 2.4417e-13], [3, -1.8204999999999998e-17]]. В CDB запись задана как +2*MVLAVCR+MVLAVTI; polynomial совпадает с 2*MVLAVCR+MVLAVTI (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (CR2TI): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера CR:TI в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[CR],[TI]] и degree 0 — +2*MVLAVCR+MVLAVTI. Полином даёт 6147.03 кг/м³ при 25 °C против 6283.82 кг/м³ у записи базы (-2.18 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC = 6283.82 / 6161.95 / 6090.32 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 6147.03 / 6085.52 / 6047.38; Δ -136.79 кг/м³ (-2.18 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[CR],[TI]], degree 0, raw_expression +2*MVLAVCR+MVLAVTI, polynomial [[0, 2.45514e-05], [1, 4.421851e-10], [2, 2.4417e-13], [3, -1.8204999999999998e-17]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[CR],[TI]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,CR:TI;0) = +2*MVLAVCR+MVLAVTI = 2.45514e-05+4.421851e-10*T+2.4417e-13*T**2-1.8205e-17*T**3 м³/моль; polynomial [[0, 2.45514e-05], [1, 4.421851e-10], [2, 2.4417e-13], [3, -1.8204999999999998e-17]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVCR=+7.1812E-6+103.4099E-12*T+0.08617E-12*T**2-5.0269E-18*T**3; FUN MVLAVTI=+10.1890E-6+235.3653E-12*T+0.07183E-12*T**2-8.1512E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер CR:TI = CR2TI; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,CR:TI) физической базы.",
+        "пересчёт": "M(CR2TI) = 2·51.996 + 47.867 = 151.859 г/моль = 0.151859 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.4704460097e-05 м³/моль, ρ = 6147.03 кг/м³. При 673,15 K: Vm = 2.4954144896e-05, ρ = 6085.52. При 873,15 K: Vm = 2.5111528177e-05, ρ = 6047.38 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: -2.18 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,CR:TI)=0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли CR2TI), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES CR:TI с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена CR:TI фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES CR:TI (Sente Software Ltd.; запись +2*MVLAVCR+MVLAVTI), а не по линейной формуле физической базы 0,66·D0(Cr)+0,34·D0(Ti)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 6147,0 кг/м³ при 25 °C, 6085,5 при 400 °C, 6047,4 при 600 °C против 6283,8 / 6162,0 / 6090,3 кг/м³ у записи базы. Δ при 25 °C: -136,8 кг/м³ (-2.18 %); при 400 °C -1.24 %, при 600 °C -0.70 %. ρ(T) = 0.151859/(2.45514e-05+4.421851e-10*T+2.4417e-13*T**2-1.8205e-17*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-crw-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "CR"
+        ],
+        [
+          "W"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,CR:W)",
+      "quantity": "Плотность конечного члена CR:W модели LAVES_PHASE (LAVES 2:1, формульная единица CR2W). В базе запись есть: 0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC = 11303.71 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли CR2W), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +7.75 %.",
+      "affects": [
+        "DP(LAVES_PHASE,CR:W) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит CR в первую подрешётку и W во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC",
+      "original_note": "Строка 359 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,CR:W) 2.98150E+02 0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC; 6.00000E+03 N. При 298,15 K 11303.7114, при 673,15 K 11181.8502, при 873,15 K 11110.2124 кг/м³.",
+      "expression": "0.287832/(2.35203e-05+3.167141e-10*T+1.8745e-13*T**2-8.7717e-18*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля CR2W: 2·51.996 + 183.84 = 287.832 г/моль = 0.287832 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,CR:W;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 CR + 1 W = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 12180.19 кг/м³; при 673,15 K 12085.78; при 873,15 K 12026.12 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,CR:W;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.35203e-05], [1, 3.167141e-10], [2, 1.8745e-13], [3, -8.7717e-18]]. В CDB запись задана как +2*MVLAVCR+MVLAVW; polynomial совпадает с 2*MVLAVCR+MVLAVW (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (CR2W): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера CR:W в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[CR],[W]] и degree 0 — +2*MVLAVCR+MVLAVW. Полином даёт 12180.19 кг/м³ при 25 °C против 11303.71 кг/м³ у записи базы (+7.75 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC = 11303.71 / 11181.85 / 11110.21 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 12180.19 / 12085.78 / 12026.12; Δ +876.48 кг/м³ (+7.75 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[CR],[W]], degree 0, raw_expression +2*MVLAVCR+MVLAVW, polynomial [[0, 2.35203e-05], [1, 3.167141e-10], [2, 1.8745e-13], [3, -8.7717e-18]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[CR],[W]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,CR:W;0) = +2*MVLAVCR+MVLAVW = 2.35203e-05+3.167141e-10*T+1.8745e-13*T**2-8.7717e-18*T**3 м³/моль; polynomial [[0, 2.35203e-05], [1, 3.167141e-10], [2, 1.8745e-13], [3, -8.7717e-18]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVCR=+7.1812E-6+103.4099E-12*T+0.08617E-12*T**2-5.0269E-18*T**3; FUN MVLAVW=+9.1579E-6+109.8943E-12*T+0.01511E-12*T**2+1.2821E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер CR:W = CR2W; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,CR:W) физической базы.",
+        "пересчёт": "M(CR2W) = 2·51.996 + 183.84 = 287.832 г/моль = 0.287832 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.3631158900e-05 м³/моль, ρ = 12180.19 кг/м³. При 673,15 K: Vm = 2.3815759899e-05, ρ = 12085.78. При 873,15 K: Vm = 2.3933909935e-05, ρ = 12026.12 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +7.75 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,CR:W)=0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли CR2W), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES CR:W с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена CR:W фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES CR:W (Sente Software Ltd.; запись +2*MVLAVCR+MVLAVW), а не по линейной формуле физической базы 0,66·D0(Cr)+0,34·D0(W)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 12180,2 кг/м³ при 25 °C, 12085,8 при 400 °C, 12026,1 при 600 °C против 11303,7 / 11181,9 / 11110,2 кг/м³ у записи базы. Δ при 25 °C: +876,5 кг/м³ (+7.75 %); при 400 °C +8.08 %, при 600 °C +8.24 %. ρ(T) = 0.287832/(2.35203e-05+3.167141e-10*T+1.8745e-13*T**2-8.7717e-18*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-fenb-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "FE"
+        ],
+        [
+          "NB"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,FE:NB)",
+      "quantity": "Плотность конечного члена FE:NB модели LAVES_PHASE (LAVES 2:1, формульная единица FE2NB). В базе запись есть: 0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC = 8117.56 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли FE2NB), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +6.17 %.",
+      "affects": [
+        "DP(LAVES_PHASE,FE:NB) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит FE в первую подрешётку и NB во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC",
+      "original_note": "Строка 361 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,FE:NB) 2.98150E+02 0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC; 6.00000E+03 N. При 298,15 K 8117.5554, при 673,15 K 7995.6942, при 873,15 K 7924.0564 кг/м³.",
+      "expression": "0.204596/(2.34121e-05+1.0828115e-09*T+6.319e-14*T**2-6.2384e-18*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля FE2NB: 2·55.845 + 92.906 = 204.596 г/моль = 0.204596 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,FE:NB;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 FE + 1 NB = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 8618.05 кг/м³; при 673,15 K 8465.67; при 873,15 K 8384.54 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,FE:NB;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.34121e-05], [1, 1.0828115e-09], [2, 6.319e-14], [3, -6.2384e-18]]. В CDB запись задана как +2*MVLAVFE+MVLAVNB; polynomial совпадает с 2*MVLAVFE+MVLAVNB (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (FE2NB): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера FE:NB в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[FE],[NB]] и degree 0 — +2*MVLAVFE+MVLAVNB. Полином даёт 8618.05 кг/м³ при 25 °C против 8117.56 кг/м³ у записи базы (+6.17 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC = 8117.56 / 7995.69 / 7924.06 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 8618.05 / 8465.67 / 8384.54; Δ +500.50 кг/м³ (+6.17 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[FE],[NB]], degree 0, raw_expression +2*MVLAVFE+MVLAVNB, polynomial [[0, 2.34121e-05], [1, 1.0828115e-09], [2, 6.319e-14], [3, -6.2384e-18]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[FE],[NB]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,FE:NB;0) = +2*MVLAVFE+MVLAVNB = 2.34121e-05+1.0828115e-09*T+6.319e-14*T**2-6.2384e-18*T**3 м³/моль; polynomial [[0, 2.34121e-05], [1, 1.0828115e-09], [2, 6.319e-14], [3, -6.2384e-18]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVFE=+6.5074E-6+440.0322E-12*T+0.00976E-12*T**2; FUN MVLAVNB=+10.3973E-6+202.7471E-12*T+0.04367E-12*T**2-6.2384E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер FE:NB = FE2NB; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,FE:NB) физической базы.",
+        "пересчёт": "M(FE2NB) = 2·55.845 + 92.906 = 204.596 г/моль = 0.204596 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.3740392084e-05 м³/моль, ρ = 8618.05 кг/м³. При 673,15 K: Vm = 2.4167725036e-05, ρ = 8465.67. При 873,15 K: Vm = 2.4401579555e-05, ρ = 8384.54 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +6.17 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,FE:NB)=0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли FE2NB), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES FE:NB с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена FE:NB фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES FE:NB (Sente Software Ltd.; запись +2*MVLAVFE+MVLAVNB), а не по линейной формуле физической базы 0,66·D0(Fe)+0,34·D0(Nb)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 8618,1 кг/м³ при 25 °C, 8465,7 при 400 °C, 8384,5 при 600 °C против 8117,6 / 7995,7 / 7924,1 кг/м³ у записи базы. Δ при 25 °C: +500,5 кг/м³ (+6.17 %); при 400 °C +5.88 %, при 600 °C +5.81 %. ρ(T) = 0.204596/(2.34121e-05+1.0828115e-09*T+6.319e-14*T**2-6.2384e-18*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-feti-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "FE"
+        ],
+        [
+          "TI"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,FE:TI)",
+      "quantity": "Плотность конечного члена FE:TI модели LAVES_PHASE (LAVES 2:1, формульная единица FE2TI). В базе запись есть: 0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC = 6728.66 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли FE2TI), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +0.72 %.",
+      "affects": [
+        "DP(LAVES_PHASE,FE:TI) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит FE в первую подрешётку и TI во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC",
+      "original_note": "Строка 362 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,FE:TI) 2.98150E+02 0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC; 6.00000E+03 N. При 298,15 K 6728.6554, при 673,15 K 6606.7942, при 873,15 K 6535.1564 кг/м³.",
+      "expression": "0.159557/(2.32038e-05+1.1154297e-09*T+9.135e-14*T**2-8.1512e-18*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля FE2TI: 2·55.845 + 47.867 = 159.557 г/моль = 0.159557 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,FE:TI;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 FE + 1 TI = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 6776.89 кг/м³; при 673,15 K 6649.99; при 873,15 K 6581.85 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,FE:TI;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.32038e-05], [1, 1.1154297e-09], [2, 9.135e-14], [3, -8.1512e-18]]. В CDB запись задана как +2*MVLAVFE+MVLAVTI; polynomial совпадает с 2*MVLAVFE+MVLAVTI (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (FE2TI): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера FE:TI в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[FE],[TI]] и degree 0 — +2*MVLAVFE+MVLAVTI. Полином даёт 6776.89 кг/м³ при 25 °C против 6728.66 кг/м³ у записи базы (+0.72 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC = 6728.66 / 6606.79 / 6535.16 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 6776.89 / 6649.99 / 6581.85; Δ +48.24 кг/м³ (+0.72 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[FE],[TI]], degree 0, raw_expression +2*MVLAVFE+MVLAVTI, polynomial [[0, 2.32038e-05], [1, 1.1154297e-09], [2, 9.135e-14], [3, -8.1512e-18]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[FE],[TI]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,FE:TI;0) = +2*MVLAVFE+MVLAVTI = 2.32038e-05+1.1154297e-09*T+9.135e-14*T**2-8.1512e-18*T**3 м³/моль; polynomial [[0, 2.32038e-05], [1, 1.1154297e-09], [2, 9.135e-14], [3, -8.1512e-18]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVFE=+6.5074E-6+440.0322E-12*T+0.00976E-12*T**2; FUN MVLAVTI=+10.1890E-6+235.3653E-12*T+0.07183E-12*T**2-8.1512E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер FE:TI = FE2TI; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,FE:TI) физической базы.",
+        "пересчёт": "M(FE2TI) = 2·55.845 + 47.867 = 159.557 г/моль = 0.159557 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.3544269743e-05 м³/моль, ρ = 6776.89 кг/м³. При 673,15 K: Vm = 2.3993558692e-05, ρ = 6649.99. При 873,15 K: Vm = 2.4241955749e-05, ρ = 6581.85 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +0.72 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,FE:TI)=0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли FE2TI), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES FE:TI с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена FE:TI фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES FE:TI (Sente Software Ltd.; запись +2*MVLAVFE+MVLAVTI), а не по линейной формуле физической базы 0,66·D0(Fe)+0,34·D0(Ti)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 6776,9 кг/м³ при 25 °C, 6650,0 при 400 °C, 6581,9 при 600 °C против 6728,7 / 6606,8 / 6535,2 кг/м³ у записи базы. Δ при 25 °C: +48,2 кг/м³ (+0.72 %); при 400 °C +0.65 %, при 600 °C +0.71 %. ρ(T) = 0.159557/(2.32038e-05+1.1154297e-09*T+9.135e-14*T**2-8.1512e-18*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-few-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "FE"
+        ],
+        [
+          "W"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,FE:W)",
+      "quantity": "Плотность конечного члена FE:W модели LAVES_PHASE (LAVES 2:1, формульная единица FE2W). В базе запись есть: 0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC = 11748.55 кг/м³ при 25 °C — линейная комбинация плотностей элементов (0,66 и 0,34 — атомные доли FE2W), а не молярный объём соединения. Запись проекта заменяет её плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +11.94 %.",
+      "affects": [
+        "DP(LAVES_PHASE,FE:W) — существующая запись базы; дописанный член той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит FE в первую подрешётку и W во вторую; вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC",
+      "original_note": "Строка 363 physical_data_v103.pdb: PARAMETER DP(LAVES_PHASE,FE:W) 2.98150E+02 0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC; 6.00000E+03 N. При 298,15 K 11748.5514, при 673,15 K 11626.6902, при 873,15 K 11555.0524 кг/м³.",
+      "expression": "0.29553/(2.21727e-05+9.899587e-10*T+3.463e-14*T**2+1.2821e-18*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля FE2W: 2·55.845 + 183.84 = 295.53 г/моль = 0.29553 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,FE:W;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 FE + 1 W = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 13151.64 кг/м³; при 673,15 K 12930.55; при 873,15 K 12813.29 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,FE:W;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.21727e-05], [1, 9.899587e-10], [2, 3.463e-14], [3, 1.2821e-18]]. В CDB запись задана как +2*MVLAVFE+MVLAVW; polynomial совпадает с 2*MVLAVFE+MVLAVW (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (FE2W): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера FE:W в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[FE],[W]] и degree 0 — +2*MVLAVFE+MVLAVW. Полином даёт 13151.64 кг/м³ при 25 °C против 11748.55 кг/м³ у записи базы (+11.94 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC = 11748.55 / 11626.69 / 11555.05 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 13151.64 / 12930.55 / 12813.29; Δ +1403.08 кг/м³ (+11.94 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[FE],[W]], degree 0, raw_expression +2*MVLAVFE+MVLAVW, polynomial [[0, 2.21727e-05], [1, 9.899587e-10], [2, 3.463e-14], [3, 1.2821e-18]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[FE],[W]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,FE:W;0) = +2*MVLAVFE+MVLAVW = 2.21727e-05+9.899587e-10*T+3.463e-14*T**2+1.2821e-18*T**3 м³/моль; polynomial [[0, 2.21727e-05], [1, 9.899587e-10], [2, 3.463e-14], [3, 1.2821e-18]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVFE=+6.5074E-6+440.0322E-12*T+0.00976E-12*T**2; FUN MVLAVW=+9.1579E-6+109.8943E-12*T+0.01511E-12*T**2+1.2821E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер FE:W = FE2W; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1) и у DP(LAVES_PHASE,FE:W) физической базы.",
+        "пересчёт": "M(FE2W) = 2·55.845 + 183.84 = 295.53 г/моль = 0.29553 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.2470968546e-05 м³/моль, ρ = 13151.64 кг/м³. При 673,15 K: Vm = 2.2855173695e-05, ρ = 12930.55. При 873,15 K: Vm = 2.3064337507e-05, ρ = 12813.29 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +11.94 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro.",
+        "почему не формула базы": "DP(LAVES_PHASE,FE:W)=0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC — арифметическая смесь плотностей элементов (0,66 и 0,34 — атомные доли FE2W), а не объёмная модель соединения. JMatPro даёт молярный объём именно этого эндмембера LAVES FE:W с теми же подрешётками 2:1."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена FE:W фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES FE:W (Sente Software Ltd.; запись +2*MVLAVFE+MVLAVW), а не по линейной формуле физической базы 0,66·D0(Fe)+0,34·D0(W)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 13151,6 кг/м³ при 25 °C, 12930,6 при 400 °C, 12813,3 при 600 °C против 11748,6 / 11626,7 / 11555,1 кг/м³ у записи базы. Δ при 25 °C: +1403,1 кг/м³ (+11.94 %); при 400 °C +11.21 %, при 600 °C +10.89 %. ρ(T) = 0.29553/(2.21727e-05+9.899587e-10*T+3.463e-14*T**2+1.2821e-18*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-nimo-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "NI"
+        ],
+        [
+          "MO"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,NI:MO)",
+      "quantity": "Плотность конечного члена NI:MO модели LAVES_PHASE (LAVES 2:1, формульная единица NI2MO). В базе записи нет; в 25-В член был дописан оценкой по формуле базы 0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC = 9361.49 кг/м³ при 25 °C. Запись проекта заменяет эту оценку плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +4.68 %.",
+      "affects": [
+        "DP(LAVES_PHASE,NI:MO) — конечный член, дописанный в 25-В по формуле базы; новая запись той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит NI в первую подрешётку и MO во вторую (у 18Ni300 эта пара есть при 25–600 °C); вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC",
+      "original_note": "Записи в .pdb нет. Конечный член NI:MO дописан в волне 25-В записью laves-nimo-endmember по формуле самой базы: 0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC. При 298,15 K 9361.4874, при 673,15 K 9239.6262, при 873,15 K 9167.9884 кг/м³. В волне 28-Д (BL-85) он заменён этой записью.",
+      "expression": "0.213336/(2.16016e-05+4.995507e-10*T+2.3289e-13*T**2-3.92582e-17*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля NI2MO: 2·58.693 + 95.95 = 213.336 г/моль = 0.213336 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,NI:MO;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 NI + 1 MO = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 9799.45 кг/м³; при 673,15 K 9683.26; при 873,15 K 9614.41 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,NI:MO;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.16016e-05], [1, 4.995507e-10], [2, 2.3289e-13], [3, -3.92582e-17]]. В CDB запись задана как +2*MVLAVNI+MVLAVMO; polynomial совпадает с 2*MVLAVNI+MVLAVMO (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (NI2MO): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера NI:MO в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[NI],[MO]] и degree 0 — +2*MVLAVNI+MVLAVMO. Полином даёт 9799.45 кг/м³ при 25 °C против 9361.49 кг/м³ у прежней оценки 25-В (+4.68 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC = 9361.49 / 9239.63 / 9167.99 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 9799.45 / 9683.26 / 9614.41; Δ +437.96 кг/м³ (+4.68 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[NI],[MO]], degree 0, raw_expression +2*MVLAVNI+MVLAVMO, polynomial [[0, 2.16016e-05], [1, 4.995507e-10], [2, 2.3289e-13], [3, -3.92582e-17]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[NI],[MO]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,NI:MO;0) = +2*MVLAVNI+MVLAVMO = 2.16016e-05+4.995507e-10*T+2.3289e-13*T**2-3.92582e-17*T**3 м³/моль; polynomial [[0, 2.16016e-05], [1, 4.995507e-10], [2, 2.3289e-13], [3, -3.92582e-17]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVNI=+6.2925E-6+187.8314E-12*T+0.11232E-12*T**2-2.3912E-17*T**3; FUN MVLAVMO=+9.0166E-6+123.8879E-12*T+0.00825E-12*T**2+8.5658E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер NI:MO = NI2MO; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Член является гипотетическим эндмембером LAVES (реальное соединение той же стехиометрии имеет другую структуру), но JMatPro задаёт M_V именно для LAVES NI:MO с подрешётками 2:1.",
+        "пересчёт": "M(NI2MO) = 2·58.693 + 95.95 = 213.336 г/моль = 0.213336 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.1770202948e-05 м³/моль, ρ = 9799.45 кг/м³. При 673,15 K: Vm = 2.2031427479e-05, ρ = 9683.26. При 873,15 K: Vm = 2.2189202453e-05, ρ = 9614.41 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +4.68 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro. Соединение в структуре Лавеса не существует как устойчивая фаза (реальное Ni2Mo — Pt2Mo, «Si2Mo» — MoSi2), поэтому речь идёт об оценке гипотетического конечного члена модели.",
+        "почему не формула базы": "Формула 0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC — оценка 25-В по формуле самой базы (арифметическая смесь плотностей элементов, 0,66 и 0,34 — атомные доли NI2MO), а не молярный объём соединения. В физической базе записи DP(LAVES_PHASE,NI:MO) нет; JMatPro даёт молярный объём этого эндмембера LAVES NI:MO."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена NI:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES NI:MO (Sente Software Ltd.; запись +2*MVLAVNI+MVLAVMO), а не по линейной формуле прежней оценки 25-В 0,66·D0(Ni)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 9799,4 кг/м³ при 25 °C, 9683,3 при 400 °C, 9614,4 при 600 °C против 9361,5 / 9239,6 / 9168,0 кг/м³ у прежней оценки 25-В. Δ при 25 °C: +438,0 кг/м³ (+4.68 %); при 400 °C +4.80 %, при 600 °C +4.87 %. ρ(T) = 0.213336/(2.16016e-05+4.995507e-10*T+2.3289e-13*T**2-3.92582e-17*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
+    },
+    {
+      "id": "laves-simo-jmatpro-molar-volume",
+      "status": "filled",
+      "status_note": "Заполнено в волне 28-Д (BL-85).",
+      "kind": "density_parameter",
+      "phase": "LAVES_PHASE",
+      "constituents": [
+        [
+          "SI"
+        ],
+        [
+          "MO"
+        ]
+      ],
+      "order": 0,
+      "name": "DP(LAVES_PHASE,SI:MO)",
+      "quantity": "Плотность конечного члена SI:MO модели LAVES_PHASE (LAVES 2:1, формульная единица SI2MO). В базе записи нет; в 25-В член был дописан оценкой по формуле базы 0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC = 5015.42 кг/м³ при 25 °C. Запись проекта заменяет эту оценку плотностью по молярному объёму JMatPro 7; расхождение при 25 °C +20.88 %.",
+      "affects": [
+        "DP(LAVES_PHASE,SI:MO) — конечный член, дописанный в 25-В по формуле базы; новая запись той же специфичности идёт позже и побеждает при выборе (density_from_site_fractions, «later duplicates win»)",
+        "Плотность фазы LAVES_PHASE у составов, где равновесие ставит SI в первую подрешётку и MO во вторую (у 18Ni300 эта пара есть при 25–600 °C); вслед за ней — плотность сплава"
+      ],
+      "not_affected": [
+        "Остальные конечные члены LAVES_PHASE не меняются этой записью",
+        "Параметры HCP_A3, все прочие DP и функции physical_data_v103.pdb — не меняются",
+        "Байты physical_data_v103.pdb (sha256 4cf81c99…) не меняются: запись живёт только в файле поправок"
+      ],
+      "original_expression": "0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC",
+      "original_note": "Записи в .pdb нет. Конечный член SI:MO дописан в волне 25-В записью laves-simo-endmember по формуле самой базы: 0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC. При 298,15 K 5015.4204, при 673,15 K 4893.5592, при 873,15 K 4821.9214 кг/м³. В волне 28-Д (BL-85) он заменён этой записью.",
+      "expression": "0.15212/(2.47762e-05+9.110815e-10*T+4.7867e-13*T**2+4.00858e-17*T**3)",
+      "expression_grammar": "Тот же язык, что в .pdb: T — температура в кельвинах, + - * / **. Числитель — масса одного моля SI2MO: 2·28.085 + 95.95 = 152.12 г/моль = 0.15212 кг/моль (таблица _ATOMIC_MASSES проекта). Знаменатель — молярный объём JMatPro M_V(LAVES,SI:MO;0) в м³/моль на 1 моль формулы LAVES 2:1 (2 SI + 1 MO = 3 атома). Результат — кг/м³.",
+      "expression_constraints": [
+        "T, K; границы параметра — общие для DP-параметров проекта: 298,15…6000 K.",
+        "При 298,15 K 6062.62 кг/м³; при 673,15 K 5937.87; при 873,15 K 5859.03 кг/м³.",
+        "Коэффициенты — polynomial записи M_V(LAVES,SI:MO;0) из configs/jmatpro_properties/Molar_Volume.json без изменений: [[0, 2.4776200000000002e-05], [1, 9.110815e-10], [2, 4.7867e-13], [3, 4.00858e-17]]. В CDB запись задана как +2*MVLAVSI+MVLAVMO; polynomial совпадает с 2*MVLAVSI+MVLAVMO (проверено).",
+        "Нормализация — на 1 моль формулы LAVES 2:1 (SI2MO): PHASE LAVES U 2 2 1 в CDB; у mc_fe LAVES_PHASE % 2 2 1."
+      ],
+      "estimate": true,
+      "reason": "Волна 27 (BL-85) заменила по JMatPro эндмембер FE:MO; остальные конечные члены LAVES_PHASE оставались на формуле базы. Волна 28-Д (BL-85) продолжает то же решение: для эндмембера SI:MO в Molar_Volume.CDB JMatPro 7 есть ровно одна запись PHASE LAVES U 2 2 1 с constituents [[SI],[MO]] и degree 0 — +2*MVLAVSI+MVLAVMO. Полином даёт 6062.62 кг/м³ при 25 °C против 5015.42 кг/м³ у прежней оценки 25-В (+20.88 %). Это ОЦЕНКА модели JMatPro 7, а не измерение; независимый литературный ориентир в этой волне не привлекался. Формула базы — арифметическая смесь плотностей элементов, а не молярный объём соединения, поэтому заменена молярным объёмом JMatPro.",
+      "evidence": [
+        "results/wave28_d/endmembers_before_after.txt: 0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC = 5015.42 / 4893.56 / 4821.92 кг/м³ при 25 / 400 / 600 °C; JMatPro M_V = 6062.62 / 5937.87 / 5859.03; Δ +1047.20 кг/м³ (+20.88 %) при 25 °C.",
+        "configs/jmatpro_properties/Molar_Volume.json: parameters → phase LAVES, constituents [[SI],[MO]], degree 0, raw_expression +2*MVLAVSI+MVLAVMO, polynomial [[0, 2.4776200000000002e-05], [1, 9.110815e-10], [2, 4.7867e-13], [3, 4.00858e-17]]; PHASE LAVES U 2 2 1 в property_cdb_full.json.",
+        "results/wave28_d/bl85_18ni300.txt: плотность 18Ni300 и LAVES_PHASE до/после поправок волны 28-Д при 25/200/400/600 °C."
+      ],
+      "source": {
+        "источник": {
+          "организация": "Sente Software Ltd., JMatPro 7",
+          "название": "Molar_Volume.CDB — база физических свойств JMatPro 7, свойство M_V (молярный объём), $VERSION V5 (January 2007)",
+          "файл": "dbs/property/Molar_Volume.CDB, 445136 байт, sha256 50530571441fb37f5d07c280fe36be030eeb3b529bae07e951fe1d55c688fcdc",
+          "в_репозитории": "configs/jmatpro_properties/Molar_Volume.json (schema thermogar-jmatpro-property-1, sha256 d1e89d4b10807c8c2901127d3c37c6399ff080c799ad9068f07a49b6df22fd4b), запись parameters: phase LAVES, constituents [[SI],[MO]], degree 0; единицы M_V — m^3/mol",
+          "что_взято": "M_V(LAVES,SI:MO;0) = +2*MVLAVSI+MVLAVMO = 2.47762e-05+9.110815e-10*T+4.7867e-13*T**2+4.00858e-17*T**3 м³/моль; polynomial [[0, 2.4776200000000002e-05], [1, 9.110815e-10], [2, 4.7867e-13], [3, 4.00858e-17]]; из CDB: PHASE LAVES U 2 2 1; FUN MVLAVSI=+7.8798E-6+393.5968E-12*T+0.23521E-12*T**2+1.5760E-17*T**3; FUN MVLAVMO=+9.0166E-6+123.8879E-12*T+0.00825E-12*T**2+8.5658E-18*T**3",
+          "атрибуция": "JMatPro 7, Sente Software Ltd. (commercial physical-property databases dbs/property/*.CDB). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Коэффициенты скопированы без изменений; нормализаций для этой записи нет.",
+          "доступ": "данные JMatPro 7 уже введены в репозиторий волной 27-Б (configs/jmatpro_properties/, tasks/WAVE27_B_REPORT.md §1); sha256 и счётчики сверены с configs/jmatpro_properties/_manifest.json"
+        },
+        "структура": "PHASE LAVES U 2 2 1 — две подрешётки (2:1): эндмембер SI:MO = SI2MO; это та же стехиометрия, что у LAVES_PHASE (PHASE LAVES_PHASE % 2 2 1). Член является гипотетическим эндмембером LAVES (реальное соединение той же стехиометрии имеет другую структуру), но JMatPro задаёт M_V именно для LAVES SI:MO с подрешётками 2:1.",
+        "пересчёт": "M(SI2MO) = 2·28.085 + 95.95 = 152.12 г/моль = 0.15212 кг/моль; ρ(T) = M/Vm(T). При 298,15 K: Vm = 2.5091451981e-05 м³/моль, ρ = 6062.62 кг/м³. При 673,15 K: Vm = 2.5618621865e-05, ρ = 5937.87. При 873,15 K: Vm = 2.5963328855e-05, ρ = 5859.03 кг/м³.",
+        "неопределённость": "Это ОЦЕНКА модели JMatPro 7 (свойство M_V), а не прямое измерение. Независимый литературный или экспериментальный ориентир для этого эндмембера в этой волне не привлекался; отличие от формулы базы при 25 °C: +20.88 %. Формула базы — не измерение, а арифметическая смесь плотностей элементов, поэтому их расхождение не является проверкой точности JMatPro. Соединение в структуре Лавеса не существует как устойчивая фаза (реальное Ni2Mo — Pt2Mo, «Si2Mo» — MoSi2), поэтому речь идёт об оценке гипотетического конечного члена модели.",
+        "почему не формула базы": "Формула 0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC — оценка 25-В по формуле самой базы (арифметическая смесь плотностей элементов, 0,66 и 0,34 — атомные доли SI2MO), а не молярный объём соединения. В физической базе записи DP(LAVES_PHASE,SI:MO) нет; JMatPro даёт молярный объём этого эндмембера LAVES SI:MO."
+      },
+      "date": "2026-12-19",
+      "wave": "28-Д (BL-85)",
+      "user_message": "Плотность конечного члена SI:MO фазы Лавеса посчитана по молярному объёму JMatPro 7 Molar_Volume.CDB для того же эндмембера LAVES SI:MO (Sente Software Ltd.; запись +2*MVLAVSI+MVLAVMO), а не по линейной формуле прежней оценки 25-В 0,66·D0(Si)+0,34·D0(Mo)+DTFEBCC. Это ОЦЕНКА модели JMatPro 7, не измерение: 6062,6 кг/м³ при 25 °C, 5937,9 при 400 °C, 5859,0 при 600 °C против 5015,4 / 4893,6 / 4821,9 кг/м³ у прежней оценки 25-В. Δ при 25 °C: +1047,2 кг/м³ (+20.88 %); при 400 °C +21.34 %, при 600 °C +21.51 %. ρ(T) = 0.15212/(2.47762e-05+9.110815e-10*T+4.7867e-13*T**2+4.00858e-17*T**3) кг/м³. Коэффициенты — configs/jmatpro_properties/Molar_Volume.json; разбор — tasks/WAVE28_D_OTCHET_RUKOVODITELU.md, docs/DATABASES.md §8.9.2. Чтобы считать строго по данным базы, снимите галочку «Применять поправки проекта ThermoGar к физической базе»."
     }
   ],
   "disable_how": "Три независимых способа, любой достаточен: (1) переменная окружения THERMOGAR_PHYSICAL_OVERRIDES=off — отключает все правки целиком; (2) enabled: false в этом файле — отключает все правки этого файла; (3) PhysicalDensityDatabase(path, overrides=None) в коде и тестах."

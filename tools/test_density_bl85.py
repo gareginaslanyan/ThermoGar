@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """BL-85. DP(LAVES_PHASE,FE:MO): формула базы заменена молярным объёмом JMatPro 7.
 
+Волна 27 заменила FE:MO; волна 28-Д (BL-85) перевела на M_V JMatPro 7 и остальные
+девять конечных членов LAVES_PHASE (см. tools/test_density_bl85_rest.py), поэтому
+здесь число записей файла поправок — 21, а проверка «изменился только FE:MO»
+восстанавливает состояние до волны 27 вычитанием записей волны 28-Д.
+
 Проверяется поведение и арифметика, а не факт запуска:
 
 * в файле поправок запись `laves-femo-jmatpro-molar-volume` вида
@@ -17,8 +22,9 @@
 * дописанная запись той же специфичности идёт позже и побеждает запись базы:
   чистый эндмембер FE:MO получает 9297,28 вместо 8675,09 кг/м³ при 25 °C;
 * JMatPro согласуется с DFT (−0,9 %) и кристаллографией (+1,2 %);
-* все прочие функции и параметры физической базы не меняются, NI:MO и SI:MO
-  остаются на формуле базы (9361,49 и 5015,42 кг/м³).
+* все прочие функции и параметры физической базы не меняются; в состоянии
+  «только FE:MO» члены NI:MO и SI:MO ещё на формуле базы (9361,49 и 5015,42 кг/м³),
+  а в штатном файле волны 28-Д они уже по JMatPro (test_density_bl85_rest.py).
 
 Запуск:
     <root>/.venv-windows/Scripts/python.exe -B -X utf8 -m pytest \
@@ -52,6 +58,18 @@ MOLAR_VOLUME_PATH = ROOT / "configs/jmatpro_properties/Molar_Volume.json"
 MANIFEST_PATH = ROOT / "configs/jmatpro_properties/_manifest.json"
 NEW_ID = "laves-femo-jmatpro-molar-volume"
 OLD_ID = "hcp-crn-jmatpro-molar-volume"
+# Записи волны 28-Д (BL-85): остальные девять конечных членов LAVES_PHASE.
+WAVE28_IDS = [
+    "laves-crmo-jmatpro-molar-volume",
+    "laves-crnb-jmatpro-molar-volume",
+    "laves-crti-jmatpro-molar-volume",
+    "laves-crw-jmatpro-molar-volume",
+    "laves-fenb-jmatpro-molar-volume",
+    "laves-feti-jmatpro-molar-volume",
+    "laves-few-jmatpro-molar-volume",
+    "laves-nimo-jmatpro-molar-volume",
+    "laves-simo-jmatpro-molar-volume",
+]
 EXPECTED = {298.15: 9297.2757, 673.15: 9138.1165, 873.15: 9053.4613}
 OLD_BASE = {298.15: 8675.0874, 673.15: 8553.2262, 873.15: 8481.5884}
 DFT_RHO = 9381.9  # кг/м³: Vasilyev 2021, V=147.004 Å³, 8 Fe + 4 Mo, Z=4
@@ -133,9 +151,12 @@ def test_override_names_the_jmatpro_endmember_and_source() -> None:
     assert loaded.phase == "LAVES_PHASE"
     assert loaded.constituents == (("FE",), ("MO",))
     assert loaded.name == "DP(LAVES_PHASE,FE:MO)"
-    assert len(overrides.entries) == 12
-    assert overrides.entries[-1].identifier == NEW_ID
-    # Прежняя запись BL-86 не тронута и остаётся раньше.
+    assert len(overrides.entries) == 21
+    identifiers = [e.identifier for e in overrides.entries]
+    # Запись FE:MO (волна 27) на прежнем месте — 12-я; следом идут девять
+    # записей волны 28-Д. Прежняя запись BL-86 не тронута и остаётся раньше.
+    assert identifiers[11] == NEW_ID
+    assert identifiers[12:] == WAVE28_IDS
     assert any(e.identifier == OLD_ID for e in overrides.entries)
 
 
@@ -272,12 +293,14 @@ def test_appended_record_wins_for_pure_femo_endmember() -> None:
     ]
     assert base_params[0].expression == "0.66*D0BCC_FE+0.34*D0BCC_MO+DTFEBCC"
     assert base_params[1].expression.startswith("0.20764/")
-    # Соседний эндмембер FE:NB — по-прежнему формула базы, не задет.
+    # Соседний эндмембер FE:NB — уже не формула базы: волна 28-Д перевела его
+    # на JMatPro (8618,05); в чистой базе по-прежнему формула базы (8117,56).
     fractions_nb = [{"FE": 1.0}, {"NB": 1.0}]
     d_plain, _, _ = plain.density_from_site_fractions("LAVES_PHASE", fractions_nb, 298.15)
     d_fixed, _, _ = fixed.density_from_site_fractions("LAVES_PHASE", fractions_nb, 298.15)
-    assert d_fixed == d_plain
-    assert d_fixed == pytest.approx(8117.6, abs=1.0)
+    assert d_plain == pytest.approx(8117.56, abs=1.0)
+    assert d_fixed == pytest.approx(8618.05, abs=1.0)
+    assert d_fixed > d_plain
 
 
 def test_source_attribution_is_visible_to_the_user() -> None:
@@ -308,14 +331,31 @@ def test_source_attribution_is_visible_to_the_user() -> None:
 
 
 def test_only_femo_effective_endmember_changes(tmp_path: Path) -> None:
+    """Историческое состояние волны 27: только FE:MO сверх формулы базы.
+
+    Снимок «до волны 27» получается из штатного файла снятием FE:MO и девяти
+    записей волны 28-Д (11 записей), «после» — тот же снимок плюс одна FE:MO.
+    """
+
     document = _raw_document()
-    document["overrides"] = [
-        item for item in document["overrides"] if item["id"] != NEW_ID
-    ]
+    femo_entry = next(item for item in document["overrides"] if item["id"] == NEW_ID)
+    before_document = {
+        **document,
+        "overrides": [
+            item for item in document["overrides"]
+            if item["id"] not in ({NEW_ID} | set(WAVE28_IDS))
+        ],
+    }
+    after_document = {
+        **document,
+        "overrides": before_document["overrides"] + [femo_entry],
+    }
     before_path = tmp_path / "overrides_before_bl85.json"
-    before_path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
+    before_path.write_text(json.dumps(before_document, ensure_ascii=False), encoding="utf-8")
+    after_path = tmp_path / "overrides_after_bl85_only_femo.json"
+    after_path.write_text(json.dumps(after_document, ensure_ascii=False), encoding="utf-8")
     before = PhysicalDensityDatabase(PDB_PATH, overrides=before_path)
-    after = PhysicalDensityDatabase(PDB_PATH)
+    after = PhysicalDensityDatabase(PDB_PATH, overrides=after_path)
     assert len(before.applied_overrides) == 11
     assert len(after.applied_overrides) == 12
 
