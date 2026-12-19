@@ -42,6 +42,8 @@ import thermogar_restricted_fe_core as restricted_fe
 import thermogar_verified_loaders as verified_loaders
 import thermogar_verified_physical as verified_physical
 import thermogar_verified_properties as verified_properties
+import thermogar_jmatpro_properties as jp
+import thermogar_jmatpro_report as jmatpro_report
 from thermogar_release_policy import (
     PHYSICAL_DATABASE_RELATIVE_PATH,
     PHYSICAL_DATABASE_SHA256,
@@ -1369,6 +1371,278 @@ def render_b4b2_strengthening(
         )
 
 
+# ---------------------------------------------------------------------------
+# Свойства JMatPro 7 по текущему равновесию (28-Б)
+# ---------------------------------------------------------------------------
+# Подписи и тексты этого блока — черновики, на согласование владельцу; слово
+# «JMatPro» в экран не выводится (решение владельца 16.12.2026: источник и
+# атрибуция — в руководстве пользователя, интерфейс остаётся чистым).
+
+JMATPRO_PROPERTY_MIN_T_C = 0.0  # 273.15 K — нижняя граница записей CDB
+JMATPRO_PROPERTY_MAX_T_C = 6000.0 - 273.15  # 6000 K — верхняя граница
+
+
+def _jmatpro_below_range_text(temperature_c: float) -> str | None:
+    if float(temperature_c) < JMATPRO_PROPERTY_MIN_T_C - 1e-9:
+        return "Температура ниже диапазона таблиц свойств (0 °C = 273,15 K)."
+    if float(temperature_c) > JMATPRO_PROPERTY_MAX_T_C + 1e-9:
+        return "Температура выше диапазона таблиц свойств (6000 K)."
+    return None
+
+
+def _render_jmatpro_report(
+    report: dict[str, Any],
+    *,
+    grain_size_um: float,
+    phase_mode: str,
+    removed_note: str,
+    run_note: str,
+    sidebar: SidebarContext,
+    services: RunServices,
+    temperature_c: float,
+) -> None:
+    if not report["has_any_data"]:
+        st.info(
+            "Для фаз текущего равновесия в таблицах свойств данных нет "
+            "(нет ни одной фазы с известным свойством)."
+        )
+        return
+    if removed_note:
+        st.warning(removed_note)
+    if run_note:
+        st.caption(str(run_note))
+    st.caption(f"Режим фаз: {phase_mode}")
+
+    alloy_rows = jmatpro_report.alloy_dataframe(report)
+    st.markdown("#### Свойства сплава (правило смеси по мольным долям фаз)")
+    st.dataframe(alloy_rows, width="stretch", hide_index=True, placeholder=EMPTY_CELL_TEXT)
+
+    hall_petch = report["hall_petch"]
+    if hall_petch["k_alloy"] is not None:
+        metric_columns = st.columns(3)
+        metric_columns[0].metric(
+            "Hall–Petch k, МПа·м¹ᐟ²",
+            f'{hall_petch["k_alloy"]:.6g}',
+        )
+        metric_columns[1].metric(
+            "Размер зерна d, мкм",
+            f'{float(grain_size_um):.4g}',
+        )
+        metric_columns[2].metric(
+            "σ_y = k/√d, МПа",
+            "—"
+            if hall_petch["sigma_y_MPa"] is None
+            else f'{hall_petch["sigma_y_MPa"]:.3f}',
+        )
+        st.caption(
+            "σ_y = k/√d — только зернограничный вклад Холла–Петча, "
+            "не полный предел текучести."
+        )
+
+    st.markdown("#### Свойства по фазам")
+    st.dataframe(
+        jmatpro_report.phase_dataframe(report),
+        width="stretch",
+        hide_index=True,
+        placeholder=EMPTY_CELL_TEXT,
+    )
+
+    reasons = jmatpro_report.dash_reasons(report)
+    if reasons:
+        with st.expander("Причины прочерков", expanded=False):
+            for text in reasons:
+                st.caption(text)
+
+    st.caption(
+        "Молярный объём смеси — на моль формульных единиц (M23C6 — 29 атомов), "
+        "не на моль атомов. Теплопроводность — без поправочного слоя. "
+        "Для жидкой фазы E и ν в таблицах — хранимые 0 и 0,5, а не физическая "
+        "модель; объёмный модуль K, вязкость и поверхностное натяжение — только "
+        "для жидкой фазы."
+    )
+
+    _b4b_render_result_downloads(
+        "jmatpro_props",
+        {
+            "Свойства сплава": alloy_rows,
+            "Свойства по фазам": jmatpro_report.phase_dataframe(report),
+            "Причины прочерков": pd.DataFrame(
+                [(text,) for text in reasons],
+                columns=["Причина"],
+            ),
+            "Параметры": pd.DataFrame(
+                [
+                    ("Температура, °C", float(temperature_c)),
+                    ("Режим фаз", phase_mode),
+                    ("Размер зерна d, мкм", float(grain_size_um)),
+                ],
+                columns=["Параметр", "Значение"],
+            ),
+        },
+        file_stem="ThermoGar_jmatpro_properties",
+        history_label="Термофизические свойства по равновесию",
+        history_details={
+            "temperature_c": float(temperature_c),
+            "grain_size_um": float(grain_size_um),
+            "hall_petch_k_mpa_sqrt_m": hall_petch["k_alloy"],
+            "sigma_y_mpa": hall_petch["sigma_y_MPa"],
+        },
+        sidebar=sidebar,
+        services=services,
+    )
+
+
+def render_b4b_jmatpro_properties(
+    context: B4BPhysicalContext,
+    database_key: str,
+    composition_text: str,
+    units: str,
+    balance: str,
+    pressure_pa: float,
+    default_temperature_c: float,
+    physical_overrides: bool = True,
+    *,
+    sidebar: SidebarContext,
+    services: RunServices,
+) -> None:
+    st.markdown("### Термофизические свойства по равновесию")
+    st.caption(
+        "Теплопроводность, молярный объём, модули упругости, коэффициент "
+        "Холла–Петча, вязкость и поверхностное натяжение — по фазам текущего "
+        "равновесия. Источник данных и атрибуция — в руководстве пользователя."
+    )
+    if not jmatpro_report.is_jmatpro_database(database_key):
+        st.info(
+            "Для этой базы данных таблиц физических свойств нет. "
+            "Источник и атрибуция — в руководстве пользователя."
+        )
+        return
+
+    temperature_c = st.number_input(
+        "Температура, °C",
+        value=float(default_temperature_c),
+        step=10.0,
+        key=f"jmatpro_temperature_{database_key}",
+    )
+    grain_size_um = st.number_input(
+        "Размер зерна d, мкм",
+        min_value=1e-6,
+        value=10.0,
+        step=1.0,
+        key=f"jmatpro_grain_{database_key}",
+    )
+    # Черновик блока: набор фаз — автоматический; ручной выбор фаз и
+    # дизайн строки кнопки — отдельная задача дизайна, не этой волны.
+    requested = ()
+    phase_mode = "Автоматически"
+    too_cold = _jmatpro_below_range_text(temperature_c)
+    if too_cold is not None:
+        st.error(too_cold)
+        st.button(
+            "Рассчитать свойства",
+            type="primary",
+            key="jmatpro_props_calculate",
+            disabled=True,
+        )
+        return
+
+    try:
+        inputs = verified_physical.make_physical_inputs(
+            "property_density_single",
+            balance=balance,
+            units=units,
+            composition_pct=parse_composition(composition_text),
+            pressure_pa=float(pressure_pa),
+            temperatures_k=(float(temperature_c) + 273.15,),
+        )
+    except Exception as error:
+        inputs = None
+        services.render_friendly_error(
+            error,
+            context="свойства по равновесию",
+            title="Исходные данные для свойств не приняты.",
+        )
+
+    state_key = "_thermogar_vlb_b4b_result_jmatpro_properties"
+    signature = (
+        database_key,
+        round(float(temperature_c), 9),
+        round(float(grain_size_um), 9),
+        str(composition_text),
+        str(balance),
+        str(units),
+    )
+    calculate_clicked = st.button(
+        "Рассчитать свойства",
+        type="primary",
+        key="jmatpro_props_calculate",
+        disabled=inputs is None,
+    )
+    if calculate_clicked and inputs is not None:
+        try:
+            with st.spinner("Расчёт свойств по равновесию…"):
+                atomic, _mass = verified_physical.composition_fractions(sidebar.db, inputs)
+                components = [element for element, _value in atomic] + ["VA"]
+                calc_phases, removed = verified_physical.buildable_phases(
+                    sidebar.db,
+                    components,
+                    verified_physical.effective_phases(context, requested, sidebar.db),
+                )
+                point = {
+                    "N": 1.0,
+                    "P": float(pressure_pa),
+                    "T": float(temperature_c) + 273.15,
+                    "X": {
+                        element: value
+                        for element, value in atomic
+                        if element != inputs["balance"]
+                    },
+                }
+                run = run_equilibrium_points(
+                    components,
+                    list(calc_phases),
+                    [point],
+                    pdens=500,
+                    capture=("X", "Y"),
+                    progress_text="Точки свойств",
+                    sidebar=sidebar,
+                )
+                snapshot = parallel_ui.snapshot_of(run.results[0])
+                eq_phases = jp.phases_from_pycalphad(sidebar.db, snapshot, components)
+                report = jmatpro_report.build_jmatpro_report(
+                    eq_phases,
+                    float(temperature_c) + 273.15,
+                    grain_size_um=float(grain_size_um),
+                )
+            st.session_state[state_key] = {
+                "signature": signature,
+                "database_key": database_key,
+                "report": report,
+                "phase_mode": phase_mode,
+                "removed_note": verified_physical.excluded_phases_note(removed),
+                "run_note": run.note,
+            }
+        except Exception as error:
+            services.render_friendly_error(error, context="свойства по равновесию")
+
+    state = st.session_state.get(state_key)
+    if (
+        type(state) is dict
+        and state.get("database_key") == database_key
+        and state.get("signature") == signature
+    ):
+        _render_jmatpro_report(
+            state["report"],
+            grain_size_um=float(grain_size_um),
+            phase_mode=state["phase_mode"],
+            removed_note=state.get("removed_note", ""),
+            run_note=state.get("run_note", ""),
+            sidebar=sidebar,
+            services=services,
+            temperature_c=float(temperature_c),
+        )
+
+
 def plot_density_temperature(
     dataframe: pd.DataFrame,
     theme_type: str | None = None,
@@ -1439,6 +1713,7 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
         physical_scan_tab,
         elastic_properties_tab,
         strengthening_tab,
+        jmatpro_properties_tab,
         physical_coverage_tab,
     ) = st.tabs(
         [
@@ -1446,6 +1721,7 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
             "Плотность по T",
             "Упругие свойства",
             "Вклады упрочнения",
+            "Термофизические свойства",
             "Покрытие физической базы",
         ]
     )
@@ -1510,6 +1786,23 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
             render_b4b2_strengthening(
                 b4b_physical_context,
                 database_key,
+                sidebar=SIDEBAR,
+                services=SERVICES,
+            )
+
+    with jmatpro_properties_tab:
+        if b4b_physical_context is None:
+            st.error(PHYSICAL_BINDING_ERROR_TITLE)
+        else:
+            render_b4b_jmatpro_properties(
+                b4b_physical_context,
+                database_key,
+                composition_text,
+                units,
+                balance,
+                float(pressure_pa),
+                float(definition["default_temperature"]),
+                physical_overrides,
                 sidebar=SIDEBAR,
                 services=SERVICES,
             )

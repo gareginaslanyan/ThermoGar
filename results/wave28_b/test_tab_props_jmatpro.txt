@@ -1,0 +1,24 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w28b
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 15 items
+
+tools/test_tab_props_jmatpro.py::test_is_jmatpro_database PASSED         [  6%]
+tools/test_tab_props_jmatpro.py::test_solid_fcc_alloy_properties_and_coverage PASSED [ 13%]
+tools/test_tab_props_jmatpro.py::test_thermal_conductivity_is_par_base_by_default PASSED [ 20%]
+tools/test_tab_props_jmatpro.py::test_liquid_alloy_properties PASSED     [ 26%]
+tools/test_tab_props_jmatpro.py::test_liquid_only_properties_dash_for_solid_phase PASSED [ 33%]
+tools/test_tab_props_jmatpro.py::test_liquid_only_coverage_is_liquid_share PASSED [ 40%]
+tools/test_tab_props_jmatpro.py::test_missing_phases_reported_in_alloy_mixture PASSED [ 46%]
+tools/test_tab_props_jmatpro.py::test_partial_phase_coverage_is_reported PASSED [ 53%]
+tools/test_tab_props_jmatpro.py::test_no_data_base_reports_has_any_data_false PASSED [ 60%]
+tools/test_tab_props_jmatpro.py::test_empty_phase_set_does_not_crash PASSED [ 66%]
+tools/test_tab_props_jmatpro.py::test_hall_petch_sigma_y_from_grain_size PASSED [ 73%]
+tools/test_tab_props_jmatpro.py::test_format_number_dash PASSED          [ 80%]
+tools/test_tab_props_jmatpro.py::test_alloy_dataframe_has_dash_coverage_and_reason PASSED [ 86%]
+tools/test_tab_props_jmatpro.py::test_phase_dataframe_dash_for_liquid_only_on_solid PASSED [ 93%]
+tools/test_tab_props_jmatpro.py::test_dash_reasons_list_solid_phase PASSED [100%]
+
+============================= 15 passed in 2.30s ==============================
