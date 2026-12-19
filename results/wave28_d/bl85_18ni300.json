@@ -1,0 +1,424 @@
+{
+  "marka": "18Ni300",
+  "alloy_X": {
+    "AL": 0.0021365435823375097,
+    "C": 0.0007199427891761388,
+    "CO": 0.08803793637650825,
+    "FE": 0.6882791651415885,
+    "MN": 0.0005246661594764159,
+    "MO": 0.02974035265724042,
+    "NI": 0.1817068560756253,
+    "SI": 0.0010263168762440925,
+    "TI": 0.007828220341803319
+  },
+  "elements": [
+    "AL",
+    "C",
+    "CO",
+    "FE",
+    "MN",
+    "MO",
+    "NI",
+    "SI",
+    "TI"
+  ],
+  "tdb": "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb",
+  "pdens": 50,
+  "temperatures_C": [
+    25,
+    200,
+    400,
+    600
+  ],
+  "before_snapshot": "results/wave28_d/overrides_before_wave28d.json",
+  "before_overrides": [
+    "cr-thermal-expansion",
+    "n-solid-solution",
+    "laves-nimo-endmember",
+    "laves-simo-endmember",
+    "hcp-fe2c-endmember",
+    "hcp-fe2n-endmember",
+    "hcp-cr2c-endmember",
+    "hcp-mo2n-endmember",
+    "hcp-ni2c-endmember",
+    "hcp-ni2n-endmember",
+    "hcp-crn-jmatpro-molar-volume",
+    "laves-femo-jmatpro-molar-volume"
+  ],
+  "after_overrides": [
+    "cr-thermal-expansion",
+    "n-solid-solution",
+    "laves-nimo-endmember",
+    "laves-simo-endmember",
+    "hcp-fe2c-endmember",
+    "hcp-fe2n-endmember",
+    "hcp-cr2c-endmember",
+    "hcp-mo2n-endmember",
+    "hcp-ni2c-endmember",
+    "hcp-ni2n-endmember",
+    "hcp-crn-jmatpro-molar-volume",
+    "laves-femo-jmatpro-molar-volume",
+    "laves-crmo-jmatpro-molar-volume",
+    "laves-crnb-jmatpro-molar-volume",
+    "laves-crti-jmatpro-molar-volume",
+    "laves-crw-jmatpro-molar-volume",
+    "laves-fenb-jmatpro-molar-volume",
+    "laves-feti-jmatpro-molar-volume",
+    "laves-few-jmatpro-molar-volume",
+    "laves-nimo-jmatpro-molar-volume",
+    "laves-simo-jmatpro-molar-volume"
+  ],
+  "new_overrides": [
+    "laves-crmo-jmatpro-molar-volume",
+    "laves-crnb-jmatpro-molar-volume",
+    "laves-crti-jmatpro-molar-volume",
+    "laves-crw-jmatpro-molar-volume",
+    "laves-fenb-jmatpro-molar-volume",
+    "laves-feti-jmatpro-molar-volume",
+    "laves-few-jmatpro-molar-volume",
+    "laves-nimo-jmatpro-molar-volume",
+    "laves-simo-jmatpro-molar-volume"
+  ],
+  "points": [
+    {
+      "T_C": 25,
+      "T_K": 298.15,
+      "seconds_equilibrium": 43.59425900000497,
+      "density_before_kg_m3": 8231.957965115462,
+      "density_after_kg_m3": 8240.097398968692,
+      "delta_kg_m3": 8.139433853230003,
+      "delta_pct": 0.09887603760518893,
+      "coverage_mole_before": 100.0,
+      "coverage_mole_after": 100.0,
+      "coverage_mass_before": 100.0,
+      "coverage_mass_after": 100.0,
+      "laves_mass_pct": 5.10003635644381,
+      "laves_mole_pct": 4.256848009697296,
+      "laves_density_before_kg_m3": 9085.136890829044,
+      "laves_density_after_kg_m3": 9283.578306818476,
+      "laves_delta_kg_m3": 198.44141598943133,
+      "laves_delta_pct": 2.184242443168327,
+      "laves_status_after": "оценка эндмемберов модели",
+      "quality_label_after": "с оценкой по правилу смеси для 3.82 % мольной доли фаз",
+      "phase_density_changes": [
+        {
+          "phase": "LAVES_PHASE",
+          "before": 9085.136890829044,
+          "after": 9283.578306818476,
+          "delta": 198.44141598943133
+        }
+      ],
+      "single_override_on_before": {
+        "laves-crmo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crnb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crw-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-fenb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-feti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-few-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8231.957965115462,
+          "laves_density_kg_m3": 9085.136890829044,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-nimo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8236.56940452851,
+          "laves_density_kg_m3": 9196.558789697037,
+          "delta_alloy_vs_before_kg_m3": 4.611439413049084,
+          "delta_pct_vs_before": 0.05601874344585145
+        },
+        "laves-simo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8235.482009353105,
+          "laves_density_kg_m3": 9170.050858151559,
+          "delta_alloy_vs_before_kg_m3": 3.5240442376434657,
+          "delta_pct_vs_before": 0.04280930797482263
+        }
+      }
+    },
+    {
+      "T_C": 200,
+      "T_K": 473.15,
+      "seconds_equilibrium": 40.317903199989814,
+      "density_before_kg_m3": 8198.716746878881,
+      "density_after_kg_m3": 8205.172177509914,
+      "delta_kg_m3": 6.455430631032868,
+      "delta_pct": 0.07873708569685611,
+      "coverage_mole_before": 100.0,
+      "coverage_mole_after": 100.0,
+      "coverage_mass_before": 100.0,
+      "coverage_mass_after": 100.0,
+      "laves_mass_pct": 3.508861521005591,
+      "laves_mole_pct": 2.9436987291125023,
+      "laves_density_before_kg_m3": 8914.173045241309,
+      "laves_density_after_kg_m3": 9136.91711705719,
+      "laves_delta_kg_m3": 222.7440718158814,
+      "laves_delta_pct": 2.498763157114059,
+      "laves_status_after": "оценка эндмемберов модели",
+      "quality_label_after": "с оценкой по правилу смеси для 4.64 % мольной доли фаз",
+      "phase_density_changes": [
+        {
+          "phase": "LAVES_PHASE",
+          "before": 8914.173045241309,
+          "after": 9136.91711705719,
+          "delta": 222.7440718158814
+        }
+      ],
+      "single_override_on_before": {
+        "laves-crmo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crnb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crw-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-fenb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-feti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-few-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8198.716746878881,
+          "laves_density_kg_m3": 8914.173045241309,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-nimo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8201.607619118065,
+          "laves_density_kg_m3": 9012.607999042146,
+          "delta_alloy_vs_before_kg_m3": 2.8908722391843185,
+          "delta_pct_vs_before": 0.03526005749967531
+        },
+        "laves-simo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8202.278792323264,
+          "laves_density_kg_m3": 9035.763287391293,
+          "delta_alloy_vs_before_kg_m3": 3.5620454443833296,
+          "delta_pct_vs_before": 0.043446377699774
+        }
+      }
+    },
+    {
+      "T_C": 400,
+      "T_K": 673.15,
+      "seconds_equilibrium": 43.034908200002974,
+      "density_before_kg_m3": 8174.892738748799,
+      "density_after_kg_m3": 8180.657839027783,
+      "delta_kg_m3": 5.765100278983482,
+      "delta_pct": 0.07052202962440912,
+      "coverage_mole_before": 100.0,
+      "coverage_mole_after": 100.0,
+      "coverage_mass_before": 100.0,
+      "coverage_mass_after": 100.0,
+      "laves_mass_pct": 2.73835225136844,
+      "laves_mole_pct": 2.3072670574257037,
+      "laves_density_before_kg_m3": 8744.052158581839,
+      "laves_density_after_kg_m3": 8991.563565827835,
+      "laves_delta_kg_m3": 247.51140724599645,
+      "laves_delta_pct": 2.830625924424268,
+      "laves_status_after": "оценка эндмемберов модели",
+      "quality_label_after": "с оценкой по правилу смеси для 4.31 % мольной доли фаз",
+      "phase_density_changes": [
+        {
+          "phase": "LAVES_PHASE",
+          "before": 8744.052158581839,
+          "after": 8991.563565827835,
+          "delta": 247.51140724599645
+        }
+      ],
+      "single_override_on_before": {
+        "laves-crmo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748799,
+          "laves_density_kg_m3": 8744.052158581839,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crnb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748799,
+          "laves_density_kg_m3": 8744.052158581839,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748799,
+          "laves_density_kg_m3": 8744.052158581839,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crw-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748799,
+          "laves_density_kg_m3": 8744.052158581839,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-fenb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748799,
+          "laves_density_kg_m3": 8744.052158581839,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-feti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748806,
+          "laves_density_kg_m3": 8744.052158582079,
+          "delta_alloy_vs_before_kg_m3": 6.366462912410498e-12,
+          "delta_pct_vs_before": 8.881784197001252e-14
+        },
+        "laves-few-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8174.892738748799,
+          "laves_density_kg_m3": 8744.052158581839,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-nimo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8177.040029506827,
+          "laves_density_kg_m3": 8834.672680253543,
+          "delta_alloy_vs_before_kg_m3": 2.1472907580273386,
+          "delta_pct_vs_before": 0.026266898253601845
+        },
+        "laves-simo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8178.5086480255195,
+          "laves_density_kg_m3": 8897.712984725364,
+          "delta_alloy_vs_before_kg_m3": 3.615909276720231,
+          "delta_pct_vs_before": 0.04423188648801091
+        }
+      }
+    },
+    {
+      "T_C": 600,
+      "T_K": 873.15,
+      "seconds_equilibrium": 44.70615009998437,
+      "density_before_kg_m3": 8170.01468214349,
+      "density_after_kg_m3": 8175.193306295376,
+      "delta_kg_m3": 5.178624151885742,
+      "delta_pct": 0.06338573862301189,
+      "coverage_mole_before": 100.0,
+      "coverage_mole_after": 100.0,
+      "coverage_mass_before": 99.99999999999999,
+      "coverage_mass_after": 99.99999999999999,
+      "laves_mass_pct": 2.1002352781223657,
+      "laves_mole_pct": 1.7787654477843362,
+      "laves_density_before_kg_m3": 8553.867248118699,
+      "laves_density_after_kg_m3": 8832.79135656632,
+      "laves_delta_kg_m3": 278.9241084476216,
+      "laves_delta_pct": 3.2607953847888727,
+      "laves_status_after": "оценка эндмемберов модели",
+      "quality_label_after": "с оценкой по правилу смеси для 4.24 % мольной доли фаз",
+      "phase_density_changes": [
+        {
+          "phase": "LAVES_PHASE",
+          "before": 8553.867248118699,
+          "after": 8832.79135656632,
+          "delta": 278.9241084476216
+        }
+      ],
+      "single_override_on_before": {
+        "laves-crmo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468214349,
+          "laves_density_kg_m3": 8553.867248118699,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crnb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468214349,
+          "laves_density_kg_m3": 8553.867248118699,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468214349,
+          "laves_density_kg_m3": 8553.867248118699,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-crw-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468214349,
+          "laves_density_kg_m3": 8553.867248118699,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-fenb-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468214349,
+          "laves_density_kg_m3": 8553.867248118699,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-feti-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468217777,
+          "laves_density_kg_m3": 8553.867249907838,
+          "delta_alloy_vs_before_kg_m3": 3.427976480452344e-08,
+          "delta_pct_vs_before": 4.1957548546633916e-10
+        },
+        "laves-few-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8170.01468214349,
+          "laves_density_kg_m3": 8553.867248118699,
+          "delta_alloy_vs_before_kg_m3": 0.0,
+          "delta_pct_vs_before": 0.0
+        },
+        "laves-nimo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8171.601563539898,
+          "laves_density_kg_m3": 8637.4845771045,
+          "delta_alloy_vs_before_kg_m3": 1.586881396407989,
+          "delta_pct_vs_before": 0.019423238000748633
+        },
+        "laves-simo-jmatpro-molar-volume": {
+          "alloy_density_kg_m3": 8173.605029699115,
+          "laves_density_kg_m3": 8745.368977962085,
+          "delta_alloy_vs_before_kg_m3": 3.590347555625158,
+          "delta_pct_vs_before": 0.04394542354340114
+        }
+      }
+    }
+  ]
+}

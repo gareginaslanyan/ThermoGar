@@ -1,0 +1,56 @@
+BL-85, волна 28-Д. 18Ni300 (состав 25-В), mc_fe_v2062_with_mobility, полный набор фаз, pdens=50
+«До» — снимок поправок волны 27 (12 записей); «после» — штатный файл волны 28-Д (21 запись).
+
+ T, °C  ρ сплава до ρ сплава после   Δ, кг/м³    Δ, %  ρ LAVES до ρ LAVES после   Δ LAVES LAVES масс.% покрытие, %
+    25      8231.96        8240.10      +8.14  +0.099     9085.14       9283.58   +198.44        5.100     100.000
+   200      8198.72        8205.17      +6.46  +0.079     8914.17       9136.92   +222.74        3.509     100.000
+   400      8174.89        8180.66      +5.77  +0.071     8744.05       8991.56   +247.51        2.738     100.000
+   600      8170.01        8175.19      +5.18  +0.063     8553.87       8832.79   +278.92        2.100     100.000
+
+Вклад одной новой записи поверх состояния волны 27 (плотность сплава/LAVES, кг/м³):
+  T=25 °C (до 8231.96 / 9085.14):
+    laves-crmo-jmatpro-molar-volume           8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-crnb-jmatpro-molar-volume           8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-crti-jmatpro-molar-volume           8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-crw-jmatpro-molar-volume            8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-fenb-jmatpro-molar-volume           8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-feti-jmatpro-molar-volume           8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-few-jmatpro-molar-volume            8231.96 /    9085.14  Δ сплава +0.00 (+0.000 %)
+    laves-nimo-jmatpro-molar-volume           8236.57 /    9196.56  Δ сплава +4.61 (+0.056 %)
+    laves-simo-jmatpro-molar-volume           8235.48 /    9170.05  Δ сплава +3.52 (+0.043 %)
+  T=200 °C (до 8198.72 / 8914.17):
+    laves-crmo-jmatpro-molar-volume           8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-crnb-jmatpro-molar-volume           8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-crti-jmatpro-molar-volume           8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-crw-jmatpro-molar-volume            8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-fenb-jmatpro-molar-volume           8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-feti-jmatpro-molar-volume           8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-few-jmatpro-molar-volume            8198.72 /    8914.17  Δ сплава +0.00 (+0.000 %)
+    laves-nimo-jmatpro-molar-volume           8201.61 /    9012.61  Δ сплава +2.89 (+0.035 %)
+    laves-simo-jmatpro-molar-volume           8202.28 /    9035.76  Δ сплава +3.56 (+0.043 %)
+  T=400 °C (до 8174.89 / 8744.05):
+    laves-crmo-jmatpro-molar-volume           8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-crnb-jmatpro-molar-volume           8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-crti-jmatpro-molar-volume           8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-crw-jmatpro-molar-volume            8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-fenb-jmatpro-molar-volume           8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-feti-jmatpro-molar-volume           8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-few-jmatpro-molar-volume            8174.89 /    8744.05  Δ сплава +0.00 (+0.000 %)
+    laves-nimo-jmatpro-molar-volume           8177.04 /    8834.67  Δ сплава +2.15 (+0.026 %)
+    laves-simo-jmatpro-molar-volume           8178.51 /    8897.71  Δ сплава +3.62 (+0.044 %)
+  T=600 °C (до 8170.01 / 8553.87):
+    laves-crmo-jmatpro-molar-volume           8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-crnb-jmatpro-molar-volume           8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-crti-jmatpro-molar-volume           8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-crw-jmatpro-molar-volume            8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-fenb-jmatpro-molar-volume           8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-feti-jmatpro-molar-volume           8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-few-jmatpro-molar-volume            8170.01 /    8553.87  Δ сплава +0.00 (+0.000 %)
+    laves-nimo-jmatpro-molar-volume           8171.60 /    8637.48  Δ сплава +1.59 (+0.019 %)
+    laves-simo-jmatpro-molar-volume           8173.61 /    8745.37  Δ сплава +3.59 (+0.044 %)
+
+Изменения плотностей фаз (до -> после):
+  T=25 °C: [{'phase': 'LAVES_PHASE', 'before': 9085.136890829044, 'after': 9283.578306818476, 'delta': 198.44141598943133}]
+  T=200 °C: [{'phase': 'LAVES_PHASE', 'before': 8914.173045241309, 'after': 9136.91711705719, 'delta': 222.7440718158814}]
+  T=400 °C: [{'phase': 'LAVES_PHASE', 'before': 8744.052158581839, 'after': 8991.563565827835, 'delta': 247.51140724599645}]
+  T=600 °C: [{'phase': 'LAVES_PHASE', 'before': 8553.867248118699, 'after': 8832.79135656632, 'delta': 278.9241084476216}]

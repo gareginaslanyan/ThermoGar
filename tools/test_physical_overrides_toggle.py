@@ -47,10 +47,11 @@ SINGLE_STATE = "_thermogar_vlb_b4b_result_property_density_single"
 SCAN_STATE = "_thermogar_vlb_b4b_result_property_density_temperature"
 USER_OFF_PREFIX = "Поправки проекта ThermoGar к физической базе выключены: плотность посчитана строго по данным базы"
 CR_OVERRIDE_PREFIX = "Плотность хрома посчитана по поправке проекта ThermoGar"
-# Волны 25-В, 26-А и 27 (BL-86, BL-85): заполненных поправок проекта стало
-# двенадцать (хром, азот, два конечных члена LAVES_PHASE, шесть членов HCP_A3,
-# замена DP(HCP_A3,CR:N) и замена DP(LAVES_PHASE,FE:MO) на молярный объём
-# JMatPro 7), поэтому перед
+# Волны 25-В, 26-А, 27 (BL-86, BL-85) и 28-Д (BL-85): заполненных поправок
+# проекта стало двадцать одна (хром, азот, два конечных члена LAVES_PHASE,
+# шесть членов HCP_A3, замена DP(HCP_A3,CR:N), замена DP(LAVES_PHASE,FE:MO),
+# ещё девять конечных членов LAVES_PHASE по молярному объёму JMatPro 7),
+# поэтому перед
 # прочими строками результата идут тексты поправок. Проверки «остальное от
 # галочки не зависит» сравнивают warnings без них — тексты берутся у самого
 # разбора файла поправок (25-В), чтобы список не пришлось править при каждой
@@ -123,6 +124,7 @@ def test_user_switch_matches_plain_database_and_names_the_override() -> None:
     # LAVES_PHASE), 26-А — шесть конечных членов HCP_A3, волна 27 (BL-86) —
     # замену существующей записи DP(HCP_A3,CR:N) молярным объёмом JMatPro,
     # волна 27 (BL-85) — замену DP(LAVES_PHASE,FE:MO) молярным объёмом JMatPro.
+    # волна 28-Д (BL-85) — ещё девять конечных членов LAVES_PHASE по JMatPro.
     # Порядок — как в файле поправок: сперва подмена FUNCTION, затем
     # функция-добавка, затем дописанные конечные члены.
     suppressed = [entry.name for entry in user_off.suppressed_overrides]
@@ -140,13 +142,31 @@ def test_user_switch_matches_plain_database_and_names_the_override() -> None:
         "DP(HCP_A3,MO:N)",
         "DP(HCP_A3,NI:C)",
         "DP(HCP_A3,NI:N)",
+        "DP(LAVES_PHASE,CR:MO)",
+        "DP(LAVES_PHASE,CR:NB)",
+        "DP(LAVES_PHASE,CR:TI)",
+        "DP(LAVES_PHASE,CR:W)",
         "DP(LAVES_PHASE,FE:MO)",
+        "DP(LAVES_PHASE,FE:NB)",
+        "DP(LAVES_PHASE,FE:TI)",
+        "DP(LAVES_PHASE,FE:W)",
+        "DP(LAVES_PHASE,NI:MO)",
+        "DP(LAVES_PHASE,SI:MO)",
     ], suppressed
     assert suppressed[10:] == [
         "DP(HCP_A3,CR:N)",
         "DP(LAVES_PHASE,FE:MO)",
+        "DP(LAVES_PHASE,CR:MO)",
+        "DP(LAVES_PHASE,CR:NB)",
+        "DP(LAVES_PHASE,CR:TI)",
+        "DP(LAVES_PHASE,CR:W)",
+        "DP(LAVES_PHASE,FE:NB)",
+        "DP(LAVES_PHASE,FE:TI)",
+        "DP(LAVES_PHASE,FE:W)",
+        "DP(LAVES_PHASE,NI:MO)",
+        "DP(LAVES_PHASE,SI:MO)",
     ], suppressed
-    assert len(suppressed) == 12, suppressed
+    assert len(suppressed) == 21, suppressed
 
     notes = user_off.override_notes
     assert len(notes) == 1

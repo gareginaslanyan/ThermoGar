@@ -12,11 +12,12 @@
   выпадала целиком из-за 0,019 доли азота в межузельной подрешётке; после —
   покрытие 100 % и закреплённое число;
 * плотности фаз, у которых модель была и до, и после, не меняются ни на бит;
-* у 18Ni300 `LAVES_PHASE` достроена **оценкой** по формуле самой базы
-  (решение владельца 11.12.2026): покрытие 100 %, статус фазы — «оценка
-  эндмемберов модели»; с выключенными поправками плотности нет. Волна 27
-  (BL-85) заменила запись базы `FE:MO` молярным объёмом JMatPro 7, поэтому
-  плотность сплава при 25 °C стала 8231,96 кг/м³ (было 8213,57);
+* у 18Ni300 `LAVES_PHASE` достроена **оценкой** (решение владельца 11.12.2026):
+  покрытие 100 %, статус фазы — «оценка эндмемберов модели»; с выключенными
+  поправками плотности нет. Волна 27 (BL-85) заменила запись базы `FE:MO`
+  молярным объёмом JMatPro 7 (8231,96 кг/м³ при 25 °C), волна 28-Д (BL-85) —
+  и остальные девять конечных членов `LAVES_PHASE` по M_V JMatPro 7: плотность
+  сплава при 25 °C стала **8240,10 кг/м³**;
 * у 316L при 400 °C остаётся вторая дыра — `HCP_A3` с углеродом и азотом
   (`BL-82`).
 
@@ -54,10 +55,14 @@ FE_TDB = ROOT / "databases/converted/fe/mc_fe_v2062_with_mobility.thermogar.tdb"
 NITROGEN_DENSITY = 2735.7
 
 # Записи, которые волна 25-В добавила в файл поправок; «до волны» — файл без них.
+# Волна 28-Д (BL-85) заменила оба члена NI:MO/SI:MO JMatPro-записями; их тоже
+# снимаем, иначе «до волны 25-В» NI:MO и SI:MO остались бы покрыты.
 WAVE_RECORDS = {
     "n-solid-solution",
     "laves-nimo-endmember",
     "laves-simo-endmember",
+    "laves-nimo-jmatpro-molar-volume",
+    "laves-simo-jmatpro-molar-volume",
 }
 
 # Составы — те же, что у марок «Лилит» (`tasks/lilith_16A/marki_16A.csv`),
@@ -115,7 +120,8 @@ def _equilibrium(marka: str, temperature_k: float) -> tuple[Any, list[str]]:
 
 @pytest.fixture(scope="module")
 def before_overrides(tmp_path_factory) -> Path:
-    """Файл поправок «до волны»: штатный файл без трёх записей волны 25-В.
+    """Файл поправок «до волны»: штатный файл без записей волны 25-В (и их
+    JMatPro-замен 28-Д для NI:MO/SI:MO).
 
     Убираются и азот, и оба конечных члена `LAVES_PHASE`: «до волны» — это
     состояние `main`, где была только хромовая поправка.
@@ -288,8 +294,9 @@ def test_18ni300_is_covered_by_an_estimated_endmember(before_overrides: Path) ->
     assert after.mole_coverage_pct == pytest.approx(100.0, abs=0.01)
     assert after.mass_coverage_pct == pytest.approx(100.0, abs=0.01)
     assert after.missing_table.empty
-    # 25-В: 8213,57; волна 27 (BL-85, замена FE:MO по JMatPro 7): 8231,96.
-    assert after.alloy_density_kg_m3 == pytest.approx(8231.96, rel=5.0e-5)
+    # 25-В: 8213,57; волна 27 (BL-85, FE:MO по JMatPro 7): 8231,96;
+    # волна 28-Д (BL-85, остальные девять LAVES-эндмемберов по JMatPro 7): 8240,10.
+    assert after.alloy_density_kg_m3 == pytest.approx(8240.10, rel=5.0e-5)
     row = after.phase_table.set_index("Фаза").loc["LAVES_PHASE"]
     assert row["Статус данных"] == "оценка эндмемберов модели"
     assert "оценка по формуле физической базы" in row["Примечание"]
@@ -301,27 +308,35 @@ def test_18ni300_is_covered_by_an_estimated_endmember(before_overrides: Path) ->
     message = next(
         entry.user_message for entry in _physical().applied_overrides
         if entry.identifier == "laves-nimo-endmember")
-    assert "ОЦЕНКОЙ, а не измерением" in message
-    assert "8232,0" in message and "+1,63" in message
+    assert "ОЦЕНКА модели JMatPro 7, не измерение" in message
+    assert "9799,4" in message and "+2*MVLAVNI+MVLAVMO" in message
 
 
-def test_18ni300_endmember_values_follow_the_base_formula() -> None:
-    """Числа конечных членов — та самая формула базы, а не подгонка."""
+def test_18ni300_endmember_values_follow_jmatpro_molar_volume() -> None:
+    """После волны 28-Д NI:MO и SI:MO — молярный объём JMatPro 7, не формула базы."""
 
     pdb = _physical()
     parameters = {
         tuple(parameter.constituent_array): parameter
         for parameter in pdb.parameters_by_phase["LAVES_PHASE"]
     }
-    assert pdb.parameter_value(parameters[(("NI",), ("MO",))], 298.15) == (
-        pytest.approx(9361.49, rel=1.0e-5))
-    assert pdb.parameter_value(parameters[(("SI",), ("MO",))], 298.15) == (
-        pytest.approx(5015.42, rel=1.0e-5))
-    # Формула записана в файле поправок буквально, без числа-константы.
-    assert parameters[(("NI",), ("MO",))].expression == (
-        "0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC")
-    assert parameters[(("SI",), ("MO",))].expression == (
-        "0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC")
+    # В разборе остаются обе записи: прежняя оценка 25-В и JMatPro-запись позже.
+    assert len(list(pdb.parameters_by_phase["LAVES_PHASE"])) >= 10
+    ni_mo = [p for p in pdb.parameters_by_phase["LAVES_PHASE"]
+             if p.constituent_array == (("NI",), ("MO",))]
+    si_mo = [p for p in pdb.parameters_by_phase["LAVES_PHASE"]
+             if p.constituent_array == (("SI",), ("MO",))]
+    assert len(ni_mo) == 2 and len(si_mo) == 2
+    assert ni_mo[0].expression == "0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC"
+    assert si_mo[0].expression == "0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC"
+    assert ni_mo[-1].expression == (
+        "0.213336/(2.16016e-05+4.995507e-10*T+2.3289e-13*T**2"
+        "-3.92582e-17*T**3)")
+    assert si_mo[-1].expression == (
+        "0.15212/(2.47762e-05+9.110815e-10*T+4.7867e-13*T**2"
+        "+4.00858e-17*T**3)")
+    assert pdb.parameter_value(ni_mo[-1], 298.15) == pytest.approx(9799.45, rel=1.0e-5)
+    assert pdb.parameter_value(si_mo[-1], 298.15) == pytest.approx(6062.62, rel=1.0e-5)
 
 
 def test_316l_second_hole_is_hcp_a3_with_interstitials() -> None:

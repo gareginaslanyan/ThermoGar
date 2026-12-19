@@ -120,8 +120,9 @@ def test_override_names_the_jmatpro_endmember_and_source() -> None:
     assert loaded.phase == "HCP_A3"
     assert loaded.constituents == (("CR",), ("N",))
     assert loaded.name == "DP(HCP_A3,CR:N)"
-    # 12-я запись — BL-85 (LAVES_PHASE FE:MO, волна 27), к BL-86 не относится.
-    assert len(overrides.entries) == 12
+    # 12-я запись — BL-85 (LAVES_PHASE FE:MO, волна 27); в волне 28-Д (BL-85)
+    # добавлены ещё девять конечных членов LAVES_PHASE — всего 21 запись.
+    assert len(overrides.entries) == 21
 
 
 def test_config_coefficients_match_the_pinned_manifest_and_file_hash() -> None:
@@ -258,9 +259,11 @@ def test_only_crn_effective_endmember_changes(tmp_path: Path) -> None:
     before_path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
     before = PhysicalDensityDatabase(PDB_PATH, overrides=before_path)
     after = PhysicalDensityDatabase(PDB_PATH)
-    # before — без записи BL-86 (11 записей: 10 прежних + BL-85), after — 12.
-    assert len(before.applied_overrides) == 11
-    assert len(after.applied_overrides) == 12
+    # before — штатный файл волны 28-Д без записи BL-86 (20 записей),
+    # after — 21 запись (добавлена ровно одна запись CR:N; остальные, включая
+    # девять LAVES-записей волны 28-Д, присутствуют в обоих состояниях).
+    assert len(before.applied_overrides) == 20
+    assert len(after.applied_overrides) == 21
 
     # Все функции: те же выражения и те же значения.
     assert set(before.functions) == set(after.functions)

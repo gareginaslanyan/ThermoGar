@@ -1,0 +1,872 @@
+{
+  "wave": "28-Д (BL-85)",
+  "temperatures_C": [
+    25,
+    200,
+    400,
+    600
+  ],
+  "before_snapshot": "results/wave28_d/overrides_before_wave28d.json",
+  "records": [
+    {
+      "endmember": "CR:MO",
+      "pair": [
+        "CR",
+        "MO"
+      ],
+      "formula": "CR2MO",
+      "molar_mass_g_mol": 199.942,
+      "molar_mass_kg_mol": 0.199942,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVCR+MVLAVMO",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.3379e-05
+        ],
+        [
+          1,
+          3.307077e-10
+        ],
+        [
+          2,
+          1.8059e-13
+        ],
+        [
+          3,
+          -1.488e-18
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_CR+0.34*D0BCC_MO+DTFEBCC",
+      "after_expression": "0.199942/(2.3379e-05+3.307077e-10*T+1.8059e-13*T**2-1.488e-18*T**3)",
+      "override_id": "laves-crmo-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.3493614326606282e-05,
+          "rho_jmatpro_kg_m3": 8510.482772911093,
+          "rho_before_wave28d_kg_m3": 8230.247356110707,
+          "rho_after_wave28d_kg_m3": 8510.482772911093,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8230.247356110707,
+          "delta_after_before_kg_m3": 280.2354168003858,
+          "delta_pct": 3.4049452546808245
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.357574558245313e-05,
+          "rho_jmatpro_kg_m3": 8480.834648504695,
+          "rho_before_wave28d_kg_m3": 8175.401286514207,
+          "rho_after_wave28d_kg_m3": 8480.834648504695,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8175.401286514207,
+          "delta_after_before_kg_m3": 305.43336199048827,
+          "delta_pct": 3.736004524870462
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.3682992924229522e-05,
+          "rho_jmatpro_kg_m3": 8442.429579727821,
+          "rho_before_wave28d_kg_m3": 8108.386219118207,
+          "rho_after_wave28d_kg_m3": 8442.429579727821,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8108.386219118207,
+          "delta_after_before_kg_m3": 334.04336060961396,
+          "delta_pct": 4.119726806081281
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.3804447070677914e-05,
+          "rho_jmatpro_kg_m3": 8399.354935922314,
+          "rho_before_wave28d_kg_m3": 8036.748383722207,
+          "rho_after_wave28d_kg_m3": 8399.354935922314,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8036.748383722207,
+          "delta_after_before_kg_m3": 362.6065522001072,
+          "delta_pct": 4.511856473378439
+        }
+      ]
+    },
+    {
+      "endmember": "CR:NB",
+      "pair": [
+        "CR",
+        "NB"
+      ],
+      "formula": "CR2NB",
+      "molar_mass_g_mol": 196.89800000000002,
+      "molar_mass_kg_mol": 0.19689800000000002,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVCR+MVLAVNB",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.47597e-05
+        ],
+        [
+          1,
+          4.095669e-10
+        ],
+        [
+          2,
+          2.1601e-13
+        ],
+        [
+          3,
+          -1.62922e-17
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_CR+0.34*D0BCC_NB+DTFEBCC",
+      "after_expression": "0.196898/(2.47597e-05+4.095669e-10*T+2.1601e-13*T**2-1.62922e-17*T**3)",
+      "override_id": "laves-crnb-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.4900582437902235e-05,
+          "rho_jmatpro_kg_m3": 7907.365238987069,
+          "rho_before_wave28d_kg_m3": 7672.715356110707,
+          "rho_after_wave28d_kg_m3": 7907.365238987068,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 7672.715356110707,
+          "delta_after_before_kg_m3": 234.6498828763606,
+          "delta_pct": 3.058237820454024
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.5000119193125748e-05,
+          "rho_jmatpro_kg_m3": 7875.8824499581115,
+          "rho_before_wave28d_kg_m3": 7617.869286514207,
+          "rho_after_wave28d_kg_m3": 7875.882449958111,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 7617.869286514207,
+          "delta_after_before_kg_m3": 258.013163443904,
+          "delta_pct": 3.3869465823030076
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.5128311239688015e-05,
+          "rho_jmatpro_kg_m3": 7835.7036460538775,
+          "rho_before_wave28d_kg_m3": 7550.854219118207,
+          "rho_after_wave28d_kg_m3": 7835.703646053877,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 7550.854219118207,
+          "delta_after_before_kg_m3": 284.8494269356697,
+          "delta_pct": 3.7724132749702877
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.527115198358708e-05,
+          "rho_jmatpro_kg_m3": 7791.413708717349,
+          "rho_before_wave28d_kg_m3": 7479.216383722207,
+          "rho_after_wave28d_kg_m3": 7791.4137087173485,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 7479.216383722207,
+          "delta_after_before_kg_m3": 312.19732499514157,
+          "delta_pct": 4.174198324768463
+        }
+      ]
+    },
+    {
+      "endmember": "CR:TI",
+      "pair": [
+        "CR",
+        "TI"
+      ],
+      "formula": "CR2TI",
+      "molar_mass_g_mol": 151.859,
+      "molar_mass_kg_mol": 0.15185900000000002,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVCR+MVLAVTI",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.45514e-05
+        ],
+        [
+          1,
+          4.421851e-10
+        ],
+        [
+          2,
+          2.4417e-13
+        ],
+        [
+          3,
+          -1.8204999999999998e-17
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_CR+0.34*D0HCP_TI+DTFEBCC",
+      "after_expression": "0.151859/(2.45514e-05+4.421851e-10*T+2.4417e-13*T**2-1.8205e-17*T**3)",
+      "override_id": "laves-crti-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.4704460096973642e-05,
+          "rho_jmatpro_kg_m3": 6147.027678560889,
+          "rho_before_wave28d_kg_m3": 6283.8153561107065,
+          "rho_after_wave28d_kg_m3": 6147.0276785608885,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 6283.8153561107065,
+          "delta_after_before_kg_m3": -136.787677549818,
+          "delta_pct": -2.176825221587686
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.4813354087198135e-05,
+          "rho_jmatpro_kg_m3": 6120.051302469749,
+          "rho_before_wave28d_kg_m3": 6228.969286514206,
+          "rho_after_wave28d_kg_m3": 6120.051302469748,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 6228.969286514206,
+          "delta_after_before_kg_m3": -108.91798404445763,
+          "delta_pct": -1.7485715378347755
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.495414489582167e-05,
+          "rho_jmatpro_kg_m3": 6085.522089976616,
+          "rho_before_wave28d_kg_m3": 6161.954219118206,
+          "rho_after_wave28d_kg_m3": 6085.5220899766155,
+          "rho_after_minus_jmatpro": -9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": 6161.954219118206,
+          "delta_after_before_kg_m3": -76.43212914159085,
+          "delta_pct": -1.2403878124321532
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.51115281774652e-05,
+          "rho_jmatpro_kg_m3": 6047.381860904688,
+          "rho_before_wave28d_kg_m3": 6090.316383722206,
+          "rho_after_wave28d_kg_m3": 6047.381860904687,
+          "rho_after_minus_jmatpro": -1.8189894035458565e-12,
+          "rho_pdb_base_formula_kg_m3": 6090.316383722206,
+          "delta_after_before_kg_m3": -42.93452281751979,
+          "delta_pct": -0.7049637508532824
+        }
+      ]
+    },
+    {
+      "endmember": "CR:W",
+      "pair": [
+        "CR",
+        "W"
+      ],
+      "formula": "CR2W",
+      "molar_mass_g_mol": 287.832,
+      "molar_mass_kg_mol": 0.287832,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVCR+MVLAVW",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.35203e-05
+        ],
+        [
+          1,
+          3.167141e-10
+        ],
+        [
+          2,
+          1.8745e-13
+        ],
+        [
+          3,
+          -8.7717e-18
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_CR+0.34*D0BCC_W+DTFEBCC",
+      "after_expression": "0.287832/(2.35203e-05+3.167141e-10*T+1.8745e-13*T**2-8.7717e-18*T**3)",
+      "override_id": "laves-crw-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.3631158899563285e-05,
+          "rho_jmatpro_kg_m3": 12180.189775005882,
+          "rho_before_wave28d_kg_m3": 11303.711356110707,
+          "rho_after_wave28d_kg_m3": 12180.189775005882,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 11303.711356110707,
+          "delta_after_before_kg_m3": 876.4784188951744,
+          "delta_pct": 7.7538995050626225
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.3711188742664307e-05,
+          "rho_jmatpro_kg_m3": 12139.07928125487,
+          "rho_before_wave28d_kg_m3": 11248.865286514207,
+          "rho_after_wave28d_kg_m3": 12139.07928125487,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 11248.865286514207,
+          "delta_after_before_kg_m3": 890.2139947406631,
+          "delta_pct": 7.9138115006844645
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.381575989933917e-05,
+          "rho_jmatpro_kg_m3": 12085.778543979468,
+          "rho_before_wave28d_kg_m3": 11181.850219118207,
+          "rho_after_wave28d_kg_m3": 12085.778543979468,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 11181.850219118207,
+          "delta_after_before_kg_m3": 903.928324861261,
+          "delta_pct": 8.08388868700607
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.3933909935248833e-05,
+          "rho_jmatpro_kg_m3": 12026.116952002623,
+          "rho_before_wave28d_kg_m3": 11110.212383722206,
+          "rho_after_wave28d_kg_m3": 12026.116952002623,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 11110.212383722206,
+          "delta_after_before_kg_m3": 915.9045682804172,
+          "delta_pct": 8.243807918760648
+        }
+      ]
+    },
+    {
+      "endmember": "FE:MO",
+      "pair": [
+        "FE",
+        "MO"
+      ],
+      "formula": "FE2MO",
+      "molar_mass_g_mol": 207.64,
+      "molar_mass_kg_mol": 0.20764,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVFE+MVLAVMO",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.20314e-05
+        ],
+        [
+          1,
+          1.0039523e-09
+        ],
+        [
+          2,
+          2.7769999999999998e-14
+        ],
+        [
+          3,
+          8.5658e-18
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.20764/(2.20314e-5+1.0039523e-9*T+2.777e-14*T**2+8.5658e-18*T**3)",
+      "after_expression": "0.20764/(2.20314e-5+1.0039523e-9*T+2.777e-14*T**2+8.5658e-18*T**3)",
+      "override_id": "laves-femo-jmatpro-molar-volume",
+      "changed_in_wave28d": false,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.2333423972901296e-05,
+          "rho_jmatpro_kg_m3": 9297.275699952865,
+          "rho_before_wave28d_kg_m3": 9297.275699952865,
+          "rho_after_wave28d_kg_m3": 9297.275699952865,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8675.087356110707,
+          "delta_after_before_kg_m3": 0.0,
+          "delta_pct": 0.0
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.251354425457604e-05,
+          "rho_jmatpro_kg_m3": 9222.892568672107,
+          "rho_before_wave28d_kg_m3": 9222.892568672107,
+          "rho_after_wave28d_kg_m3": 9222.892568672107,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8620.241286514207,
+          "delta_after_before_kg_m3": 0.0,
+          "delta_pct": 0.0
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.272240672029721e-05,
+          "rho_jmatpro_kg_m3": 9138.116510101974,
+          "rho_before_wave28d_kg_m3": 9138.116510101974,
+          "rho_after_wave28d_kg_m3": 9138.116510101974,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8553.226219118207,
+          "delta_after_before_kg_m3": 0.0,
+          "delta_pct": 0.0
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.293487464240318e-05,
+          "rho_jmatpro_kg_m3": 9053.461300202813,
+          "rho_before_wave28d_kg_m3": 9053.461300202813,
+          "rho_after_wave28d_kg_m3": 9053.461300202813,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8481.588383722206,
+          "delta_after_before_kg_m3": 0.0,
+          "delta_pct": 0.0
+        }
+      ]
+    },
+    {
+      "endmember": "FE:NB",
+      "pair": [
+        "FE",
+        "NB"
+      ],
+      "formula": "FE2NB",
+      "molar_mass_g_mol": 204.596,
+      "molar_mass_kg_mol": 0.204596,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVFE+MVLAVNB",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.34121e-05
+        ],
+        [
+          1,
+          1.0828115e-09
+        ],
+        [
+          2,
+          6.319e-14
+        ],
+        [
+          3,
+          -6.2384e-18
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_FE+0.34*D0BCC_NB+DTFEBCC",
+      "after_expression": "0.204596/(2.34121e-05+1.0828115e-09*T+6.319e-14*T**2-6.2384e-18*T**3)",
+      "override_id": "laves-fenb-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.3740392084197242e-05,
+          "rho_jmatpro_kg_m3": 8618.054801891374,
+          "rho_before_wave28d_kg_m3": 8117.555356110707,
+          "rho_after_wave28d_kg_m3": 8618.054801891374,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8117.555356110707,
+          "delta_after_before_kg_m3": 500.499445780667,
+          "delta_pct": 6.165642534287152
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.3937917865248658e-05,
+          "rho_jmatpro_kg_m3": 8546.942184015834,
+          "rho_before_wave28d_kg_m3": 8062.709286514207,
+          "rho_after_wave28d_kg_m3": 8546.942184015834,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 8062.709286514207,
+          "delta_after_before_kg_m3": 484.2328975016271,
+          "delta_pct": 6.0058335268463825
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.41677250357557e-05,
+          "rho_jmatpro_kg_m3": 8465.670628795388,
+          "rho_before_wave28d_kg_m3": 7995.694219118207,
+          "rho_after_wave28d_kg_m3": 8465.670628795388,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 7995.694219118207,
+          "delta_after_before_kg_m3": 469.9764096771805,
+          "delta_pct": 5.877868722811308
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.4401579555312347e-05,
+          "rho_jmatpro_kg_m3": 8384.539186745327,
+          "rho_before_wave28d_kg_m3": 7924.056383722207,
+          "rho_after_wave28d_kg_m3": 8384.539186745327,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 7924.056383722207,
+          "delta_after_before_kg_m3": 460.48280302312014,
+          "delta_pct": 5.811200485259738
+        }
+      ]
+    },
+    {
+      "endmember": "FE:TI",
+      "pair": [
+        "FE",
+        "TI"
+      ],
+      "formula": "FE2TI",
+      "molar_mass_g_mol": 159.557,
+      "molar_mass_kg_mol": 0.159557,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVFE+MVLAVTI",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.32038e-05
+        ],
+        [
+          1,
+          1.1154297e-09
+        ],
+        [
+          2,
+          9.135e-14
+        ],
+        [
+          3,
+          -8.1512e-18
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_FE+0.34*D0HCP_TI+DTFEBCC",
+      "after_expression": "0.159557/(2.32038e-05+1.1154297e-09*T+9.135e-14*T**2-8.1512e-18*T**3)",
+      "override_id": "laves-feti-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.354426974326865e-05,
+          "rho_jmatpro_kg_m3": 6776.893135350594,
+          "rho_before_wave28d_kg_m3": 6728.655356110707,
+          "rho_after_wave28d_kg_m3": 6776.893135350594,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 6728.655356110707,
+          "delta_after_before_kg_m3": 48.23777923988746,
+          "delta_pct": 0.7169007281087714
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.375115275932105e-05,
+          "rho_jmatpro_kg_m3": 6717.8634071722045,
+          "rho_before_wave28d_kg_m3": 6673.809286514206,
+          "rho_after_wave28d_kg_m3": 6717.8634071722045,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 6673.809286514206,
+          "delta_after_before_kg_m3": 44.05412065799828,
+          "delta_pct": 0.6601045784604409
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.3993558691889358e-05,
+          "rho_jmatpro_kg_m3": 6649.993110606628,
+          "rho_before_wave28d_kg_m3": 6606.7942191182065,
+          "rho_after_wave28d_kg_m3": 6649.993110606628,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 6606.7942191182065,
+          "delta_after_before_kg_m3": 43.198891488421395,
+          "delta_pct": 0.6538555622546349
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.4241955749190474e-05,
+          "rho_jmatpro_kg_m3": 6581.853446594472,
+          "rho_before_wave28d_kg_m3": 6535.156383722207,
+          "rho_after_wave28d_kg_m3": 6581.853446594472,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": 6535.156383722207,
+          "delta_after_before_kg_m3": 46.69706287226563,
+          "delta_pct": 0.7145515750560882
+        }
+      ]
+    },
+    {
+      "endmember": "FE:W",
+      "pair": [
+        "FE",
+        "W"
+      ],
+      "formula": "FE2W",
+      "molar_mass_g_mol": 295.53,
+      "molar_mass_kg_mol": 0.29552999999999996,
+      "in_pdb": true,
+      "jmatpro_raw_expression": "+2*MVLAVFE+MVLAVW",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.21727e-05
+        ],
+        [
+          1,
+          9.899587e-10
+        ],
+        [
+          2,
+          3.463e-14
+        ],
+        [
+          3,
+          1.2821e-18
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0BCC_FE+0.34*D0BCC_W+DTFEBCC",
+      "after_expression": "0.29553/(2.21727e-05+9.899587e-10*T+3.463e-14*T**2+1.2821e-18*T**3)",
+      "override_id": "laves-few-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.2470968545858292e-05,
+          "rho_jmatpro_kg_m3": 13151.63604972738,
+          "rho_before_wave28d_kg_m3": 11748.551356110707,
+          "rho_after_wave28d_kg_m3": 13151.636049727382,
+          "rho_after_minus_jmatpro": 1.8189894035458565e-12,
+          "rho_pdb_base_formula_kg_m3": 11748.551356110707,
+          "delta_after_before_kg_m3": 1403.0846936166745,
+          "delta_pct": 11.942618720280752
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.2648987414787217e-05,
+          "rho_jmatpro_kg_m3": 13048.265451684274,
+          "rho_before_wave28d_kg_m3": 11693.705286514207,
+          "rho_after_wave28d_kg_m3": 13048.265451684276,
+          "rho_after_minus_jmatpro": 1.8189894035458565e-12,
+          "rho_pdb_base_formula_kg_m3": 11693.705286514207,
+          "delta_after_before_kg_m3": 1354.560165170069,
+          "delta_pct": 11.583669435659694
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.2855173695406857e-05,
+          "rho_jmatpro_kg_m3": 12930.55147768979,
+          "rho_before_wave28d_kg_m3": 11626.690219118207,
+          "rho_after_wave28d_kg_m3": 12930.551477689793,
+          "rho_after_minus_jmatpro": 1.8189894035458565e-12,
+          "rho_pdb_base_formula_kg_m3": 11626.690219118207,
+          "delta_after_before_kg_m3": 1303.8612585715855,
+          "delta_pct": 11.214380309433182
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.30643375069741e-05,
+          "rho_jmatpro_kg_m3": 12813.288043094184,
+          "rho_before_wave28d_kg_m3": 11555.052383722206,
+          "rho_after_wave28d_kg_m3": 12813.288043094186,
+          "rho_after_minus_jmatpro": 1.8189894035458565e-12,
+          "rho_pdb_base_formula_kg_m3": 11555.052383722206,
+          "delta_after_before_kg_m3": 1258.2356593719796,
+          "delta_pct": 10.889051971278608
+        }
+      ]
+    },
+    {
+      "endmember": "NI:MO",
+      "pair": [
+        "NI",
+        "MO"
+      ],
+      "formula": "NI2MO",
+      "molar_mass_g_mol": 213.336,
+      "molar_mass_kg_mol": 0.21333600000000003,
+      "in_pdb": false,
+      "jmatpro_raw_expression": "+2*MVLAVNI+MVLAVMO",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.16016e-05
+        ],
+        [
+          1,
+          4.995507e-10
+        ],
+        [
+          2,
+          2.3289e-13
+        ],
+        [
+          3,
+          -3.92582e-17
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0FCC_NI+0.34*D0BCC_MO+DTFEBCC",
+      "after_expression": "0.213336/(2.16016e-05+4.995507e-10*T+2.3289e-13*T**2-3.92582e-17*T**3)",
+      "override_id": "laves-nimo-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.177020294776542e-05,
+          "rho_jmatpro_kg_m3": 9799.449298284913,
+          "rho_before_wave28d_kg_m3": 9361.487356110707,
+          "rho_after_wave28d_kg_m3": 9799.449298284913,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 437.96194217420634,
+          "delta_pct": 4.678337164962643
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.1885941306580904e-05,
+          "rho_jmatpro_kg_m3": 9747.62734723463,
+          "rho_before_wave28d_kg_m3": 9306.641286514207,
+          "rho_after_wave28d_kg_m3": 9747.62734723463,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 440.98606072042276,
+          "delta_pct": 4.738401826655059
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.2031427478631492e-05,
+          "rho_jmatpro_kg_m3": 9683.258164134702,
+          "rho_before_wave28d_kg_m3": 9239.626219118207,
+          "rho_after_wave28d_kg_m3": 9683.2581641347,
+          "rho_after_minus_jmatpro": -1.8189894035458565e-12,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 443.6319450164938,
+          "delta_pct": 4.801405754905441
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.2189202452922876e-05,
+          "rho_jmatpro_kg_m3": 9614.405945982899,
+          "rho_before_wave28d_kg_m3": 9167.988383722206,
+          "rho_after_wave28d_kg_m3": 9614.405945982899,
+          "rho_after_minus_jmatpro": 0.0,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 446.41756226069265,
+          "delta_pct": 4.869307677715962
+        }
+      ]
+    },
+    {
+      "endmember": "SI:MO",
+      "pair": [
+        "SI",
+        "MO"
+      ],
+      "formula": "SI2MO",
+      "molar_mass_g_mol": 152.12,
+      "molar_mass_kg_mol": 0.15212,
+      "in_pdb": false,
+      "jmatpro_raw_expression": "+2*MVLAVSI+MVLAVMO",
+      "jmatpro_polynomial": [
+        [
+          0,
+          2.4776200000000002e-05
+        ],
+        [
+          1,
+          9.110815e-10
+        ],
+        [
+          2,
+          4.7867e-13
+        ],
+        [
+          3,
+          4.00858e-17
+        ]
+      ],
+      "jmatpro_tlow_K": 273.15,
+      "jmatpro_thigh_K": 6000.0,
+      "before_expression": "0.66*D0DIAM_SI+0.34*D0BCC_MO+DTFEBCC",
+      "after_expression": "0.15212/(2.47762e-05+9.110815e-10*T+4.7867e-13*T**2+4.00858e-17*T**3)",
+      "override_id": "laves-simo-jmatpro-molar-volume",
+      "changed_in_wave28d": true,
+      "points": [
+        {
+          "T_C": 25,
+          "T_K": 298.15,
+          "Vm_m3_mol": 2.5091451980736452e-05,
+          "rho_jmatpro_kg_m3": 6062.622446751492,
+          "rho_before_wave28d_kg_m3": 5015.420356110707,
+          "rho_after_wave28d_kg_m3": 6062.622446751493,
+          "rho_after_minus_jmatpro": 9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 1047.202090640786,
+          "delta_pct": 20.87964749285456
+        },
+        {
+          "T_C": 200,
+          "T_K": 473.15,
+          "Vm_m3_mol": 2.5318684575601725e-05,
+          "rho_jmatpro_kg_m3": 6008.211032677029,
+          "rho_before_wave28d_kg_m3": 4960.5742865142065,
+          "rho_after_wave28d_kg_m3": 6008.21103267703,
+          "rho_after_minus_jmatpro": 9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 1047.6367461628233,
+          "delta_pct": 21.119263328258665
+        },
+        {
+          "T_C": 400,
+          "T_K": 673.15,
+          "Vm_m3_mol": 2.5618621864769217e-05,
+          "rho_jmatpro_kg_m3": 5937.8681961497605,
+          "rho_before_wave28d_kg_m3": 4893.559219118207,
+          "rho_after_wave28d_kg_m3": 5937.868196149761,
+          "rho_after_minus_jmatpro": 9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 1044.3089770315546,
+          "delta_pct": 21.340478990253906
+        },
+        {
+          "T_C": 600,
+          "T_K": 873.15,
+          "Vm_m3_mol": 2.5963328855441507e-05,
+          "rho_jmatpro_kg_m3": 5859.03297866668,
+          "rho_before_wave28d_kg_m3": 4821.921383722207,
+          "rho_after_wave28d_kg_m3": 5859.032978666681,
+          "rho_after_minus_jmatpro": 9.094947017729282e-13,
+          "rho_pdb_base_formula_kg_m3": null,
+          "delta_after_before_kg_m3": 1037.1115949444738,
+          "delta_pct": 21.50826428745902
+        }
+      ]
+    }
+  ]
+}
