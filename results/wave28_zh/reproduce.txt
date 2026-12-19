@@ -1,0 +1,15 @@
+[17:15:39] loading TDB
+[17:16:10] loaded 31.2s phases=52 params=7980 pycalphad=0.11.2
+[17:16:10] all_active(27): B2_BCC, BCC_A2, BCC_A2__ALPHA_CR, CEMENTITE, CEMENTITE__FE3B, CEMENTITE__KSI_CARBIDE, CHI_A12, DELTA, ETA, FCC_A1, FCC_A1__CU, FCC_A1__MC_SHP, FCC_A1__MN, FCC_A1__M_C_N, FE4N, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[17:16:10] canonical(20): B2_BCC, BCC_A2, CEMENTITE, CHI_A12, DELTA, ETA, FCC_A1, FE4N, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[17:16:10] canonical_without_FE4N(19): B2_BCC, BCC_A2, CEMENTITE, CHI_A12, DELTA, ETA, FCC_A1, GRAPHITE, G_PHASE, HCP_A3, LAVES, LIQUID, M23C6, M3C2, M6C, M7C3, MU_PHASE, R_PHASE, SIGMA
+[17:16:41] all_27_phases                pdens=  60 nph=27 t= 31.6s GM=-80787.99174813447 present=[('FCC_A1', 0.9999999999931509)] warn=0
+[17:17:13] all_27_phases                pdens= 100 nph=27 t= 31.5s GM=nan present=[] warn=0
+[17:17:45] all_27_phases                pdens= 200 nph=27 t= 32.2s GM=nan present=[] warn=0
+[17:18:15] all_27_phases                pdens= 500 nph=27 t= 30.0s GM=nan present=[] warn=0
+[17:18:36] canonical_no_FE4N            pdens= 500 nph=19 t= 21.2s GM=-80787.99174911945 present=[('FCC_A1', 1.0000000000048397)] warn=0
+[17:18:38] pair_FCC_A1_FE4N             pdens= 500 nph= 2 t=  1.5s GM=-80787.99174842403 present=[('FCC_A1', 0.9999999999968263)] warn=0
+[17:18:38] single_FCC_A1                pdens= 500 nph= 1 t=  0.6s GM=-80787.99174842403 present=[('FCC_A1', 0.9999999999968263)] warn=0
+[17:18:39] single_FE4N                  pdens= 500 nph= 1 t=  0.5s GM=nan present=[] warn=0
+[17:18:39] calculate FE4N pdens=500 n=16008 finite=16008 nan=0 warn=0
+[17:18:39] done

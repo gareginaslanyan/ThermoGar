@@ -122,6 +122,8 @@ def test_payload_list_is_complete() -> None:
     # — 135 -> 159.
     # 28-Б: +app/thermogar_jmatpro_report.py (отчёт свойств JMatPro для
     # блока «Термофизические свойства» вкладки «Свойства») — 159 -> 160.
+    # 28-Ж: +app/thermogar_jmatpro_fe_equilibrium.py (обход pycalphad 0.11.2
+    # для фазы FE4N на JMatPro Fe-базе) — 159 -> 160.
     assert len(payload) == 160, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing

@@ -842,7 +842,10 @@ def equilibrium_phase_fractions_pycalphad(
     for el, value in mole.items():
         if el != "FE":
             conditions[v.X(el)] = value
-    result = equilibrium(database, components, list(phases), conditions,
+    from thermogar_jmatpro_fe_equilibrium import jmatpro_fe_equilibrium_phases
+    working_phases, _excluded = jmatpro_fe_equilibrium_phases(
+        database, components, candidate_phases=list(phases))
+    result = equilibrium(database, components, working_phases, conditions,
                          calc_opts={"pdens": int(pdens)})
     phase_names = np.asarray(result.Phase.squeeze().values).ravel()
     amounts = np.asarray(result.NP.squeeze().values).ravel()

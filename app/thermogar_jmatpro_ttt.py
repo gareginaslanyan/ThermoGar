@@ -874,7 +874,10 @@ def ferrite_fraction_pycalphad(
     for el, value in mole.items():
         if el != "FE":
             conditions[v.X(el)] = value
-    result = equilibrium(database, components, list(phases), conditions,
+    from thermogar_jmatpro_fe_equilibrium import jmatpro_fe_equilibrium_phases
+    working_phases, _excluded = jmatpro_fe_equilibrium_phases(
+        database, components, candidate_phases=list(phases))
+    result = equilibrium(database, components, working_phases, conditions,
                          calc_opts={"pdens": int(pdens)})
     phase_names = np.asarray(result.Phase.squeeze().values).ravel()
     fractions = np.asarray(result.NP.squeeze().values).ravel()
@@ -916,6 +919,9 @@ def thermo_inputs_pycalphad(
         comp["FE"] = 100.0 - sum(comp.values())
     components = sorted(comp) + ["VA"]
     mole = mass_to_mole(comp, database)
+    from thermogar_jmatpro_fe_equilibrium import jmatpro_fe_equilibrium_phases
+    working_phases, excluded_phases = jmatpro_fe_equilibrium_phases(
+        database, components, candidate_phases=list(phases))
     temps = []
     rows = []
     T = float(start_temp_K)
@@ -924,7 +930,7 @@ def thermo_inputs_pycalphad(
         for el, value in mole.items():
             if el != "FE":
                 conditions[v.X(el)] = value
-        result = equilibrium(database, components, list(phases), conditions,
+        result = equilibrium(database, components, working_phases, conditions,
                              calc_opts={"pdens": int(pdens)})
         ph = np.asarray(result.Phase.squeeze().values).ravel()
         frac = np.asarray(result.NP.squeeze().values).ravel()
@@ -968,7 +974,8 @@ def thermo_inputs_pycalphad(
         "veq_T": veq_T, "veq_F": veq_F,
         "temperatures_K": temps, "rows": rows,
         "tdb": str(tdb_path) if tdb_path is not None else "databases/jmatpro/Fe.tdb",
-        "phases": list(phases), "pdens": int(pdens),
+        "phases": list(working_phases), "excluded_phases": list(excluded_phases),
+        "pdens": int(pdens),
         "thresholds": {"ferrite_start_bcc": hi_thr, "fcc_present": lo_thr},
     }
 

@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w28zh
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 7 items
+
+tools/test_jmatpro_fe4n.py::test_fe4n_model_matches_hser PASSED          [ 14%]
+tools/test_jmatpro_fe4n.py::test_fe4n_exclusion_is_documented_and_only_fe4n PASSED [ 28%]
+tools/test_jmatpro_fe4n.py::test_helper_excludes_fe4n_from_explicit_set PASSED [ 42%]
+tools/test_jmatpro_fe4n.py::test_fe4n_calculate_grid_is_finite_at_pdens500 PASSED [ 57%]
+tools/test_jmatpro_fe4n.py::test_full_27_phase_equilibrium_nan_at_high_pdens PASSED [ 71%]
+tools/test_jmatpro_fe4n.py::test_single_fe4n_nan_at_pdens500 PASSED      [ 85%]
+tools/test_jmatpro_fe4n.py::test_workaround_without_fe4n_is_finite_at_pdens500 PASSED [100%]
+
+======================== 7 passed in 121.74s (0:02:01) ========================
