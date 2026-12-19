@@ -18,8 +18,8 @@ TTT/CCT              ``thermogar_jmatpro_ttt`` (Kirkaldy, ``hslattt.exe``);
 Кривая течения       ``thermogar_jmatpro_flow`` (DDG ``ttpcn.exe``, DDC —
                      обращение вторичной ползучести 27-В)
 Отпуск               ``thermogar_jmatpro_temper`` (``temper.exe``)
-Реаустенитизация     ``thermogar_jmatpro_reaus`` (``reaus.exe``); движущие
-                     силы ΔG не восстановлены — кинетика только при ручных ΔG
+Реаустенитизация     ``thermogar_jmatpro_reaus`` (``reaus.exe``); ΔG_PA/ΔG_FAA —
+                     определение createIN восстановлено, числа — pycalphad (оценка)
 SFE / LSW / усталость ``thermogar_jmatpro_sfe`` [В], ``..._coarsen``
                      (``coarse.exe``), ``..._fatigue`` (Coffin–Manson, PDF)
 ===================  =======================================================
@@ -28,8 +28,9 @@ SFE / LSW / усталость ``thermogar_jmatpro_sfe`` [В], ``..._coarsen``
 или из TDB равновесием, — ``"данные"``; то, что даёт некалиброванная модель
 или эвристика, — ``"оценка"``.  Ничего не подставляется «по памяти»:
 SFE — [В]-реконструкция 27-Е с ``coefficient=1.0``, σp — 0 (нижняя оценка),
-TFs/TPs — эвристика pycalphad-адаптера, движущие силы реаустенитизации —
-не восстановлены (``createIN`` JMatPro, закрытая термобиблиотека).
+TFs/TPs — эвристика pycalphad-адаптера; движущие силы реаустенитизации —
+определение createIN (0x426f9e) восстановлено статически, численно — замена
+pycalphad (``оценка``).
 
 Модуль не импортирует Streamlit и pycalphad на верхнем уровне: расчётные
 модули делают это лениво внутри функций.
@@ -507,27 +508,62 @@ def build_reaus_report(
     final_temperature_K: float = 1150.0,
     isothermal_stop_time_s: int = 0,
     microstructure_type: int = 0,
+    driving_meta: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Равновесная доля аустенита Aeq(T) и, при ручных ΔG, кинетика f_A(T).
+    """Равновесная Aeq(T) и кинетика f_A(T,t) PTOA/FATOA при таблицах ΔG.
 
-    Движущие силы ``dG_PTOA``/``dG_FATOA`` (ΔG(P→A) и ΔG(F+A→A)) в ``reaus.exe``
-    считает ``createIN`` — закрытая термобиблиотека JMatPro, в ThermoGar не
-    восстановлены (27-З/28-Г).  Поэтому без них кинетика KJMA/Avrami не
-    считается, а возвращается только равновесная часть.  С ручными ΔG
-    (тесты — синтетический набор, как в 27-З) запускается
-    ``calculate_reaustenitisation``.
+    ``dG_PTOA``/``dG_FATOA`` — движущие силы ΔG(P→A) и ΔG(F+A→A), Дж/моль.
+    В 30-А их даёт ``reaustenitisation_driving_forces`` (определение createIN
+    восстановлено статически, числа — pycalphad-замена, ``quality="оценка"``);
+    сюда передаётся ``driving_meta = driving.as_dict()``.  Без таблиц ΔG
+    показывается только равновесная доля Aeq(T).  С таблицами (в т.ч. ручными
+    синтетическими, как в 27-З) считается ``calculate_reaustenitisation``:
+    CHT-кривые по каждой скорости нагрева, TTA-сводка по ним (``tta_curves``)
+    и изотермическая выдержка, если задана.
     """
+    from thermogar_jmatpro_reaus import tta_from_curve
+
     a_eq = {
         "T_K": [float(v) for v in a_eq_T],
         "a_eq": [float(v) for v in a_eq_F],
     }
     kinetic: dict[str, Any] | None = None
     kinetic_error: str | None = None
+    driving_block: dict[str, Any] | None = None
+    driving_quality = QUALITY_ESTIMATE
+    driving_source = "Движущие силы: ручные таблицы ΔG (тест/ввод)"
+    if driving_meta:
+        driving_quality = str(driving_meta.get("quality") or QUALITY_ESTIMATE)
+        meta_sources = driving_meta.get("sources") or {}
+        driving_source = str(
+            meta_sources.get("dG_PTOA")
+            or meta_sources.get("dG_FATOA")
+            or driving_source
+        )
     if driving_T is not None or dG_PTOA is not None or dG_FATOA is not None:
         if driving_T is None or dG_PTOA is None or dG_FATOA is None:
             raise ValueError(
                 "для кинетики реаустенитизации нужны все три таблицы: "
                 "driving_T, dG_PTOA, dG_FATOA")
+        driving_block = {
+            "T_K": [float(v) for v in driving_T],
+            "dG_PTOA_J_per_mol": [float(v) for v in dG_PTOA],
+            "dG_FATOA_J_per_mol": [float(v) for v in dG_FATOA],
+            "quality": driving_quality,
+            "source": driving_source,
+        }
+        if driving_meta:
+            for key in (
+                "g_austenite_j_mol", "g_ferrite_j_mol",
+                "g_ferrite_cementite_equilibrium_j_mol",
+                "g_ferrite_austenite_equilibrium_j_mol",
+                "pearlite_fraction", "ferrite_fraction", "pdens",
+                "method", "sources",
+            ):
+                if key in driving_meta:
+                    value = driving_meta[key]
+                    driving_block[key] = (
+                        dict(value) if isinstance(value, Mapping) else value)
         try:
             inputs = ReaustenitisationInputs(
                 ae1_K=ae1_K, full_austenite_K=full_austenite_K,
@@ -555,7 +591,32 @@ def build_reaus_report(
                          "homog_K": r.homogenisation_temperature_K}
                         for r in result.tta
                     ]
-                kinetic = {"curve": active.as_dicts(), "tta": tta_list}
+                tta_curves = []
+                for curve in result.continuous:
+                    tta = tta_from_curve(curve, microstructure_type)
+                    tta_curves.append({
+                        "rate_K_s": tta.heating_rate_K_per_s,
+                        "start_K": tta.start_temperature_K,
+                        "end_K": tta.end_temperature_K,
+                        "homog_K": tta.homogenisation_temperature_K,
+                    })
+                iso_rows = (
+                    result.isothermal.as_dicts()
+                    if result.isothermal is not None else None
+                )
+                if iso_rows is not None and len(iso_rows) <= 1:
+                    iso_rows = None  # выдержка 0 с — не показываем пустую «кривую»
+                kinetic = {
+                    "curve": active.as_dicts(),
+                    "curves": [
+                        {"rate_K_s": float(c.heating_rate_K_per_s),
+                         "curve": c.as_dicts()}
+                        for c in result.continuous
+                    ],
+                    "tta": tta_list,
+                    "tta_curves": tta_curves,
+                    "isothermal": iso_rows,
+                }
         except Exception as error:  # noqa: BLE001 — честный прочерк с причиной
             kinetic_error = str(error)
 
@@ -567,17 +628,21 @@ def build_reaus_report(
         "quality": _quality({
             "ae1": QUALITY_ESTIMATE, "full_austenite": QUALITY_ESTIMATE,
             "a_eq": QUALITY_DATA,
-            "pearlite_fraction": QUALITY_DATA,
-            "ferrite_fraction": QUALITY_DATA,
-            "dG": QUALITY_ESTIMATE,
+            "pearlite_fraction": QUALITY_ESTIMATE,
+            "ferrite_fraction": QUALITY_ESTIMATE,
+            "dG": driving_quality,
         }),
         "sources": {
             "ae1": "Температура Ae1 (оценка по доле аустенита)",
             "full_austenite": "Температура полного аустенита (оценка по доле аустенита)",
             "a_eq": "Равновесная доля аустенита (термодинамическая база)",
-            "pearlite_fraction": "Равновесная доля цементита ниже Ae1",
-            "ferrite_fraction": "Равновесная доля феррита ниже Ae1",
-            "dG": "Движущие силы не восстановлены; ручной ввод",
+            "pearlite_fraction": (
+                "Доля аустенита при Ae1 (нормировано на FCC+BCC) — как __dPeaFraTPs createIN"
+            ),
+            "ferrite_fraction": (
+                "Доля феррита при Ae1 (нормировано на FCC+BCC) — как __dFerFraTPs createIN"
+            ),
+            "dG": driving_source,
         },
         "values": {
             "ae1_K": ae1_K, "full_austenite_K": full_austenite_K,
@@ -585,12 +650,15 @@ def build_reaus_report(
             "ferrite_fraction": ferrite_fraction,
         },
         "a_eq": a_eq,
+        "driving_forces": driving_block,
         "kinetic": kinetic,
         "note": (
-            "Движущие силы превращения восстанавливаются только через закрытую "
-            "термобиблиотеку производителя и в ThermoGar не восстановлены — "
-            "кинетика считается только при ручных ΔG; здесь показана равновесная "
-            "доля аустенита Aeq(T)."
+            "Движущие силы ΔG_PA и ΔG_FAA — разности/нормировка энергий Гиббса "
+            "фаз по восстановленному определению createIN; численно это "
+            "pycalphad-замена по термодинамической базе, качество «оценка». "
+            "С таблицами ΔG считается кинетика PTOA/FATOA: f_A(T,t) на "
+            "CHT-нагреве и изотермической выдержке; Aeq(T) — равновесный потолок. "
+            "Без таблиц ΔG показывается только Aeq(T)."
         ),
     }
 

@@ -8,8 +8,8 @@
 * Ползучесть — ε̇, t_r по структурам ``creep.def``;
 * Кривая течения — DDG (σ(ε)) и DDC (обращение ε̇ ползучести) + что управляет;
 * Отпуск — YS/TS/Hv/HRc и радиус цементита (``temper.exe``);
-* Реаустенитизация — равновесная доля аустенита Aeq(T) (кинетика — только
-  при ручных ΔG, которые не восстановлены);
+* Реаустенитизация — Aeq(T) и кинетика f_A(T,t) PTOA/FATOA при движущих
+  силах ΔG_PA/ΔG_FAA (createIN-определение, pycalphad-замена — оценка);
 * SFE / LSW-укрупнение / усталость Coffin–Manson.
 
 Входы моделей считает ``app/thermogar_jmatpro_inputs.py`` (равновесие
@@ -20,6 +20,7 @@ pycalphad по составу и T), числа и честность — ``app/
 """
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import pandas as pd
@@ -363,8 +364,9 @@ def _render_reaus_block(
 ) -> None:
     st.markdown("### Реаустенитизация")
     st.caption(
-        "Равновесная доля аустенита Aeq(T), температура начала Ae1 и температура "
-        "полного аустенита."
+        "Черновик подписи: доля аустенита f_A(T,t) при нагреве (CHT) и "
+        "изотермической выдержке; движущие силы ΔG_PA и ΔG_FAA — оценка "
+        "по равновесной базе; Aeq(T) — равновесный потолок."
     )
     if not mr.is_steel_composition(composition_wt):
         st.info(
@@ -372,21 +374,59 @@ def _render_reaus_block(
             "Для текущего состава блок недоступен."
         )
         return
-    if st.button("Рассчитать равновесную долю аустенита", type="primary", key="models_reaus_calc"):
+    rate_columns = st.columns(3)
+    with rate_columns[0]:
+        rates_text = st.text_input(
+            "Скорости нагрева, К/с (через запятую)", value="1, 10, 100",
+            key="models_reaus_rates",
+        )
+    with rate_columns[1]:
+        final_temperature_c = st.number_input(
+            "Конечная температура нагрева, °C", min_value=300.0, max_value=1300.0,
+            value=900.0, step=10.0, format="%.1f", key="models_reaus_Tfinal",
+        )
+    with rate_columns[2]:
+        isothermal_s = st.number_input(
+            "Изотермическая выдержка, с", min_value=0, max_value=200000,
+            value=0, step=60, key="models_reaus_iso",
+        )
+    if st.button("Рассчитать кинетику реаустенитизации (CHT)", type="primary",
+                 key="models_reaus_calc"):
         try:
-            with st.spinner("Равновесие по T…"):
-                eq = ji.reaustenitisation_equilibrium_inputs(
-                    composition_wt, database=sidebar.db,
-                    phases=tuple(p for p in _MODEL_PHASE_CANDIDATES if p in {str(x).upper() for x in sidebar.db.phases}),
+            parts = [part.strip() for part in str(rates_text).replace(";", ",").split(",")
+                     if part.strip()]
+            if not parts:
+                raise ji.InputsModelError("укажите хотя бы одну скорость нагрева, К/с")
+            try:
+                rates = tuple(float(part) for part in parts)
+            except ValueError as error:
+                raise ji.InputsModelError(
+                    "скорости нагрева: нужны числа через запятую, например 1, 10, 100"
+                ) from error
+            if any((not math.isfinite(r)) or r <= 0.0 for r in rates):
+                raise ji.InputsModelError("скорости нагрева должны быть > 0 К/с")
+            with st.spinner("Равновесие, ΔG(T) и кинетика PTOA/FATOA…"):
+                kinetic = ji.reaustenitisation_kinetic_inputs(
+                    composition_wt, database=sidebar.db, phases=_model_phases(sidebar.db),
+                    heating_rates_K_per_s=rates,
+                    final_temperature_K=float(final_temperature_c) + 273.15,
+                    isothermal_stop_time_s=int(isothermal_s),
                 )
-                if eq.ae1_k is None or eq.full_austenite_k is None:
-                    raise ji.InputsModelError(
-                        "не удалось определить Ae1/полный аустенит в просканированном окне")
+                d = kinetic.driving_forces
                 block = mr.build_reaus_report(
-                    ae1_K=eq.ae1_k, full_austenite_K=eq.full_austenite_k,
-                    pearlite_fraction=eq.pearlite_fraction or 0.0,
-                    ferrite_fraction=eq.ferrite_fraction or 0.0,
-                    a_eq_T=eq.a_eq_temperature_k, a_eq_F=eq.a_eq_fraction,
+                    ae1_K=kinetic.inputs.ae1_K,
+                    full_austenite_K=kinetic.inputs.full_austenite_K,
+                    pearlite_fraction=kinetic.inputs.pearlite_fraction,
+                    ferrite_fraction=kinetic.inputs.ferrite_fraction,
+                    a_eq_T=kinetic.equilibrium.a_eq_temperature_k,
+                    a_eq_F=kinetic.equilibrium.a_eq_fraction,
+                    driving_T=d.temperature_k,
+                    dG_PTOA=d.dG_pearlite_to_austenite_J_per_mol,
+                    dG_FATOA=d.dG_ferrite_plus_austenite_to_austenite_J_per_mol,
+                    heating_rates_K_per_s=rates,
+                    final_temperature_K=float(final_temperature_c) + 273.15,
+                    isothermal_stop_time_s=int(isothermal_s),
+                    driving_meta=d.as_dict(),
                 )
             st.session_state["_thermogar_models_reaus"] = block
         except Exception as error:  # noqa: BLE001
@@ -394,11 +434,98 @@ def _render_reaus_block(
     block = st.session_state.get("_thermogar_models_reaus")
     if isinstance(block, dict) and block.get("available"):
         values = block["values"]
-        metric_columns = st.columns(3)
+        metric_columns = st.columns(5)
         metric_columns[0].metric("Ae1, °C", f'{values["ae1_K"] - 273.15:.1f}')
         metric_columns[1].metric("Полный аустенит, °C", f'{values["full_austenite_K"] - 273.15:.1f}')
         metric_columns[2].metric(
-            "Перлит ниже Ae1, %", f'{100.0 * values["pearlite_fraction"]:.3f}')
+            "f_P (перлит) при Ae1, %", f'{100.0 * values["pearlite_fraction"]:.3f}')
+        metric_columns[3].metric(
+            "f_F (феррит) при Ae1, %", f'{100.0 * values["ferrite_fraction"]:.3f}')
+        kinetic = block.get("kinetic") or {}
+        active_curve = kinetic.get("curve") or []
+        if active_curve:
+            metric_columns[4].metric(
+                "f_A в конце нагрева", f'{float(active_curve[-1]["austenite"]):.4f}')
+        else:
+            metric_columns[4].metric("f_A в конце нагрева", "—")
+
+        driving = block.get("driving_forces")
+        if isinstance(driving, dict) and driving.get("T_K"):
+            st.markdown("**Движущие силы реаустенитизации ΔG(T), Дж/моль**")
+            driving_frame = pd.DataFrame({
+                "T, °C": [f'{float(v) - 273.15:.1f}' for v in driving["T_K"]],
+                "ΔG_PA": [f'{float(v):.4g}' for v in driving["dG_PTOA_J_per_mol"]],
+                "ΔG_FAA": [f'{float(v):.4g}' for v in driving["dG_FATOA_J_per_mol"]],
+            })
+            st.dataframe(driving_frame, width="stretch", hide_index=True,
+                         placeholder=EMPTY_CELL_TEXT)
+            st.caption(
+                "Определение createIN: ΔG_PA = max(0, GM(феррит+цементит) − GM(аустенит)); "
+                "ΔG_FAA = (f_P·GM(аустенит) + f_F·GM(феррит) − GM(феррит+аустенит))/(1−f_P). "
+                "Числа — pycalphad-замена, качество «оценка»."
+            )
+
+        if kinetic.get("tta_curves"):
+            st.markdown("**TTA по скоростям нагрева (f_A > 0.01 / > 0.99 / гомогенизация)**")
+            tta_rows = kinetic["tta_curves"]
+            tta_frame = pd.DataFrame({
+                "Скорость, К/с": [f'{float(r["rate_K_s"]):g}' for r in tta_rows],
+                "Старт, °C": [
+                    mr.format_number(None if r["start_K"] is None else r["start_K"] - 273.15)
+                    for r in tta_rows],
+                "Конец, °C": [
+                    mr.format_number(None if r["end_K"] is None else r["end_K"] - 273.15)
+                    for r in tta_rows],
+                "Гомогенизация, °C": [
+                    mr.format_number(None if r["homog_K"] is None else r["homog_K"] - 273.15)
+                    for r in tta_rows],
+            })
+            st.dataframe(tta_frame, width="stretch", hide_index=True,
+                         placeholder=EMPTY_CELL_TEXT)
+
+        def _thin(rows: list[dict[str, Any]], limit: int = 80) -> list[dict[str, Any]]:
+            if len(rows) <= limit:
+                return rows
+            step = max(1, int(math.ceil(len(rows) / float(limit))))
+            indices = sorted(set(list(range(0, len(rows), step)) + [len(rows) - 1]))
+            return [rows[i] for i in indices]
+
+        for curve_item in kinetic.get("curves") or []:
+            curve_rows = curve_item["curve"]
+            relevant = [row for row in curve_rows
+                        if float(row["T_K"]) >= float(values["ae1_K"]) - 1.0]
+            if not relevant:
+                relevant = curve_rows[-1:]
+            relevant = _thin(relevant)
+            cht_frame = pd.DataFrame({
+                "T, °C": [f'{float(row["T_K"]) - 273.15:.2f}' for row in relevant],
+                "t, с": [f'{float(row["t_s"]):.4g}' for row in relevant],
+                "f_A": [f'{float(row["austenite"]):.6g}' for row in relevant],
+                "перлит": [f'{float(row["pearlite"]):.6g}' for row in relevant],
+                "феррит": [f'{float(row["ferrite"]):.6g}' for row in relevant],
+            })
+            st.markdown(
+                f'**CHT: скорость нагрева {float(curve_item["rate_K_s"]):g} К/с — f_A(T)**')
+            st.dataframe(cht_frame, width="stretch", hide_index=True,
+                         placeholder=EMPTY_CELL_TEXT)
+
+        isothermal = kinetic.get("isothermal")
+        if isothermal:
+            isothermal = _thin(isothermal)
+            iso_frame = pd.DataFrame({
+                "t, с": [f'{float(row["t_s"]):.5g}' for row in isothermal],
+                "T, °C": [f'{float(row["T_K"]) - 273.15:.2f}' for row in isothermal],
+                "f_A": [f'{float(row["austenite"]):.6g}' for row in isothermal],
+                "перлит": [f'{float(row["pearlite"]):.6g}' for row in isothermal],
+                "феррит": [f'{float(row["ferrite"]):.6g}' for row in isothermal],
+            })
+            st.markdown("**Изотермическая выдержка после нагрева — f_A(t)**")
+            st.dataframe(iso_frame, width="stretch", hide_index=True,
+                         placeholder=EMPTY_CELL_TEXT)
+
+        if block.get("kinetic_error"):
+            st.warning(f'Кинетика не рассчитана: {block["kinetic_error"]}')
+
         a_eq = block["a_eq"]
         frame = pd.DataFrame({
             "T, °C": [f'{v - 273.15:.1f}' for v in a_eq["T_K"]],

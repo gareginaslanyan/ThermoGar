@@ -717,7 +717,8 @@ def _output_measures_iso(
         heating_rate_K_per_s=None)
 
 
-def _tta_from_curve(curve: ReaustenitisationCurve, microstructure_type: int) -> TTAResult:
+def tta_from_curve(curve: ReaustenitisationCurve, microstructure_type: int) -> TTAResult:
+    """TTA-сводка (start/end/homog) для одной CHT-кривой (как ``_nCalType==1``)."""
     rate = float(curve.heating_rate_K_per_s)
     start = None
     end = None
@@ -736,6 +737,10 @@ def _tta_from_curve(curve: ReaustenitisationCurve, microstructure_type: int) -> 
             if homog is None and hom_acc > limit:
                 homog = T
     return TTAResult(rate, start, end, homog)
+
+
+#: прежнее имя (27-З) — оставлено для совместимости
+_tta_from_curve = tta_from_curve
 
 
 def simulate_continuous_heating(
@@ -772,7 +777,7 @@ def calculate_reaustenitisation(inputs: ReaustenitisationInputs) -> Reaustenitis
     tta: tuple[TTAResult, ...] | None = None
     iso: ReaustenitisationCurve | None = None
     if inputs.calc_type == 1:
-        tta = tuple(_tta_from_curve(c, inputs.microstructure_type) for c in curves)
+        tta = tuple(tta_from_curve(c, inputs.microstructure_type) for c in curves)
         return ReaustenitisationResult(
             mode="tta", microstructure_type=inputs.microstructure_type,
             continuous=tuple(curves), tta=tta, active_curve=curves[-1])
@@ -870,6 +875,7 @@ __all__ = [
     "load_reaconfig", "growth_parameters", "parameter_sets_from_config",
     "carbon_diffusivity", "d_growth_calc", "get_ng", "get_x",
     "effective_time_from_fraction", "linear_interpolate",
+    "tta_from_curve",
     "homogenisation_increment", "grain_size_from_exposure",
     "ReaustenitisationInputs", "ReaustenitisationCurve", "TTAResult",
     "ReaustenitisationResult", "simulate_continuous_heating",
