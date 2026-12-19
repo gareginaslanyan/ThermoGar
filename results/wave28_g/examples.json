@@ -1,0 +1,200 @@
+{
+ "composition_wt": {
+  "FE": 64.447,
+  "CR": 17.3,
+  "NI": 13.1,
+  "MO": 2.66,
+  "MN": 1.74,
+  "SI": 0.73,
+  "C": 0.023
+ },
+ "database": "databases/jmatpro/Fe.tdb",
+ "inputs": [
+  {
+   "label": "900 C",
+   "temperature_k": 1173.15,
+   "composition_wt": {
+    "C": 0.023,
+    "CR": 17.3,
+    "FE": 64.447,
+    "MN": 1.74,
+    "MO": 2.66,
+    "NI": 13.1,
+    "SI": 0.73
+   },
+   "phase_fractions": {
+    "CHI_A12": 0.01886854808785512,
+    "FCC_A1": 0.9797692878894663,
+    "M23C6": 0.0013621631702769668
+   },
+   "matrix_phase": "FCC_A1",
+   "youngs_modulus_gpa": 127.64082723386969,
+   "poissons_ratio": 0.3374288159626969,
+   "shear_modulus_gpa": 47.71873676954998,
+   "bulk_modulus_gpa": null,
+   "sigma_y_mpa": 90.17929848737774,
+   "sigma_p_mpa": 0.0,
+   "sfe_j_m2": 0.07504051446894823,
+   "sfe_delta_g_j_mol": 2616.6577263723157,
+   "quality": {
+    "phase_fractions": "данные",
+    "youngs_modulus": "данные",
+    "poissons_ratio": "данные",
+    "shear_modulus": "данные",
+    "bulk_modulus": "данные",
+    "sigma_y": "данные",
+    "sigma_p": "оценка",
+    "sfe": "оценка",
+    "sfe_delta_g": "оценка"
+   },
+   "sources": {
+    "phase_fractions": "pycalphad equilibrium на переданная база (fe)",
+    "youngs_modulus": "27-Б phase_property YOUNGS_MODULUS (CDB JMatPro)",
+    "poissons_ratio": "27-Б phase_property POISSONS_RATIO (CDB JMatPro)",
+    "shear_modulus": "G = E/(2(1+nu)) из E, nu (27-Б; как в 27-В)",
+    "bulk_modulus": "27-Б BULK_MODULUS (в CDB только LIQUID)",
+    "sigma_y": "27-Д dHTSol на F_S (Flow_Stress.CDB, CEF)",
+    "sigma_p": "27-В precipitate_back_stress; без YS выделений = 0 (нижняя оценка)",
+    "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
+    "sfe_delta_g": "27-Е [В]: ΔG = G_HCP − G_FCC из TDB (pycalphad)"
+   }
+  },
+  {
+   "label": "1100 C",
+   "temperature_k": 1373.15,
+   "composition_wt": {
+    "C": 0.023,
+    "CR": 17.3,
+    "FE": 64.447,
+    "MN": 1.74,
+    "MO": 2.66,
+    "NI": 13.1,
+    "SI": 0.73
+   },
+   "phase_fractions": {
+    "FCC_A1": 0.9999999999987799
+   },
+   "matrix_phase": "FCC_A1",
+   "youngs_modulus_gpa": 111.66179655475302,
+   "poissons_ratio": 0.34594810028170975,
+   "shear_modulus_gpa": 41.48072148227037,
+   "bulk_modulus_gpa": null,
+   "sigma_y_mpa": 92.00404330300196,
+   "sigma_p_mpa": 0.0,
+   "sfe_j_m2": 0.0900623868973287,
+   "sfe_delta_g_j_mol": 3171.7871221467794,
+   "quality": {
+    "phase_fractions": "данные",
+    "youngs_modulus": "данные",
+    "poissons_ratio": "данные",
+    "shear_modulus": "данные",
+    "bulk_modulus": "данные",
+    "sigma_y": "данные",
+    "sigma_p": "оценка",
+    "sfe": "оценка",
+    "sfe_delta_g": "оценка"
+   },
+   "sources": {
+    "phase_fractions": "pycalphad equilibrium на переданная база (fe)",
+    "youngs_modulus": "27-Б phase_property YOUNGS_MODULUS (CDB JMatPro)",
+    "poissons_ratio": "27-Б phase_property POISSONS_RATIO (CDB JMatPro)",
+    "shear_modulus": "G = E/(2(1+nu)) из E, nu (27-Б; как в 27-В)",
+    "bulk_modulus": "27-Б BULK_MODULUS (в CDB только LIQUID)",
+    "sigma_y": "27-Д dHTSol на F_S (Flow_Stress.CDB, CEF)",
+    "sigma_p": "27-В precipitate_back_stress; без YS выделений = 0 (нижняя оценка)",
+    "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
+    "sfe_delta_g": "27-Е [В]: ΔG = G_HCP − G_FCC из TDB (pycalphad)"
+   }
+  }
+ ],
+ "sfe_delta_g_table": [
+  {
+   "temperature_k": 873.15,
+   "g_fcc_j_mol": -40688.93640803789,
+   "g_hcp_j_mol": -38904.97252151874,
+   "delta_g_j_mol": 1783.9638865191446,
+   "sfe_j_m2": 0.05116051919561341,
+   "sfe_mJ_m2": 51.16051919561341,
+   "quality": "оценка"
+  },
+  {
+   "temperature_k": 973.15,
+   "g_fcc_j_mol": -48088.28506832716,
+   "g_hcp_j_mol": -46026.756632266115,
+   "delta_g_j_mol": 2061.528436061046,
+   "sfe_j_m2": 0.059120515792051145,
+   "sfe_mJ_m2": 59.120515792051144,
+   "quality": "оценка"
+  },
+  {
+   "temperature_k": 1073.15,
+   "g_fcc_j_mol": -55815.26090819651,
+   "g_hcp_j_mol": -53476.167845919525,
+   "delta_g_j_mol": 2339.0930622769883,
+   "sfe_j_m2": 0.06708051458734716,
+   "sfe_mJ_m2": 67.08051458734717,
+   "quality": "оценка"
+  },
+  {
+   "temperature_k": 1173.15,
+   "g_fcc_j_mol": -63848.40191171629,
+   "g_hcp_j_mol": -61231.744185343974,
+   "delta_g_j_mol": 2616.6577263723157,
+   "sfe_j_m2": 0.07504051446894823,
+   "sfe_mJ_m2": 75.04051446894823,
+   "quality": "оценка"
+  },
+  {
+   "temperature_k": 1273.15,
+   "g_fcc_j_mol": -72170.17969521279,
+   "g_hcp_j_mol": -69275.95728327945,
+   "delta_g_j_mol": 2894.2224119333405,
+   "sfe_j_m2": 0.08300051496614261,
+   "sfe_mJ_m2": 83.0005149661426,
+   "quality": "оценка"
+  },
+  {
+   "temperature_k": 1373.15,
+   "g_fcc_j_mol": -80766.0873930529,
+   "g_hcp_j_mol": -77594.30027090613,
+   "delta_g_j_mol": 3171.7871221467794,
+   "sfe_j_m2": 0.09096051617031897,
+   "sfe_mJ_m2": 90.96051617031897,
+   "quality": "оценка"
+  }
+ ],
+ "reaustenitisation_equilibrium": {
+  "ae1_k": null,
+  "full_austenite_k": 1250.0,
+  "a_eq_temperature_k": [
+   1400.0,
+   1350.0,
+   1300.0,
+   1250.0,
+   1200.0
+  ],
+  "a_eq_fraction": [
+   0.9999999999888473,
+   0.9999999999879767,
+   1.0,
+   1.0,
+   0.9903514166261597
+  ],
+  "pearlite_fraction": null,
+  "ferrite_fraction": null,
+  "quality": {
+   "ae1": "оценка",
+   "full_austenite": "оценка",
+   "a_eq": "данные",
+   "pearlite_fraction": "данные",
+   "ferrite_fraction": "данные"
+  },
+  "sources": {
+   "ae1": "эвристика по доле FCC_A1 (порог), как TPs в 27-Г",
+   "full_austenite": "эвристика по доле FCC_A1 >= порога",
+   "a_eq": "равновесная мольная доля FCC_A1 (pycalphad)",
+   "pearlite_fraction": "равновесная доля CEMENTITE ниже Ae1 (pycalphad)",
+   "ferrite_fraction": "равновесная доля BCC_A2 ниже Ae1 (pycalphad)"
+  }
+ }
+}

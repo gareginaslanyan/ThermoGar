@@ -120,7 +120,9 @@ def test_payload_list_is_complete() -> None:
     # добавлено в нагрузку установщика), +11 паспортов
     # configs/databases/jm_*.json и +licenses/jmatpro-attribution.txt
     # — 135 -> 159.
-    assert len(payload) == 159, len(payload)
+    # 28-Г: +app/thermogar_jmatpro_inputs.py (единый слой «входы от
+    # равновесия»; новых configs/баз не добавляет) — 159 -> 160.
+    assert len(payload) == 160, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 
