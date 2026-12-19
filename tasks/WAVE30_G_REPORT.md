@@ -168,26 +168,19 @@ pytest 9.1.1), `PYTHONHASHSEED=0`, `-B -X utf8`. Запуск из
 
 ## 7. Git
 
-Коммит с кодом, тестами и `results/wave30_g/` уже в ветке (`ddb78fca`).
-Этот отчёт, строка реестра и отчёт руководителю — последний docs-коммит.
-
 ```
 $ git log --oneline -5
+2e20e462 docs(30-G): register row 30-Г
+ecc2b82e docs(30-G): report, manager report and register row
 ddb78fca feat(30-G): full creep curve eps(t) from fcreep.exe, UI and tests
 d551b9b0 docs(25): вариант Б — волны 30-А…30-Г (ΔG reaus, TTP M(C,N), dTiStrength/γ′γ″/DDC, fcreep) до версии
 e6798de1 docs(25): 29-Б влита — jm_* не падает в старых вкладках; все пункты ворот до версии закрыты
-d86fbfb8 docs(29-Б): итоговый журнал ветки в отчётах
-2e3eefeb docs(29-Д): дизайн новых экранов — отчёт, реестр, снимки и тексты
 
 $ git status --short
- M tasks/REGISTER.md
-?? tasks/WAVE30_G_REPORT.md
-?? tasks/WAVE30_G_OTCHET_RUKOVODITELU.md
 ```
 
-Эти три позиции входят в последний docs-коммит ветки `wave30-fcreep`; после
-него `git status --short` пуст. Хеш последнего коммита — в ответе исполнителя.
-Ветка запушена после финального коммита.
+(`git status --short` пуст на конец работы.) Ветка `wave30-fcreep` запушена на
+GitHub; последний коммит — `2e20e462`.
 
 ## 8. Где смотреть
 
