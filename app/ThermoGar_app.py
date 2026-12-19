@@ -289,6 +289,7 @@ from thermogar_app_common import (
 )
 from thermogar_tab_databases import render_databases_section
 from thermogar_tab_kinetics import render_kinetics_tab
+from thermogar_tab_models import render_models_tab
 from thermogar_tab_properties import render_properties_tab
 
 execute_bound_fe_batch = restricted_fe.execute_bound_restricted_fe
@@ -4625,6 +4626,7 @@ SERVICES = RunServices(
     energy_tab,
     physical_tab,
     diffusion_tab,
+    models_tab,
     reference_tab,
 ) = st.tabs(
     [
@@ -4634,6 +4636,7 @@ SERVICES = RunServices(
         "Энергии",
         "Свойства",
         "Кинетика",
+        "Модели",
         "Проекты и данные",
     ]
 )
@@ -9258,6 +9261,15 @@ with physical_tab:
 
 with diffusion_tab:
     render_kinetics_tab(sidebar=SIDEBAR, services=SERVICES)
+
+
+# ---------------------------------------------------------------------------
+# Модели: TTT/CCT, ползучесть, кривая течения, отпуск, реаустенитизация,
+# SFE/укрупнение/усталость (данные JMatPro 7, атрибуция — в руководстве)
+# ---------------------------------------------------------------------------
+
+with models_tab:
+    render_models_tab(sidebar=SIDEBAR, services=SERVICES)
 
 
 # ---------------------------------------------------------------------------
