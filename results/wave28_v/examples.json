@@ -1,0 +1,408 @@
+{
+  "equilibrium_316l_900": {
+    "temperature_k": 1173.15,
+    "composition_wt": {
+      "C": 0.023,
+      "CR": 17.3,
+      "FE": 64.447,
+      "MN": 1.74,
+      "MO": 2.66,
+      "NI": 13.1,
+      "SI": 0.73
+    },
+    "phase_fractions": {
+      "CHI_A12": 0.01886854808785512,
+      "FCC_A1": 0.9797692878894663,
+      "M23C6": 0.0013621631702769668
+    },
+    "matrix_phase": "FCC_A1",
+    "youngs_modulus_gpa": 127.64082723386969,
+    "poissons_ratio": 0.3374288159626969,
+    "shear_modulus_gpa": 47.71873676954998,
+    "bulk_modulus_gpa": null,
+    "sigma_y_mpa": 90.17929848737774,
+    "sigma_p_mpa": 0.0,
+    "sfe_j_m2": 0.07504051446894823,
+    "sfe_delta_g_j_mol": 2616.6577263723157,
+    "quality": {
+      "phase_fractions": "данные",
+      "youngs_modulus": "данные",
+      "poissons_ratio": "данные",
+      "shear_modulus": "данные",
+      "bulk_modulus": "данные",
+      "sigma_y": "данные",
+      "sigma_p": "оценка",
+      "sfe": "оценка",
+      "sfe_delta_g": "оценка"
+    },
+    "sources": {
+      "phase_fractions": "pycalphad equilibrium на переданная база (fe)",
+      "youngs_modulus": "27-Б phase_property YOUNGS_MODULUS (CDB JMatPro)",
+      "poissons_ratio": "27-Б phase_property POISSONS_RATIO (CDB JMatPro)",
+      "shear_modulus": "G = E/(2(1+nu)) из E, nu (27-Б; как в 27-В)",
+      "bulk_modulus": "27-Б BULK_MODULUS (в CDB только LIQUID)",
+      "sigma_y": "27-Д dHTSol на F_S (Flow_Stress.CDB, CEF)",
+      "sigma_p": "27-В precipitate_back_stress; без YS выделений = 0 (нижняя оценка)",
+      "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
+      "sfe_delta_g": "27-Е [В]: ΔG = G_HCP − G_FCC из TDB (pycalphad)"
+    }
+  },
+  "creep_316l_900": {
+    "available": true,
+    "reason": null,
+    "quality": {
+      "rate": "данные",
+      "rupture": "данные",
+      "E": "данные",
+      "G": "данные",
+      "sfe": "оценка",
+      "sigma_p": "оценка"
+    },
+    "sources": {
+      "rate": "creep.exe runCreepCalc2 (27-В, creep.def/diffusion.def)",
+      "rupture": "creep.exe t_r = a·ε̇^b / 3600 (27-В)",
+      "E": "27-Б phase_property YOUNGS_MODULUS (CDB JMatPro)",
+      "G": "G = E/(2(1+ν)) из E, ν (27-Б; как в 27-В)",
+      "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
+      "sigma_p": "27-В precipitate_back_stress; без YS выделений = 0 (нижняя оценка)"
+    },
+    "values": {
+      "temperature_k": 1173.15,
+      "sigma_mpa": 100.0,
+      "structure": "FCC-FE",
+      "rate_per_s": 6.091403294105024e-07,
+      "rupture_hours": 30.488061088921114,
+      "E_GPa": 127.64082723386969,
+      "G_GPa": 47.71873676954998,
+      "sfe_J_m2": 0.07504051446894823,
+      "sigma_p_mpa": 0.0
+    },
+    "note": "ε̇ — вторичная скорость; t_r — время до разрушения. SFE для FCC — оценка [В]; σp без данных о пределе текучести выделений = 0 (нижняя оценка)."
+  },
+  "flow_316l_900": {
+    "available": true,
+    "reason": null,
+    "quality": {
+      "ddg": "данные",
+      "ddc": "данные",
+      "sigma_y": "данные",
+      "E": "данные",
+      "sfe": "оценка",
+      "sigma_p": "оценка"
+    },
+    "sources": {
+      "ddg": "ttpcn.exe dStressStrain (27-Д, DDG)",
+      "ddc": "обращение вторичной ползучести 27-В (27-Д, DDC)",
+      "sigma_y": "27-Д dHTSol на F_S (Flow_Stress.CDB, CEF)",
+      "E": "27-Б phase_property YOUNGS_MODULUS (CDB JMatPro)",
+      "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
+      "sigma_p": "27-В precipitate_back_stress; без YS выделений = 0 (нижняя оценка)"
+    },
+    "values": {
+      "temperature_k": 1173.15,
+      "strain": 0.1,
+      "strain_rate_per_s": 3.33e-05,
+      "sigma02_mpa": 90.17929848737774,
+      "E_GPa": 127.64082723386969,
+      "ddg_mpa": 136.83502887899581,
+      "ddc_mpa": 232.01570432633162,
+      "controlling_mpa": 136.83502887899581,
+      "mechanism": "DDG/deform",
+      "deform_mpa": 136.83502887899581,
+      "creep_mpa": 232.01570432633162
+    },
+    "note": "DDG = σ(ε, ε̇, T) по ttpcn.exe; DDC = σ, при которой вторичная скорость ползучести 27-В равна ε̇; управляет меньшая из двух (min, как в runHighTemp). σ0.2 — σ_y из 27-Д."
+  },
+  "sfe_316l_900": {
+    "quality": {
+      "sfe": "оценка",
+      "delta_g": "оценка"
+    },
+    "sources": {
+      "sfe": "27-Е [В] sfe_from_gibbs: γ = coefficient·(G_HCP−G_FCC)/A_111",
+      "delta_g": "27-Е [В]: ΔG = G_HCP − G_FCC из TDB (pycalphad)"
+    },
+    "values": {
+      "temperature_k": 1173.15,
+      "sfe_mJ_m2": 75.04051446894823,
+      "delta_g_j_mol": 2616.6577263723157,
+      "g_fcc_j_mol": -63848.40191171629,
+      "g_hcp_j_mol": -61231.744185343974
+    },
+    "note": "[В] 27-Е: γ = coefficient·(G_HCP − G_FCC)/A_111, coefficient=1.0. Численной формулы JMatPro в PDF нет, модель не калибрована."
+  },
+  "temper_5140": {
+    "available": true,
+    "reason": null,
+    "quality": {
+      "ys": "данные",
+      "ts": "данные",
+      "hv": "данные",
+      "hrc": "данные",
+      "radius": "данные",
+      "m3c": "данные",
+      "matrix": "данные"
+    },
+    "sources": {
+      "ys": "temper.exe calcTemper TotYS = FerStr + dCemStrength (27-Ж)",
+      "ts": "temper.exe getSHValue Yield→Tensile (sh.cfg General Steel)",
+      "hv": "temper.exe getSHValue Yield→Hardness (sh.cfg General Steel)",
+      "hrc": "temper.exe HRc = 122 − 1659.2/√(Hv+20) (27-Ж)",
+      "radius": "temper.exe шаг роста r³+=B/(9RT), r0 из f_M3C (27-Ж)",
+      "m3c": "temper.exe getEqMFraM3C (масс. доля M3C, 27-Ж)",
+      "matrix": "E/ν из 27-Б; G = E/(2(1+ν)); B — ручной ввод (27-Б без B твёрдой фазы)"
+    },
+    "values": {
+      "carbon_wt_percent": 0.42,
+      "temperature_k": 773.15,
+      "time_s": 3600.0,
+      "m3c_fraction": 0.06291499999999998,
+      "initial_radius_nm": 14.428843532354753,
+      "radius_nm": 69.22223554527216,
+      "ferrite_strength_mpa": 555.0,
+      "cementite_strength_mpa": 297.2071234091838,
+      "yield_strength_mpa": 852.2071234091837,
+      "tensile_strength_mpa": 1111.4171720669642,
+      "hardness_hv": 354.4032291465024,
+      "hardness_hrc": 36.25102327286572
+    },
+    "note": "Модель calcTemper (temper.exe): f_M3C по углероду, LSW-укрупнение цементита, FerStr = 630 − 0.15·(T−273.15) МПа. Пересчёт YS→TS/Hv — sh.cfg «General Steel». Матричные модули — входы (в JMatPro из temp/coldfire.out, феррит RT)."
+  },
+  "ttt_5140": {
+    "thermo": {
+      "TFs": 1023.1500000000001,
+      "TPs": 998.1500000000001,
+      "thresholds": {
+        "ferrite_start_bcc": 0.01,
+        "fcc_present": 0.01
+      }
+    },
+    "report": {
+      "available": true,
+      "reason": null,
+      "quality": {
+        "Ms": "данные",
+        "Bs": "данные",
+        "TFs": "оценка",
+        "TPs": "оценка",
+        "times": "данные"
+      },
+      "sources": {
+        "Ms": "hslattt.exe calculateMs(std::string) (27-Г, транскрипт)",
+        "Bs": "hslattt.exe _main (27-Г, транскрипт)",
+        "TFs": "pycalphad-адаптер на JMatPro Fe.tdb (эвристика, не JMatPro)",
+        "TPs": "pycalphad-адаптер на JMatPro Fe.tdb (эвристика, не JMatPro)",
+        "times": "hslattt.exe calculateTTT/calculateCCT (Kirkaldy, 27-Г)"
+      },
+      "values": {
+        "Ms_C": 335.2155035627034,
+        "Bs_C": 577.3628,
+        "TFs_C": 750.0000000000001,
+        "TPs_C": 725.0000000000001,
+        "austenitisation_C": 850.0000000000001,
+        "grain": 8.0
+      },
+      "ttt_nose": {
+        "ferrite": [
+          848.15,
+          4.146758628535978
+        ],
+        "pearlite": [
+          868.15,
+          11.368137323078857
+        ],
+        "bainite": [
+          768.15,
+          1.0474817922041844
+        ]
+      },
+      "cct": [
+        {
+          "cooling_param": 0.1,
+          "cooling_rate_K_s": 466.4513126524726,
+          "ferrite_start_K": null,
+          "ferrite_start_s": null,
+          "pearlite_start_K": null,
+          "pearlite_start_s": null,
+          "bainite_start_K": null,
+          "bainite_start_s": null
+        },
+        {
+          "cooling_param": 1.0,
+          "cooling_rate_K_s": 24.483352897786336,
+          "ferrite_start_K": 834.7214707069024,
+          "ferrite_start_s": 11.780597636983615,
+          "pearlite_start_K": null,
+          "pearlite_start_s": null,
+          "bainite_start_K": 790.5087114784643,
+          "bainite_start_s": 13.586427067822545
+        },
+        {
+          "cooling_param": 10.0,
+          "cooling_rate_K_s": 1.1207115555666194,
+          "ferrite_start_K": 962.3824966458659,
+          "ferrite_start_s": 143.45127660689812,
+          "pearlite_start_K": 930.5807448904065,
+          "pearlite_start_s": 171.82766979879372,
+          "bainite_start_K": 833.5058852201934,
+          "bainite_start_s": 258.4466211141776
+        },
+        {
+          "cooling_param": 100.0,
+          "cooling_rate_K_s": 0.09879491821454181,
+          "ferrite_start_K": 992.6631278450565,
+          "ferrite_start_s": 1320.785264193245,
+          "pearlite_start_K": 966.2034861688433,
+          "pearlite_start_s": 1588.6091781596879,
+          "bainite_start_K": 843.6074306321633,
+          "bainite_start_s": 2829.5237692366486
+        },
+        {
+          "cooling_param": 1000.0,
+          "cooling_rate_K_s": 0.00974672944803298,
+          "ferrite_start_K": 1006.4205814691417,
+          "ferrite_start_s": 11976.265387608146,
+          "pearlite_start_K": 981.5074296000455,
+          "pearlite_start_s": 14532.317856482614,
+          "bainite_start_K": 847.6838447098665,
+          "bainite_start_s": 28262.419384763605
+        },
+        {
+          "cooling_param": 1000000.0,
+          "cooling_rate_K_s": 9.731992824583227e-06,
+          "ferrite_start_K": 1020.5653645975137,
+          "ferrite_start_s": 10540969.075044457,
+          "pearlite_start_K": 995.8193188740191,
+          "pearlite_start_s": 13083721.229668487,
+          "bainite_start_K": 850.1433301772983,
+          "bainite_start_s": 28052493.948935207
+        }
+      ],
+      "note": "TFs/TPs/VeqF — эвристика pycalphad-адаптера (не выгрузка JMatPro); Grain — параметр hslattt.exe (2^((Grain−1)/2)), не ASTM N. Модель — стали (hslattt.exe), диффузия — его, не diffusion.def."
+    }
+  },
+  "reaus_316l": {
+    "ae1_k": null,
+    "full_austenite_k": null,
+    "a_eq_temperature_k": [
+      1200.0,
+      1175.0,
+      1150.0,
+      1125.0,
+      1100.0,
+      1075.0,
+      1050.0,
+      1025.0,
+      1000.0,
+      975.0,
+      950.0,
+      925.0,
+      900.0,
+      875.0,
+      850.0,
+      825.0,
+      800.0,
+      775.0,
+      750.0,
+      725.0,
+      700.0
+    ],
+    "a_eq_fraction": [
+      0.9903514166261597,
+      0.9804598191970259,
+      0.9715747075201014,
+      0.9635869836595047,
+      0.95640475053273,
+      0.949950324353188,
+      0.9441576983922852,
+      0.938970389800581,
+      0.9343395941995176,
+      0.9302226005656677,
+      0.9265814186538975,
+      0.9233815910977793,
+      0.9205911656986073,
+      0.9181798176595426,
+      0.9161181216110289,
+      0.7715072144560073,
+      0.624758806104618,
+      0.512627720003297,
+      0.4282628345881766,
+      0.36603743268399247,
+      0.3213903875819569
+    ],
+    "pearlite_fraction": null,
+    "ferrite_fraction": null,
+    "quality": {
+      "ae1": "оценка",
+      "full_austenite": "оценка",
+      "a_eq": "данные",
+      "pearlite_fraction": "данные",
+      "ferrite_fraction": "данные"
+    },
+    "sources": {
+      "ae1": "эвристика по доле FCC_A1 (порог), как TPs в 27-Г",
+      "full_austenite": "эвристика по доле FCC_A1 >= порога",
+      "a_eq": "равновесная мольная доля FCC_A1 (pycalphad)",
+      "pearlite_fraction": "равновесная доля CEMENTITE ниже Ae1 (pycalphad)",
+      "ferrite_fraction": "равновесная доля BCC_A2 ниже Ae1 (pycalphad)"
+    }
+  },
+  "coarsen_316l": {
+    "available": true,
+    "reason": null,
+    "quality": {
+      "radius": "данные",
+      "k": "данные",
+      "sigma": "оценка",
+      "d_eff": "данные"
+    },
+    "sources": {
+      "radius": "coarse.exe r³ = r0³ + k·t (27-Е, K_code — диаметр)",
+      "k": "coarse.exe dCoarsenRateCal k = 8σD_eff·Nα(1−Nα)Vm/(9φ(Nβ−Nα)²RT)",
+      "sigma": "сталь — заглушка exe 0.3 Дж/м² (IFE нет в tttconfig); Ni — 7e-6·Hm",
+      "d_eff": "coarse.exe diffCalc0 по diffusion.def/creep.def (27-Е)"
+    },
+    "values": {
+      "temperature_k": 1173.15,
+      "sigma_j_m2": 0.3,
+      "d_eff_m2_s": 2.601207797696552e-16,
+      "v_molar_m3_mol": 7e-06,
+      "n_alpha": 0.05,
+      "n_beta": 0.18,
+      "phi": 2.0,
+      "r0_nm": 10.0,
+      "time_s": 360000.0,
+      "k_m3_s": 6.995749814749333e-26,
+      "code_rate_nm_h_minus_one_third": 126.51117263590238,
+      "radius_nm": 293.1239727957148
+    },
+    "note": "σ для сталей — заглушка coarse.exe 0.3 Дж/м² (в tttconfig.def IFE есть только у Martensitic, в ветвях _main её нет); коэффициент 0.3333 — литерал exe, не 1/3. K_code — диаметр (×2)."
+  },
+  "fatigue": {
+    "available": true,
+    "reason": null,
+    "quality": {
+      "n": "данные",
+      "b": "оценка",
+      "c": "оценка",
+      "tensile": "оценка"
+    },
+    "sources": {
+      "n": "Strain_life_relationship.pdf ур.2 (Coffin–Manson, 27-Е)",
+      "b": "пользовательский фит (JMatPro: b остаётся user-defined)",
+      "c": "пользовательский фит (JMatPro: c остаётся user-defined)",
+      "tensile": "σf'=σu, εf'=εf — подход статьи; ручной ввод"
+    },
+    "values": {
+      "sigma_u_mpa": 1000.0,
+      "epsilon_f_prime": 0.2,
+      "E_GPa": 200.0,
+      "b": -0.07,
+      "c": -0.75,
+      "total_strain_range": 0.02,
+      "cycles_N": 49.47185962380754,
+      "reversals_2n": 98.94371924761508
+    },
+    "note": "b и c — пользовательские (JMatPro их не подбирает, справка fatigueplot.html); σf'=σu, εf'=εf — подход статьи. Численного кода Coffin–Manson в нативных exe нет (27-Е)."
+  }
+}

@@ -126,7 +126,10 @@ def test_payload_list_is_complete() -> None:
     # для фазы FE4N на JMatPro Fe-базе) — 159 -> 160.
     # Слияние 28-Б и 28-Ж: обе ветки дали +1 файл от 159 (report и fe_equilibrium) -> 161.
     # 28-Г: +app/thermogar_jmatpro_inputs.py — 161 -> 162.
-    assert len(payload) == 162, len(payload)
+    # 28-В: +app/thermogar_jmatpro_models_report.py (слой честных чисел шести
+    # блоков вкладки «Модели») и +app/thermogar_tab_models.py (вкладка
+    # Streamlit) — 162 -> 164.
+    assert len(payload) == 164, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 
