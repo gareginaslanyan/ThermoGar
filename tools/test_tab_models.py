@@ -348,3 +348,67 @@ def test_alloy_presets_resolve_to_creep_structure():
     for alloy in report.ALLOY_PRESETS:
         structure = resolve_structure(alloy)
         assert structure
+
+
+# ---------------------------------------------------------------------------
+# 7. Ti, γ′/γ″ и полная кривая DDC (волна 30-В)
+# ---------------------------------------------------------------------------
+def test_ti_strength_report():
+    block = report.build_ti_strength_report(1.0, 2.0, 3.0, 4.0, 5.0, 6.0)
+    assert block["available"] is True
+    assert block["values"]["sigma_mpa"] == pytest.approx(-10.857142857142854, rel=1e-12)
+    assert block["quality"]["sigma_ti"] == "данные"
+    assert block["quality"]["ti_inputs"] == "оценка"
+    assert block["sources"]["sigma_ti"] and block["sources"]["ti_inputs"]
+
+
+def test_precipitate_strength_report_gamma_prime_and_double_prime():
+    block = report.build_precipitate_strength_report(
+        1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0],
+        gamma_kind=report.GAMMA_PRIME,
+    )
+    assert block["available"] is True
+    assert block["values"]["sigma_mpa"] == pytest.approx(87.26253625694125, rel=1e-11)
+    assert block["values"]["gamma_kind"] == "gamma_prime"
+    assert block["quality"]["gamma_precip"] == "данные"
+    assert block["quality"]["precip_rt"] == "оценка"
+    # γ″ — другой результат
+    block_dp = report.build_precipitate_strength_report(
+        1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0],
+        gamma_kind=report.GAMMA_DOUBLE_PRIME,
+    )
+    assert block_dp["values"]["gamma_kind"] == "gamma_double_prime"
+    assert block_dp["values"]["sigma_mpa"] != pytest.approx(
+        block["values"]["sigma_mpa"], rel=1e-6)
+
+
+def test_full_creep_curve_report():
+    block = report.build_full_creep_curve_report(
+        1e-8, 1e7, [0.0, 1e6, 5e6], ps_ratio=3.0,
+        target_strain=0.01,
+    )
+    assert block["available"] is True
+    assert len(block["curve"]) == 3
+    assert block["curve"][1]["strain_engineering"] == pytest.approx(
+        0.018175324754020773, rel=1e-11)
+    assert block["curve"][1]["strain_true"] == pytest.approx(
+        math.log(1.0 + 0.018175324754020773), rel=1e-11)
+    assert block["time_to_strain_s"] is not None
+    assert block["quality"]["curve"] == "данные"
+    assert block["quality"]["rate"] == "данные"
+    # монотонность кривой
+    eng = [p["strain_engineering"] for p in block["curve"]]
+    assert all(a < b for a, b in zip(eng, eng[1:]))
+
+
+def test_new_report_blocks_quality_labels_are_data_or_estimate():
+    blocks = [
+        report.build_ti_strength_report(1.0, 2.0, 3.0, 4.0, 5.0, 6.0),
+        report.build_precipitate_strength_report(
+            1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0]),
+        report.build_full_creep_curve_report(1e-8, 1e7, [0.0, 1e6]),
+    ]
+    for block in blocks:
+        for label in block["quality"].values():
+            assert label in ("данные", "оценка")
+        assert block["sources"], "sources не заполнены"

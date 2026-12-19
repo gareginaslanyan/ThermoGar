@@ -109,6 +109,27 @@ PURE_FE_LIMIT = 0.99
 PURE_FE_OVERRIDE = {"Alpha": 0.75, "Beta": 0.0, "AE": 5000.0}
 N_MIN = 1.0e-4
 
+# --- dHTSol-overload 0x42bb94 (ttpcn.exe): γ′/γ″-выделения -------------------
+# Порог эталонной прочности выделения, Па: выше 1e8 (100 МПа) используется
+# полная формула (alpha/beta/AE), ниже — упрощённая с фиксированными
+# константами (множитель 1.15 и «активация» −601.395 = −5000/8.314).
+PRECIP_STRENGTH_THRESHOLD_PA = 1.0e8
+PRECIP_LOW_STRENGTH_FACTOR = 1.15
+PRECIP_LOW_STRENGTH_ACTIVATION = -601.3952369497233
+# γ′ (gamma prime): exp-члены local_40 = (X−X2)·exp(B·exp(A/T)).
+GAMMA_PRIME_A = -3608.3714216983403
+GAMMA_PRIME_B = -176.0
+# γ″ (gamma double prime).
+GAMMA_DOUBLE_PRIME_A = -3127.2552321385615
+GAMMA_DOUBLE_PRIME_B = -30.0
+
+GAMMA_PRIME = "gamma_prime"
+GAMMA_DOUBLE_PRIME = "gamma_double_prime"
+_GAMMA_PARAMS = {
+    GAMMA_PRIME: (GAMMA_PRIME_A, GAMMA_PRIME_B),
+    GAMMA_DOUBLE_PRIME: (GAMMA_DOUBLE_PRIME_A, GAMMA_DOUBLE_PRIME_B),
+}
+
 #: ключи alloy→structure в srs.def и str_comp.def различаются для General Steel:
 #: srs: BCC-FE, str_comp: FCC-FE.  Это не опечатка, см. отчёт.
 SRS_STRUCTURES = ("FCC-FE", "BCC-FE", "FCC-NI", "FCC-CO", "BCC-TI")
@@ -525,6 +546,152 @@ def high_temperature_solid_solution_strength(
 
 
 # ---------------------------------------------------------------------------
+# dHTSol-overload 0x42bb94: высокотемпературная прочность γ′/γ″-выделений
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class PrecipitateStrength:
+    area: str
+    temperature_k: float
+    solid_solution_rt_mpa: float
+    precipitate_rt_mpa: float
+    gamma_kind: str
+    alpha: float
+    beta_mpa: float
+    activation_j_mol: float
+    precipitate_high_t_mpa: float
+    gamma_term_mpa: float
+    sigma_mpa: float
+
+
+def high_temperature_precipitate_strength(
+        temperature_k: float, solid_solution_rt_mpa: float,
+        precipitate_rt_mpa: float, phase: str, elements: Sequence[str],
+        fractions: Sequence[float], *, gamma_kind: str = GAMMA_PRIME,
+        data_dir: str | Path | None = None,
+        config: FlowConfig | None = None) -> PrecipitateStrength:
+    """dHTSol-overload (ttpcn.exe 0x42bb94) — прочность γ′/γ″-выделения, МПа.
+
+    Семиаргументный вариант dHTSol добавляет к прочности выделения член
+    γ′/γ″.  Формула восстановлена из ассемблера (все константы — из .rdata):
+
+        X  = эталонная RT-прочность твёрдого раствора (Па)
+        X2 = эталонная RT-прочность выделения γ′/γ″ (Па)
+        alpha, beta, AE — средние по элементам (как в 5-арг dHTSol); beta в Па
+
+        если X2 > 1e8 Па (100 МПа):
+            precip = X2 − (1 − exp((AE/−8.314)·(1/298.15 − 1/T)))·(alpha·X2 + beta)
+        иначе:
+            precip = X2 − (1 − exp((1/298.15 − 1/T)·(−601.3952)))·(X2·1.15)
+
+        gamma = max(0, (X − X2)·exp(B·exp(A/T))), где
+            γ′ :  A = −3608.3714, B = −176.0
+            γ″ :  A = −3127.2552, B = −30.0
+
+        σ = precip + gamma  (Па)
+
+    Возвращает МПа.  ``gamma_kind`` — ``gamma_prime`` (γ′) или
+    ``gamma_double_prime`` (γ″).  Прочность твёрдого раствора в этой функции
+    вычисляется, но в возврат не входит (возвращается только вклад
+    выделения), как и в exe.
+    """
+    cfg = config or load_configs(data_dir)
+    t = _finite(temperature_k, "temperature_k")
+    x = _finite(solid_solution_rt_mpa, "solid_solution_rt_mpa")
+    x2 = _finite(precipitate_rt_mpa, "precipitate_rt_mpa")
+    if t <= 0.0:
+        raise FlowModelError("temperature_k должно быть > 0 K")
+    if x <= 0.0:
+        raise FlowModelError("solid_solution_rt_mpa должно быть > 0")
+    if x2 <= 0.0:
+        raise FlowModelError("precipitate_rt_mpa должно быть > 0")
+    if gamma_kind not in _GAMMA_PARAMS:
+        raise FlowModelError(
+            f"gamma_kind {gamma_kind!r}: ожидается {GAMMA_PRIME!r} или "
+            f"{GAMMA_DOUBLE_PRIME!r}")
+    terms = solid_solution_terms(phase, elements, fractions, config=cfg)
+    x_pa = x * 1.0e6
+    x2_pa = x2 * 1.0e6
+    beta_pa = terms.beta_mpa * 1.0e6
+    # Прочность выделения (local_38) — ветка по эталонной прочности.
+    if x2_pa > PRECIP_STRENGTH_THRESHOLD_PA:
+        exponent = (terms.activation_j_mol / -R_DHTSOL) * (INV_T_REFERENCE - 1.0 / t)
+        factor = 1.0 - math.exp(exponent)
+        precip_pa = x2_pa - factor * (terms.alpha * x2_pa + beta_pa)
+    else:
+        exponent = (INV_T_REFERENCE - 1.0 / t) * PRECIP_LOW_STRENGTH_ACTIVATION
+        factor = 1.0 - math.exp(exponent)
+        precip_pa = x2_pa - factor * (x2_pa * PRECIP_LOW_STRENGTH_FACTOR)
+    if precip_pa < 0.0:
+        precip_pa = 0.0
+    # Член γ′/γ″ (local_40): (X − X2)·exp(B·exp(A/T)), кламп >= 0.
+    a_const, b_const = _GAMMA_PARAMS[gamma_kind]
+    gamma_pa = (x_pa - x2_pa) * math.exp(b_const * math.exp(a_const / t))
+    if gamma_pa < 0.0:
+        gamma_pa = 0.0
+    sigma_pa = precip_pa + gamma_pa
+    return PrecipitateStrength(terms.area, t, x, x2, gamma_kind, terms.alpha,
+                               terms.beta_mpa, terms.activation_j_mol,
+                               precip_pa / 1.0e6, gamma_pa / 1.0e6,
+                               sigma_pa / 1.0e6)
+
+
+# ---------------------------------------------------------------------------
+# dTiStrength (heist.exe 0x41f0fa): прочность HCP-Ti
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class TiStrength:
+    a: float
+    b: float
+    c: float
+    d: float
+    e: float
+    f: float
+    ratio: float
+    w1: float
+    w2: float
+    cross_term: float
+    sigma_mpa: float
+
+
+def ti_strength(a: float, b: float, c: float, d: float, e: float,
+                f: float) -> TiStrength:
+    """dTiStrength (heist.exe 0x41f0fa) — прочность титанового сплава (HCP-Ti).
+
+    Восстановлено побайтово из псевдокода (6 double, без констант):
+
+        r  = f / e
+        w2 = a²·r / (a·r + c)
+        w1 = c² / (a·r + c)
+        σ  = (1 − w1 − w2)·(c·d + a·b) + w1·d + w2·b
+
+    Единицы — как у входа (в runHighTemp вызывается с элементами массивов
+    прочностей фаз и их отношениями, масштабирование отсутствует).  Семантика
+    шести скаляров восстановлена до уровня вызова
+    ``dTiStrength(local_84c[i][0], local_89c[i][0]/local_84c[i][0],
+    local_84c[i][1], dVar1/dVar2, local_94c, local_944)``; физический смысл
+    каждого из a…f (какие именно массивы фаз/температур) — частично
+    восстановлен, см. ``results/wave30_v/``.
+    """
+    av = _finite(a, "a")
+    bv = _finite(b, "b")
+    cv = _finite(c, "c")
+    dv = _finite(d, "d")
+    ev = _finite(e, "e")
+    fv = _finite(f, "f")
+    if ev == 0.0:
+        raise FlowModelError("e (знаменатель r=f/e) не может быть нулём")
+    ratio = fv / ev
+    denom = av * ratio + cv
+    if denom == 0.0:
+        raise FlowModelError("a·r + c = 0: знаменатель dTiStrength не определён")
+    w2 = (av * av * ratio) / denom
+    w1 = (cv * cv) / denom
+    cross = cv * dv + av * bv
+    sigma = (1.0 - w1 - w2) * cross + w1 * dv + w2 * bv
+    return TiStrength(av, bv, cv, dv, ev, fv, ratio, w1, w2, cross, sigma)
+
+
+# ---------------------------------------------------------------------------
 # DDG: dStressStrain из ttpcn.exe
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
@@ -737,6 +904,11 @@ __all__ = [
     "SCHEMA_CDB", "SCHEMA_CONSTANTS", "SCHEMA_MANIFEST",
     "R_DHTSOL", "T_REFERENCE_K", "INV_T_REFERENCE", "EPS0", "EPS_DOT_REF",
     "SH_AE_DEFAULT", "PURE_FE_LIMIT", "PURE_FE_OVERRIDE", "N_MIN",
+    "PRECIP_STRENGTH_THRESHOLD_PA", "PRECIP_LOW_STRENGTH_FACTOR",
+    "PRECIP_LOW_STRENGTH_ACTIVATION",
+    "GAMMA_PRIME_A", "GAMMA_PRIME_B",
+    "GAMMA_DOUBLE_PRIME_A", "GAMMA_DOUBLE_PRIME_B",
+    "GAMMA_PRIME", "GAMMA_DOUBLE_PRIME",
     "FlowModelError", "FlowDataError", "FlowConfig", "flow_data_dir",
     "load_manifest", "load_configs", "canonical_element", "normalize_phase_area",
     "strain_rate_sensitivity", "srs_structure_for_alloy",
@@ -745,6 +917,8 @@ __all__ = [
     "flow_stress_cdb_lookup",
     "SolidSolutionTerms", "solid_solution_terms",
     "high_temperature_solid_solution_strength",
+    "PrecipitateStrength", "high_temperature_precipitate_strength",
+    "TiStrength", "ti_strength",
     "DdgFlowStress", "flow_stress_ddg", "fcreep_true_stress",
     "DdcStressResult", "invert_rate", "ddc_stress_from_rate",
     "ControllingStrength", "controlling_strength",

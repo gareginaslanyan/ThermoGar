@@ -42,7 +42,9 @@ from typing import Any, Mapping, Sequence
 from thermogar_jmatpro_coarsen import coarsening_assessment
 from thermogar_jmatpro_creep import (
     creep_assessment,
+    creep_curve,
     resolve_structure,
+    time_to_strain,
 )
 from thermogar_jmatpro_fatigue import (
     CoffinMansonParameters,
@@ -52,9 +54,13 @@ from thermogar_jmatpro_fatigue import (
     strain_range,
 )
 from thermogar_jmatpro_flow import (
+    GAMMA_DOUBLE_PRIME,
+    GAMMA_PRIME,
     controlling_strength,
     ddc_stress_from_rate,
     flow_stress_ddg,
+    high_temperature_precipitate_strength,
+    ti_strength,
 )
 from thermogar_jmatpro_reaus import (
     ReaustenitisationInputs,
@@ -152,6 +158,9 @@ QUALITY_LABELS: dict[str, str] = {
     "sigma_p": "Обратное напряжение выделений",
     "sigma_y": "Предел текучести",
     "ddg": "Напряжение по деформации", "ddc": "Напряжение по ползучести",
+    "sigma_ti": "Прочность Ti", "ti_inputs": "Входы dTiStrength",
+    "gamma_precip": "Прочность γ′/γ″", "precip_rt": "Прочность выделения (эталон)",
+    "curve": "Кривая ползучести",
     "ys": "Предел текучести", "ts": "Предел прочности",
     "hv": "Твёрдость HV", "hrc": "Твёрдость HRC",
     "radius": "Радиус частиц",
@@ -366,6 +375,71 @@ def build_creep_report(
     }
 
 
+def build_full_creep_curve_report(
+    secondary_rate_per_s: float,
+    rupture_time_s: float,
+    times_s: Sequence[float],
+    *,
+    initial_strain: float = 0.0,
+    ps_ratio: float | None = None,
+    target_strain: float | None = None,
+    data_dir: str | None = None,
+) -> dict[str, Any]:
+    """Полная кривая ползучести DDC (``fcreep.exe`` ``strain_calc``).
+
+    ``secondary_rate_per_s`` — установившаяся скорость ε̇ (из
+    :func:`build_creep_report`/``creep_assessment``), ``rupture_time_s`` — t_r.
+    Возвращает сетку ε(t) (инженерная и истинная) и, при ``target_strain``,
+    время до деформации.  ``ps_ratio`` — ``Creep-ISRatio`` (первичная/вторичная,
+    по умолчанию 3.0 из creep.def).
+    """
+    points = creep_curve(
+        secondary_rate_per_s, rupture_time_s, times_s,
+        initial_strain=initial_strain, ps_ratio=ps_ratio, data_dir=data_dir,
+    )
+    t_reach: float | None = None
+    if target_strain is not None:
+        t_reach = time_to_strain(
+            secondary_rate_per_s, rupture_time_s, target_strain,
+            initial_strain=initial_strain, ps_ratio=ps_ratio, data_dir=data_dir,
+        )
+    return {
+        "available": True,
+        "reason": None,
+        "quality": _quality({
+            "curve": QUALITY_DATA, "rate": QUALITY_DATA,
+            "rupture": QUALITY_DATA,
+        }),
+        "sources": {
+            "curve": "Полная кривая ползучести (модель производителя)",
+            "rate": "Скорость ползучести (модель производителя)",
+            "rupture": "Время до разрушения (пересчёт модели)",
+        },
+        "values": {
+            "secondary_rate_per_s": secondary_rate_per_s,
+            "rupture_time_s": rupture_time_s,
+            "initial_strain": initial_strain,
+        },
+        "curve": [
+            {
+                "time_s": point.time_s,
+                "strain_engineering": point.strain_engineering,
+                "strain_true": point.strain_true,
+                "primary_strain": point.primary_strain,
+                "secondary_strain": point.secondary_strain,
+                "tertiary_strain": point.tertiary_strain,
+            }
+            for point in points
+        ],
+        "time_to_strain_s": t_reach,
+        "note": (
+            "Полная кривая: первичная + вторичная + третичная стадии "
+            "(fcreep.exe strain_calc); истинная деформация = ln(1+ε_инж). "
+            "Отношение первичной к вторичной скорости — Creep-ISRatio (creep.def)."
+        ),
+    }
+
+
 # ---------------------------------------------------------------------------
 # 3. Кривая течения (DDG/DDC)
 # ---------------------------------------------------------------------------
@@ -424,6 +498,93 @@ def build_flow_report(
         "note": (
             "Одна кривая — по деформации, другая — по ползучести; управляет "
             "меньшая из двух. σ0.2 — предел текучести."
+        ),
+    }
+
+
+def build_ti_strength_report(
+    a: float, b: float, c: float, d: float, e: float, f: float,
+) -> dict[str, Any]:
+    """Прочность HCP-Ti по ``dTiStrength`` (heist.exe 0x41f0fa).
+
+    Формула восстановлена побайтово из exe; в ``runHighTemp`` шесть скаляров —
+    элементы массивов прочностей фаз и их отношения.  Полная цепочка их
+    вычисления (массивы runHighTemp) не портирована — входы ручные (оценка).
+    """
+    result = ti_strength(a, b, c, d, e, f)
+    return {
+        "available": True,
+        "reason": None,
+        "quality": _quality({
+            "sigma_ti": QUALITY_DATA, "ti_inputs": QUALITY_ESTIMATE,
+        }),
+        "sources": {
+            "sigma_ti": "Прочность титанового сплава (модель производителя)",
+            "ti_inputs": (
+                "Шесть входов dTiStrength из массивов фаз runHighTemp "
+                "(не портированы — ручной ввод)"),
+        },
+        "values": {
+            "sigma_mpa": result.sigma_mpa,
+            "w1": result.w1, "w2": result.w2,
+            "cross_term_mpa": result.cross_term, "ratio": result.ratio,
+        },
+        "note": (
+            "Формула dTiStrength восстановлена; цепочка вычисления её шести "
+            "входов (массивы фаз в runHighTemp) не портирована — входы ручные."
+        ),
+    }
+
+
+def build_precipitate_strength_report(
+    temperature_k: float,
+    solid_solution_rt_mpa: float,
+    precipitate_rt_mpa: float,
+    phase: str,
+    elements: Sequence[str],
+    fractions: Sequence[float],
+    *,
+    gamma_kind: str = GAMMA_PRIME,
+    data_dir: str | None = None,
+) -> dict[str, Any]:
+    """Высокотемпературная прочность γ′/γ″-выделения (dHTSol-overload 0x42bb94).
+
+    ``solid_solution_rt_mpa`` — эталонная RT-прочность твёрдого раствора;
+    ``precipitate_rt_mpa`` — эталонная RT-прочность выделения.  В JMatPro
+    последнюю даёт расчёт выделений/tttconfig, в ThermoGar не портирован —
+    помечается оценкой.  ``gamma_kind`` — ``gamma_prime`` (γ′) или
+    ``gamma_double_prime`` (γ″).
+    """
+    result = high_temperature_precipitate_strength(
+        temperature_k, solid_solution_rt_mpa, precipitate_rt_mpa, phase,
+        elements, fractions, gamma_kind=gamma_kind, data_dir=data_dir,
+    )
+    return {
+        "available": True,
+        "reason": None,
+        "quality": _quality({
+            "gamma_precip": QUALITY_DATA, "precip_rt": QUALITY_ESTIMATE,
+        }),
+        "sources": {
+            "gamma_precip": "Прочность выделения γ′/γ″ (модель производителя)",
+            "precip_rt": (
+                "Эталонная прочность выделения (оценка: расчёт выделений "
+                "не портирован)"),
+        },
+        "values": {
+            "temperature_k": temperature_k,
+            "solid_solution_rt_mpa": solid_solution_rt_mpa,
+            "precipitate_rt_mpa": precipitate_rt_mpa,
+            "gamma_kind": gamma_kind,
+            "precipitate_high_t_mpa": result.precipitate_high_t_mpa,
+            "gamma_term_mpa": result.gamma_term_mpa,
+            "sigma_mpa": result.sigma_mpa,
+        },
+        "note": (
+            "Прочность выделения γ′/γ″ на высокой температуре: эталонная "
+            "прочность выделения ослабляется по dHTSol-формуле и добавляется "
+            "γ′/γ″-член. Эталонная прочность выделения — оценка (расчёт "
+            "выделений производителя не портирован)."
         ),
     }
 
@@ -739,7 +900,9 @@ __all__ = [
     "SOURCES", "SFE_NOTE",
     "format_number", "is_steel_composition", "resolve_structure",
     "coarsen_alloy_name", "MatrixProperties", "CoffinMansonParameters",
-    "build_ttt_report", "build_creep_report", "build_flow_report",
+    "build_ttt_report", "build_creep_report", "build_full_creep_curve_report",
+    "build_flow_report", "build_ti_strength_report",
+    "build_precipitate_strength_report",
     "build_temper_report", "build_reaus_report",
     "sfe_summary", "build_coarsen_report", "build_fatigue_report",
 ]

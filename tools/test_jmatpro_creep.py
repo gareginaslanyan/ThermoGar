@@ -608,3 +608,83 @@ def test_316l_backstress_and_rupture_trends_with_sigma():
     r_pin, _ = cr.creep_assessment("FCC-FE", T, 100.0, comp, sigma_p_mpa=50.0, **kw)
     assert r_pin.sigma_back_mpa == pytest.approx(50.0)
     assert r_pin.rate_per_s < r_free.rate_per_s
+
+
+# ---------------------------------------------------------------------------
+# полная кривая DDC (fcreep.exe strain_calc) — волна 30-В
+# ---------------------------------------------------------------------------
+def test_full_ddc_curve_control_numbers():
+    # rate=1e-8 1/с, t=1e6 с, t_r=1e7 с, PS=3, ε0=0.
+    pt = cr.creep_strain_at_time(1e-8, 1e6, 1e7, ps_ratio=3.0, initial_strain=0.0)
+    assert pt.primary_strain == pytest.approx(0.008172396554020776, rel=1e-12)
+    assert pt.secondary_strain == pytest.approx(0.01, rel=1e-12)
+    assert pt.tertiary_strain == pytest.approx(2.9282e-06, rel=1e-9)
+    assert pt.strain_engineering == pytest.approx(0.018175324754020773, rel=1e-12)
+    assert pt.strain_true == pytest.approx(
+        math.log(1.0 + 0.018175324754020773), rel=1e-12)
+    # независимая запись первичной добавки из strain_calc
+    primary = (1e-8 / 1e-6) * math.log(1.0 + 2.0 * (1.0 - math.exp(-1.0)))
+    assert pt.primary_strain == pytest.approx(primary, rel=1e-12)
+    # константы fcreep
+    assert cr.PRIMARY_DECAY_RATE == 1.0e-6
+    assert cr.TERTIARY_TIME_FACTOR == 1.1
+    assert cr.TERTIARY_POWER == 4.0
+    assert cr.TERTIARY_PREFACTOR == 2.0
+    assert cr.CREEP_IS_RATIO_DEFAULT == 3.0
+
+
+def test_full_ddc_curve_initial_strain_and_ps_ratio():
+    # ε0 сдвигает кривую вверх на ε0
+    base = cr.creep_strain_at_time(1e-8, 1e6, 1e7, ps_ratio=3.0, initial_strain=0.0)
+    with_e0 = cr.creep_strain_at_time(1e-8, 1e6, 1e7, ps_ratio=3.0, initial_strain=0.005)
+    assert with_e0.strain_engineering == pytest.approx(
+        base.strain_engineering + 0.005, rel=1e-12)
+    # PS=1 → первичной добавки нет
+    ps1 = cr.creep_strain_at_time(1e-8, 1e6, 1e7, ps_ratio=1.0, initial_strain=0.0)
+    assert ps1.primary_strain == pytest.approx(0.0, rel=1e-12)
+    # PS↑ → первичная добавка ↑ (при том же t)
+    ps10 = cr.creep_strain_at_time(1e-8, 1e6, 1e7, ps_ratio=10.0, initial_strain=0.0)
+    assert ps10.primary_strain > ps1.primary_strain
+
+
+def test_full_ddc_curve_monotonic_and_strain_rate():
+    ts = [0.0, 1e5, 1e6, 5e6, 9e6]
+    pts = [cr.creep_strain_at_time(1e-8, t, 1e7, ps_ratio=3.0) for t in ts]
+    assert all(a.strain_engineering < b.strain_engineering
+               for a, b in zip(pts, pts[1:]))
+    assert all(a.strain_true < b.strain_true for a, b in zip(pts, pts[1:]))
+    # скорость положительна; при t=0 вперёд-разность даёт ε̇·PS
+    at0 = cr.creep_strain_at_time(1e-8, 0.0, 1e7, ps_ratio=3.0)
+    assert at0.strain_rate_engineering_per_s == pytest.approx(3e-8, rel=1e-4)
+    # скорость не ниже вторичной (первичная/третичная только добавляют)
+    for pt in pts[1:]:
+        assert pt.strain_rate_engineering_per_s > 0.0
+    # у t_r третичная расходится → скорость сильно выше вторичной
+    near_rupture = cr.creep_strain_at_time(1e-8, 9.5e6, 1e7, ps_ratio=3.0)
+    assert near_rupture.strain_rate_engineering_per_s > 1e-7
+
+
+def test_time_to_strain_is_inverse_of_curve():
+    rate, tr = 1e-8, 1e7
+    for target in (0.005, 0.01, 0.02, 0.05):
+        t = cr.time_to_strain(rate, tr, target, ps_ratio=3.0)
+        back = cr.creep_strain_at_time(rate, t, tr, ps_ratio=3.0).strain_engineering
+        assert back == pytest.approx(target, rel=1e-8)
+    # с ε0 цель отсчитывается от неё
+    t2 = cr.time_to_strain(rate, tr, 0.015, initial_strain=0.005, ps_ratio=3.0)
+    back2 = cr.creep_strain_at_time(
+        rate, t2, tr, initial_strain=0.005, ps_ratio=3.0).strain_engineering
+    assert back2 == pytest.approx(0.015, rel=1e-8)
+
+
+def test_full_ddc_curve_errors():
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_at_time(0.0, 1e6, 1e7)
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_at_time(1e-8, -1.0, 1e7)
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_at_time(1e-8, 1e6, 0.0)
+    with pytest.raises(cr.CreepModelError):
+        cr.time_to_strain(1e-8, 1e7, 0.0)          # target <= initial_strain
+    with pytest.raises(cr.CreepModelError):
+        cr.time_to_strain(1e-8, 1e7, 1e9)          # недостижимо до 1.5·t_r

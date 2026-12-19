@@ -554,3 +554,102 @@ def test_input_errors():
                                                     ["Fe", "Cr"], [1.0])
     with pytest.raises(fl.FlowModelError):
         fl.ddc_stress_from_rate("FCC-FE", 1173.15, 0.0, {"FE": 1.0})
+
+
+# ---------------------------------------------------------------------------
+# Ti (dTiStrength) и γ′/γ″ (dHTSol-overload) — волна 30-В
+# ---------------------------------------------------------------------------
+def test_ti_strength_formula_and_control_number():
+    # dTiStrength(a,b,c,d,e,f): r=f/e; w2=a²r/(ar+c); w1=c²/(ar+c);
+    # σ=(1−w1−w2)(c·d+a·b)+w1·d+w2·b.
+    r = fl.ti_strength(1.0, 2.0, 3.0, 4.0, 5.0, 6.0)
+    assert r.ratio == pytest.approx(1.2, rel=1e-15)
+    assert r.w2 == pytest.approx(1.2 / 4.2, rel=1e-14)
+    assert r.w1 == pytest.approx(9.0 / 4.2, rel=1e-14)
+    assert r.cross_term == pytest.approx(14.0, rel=1e-14)
+    expected = (1.0 - 9.0 / 4.2 - 1.2 / 4.2) * 14.0 + (9.0 / 4.2) * 4.0 \
+        + (1.2 / 4.2) * 2.0
+    assert r.sigma_mpa == pytest.approx(expected, rel=1e-13)
+    assert r.sigma_mpa == pytest.approx(-10.857142857142854, rel=1e-12)
+    # r=f/e: одновременное масштабирование e и f не меняет результат
+    scaled = fl.ti_strength(1.0, 2.0, 3.0, 4.0, 50.0, 60.0)
+    assert scaled.sigma_mpa == pytest.approx(r.sigma_mpa, rel=1e-13)
+
+
+def test_ti_strength_input_errors():
+    with pytest.raises(fl.FlowModelError):
+        fl.ti_strength(1.0, 2.0, 3.0, 4.0, 0.0, 6.0)   # r = f/0
+    with pytest.raises(fl.FlowModelError):
+        fl.ti_strength(1.0, 2.0, -2.0, 4.0, 1.0, 2.0)  # a·r+c = 0
+    with pytest.raises(fl.FlowModelError):
+        fl.ti_strength(float("nan"), 2.0, 3.0, 4.0, 5.0, 6.0)
+
+
+def test_precipitate_strength_gamma_prime_control_number():
+    # BCC-FE чистое Fe → override alpha=0.75, beta=0, AE=5000; X2=200>100 МПа
+    T, X, X2 = 1000.0, 300.0, 200.0
+    res = fl.high_temperature_precipitate_strength(
+        T, X, X2, "BCC-FE", ["Fe"], [1.0], gamma_kind=fl.GAMMA_PRIME)
+    assert res.area == "BCC-FE" and res.gamma_kind == fl.GAMMA_PRIME
+    assert (res.alpha, res.beta_mpa, res.activation_j_mol) == (0.75, 0.0, 5000.0)
+    # независимая формула exe в Па
+    x_pa, x2_pa = X * 1e6, X2 * 1e6
+    arg = (5000.0 / -8.314) * (1.0 / 298.15 - 1.0 / T)
+    precip_pa = x2_pa - (1.0 - math.exp(arg)) * (0.75 * x2_pa + 0.0)
+    gamma_pa = (x_pa - x2_pa) * math.exp(
+        fl.GAMMA_PRIME_B * math.exp(fl.GAMMA_PRIME_A / T))
+    assert res.sigma_mpa == pytest.approx((precip_pa + gamma_pa) / 1e6, rel=1e-12)
+    assert res.precipitate_high_t_mpa == pytest.approx(precip_pa / 1e6, rel=1e-11)
+    assert res.gamma_term_mpa == pytest.approx(gamma_pa / 1e6, rel=1e-9)
+    assert res.precipitate_high_t_mpa == pytest.approx(86.41355234710579, rel=1e-11)
+    assert res.gamma_term_mpa == pytest.approx(0.8489839098354623, rel=1e-8)
+    assert res.sigma_mpa == pytest.approx(87.26253625694125, rel=1e-11)
+    # γ″ отличается от γ′
+    res_dp = fl.high_temperature_precipitate_strength(
+        T, X, X2, "BCC-FE", ["Fe"], [1.0], gamma_kind=fl.GAMMA_DOUBLE_PRIME)
+    assert res_dp.gamma_kind == fl.GAMMA_DOUBLE_PRIME
+    assert res_dp.sigma_mpa != pytest.approx(res.sigma_mpa, rel=1e-6)
+
+
+def test_precipitate_strength_low_strength_branch_and_clamp():
+    # X2 <= 100 МПа → упрощённая ветка (1.15, −601.3952 = −5000/8.314)
+    T, X, X2 = 1000.0, 300.0, 50.0
+    res = fl.high_temperature_precipitate_strength(
+        T, X, X2, "FCC-FE", ["Fe"], [1.0], gamma_kind=fl.GAMMA_PRIME)
+    x_pa, x2_pa = X * 1e6, X2 * 1e6
+    arg = (1.0 / 298.15 - 1.0 / T) * fl.PRECIP_LOW_STRENGTH_ACTIVATION
+    precip_pa = x2_pa - (1.0 - math.exp(arg)) * (x2_pa * fl.PRECIP_LOW_STRENGTH_FACTOR)
+    gamma_pa = (x_pa - x2_pa) * math.exp(
+        fl.GAMMA_PRIME_B * math.exp(fl.GAMMA_PRIME_A / T))
+    assert res.sigma_mpa == pytest.approx((precip_pa + gamma_pa) / 1e6, rel=1e-12)
+    # γ-член клампится к 0, когда X < X2 (разность отрицательна)
+    res_neg = fl.high_temperature_precipitate_strength(
+        T, 50.0, 200.0, "BCC-FE", ["Fe"], [1.0], gamma_kind=fl.GAMMA_PRIME)
+    assert res_neg.gamma_term_mpa == 0.0
+    assert res_neg.sigma_mpa == pytest.approx(res_neg.precipitate_high_t_mpa, rel=1e-14)
+    # T=298.15 → factor=0, precip = X2 (полная ветка тождественна эталону)
+    res_rt = fl.high_temperature_precipitate_strength(
+        298.15, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0], gamma_kind=fl.GAMMA_PRIME)
+    assert res_rt.precipitate_high_t_mpa == pytest.approx(200.0, rel=1e-12)
+    # константы γ′/γ″ — из .rdata ttpcn.exe
+    assert fl.GAMMA_PRIME_A == -3608.3714216983403
+    assert fl.GAMMA_PRIME_B == -176.0
+    assert fl.GAMMA_DOUBLE_PRIME_A == -3127.2552321385615
+    assert fl.GAMMA_DOUBLE_PRIME_B == -30.0
+    assert fl.PRECIP_STRENGTH_THRESHOLD_PA == 1.0e8
+    assert fl.PRECIP_LOW_STRENGTH_ACTIVATION == pytest.approx(-5000.0 / 8.314, rel=1e-12)
+
+
+def test_precipitate_strength_input_errors():
+    with pytest.raises(fl.FlowModelError):
+        fl.high_temperature_precipitate_strength(
+            1000.0, 0.0, 200.0, "BCC-FE", ["Fe"], [1.0])
+    with pytest.raises(fl.FlowModelError):
+        fl.high_temperature_precipitate_strength(
+            1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0], gamma_kind="bogus")
+    with pytest.raises(fl.FlowModelError):
+        fl.high_temperature_precipitate_strength(
+            1000.0, 300.0, 200.0, "LIQUID", ["Fe"], [1.0])
+    with pytest.raises(fl.FlowModelError):
+        fl.high_temperature_precipitate_strength(
+            1000.0, 300.0, 200.0, "BCC-FE", ["Fe", "Cr"], [1.0])
