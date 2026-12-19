@@ -534,3 +534,52 @@ def test_unknown_property_and_unknown_function_raise():
         table.evaluate_function("NO_SUCH_FUNCTION", 300.0)
     with pytest.raises(jp.JMatProPropertyError):
         jp.alloy_mixture("youngs_modulus", [], 300.0)
+
+
+# ---------------------------------------------------------------------------
+# 28-З: роль XFN/XPR в теплопроводности (сверка с открытыми данными)
+# ---------------------------------------------------------------------------
+def test_thermal_xfn_xpr_is_electronic_excess_for_pure_metals():
+    """PAR — решёточная часть; PAR+XFN/XPR — полная λ. Сверка с литературой.
+
+    Полный вариант (thermal_excess=True) даёт физическую λ чистых металлов:
+    Al ~237, Fe ~80, Ti ~22 Вт/(м·К) (Engineering ToolBox/TPRC, см.
+    results/wave28_z/).  PAR-база для чистых металлов занижена в 2–4 раза.
+    """
+    al_full = jp.phase_property("thermal_conductivity", "FCC_A1", FCC_AL, 300.0,
+                                thermal_excess=True)
+    assert al_full.value == pytest.approx(237.83333333333331, rel=1e-12)
+    assert abs(al_full.value - 237.0) < 3.0
+    fe_full = jp.phase_property("thermal_conductivity", "BCC_A2", BCC_FE, 300.0,
+                                thermal_excess=True)
+    assert fe_full.value == pytest.approx(80.76314, rel=1e-12)
+    assert abs(fe_full.value - 80.0) < 4.0
+    ti_full = jp.phase_property("thermal_conductivity", "HCP_A3",
+                                ({"TI": 1.0}, {"VA": 1.0}), 300.0, thermal_excess=True)
+    assert abs(ti_full.value - 22.0) < 4.0
+    # PAR-база (по умолчанию) для чистых металлов — только решёточная часть
+    assert jp.phase_property("thermal_conductivity", "FCC_A1", FCC_AL, 300.0).value == pytest.approx(76.27)
+
+
+def test_thermal_par_base_matches_316l_kim_1975_and_excess_overpredicts():
+    """PAR-база для 316L ~ Kim 1975 (ANL-75-55, DOI 10.2172/4152287); XFN/XPR завышает.
+
+    Состав FCC_A1 316L — из 27-Б (thermal_excess_diagnostic.json).  Полный
+    вариант даёт 34–40 Вт/(м·К) против 13.96 при 300 K у Kim — аддитивный
+    электронный избыток не учитывает рост электросопротивления сплава.
+    """
+    sites = (
+        {"CR": 0.18532347400004973, "FE": 0.6427952742290873, "MN": 0.017641303350973265,
+         "MO": 0.01544316057448937, "NI": 0.12431949920183812, "SI": 0.014477288643562247},
+        {"C": 0.001066603323269921, "VA": 0.9989333966767301},
+    )
+    base_300 = jp.phase_property("thermal_conductivity", "FCC_A1", sites, 300.0)
+    full_300 = jp.phase_property("thermal_conductivity", "FCC_A1", sites, 300.0,
+                                 thermal_excess=True)
+    assert abs(base_300.value - 13.96) < 1.0            # Kim 1975 Table 10, 300 K
+    assert full_300.value > 30.0                        # завышение (34.3)
+    # 900 °C (1173.15 K): PAR остаётся в диапазоне 316L, полный — нет
+    base_900 = jp.phase_property("thermal_conductivity", "FCC_A1", sites, 1173.15)
+    assert 20.0 < base_900.value < 30.0
+    assert jp.phase_property("thermal_conductivity", "FCC_A1", sites, 1173.15,
+                             thermal_excess=True).value > base_900.value + 10.0

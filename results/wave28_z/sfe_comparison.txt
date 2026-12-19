@@ -1,0 +1,38 @@
+# 28-З SFE чистых элементов
+
+gamma(coef) = coef * (G_HCP-G_FCC)/A_111;  A_111 = sqrt(3)*a^2*N_A/4
+
+Ni   T= 300.00 K  dG=    3572.6 J/mol  rho=3.087928e-05 mol/m2  gamma(coef1)=  110.32  gamma(coef2)=  220.64 mJ/m2
+Ni   T= 500.00 K  dG=    3823.6 J/mol  rho=3.070824e-05 mol/m2  gamma(coef1)=  117.42  gamma(coef2)=  234.83 mJ/m2
+Ni   T= 800.00 K  dG=    4200.2 J/mol  rho=3.042137e-05 mol/m2  gamma(coef1)=  127.77  gamma(coef2)=  255.55 mJ/m2
+Ni   T=1000.00 K  dG=    4451.2 J/mol  rho=3.021621e-05 mol/m2  gamma(coef1)=  134.50  gamma(coef2)=  269.00 mJ/m2
+Ni   T=1200.00 K  dG=    4702.2 J/mol  rho=3.000470e-05 mol/m2  gamma(coef1)=  141.09  gamma(coef2)=  282.18 mJ/m2
+Ni   T=1400.00 K  dG=    4953.3 J/mol  rho=2.979062e-05 mol/m2  gamma(coef1)=  147.56  gamma(coef2)=  295.12 mJ/m2
+Al   T= 300.00 K  ERROR ConditionError: None of the passed phases (['HCP_A3']) are active. List of possible phases: ['AL2CU', 'AL3M_L12', 'AL3NI2', 'ALLI', 'FCC_A1', 'FCC_A1__GP', 'FCC_A1__ZN_FCC', 'HCP_A3__ZN_HCP', 'LIQUID', 'LIQUID__LIQ_2', 'MGZN2', 'MGZN2__MGZN2'].
+Al   T= 500.00 K  ERROR ConditionError: None of the passed phases (['HCP_A3']) are active. List of possible phases: ['AL2CU', 'AL3M_L12', 'AL3NI2', 'ALLI', 'FCC_A1', 'FCC_A1__GP', 'FCC_A1__ZN_FCC', 'HCP_A3__ZN_HCP', 'LIQUID', 'LIQUID__LIQ_2', 'MGZN2', 'MGZN2__MGZN2'].
+Al   T= 700.00 K  ERROR ConditionError: None of the passed phases (['HCP_A3']) are active. List of possible phases: ['AL2CU', 'AL3M_L12', 'AL3NI2', 'ALLI', 'FCC_A1', 'FCC_A1__GP', 'FCC_A1__ZN_FCC', 'HCP_A3__ZN_HCP', 'LIQUID', 'LIQUID__LIQ_2', 'MGZN2', 'MGZN2__MGZN2'].
+Al   T= 900.00 K  ERROR ConditionError: None of the passed phases (['HCP_A3']) are active. List of possible phases: ['AL2CU', 'AL3M_L12', 'AL3NI2', 'ALLI', 'FCC_A1', 'FCC_A1__GP', 'FCC_A1__ZN_FCC', 'HCP_A3__ZN_HCP', 'LIQUID', 'LIQUID__LIQ_2', 'MGZN2', 'MGZN2__MGZN2'].
+Cu   T= 300.00 K  dG=     660.0 J/mol  rho=2.939890e-05 mol/m2  gamma(coef1)=   19.40  gamma(coef2)=   38.81 mJ/m2
+Cu   T= 500.00 K  dG=     700.0 J/mol  rho=2.919884e-05 mol/m2  gamma(coef1)=   20.44  gamma(coef2)=   40.88 mJ/m2
+Cu   T= 800.00 K  dG=     760.0 J/mol  rho=2.887191e-05 mol/m2  gamma(coef1)=   21.94  gamma(coef2)=   43.89 mJ/m2
+Cu   T=1000.00 K  dG=     800.0 J/mol  rho=2.863526e-05 mol/m2  gamma(coef1)=   22.91  gamma(coef2)=   45.82 mJ/m2
+Cu   T=1200.00 K  dG=     840.0 J/mol  rho=2.838319e-05 mol/m2  gamma(coef1)=   23.84  gamma(coef2)=   47.68 mJ/m2
+Ag   T= 300.00 K  dG=     390.0 J/mol  rho=2.297105e-05 mol/m2  gamma(coef1)=    8.96  gamma(coef2)=   17.92 mJ/m2
+Ag   T= 500.00 K  dG=     450.0 J/mol  rho=2.279375e-05 mol/m2  gamma(coef1)=   10.26  gamma(coef2)=   20.51 mJ/m2
+Ag   T= 800.00 K  dG=     540.0 J/mol  rho=2.250370e-05 mol/m2  gamma(coef1)=   12.15  gamma(coef2)=   24.30 mJ/m2
+Ag   T=1000.00 K  dG=     600.0 J/mol  rho=2.229385e-05 mol/m2  gamma(coef1)=   13.38  gamma(coef2)=   26.75 mJ/m2
+Ag   T=1200.00 K  dG=     660.0 J/mol  rho=2.207063e-05 mol/m2  gamma(coef1)=   14.57  gamma(coef2)=   29.13 mJ/m2
+Fe   T=1200.00 K  dG=    2927.4 J/mol  rho=2.879758e-05 mol/m2  gamma(coef1)=   84.30  gamma(coef2)=  168.61 mJ/m2
+Fe   T=1300.00 K  dG=    3358.3 J/mol  rho=2.865937e-05 mol/m2  gamma(coef1)=   96.25  gamma(coef2)=  192.49 mJ/m2
+Fe   T=1400.00 K  dG=    3789.2 J/mol  rho=2.852229e-05 mol/m2  gamma(coef1)=  108.08  gamma(coef2)=  216.15 mJ/m2
+Fe   T=1500.00 K  dG=    4220.1 J/mol  rho=2.838628e-05 mol/m2  gamma(coef1)=  119.79  gamma(coef2)=  239.59 mJ/m2
+Co   T= 300.00 K  dG=    -233.0 J/mol  rho=3.071298e-05 mol/m2  gamma(coef1)=   -7.16  gamma(coef2)=  -14.31 mJ/m2
+Co   T= 500.00 K  dG=    -110.0 J/mol  rho=3.054178e-05 mol/m2  gamma(coef1)=   -3.36  gamma(coef2)=   -6.72 mJ/m2
+Co   T= 800.00 K  dG=      74.6 J/mol  rho=3.027181e-05 mol/m2  gamma(coef1)=    2.26  gamma(coef2)=    4.52 mJ/m2
+Co   T=1000.00 K  dG=     197.7 J/mol  rho=3.008359e-05 mol/m2  gamma(coef1)=    5.95  gamma(coef2)=   11.89 mJ/m2
+Co   T=1200.00 K  dG=     320.7 J/mol  rho=2.988918e-05 mol/m2  gamma(coef1)=    9.59  gamma(coef2)=   19.17 mJ/m2
+Ti   T= 300.00 K  dG=   -5970.0 J/mol  rho=2.243702e-05 mol/m2  gamma(coef1)= -133.95  gamma(coef2)= -267.90 mJ/m2
+Ti   T= 500.00 K  dG=   -5950.0 J/mol  rho=2.235324e-05 mol/m2  gamma(coef1)= -133.00  gamma(coef2)= -266.00 mJ/m2
+Ti   T= 700.00 K  dG=   -5930.0 J/mol  rho=2.226342e-05 mol/m2  gamma(coef1)= -132.02  gamma(coef2)= -264.04 mJ/m2
+Ti   T= 900.00 K  dG=   -5910.0 J/mol  rho=2.216831e-05 mol/m2  gamma(coef1)= -131.01  gamma(coef2)= -262.03 mJ/m2
+Ti   T=1100.00 K  dG=   -5890.0 J/mol  rho=2.206863e-05 mol/m2  gamma(coef1)= -129.98  gamma(coef2)= -259.97 mJ/m2

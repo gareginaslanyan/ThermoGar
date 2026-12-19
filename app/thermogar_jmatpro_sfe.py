@@ -57,20 +57,39 @@ pycalphad на уровне импорта: термодинамический �
    есть только качественное утверждение: «γSFE at the creep temperature is
    calculated from the Gibbs energy difference between fcc and hcp
    structures» (Creep.pdf, стр. 3; то же в Ni-overview.pdf).  Численного
-   уравнения, коэффициента и межфазного члена в доступных PDF НЕТ.
+   уравнения в доступных PDF НЕТ; в CALPHAD-Ni-super.pdf есть только
+   APB-уравнения (ур. 1–4, стр. 5), SFE там лишь упоминается во введении.
 
-   Здесь [В]-реконструкция: для плотноупакованной плоскости (111) FCC
+   Классическая термодинамическая форма (Olson–Cohen, Metall. Trans. A 7
+   (1976) 1897, DOI 10.1007/BF02659822; Miodownik, CALPHAD 2 (1978) 207,
+   DOI 10.1016/0364-5916(78)90010-X; Allain et al., Mater. Sci. Eng. A
+   387–389 (2004) 158, DOI 10.1016/j.msea.2004.01.059):
+
+       γ_ISF = 2·ρ·ΔG^(γ→ε) + 2·σ^(γ/ε)
+
+   где ρ = 4/(√3·a²·N_A) = 1/A_111 — мольная поверхностная плотность
+   атомов (111) [моль/м²]; ΔG^(γ→ε) = G_HCP − G_FCC на моль атомов;
+   σ^(γ/ε) — энергия границы γ/ε (литература 5–15 мДж/м², чаще 8).
+   Множитель 2 — у внутреннего дефекта упаковки две границы.
+
+   Здесь реализована эта форма:
 
        a_μ = (4*Vm/NA)^(1/3)                       — параметр решётки по Vm
        A_111 = sqrt(3)*a_μ^2*NA/4                  — площадь (111) на моль атомов
-       γ_SFE = coefficient * (G_HCP - G_FCC) / A_111
+       γ_SFE = coefficient * (G_HCP - G_FCC) / A_111 + 2 * sigma_interface
 
-   при ``coefficient = 1.0``.  Это простейшая форма «ρ·ΔG» (ρ — мольная
-   поверхностная плотность атомов (111)); межфазный член не добавлен,
-   потому что его нет в источнике.  ``coefficient`` — явный вход; при
-   необходимости добавить член ``+ sigma_interface`` можно передать
-   результат ``sfe_from_gibbs`` + слагаемое снаружи.  Модель НЕ сверена с
-   JMatPro FaultBox.
+   ``coefficient`` по умолчанию 2.0; ``sigma_interface_j_m2`` по умолчанию
+   0.0 (значение σ из источника передаётся явно, по умолчанию не
+   подставляется — правило «Источники»).
+
+   Проверка против эксперимента (волна 28-З): при ``coefficient=2.0``
+   чистый Ag 300 K даёт 17.9 мДж/м² против 16.3±1.7 (Cockayne, Jenkins,
+   Ray, Phil. Mag. 24 (1971) 1383, DOI 10.1080/14786437108217419); чистый
+   Cu 300 K — 38.8 против 41±9 (там же).  Чистый Ni даёт 220 мДж/м²
+   против 120–130 (Carter & Holmes, Phil. Mag. 35 (1977) 1161, DOI
+   10.1080/14786437708232942) — завышение из-за ненадёжной решёточной
+   стабильности HCP в Ni.tdb (известная проблема CALPHAD), а не из-за
+   коэффициента.  Модель остаётся [В]: сверки с JMatPro FaultBox нет.
 
 3. **Только для чистого элемента** есть ленивый помощник
    ``pure_element_sfe_from_tdb``: он берёт GM FCC_A1 и HCP_A3 из TDB
@@ -288,19 +307,24 @@ def sfe_from_gibbs(
     g_hcp_j_mol: float,
     molar_volume_m3_mol: float,
     *,
-    coefficient: float = 1.0,
+    coefficient: float = 2.0,
+    sigma_interface_j_m2: float = 0.0,
 ) -> float:
-    """[В] γ_SFE = coefficient * (G_HCP - G_FCC) / A_111, Дж/м².
+    """γ_SFE = coefficient·(G_HCP − G_FCC)/A₁₁₁ + 2·σ_interface, Дж/м².
 
     ``g_fcc_j_mol`` и ``g_hcp_j_mol`` — энергии Гиббса ТОГО ЖЕ состава и T
     на моль атомов (pycalphad GM).  ``molar_volume`` — Vm FCC-фазы, м³/моль
-    (27-Б).  ``coefficient`` по умолчанию 1.0; статья численного множителя
-    не даёт.
+    (27-Б).  ``coefficient`` по умолчанию 2.0 — множитель 2 классической
+    формы γ=2ρΔG+2σ (две границы дефекта; Olson–Cohen 1976, Miodownik 1978,
+    Allain 2004).  ``sigma_interface_j_m2`` — энергия ОДНОЙ границы γ/ε,
+    Дж/м² (литература 5–15 мДж/м², чаще 8); её вклад ``2·σ`` добавляется
+    отдельно, по умолчанию σ=0 (значение без источника не подставляется).
     """
     area = molar_area_111_m2_per_mol(molar_volume_m3_mol)
     delta = _finite(g_hcp_j_mol, "g_hcp_j_mol") - _finite(g_fcc_j_mol, "g_fcc_j_mol")
     coeff = _finite(coefficient, "coefficient")
-    return coeff * delta / area
+    sigma = _finite(sigma_interface_j_m2, "sigma_interface_j_m2")
+    return coeff * delta / area + 2.0 * sigma
 
 
 @lru_cache(maxsize=4)
@@ -348,13 +372,15 @@ def pure_element_sfe_from_tdb(
     element: str,
     temperature_k: float,
     *,
-    coefficient: float = 1.0,
+    coefficient: float = 2.0,
+    sigma_interface_j_m2: float = 0.0,
     data_dir: str | Path | None = None,
 ) -> float:
-    """[В] γ_SFE чистого элемента: GM(FCC), GM(HCP) из TDB + Vm FCC из 27-Б.
+    """γ_SFE чистого элемента: GM(FCC), GM(HCP) из TDB + Vm FCC из 27-Б.
 
     Это демонстрационный помощник для чистого элемента; для сплава нужны
-    активности/равновесные составы, которых здесь нет.
+    активности/равновесные составы, которых здесь нет.  ``coefficient``
+    по умолчанию 2.0 (см. :func:`sfe_from_gibbs`).
     """
     el = element.strip().upper()
     t = _finite(temperature_k, "temperature_k")
@@ -366,4 +392,6 @@ def pure_element_sfe_from_tdb(
     value = phase_property("molar_volume", "FCC_A1", ({el: 1.0}, {"VA": 1.0}), t)
     if value.value is None:
         raise SfeModelError(f"27-Б: нет молярного объёма FCC_A1({el}) при {t} K")
-    return sfe_from_gibbs(g_fcc, g_hcp, float(value.value), coefficient=coefficient)
+    return sfe_from_gibbs(g_fcc, g_hcp, float(value.value),
+                          coefficient=coefficient,
+                          sigma_interface_j_m2=sigma_interface_j_m2)

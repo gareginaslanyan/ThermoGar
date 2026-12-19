@@ -1,0 +1,509 @@
+{
+  "description": "28-З thermal conductivity: PAR base vs PAR+XFN/XPR",
+  "rows": [
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 300.0,
+      "par_W_mK": 76.27,
+      "par_xfn_xpr_W_mK": 237.83333333333331
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 373.15,
+      "par_W_mK": 85.72207343077214,
+      "par_xfn_xpr_W_mK": 239.6665757738175
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 473.15,
+      "par_W_mK": 94.77267680638829,
+      "par_xfn_xpr_W_mK": 237.59607471203637
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 573.15,
+      "par_W_mK": 101.51157526161147,
+      "par_xfn_xpr_W_mK": 232.75858457646336
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 673.15,
+      "par_W_mK": 106.99575680226192,
+      "par_xfn_xpr_W_mK": 226.3872580405556
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 773.15,
+      "par_W_mK": 111.73536185952612,
+      "par_xfn_xpr_W_mK": 219.07725894069713
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 873.15,
+      "par_W_mK": 116.00682969929865,
+      "par_xfn_xpr_W_mK": 211.1510997537651
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 973.15,
+      "par_W_mK": 119.97297300744245,
+      "par_xfn_xpr_W_mK": 202.7987286132662
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 1073.15,
+      "par_W_mK": 123.73591856911207,
+      "par_xfn_xpr_W_mK": 194.13929343521406
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 1173.15,
+      "par_W_mK": 127.36297177913534,
+      "par_xfn_xpr_W_mK": 185.25131718024124
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 1273.15,
+      "par_W_mK": 130.9002919317776,
+      "par_xfn_xpr_W_mK": 176.18865235832385
+    },
+    {
+      "case": "Al_FCC_A1",
+      "T_K": 1373.15,
+      "par_W_mK": 134.3805920716547,
+      "par_xfn_xpr_W_mK": 166.98946418818048
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 300.0,
+      "par_W_mK": 18.42,
+      "par_xfn_xpr_W_mK": 56.82
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 373.15,
+      "par_W_mK": 19.985409999999998,
+      "par_xfn_xpr_W_mK": 58.38540999999999
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 473.15,
+      "par_W_mK": 22.12541,
+      "par_xfn_xpr_W_mK": 60.525409999999994
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 573.15,
+      "par_W_mK": 24.26541,
+      "par_xfn_xpr_W_mK": 62.665409999999994
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 673.15,
+      "par_W_mK": 26.405409999999996,
+      "par_xfn_xpr_W_mK": 64.80541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 773.15,
+      "par_W_mK": 28.54541,
+      "par_xfn_xpr_W_mK": 66.94541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 873.15,
+      "par_W_mK": 30.685409999999997,
+      "par_xfn_xpr_W_mK": 69.08541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 973.15,
+      "par_W_mK": 32.82541,
+      "par_xfn_xpr_W_mK": 71.22541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 1073.15,
+      "par_W_mK": 34.965410000000006,
+      "par_xfn_xpr_W_mK": 73.36541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 1173.15,
+      "par_W_mK": 37.10541,
+      "par_xfn_xpr_W_mK": 75.50541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 1273.15,
+      "par_W_mK": 39.24541,
+      "par_xfn_xpr_W_mK": 77.64541
+    },
+    {
+      "case": "Ni_FCC_A1",
+      "T_K": 1373.15,
+      "par_W_mK": 41.38541,
+      "par_xfn_xpr_W_mK": 79.78541
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 300.0,
+      "par_W_mK": 17.5,
+      "par_xfn_xpr_W_mK": 80.76313999999999
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 373.15,
+      "par_W_mK": 18.3778,
+      "par_xfn_xpr_W_mK": 72.93233394474532
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 473.15,
+      "par_W_mK": 19.5778,
+      "par_xfn_xpr_W_mK": 63.51368927368031
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 573.15,
+      "par_W_mK": 20.7778,
+      "par_xfn_xpr_W_mK": 55.49809958261531
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 673.15,
+      "par_W_mK": 21.977800000000002,
+      "par_xfn_xpr_W_mK": 48.79448487155032
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 773.15,
+      "par_W_mK": 23.177799999999998,
+      "par_xfn_xpr_W_mK": 43.31176514048531
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 873.15,
+      "par_W_mK": 24.3778,
+      "par_xfn_xpr_W_mK": 38.95886038942032
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 973.15,
+      "par_W_mK": 25.5778,
+      "par_xfn_xpr_W_mK": 35.64469061835531
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 1073.15,
+      "par_W_mK": 26.7778,
+      "par_xfn_xpr_W_mK": 33.27817582729031
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 1173.15,
+      "par_W_mK": 27.977800000000002,
+      "par_xfn_xpr_W_mK": 31.768236016225316
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 1273.15,
+      "par_W_mK": 29.1778,
+      "par_xfn_xpr_W_mK": 31.02379118516032
+    },
+    {
+      "case": "Fe_BCC_A2",
+      "T_K": 1373.15,
+      "par_W_mK": 30.3778,
+      "par_xfn_xpr_W_mK": 30.95376133409532
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 300.0,
+      "par_W_mK": 17.5,
+      "par_xfn_xpr_W_mK": 17.5
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 373.15,
+      "par_W_mK": 18.3778,
+      "par_xfn_xpr_W_mK": 18.3778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 473.15,
+      "par_W_mK": 19.5778,
+      "par_xfn_xpr_W_mK": 19.5778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 573.15,
+      "par_W_mK": 20.7778,
+      "par_xfn_xpr_W_mK": 20.7778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 673.15,
+      "par_W_mK": 21.977800000000002,
+      "par_xfn_xpr_W_mK": 21.977800000000002
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 773.15,
+      "par_W_mK": 23.177799999999998,
+      "par_xfn_xpr_W_mK": 23.177799999999998
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 873.15,
+      "par_W_mK": 24.3778,
+      "par_xfn_xpr_W_mK": 24.3778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 973.15,
+      "par_W_mK": 25.5778,
+      "par_xfn_xpr_W_mK": 25.5778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 1073.15,
+      "par_W_mK": 26.7778,
+      "par_xfn_xpr_W_mK": 26.7778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 1173.15,
+      "par_W_mK": 27.977800000000002,
+      "par_xfn_xpr_W_mK": 27.977800000000002
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 1273.15,
+      "par_W_mK": 29.1778,
+      "par_xfn_xpr_W_mK": 29.1778
+    },
+    {
+      "case": "Fe_FCC_A1",
+      "T_K": 1373.15,
+      "par_W_mK": 30.3778,
+      "par_xfn_xpr_W_mK": 30.3778
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 300.0,
+      "par_W_mK": 11.3,
+      "par_xfn_xpr_W_mK": 24.00266666666667
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 373.15,
+      "par_W_mK": 12.10465,
+      "par_xfn_xpr_W_mK": 21.559783592636606
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 473.15,
+      "par_W_mK": 13.204649999999999,
+      "par_xfn_xpr_W_mK": 19.861671686129874
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 573.15,
+      "par_W_mK": 14.304649999999999,
+      "par_xfn_xpr_W_mK": 19.159770163120214
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 673.15,
+      "par_W_mK": 15.40465,
+      "par_xfn_xpr_W_mK": 19.01366735451586
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 773.15,
+      "par_W_mK": 16.504649999999998,
+      "par_xfn_xpr_W_mK": 19.210804747322445
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 873.15,
+      "par_W_mK": 17.60465,
+      "par_xfn_xpr_W_mK": 19.63599931408389
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 973.15,
+      "par_W_mK": 18.70465,
+      "par_xfn_xpr_W_mK": 20.221412435690645
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 1073.15,
+      "par_W_mK": 19.804650000000002,
+      "par_xfn_xpr_W_mK": 20.92449128499497
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 1173.15,
+      "par_W_mK": 20.90465,
+      "par_xfn_xpr_W_mK": 21.717191947485276
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 1273.15,
+      "par_W_mK": 22.004649999999998,
+      "par_xfn_xpr_W_mK": 22.58028138388434
+    },
+    {
+      "case": "Ti_HCP_A3",
+      "T_K": 1373.15,
+      "par_W_mK": 23.10465,
+      "par_xfn_xpr_W_mK": 23.50012915893555
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 300.0,
+      "par_W_mK": 11.6,
+      "par_xfn_xpr_W_mK": 23.302666666666667
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 373.15,
+      "par_W_mK": 12.4778,
+      "par_xfn_xpr_W_mK": 20.93293359263661
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 473.15,
+      "par_W_mK": 13.6778,
+      "par_xfn_xpr_W_mK": 19.334821686129875
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 573.15,
+      "par_W_mK": 14.8778,
+      "par_xfn_xpr_W_mK": 18.732920163120216
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 673.15,
+      "par_W_mK": 16.0778,
+      "par_xfn_xpr_W_mK": 18.68681735451586
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 773.15,
+      "par_W_mK": 17.2778,
+      "par_xfn_xpr_W_mK": 18.983954747322446
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 873.15,
+      "par_W_mK": 18.477800000000002,
+      "par_xfn_xpr_W_mK": 19.509149314083892
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 973.15,
+      "par_W_mK": 19.677799999999998,
+      "par_xfn_xpr_W_mK": 20.194562435690642
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 1073.15,
+      "par_W_mK": 20.8778,
+      "par_xfn_xpr_W_mK": 20.99764128499497
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 1173.15,
+      "par_W_mK": 22.077800000000003,
+      "par_xfn_xpr_W_mK": 21.89034194748528
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 1273.15,
+      "par_W_mK": 23.2778,
+      "par_xfn_xpr_W_mK": 22.85343138388434
+    },
+    {
+      "case": "Ti_BCC_A2",
+      "T_K": 1373.15,
+      "par_W_mK": 24.477800000000002,
+      "par_xfn_xpr_W_mK": 23.873279158935553
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 300.0,
+      "par_W_mK": 13.602252353827446,
+      "par_xfn_xpr_W_mK": 34.346249012943986
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 373.15,
+      "par_W_mK": 14.569652067963041,
+      "par_xfn_xpr_W_mK": 34.32699149906584
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 473.15,
+      "par_W_mK": 15.892139715448483,
+      "par_xfn_xpr_W_mK": 34.56291031535605
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 573.15,
+      "par_W_mK": 17.214627362933918,
+      "par_xfn_xpr_W_mK": 34.957379579002904
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 673.15,
+      "par_W_mK": 18.53711501041936,
+      "par_xfn_xpr_W_mK": 35.4397387623276
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 773.15,
+      "par_W_mK": 19.859602657904787,
+      "par_xfn_xpr_W_mK": 35.97588455303193
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 873.15,
+      "par_W_mK": 21.18209030539023,
+      "par_xfn_xpr_W_mK": 36.54733675617359
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 973.15,
+      "par_W_mK": 22.504577952875664,
+      "par_xfn_xpr_W_mK": 37.143211208230795
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 1073.15,
+      "par_W_mK": 23.827065600361095,
+      "par_xfn_xpr_W_mK": 37.756680648639176
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 1173.15,
+      "par_W_mK": 25.149553247846544,
+      "par_xfn_xpr_W_mK": 38.3832456557516
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 1273.15,
+      "par_W_mK": 26.472040895331972,
+      "par_xfn_xpr_W_mK": 39.01982044233856
+    },
+    {
+      "case": "316L_FCC_A1",
+      "T_K": 1373.15,
+      "par_W_mK": 27.794528542817407,
+      "par_xfn_xpr_W_mK": 39.66421811414791
+    }
+  ]
+}

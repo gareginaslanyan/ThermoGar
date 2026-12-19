@@ -24,7 +24,8 @@ Ae1 / TMs / Aeq(T) (равновесная доля    27-З ``Reaustenitisation
 7 или посчитано из TDB равновесием, — ``"данные"`` (:data:`QUALITY_DATA`).
 Каждый вход сопровождается полем ``source`` (откуда он берётся).  Ничего не
 подставляется «по памяти» и не выдумывается: SFE — [В]-модель 27-Е с
-``coefficient=1.0`` (в PDF JMatPro нет численной формулы), σp без данных о
+``coefficient=2.0`` (множитель 2 формы γ=2ρΔG+2σ по Olson–Cohen 1976,
+Miodownik 1978, Allain 2004; сверка на чистых Ag/Cu — 28-З), σp без данных о
 пределе текучести выделений — 0 (нижняя оценка), ΔG(T) — разность энергий
 Гиббса фаз из TDB.
 
@@ -482,8 +483,9 @@ class SfeValue:
     coefficient: float
     quality: str = QUALITY_ESTIMATE
     note: str = (
-        "[В] 27-Е: γ = coefficient·(G_HCP − G_FCC)/A_111, coefficient=1.0; "
-        "численной формулы JMatPro в PDF нет, модель не калибрована"
+        "[В] 27-Е: γ = coefficient·(G_HCP − G_FCC)/A_111 + 2σ, coefficient=2.0 "
+        "(Olson–Cohen 1976 / Miodownik 1978 / Allain 2004; сверка на чистых "
+        "Ag/Cu — 28-З); сверки с JMatPro FaultBox нет"
     )
 
 
@@ -495,14 +497,15 @@ def alloy_sfe(
     family: str | None = "fe",
     tdb_path: str | Path | None = None,
     molar_volume_m3_mol: float | None = None,
-    coefficient: float = 1.0,
+    coefficient: float = 2.0,
 ) -> SfeValue:
     """[В] SFE сплава по 27-Е: разность Гиббса HCP−FCC на подстановочном составе.
 
     Состав берётся без межфазных элементов (``INTERSTITIAL_ELEMENTS``), так
     как в простой модели ρ·ΔG межфазный углерод в (111) не входит.  ``Vm`` —
     молярный объём FCC_A1 из 27-Б (можно передать готовым или он берётся из
-    равновесия в :func:`equilibrium_inputs`).  Результат помечен
+    равновесия в :func:`equilibrium_inputs`).  ``coefficient`` по умолчанию
+    2.0 (множитель 2 формы γ=2ρΔG+2σ, 28-З).  Результат помечен
     ``quality == "оценка"``.
     """
     from thermogar_jmatpro_sfe import sfe_from_gibbs
@@ -534,7 +537,7 @@ def sfe_delta_g_table(
     family: str | None = "fe",
     tdb_path: str | Path | None = None,
     molar_volume_m3_mol: float | None = None,
-    coefficient: float = 1.0,
+    coefficient: float = 2.0,
 ) -> list[SfeValue]:
     """Таблица ΔG(T) = G_HCP − G_FCC и γ(T) по 27-Е ([В], ``оценка``).
 
@@ -610,7 +613,7 @@ def equilibrium_inputs(
     phases: Sequence[str] = STEEL_PHASES_DEFAULT,
     pdens: int = 150,
     compute_sfe: bool = True,
-    sfe_coefficient: float = 1.0,
+    sfe_coefficient: float = 2.0,
     data_dir: str | Path | None = None,
 ) -> EquilibriumInputs:
     """Все входы моделей для одного (состав, T).
@@ -679,7 +682,7 @@ def equilibrium_inputs_table(
     phases: Sequence[str] = STEEL_PHASES_DEFAULT,
     pdens: int = 150,
     compute_sfe: bool = True,
-    sfe_coefficient: float = 1.0,
+    sfe_coefficient: float = 2.0,
     data_dir: str | Path | None = None,
 ) -> list[EquilibriumInputs]:
     """Сводная таблица входов по сетке температур."""

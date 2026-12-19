@@ -38,21 +38,25 @@ database covers all constituents of the phase.
 
 The thermal-conductivity database additionally has an ``XPR`` layer for the
 three substitutional solid solutions FCC_A1, BCC_A2, HCP_A3: single-constituent
-XPR entries reference the XFN excess functions of the pure elements, and
-pair entries are written in directed form ``i|j``.  The layer is parsed and
-kept in the tables, but by default **is not added** to the thermal
-conductivity.  Why: the PAR base reproduces the formula printed for FCC-Al in
-SVODKA (110 + 0.02*T + 3e-6*T^2 - 12000/T) and, for our 316L equilibrium,
-gives 14.6 / 25.2 / 27.8 W/(m*K) at 100 / 900 / 1100 C, in line with
-published JMatPro/experiment values for austenitic stainless steel.  Adding
-the XPR layer (interpreted as an excess: weight y_i**2*y_j for a directed
-pair i|j, plus y_i for the pure XFN term) gives 237.8 W/(m*K) for pure FCC-Al
-at 300 K (physically the right order for Al!) but 34.3 / 38.3 / 39.7 for the
-same 316L state, probably too high.  The exact role of XFN/XPR is therefore
-an open question (see tasks/WAVE27_B_REPORT.md); pass ``thermal_excess=True``
-to get the full FUN+XFN+XPR variant.  All numeric coefficients are JMatPro 7
-data (or, for the Redlich-Kister combination, direct arithmetic on them).
-No coefficient was fitted or invented here.
+XPR entries reference the XFN excess functions of the pure elements, and pair
+entries are written in directed form ``i|j``.  The layer is parsed and kept in
+the tables.  Role clarified in wave 28-Z: XFN/XPR is the ELECTRONIC (excess)
+contribution to thermal conductivity — SVODKA documents the model as
+"a+b*T+c*T^2+d*T^-1 + XFN", and the JOM-0312-60 paper states JMatPro computes
+thermal conductivity via the thermal/electrical-conductivity relationship
+(Wiedemann–Franz).  For pure single-element phases the additive interpretation
+matches experiment: FCC-Al 237.8 (vs ~237), BCC-Fe 80.8 (vs ~80), HCP-Ti 24.0
+(vs ~22) W/(m*K) at 300 K; PAR alone is the lattice (phonon) part and gives
+76.3 / 17.5 / 11.3.  For concentrated alloys the additive interpretation
+(weight y_i for the pure XFN term, y_i**2*y_j for a directed pair) OVER-
+predicts: 316L gives 34.3 / 38.3 / 39.7 W/(m*K) at 100 / 900 / 1100 C against
+measured 15.5 / 25.5 / ~30 (Kim 1975, ANL-75-55) — the correct alloy excess
+must come from the alloy electrical resistivity (Wiedemann–Franz), which the
+CDB does not encode, so ``thermal_excess`` remains an experimental hypothesis
+and is OFF by default (PAR base matches 316L within ~5 %).  Pass
+``thermal_excess=True`` to get the full FUN+XFN+XPR variant (valid for pure
+metals).  All numeric coefficients are JMatPro 7 data (or, for the
+Redlich-Kister combination, direct arithmetic on them); nothing was fitted.
 """
 from __future__ import annotations
 
@@ -568,10 +572,13 @@ def phase_property(
         value = base_value + (excess_value if thermal_excess else 0.0)
         note = ""
         if not thermal_excess:
-            note = ("базовая PAR-модель; слой XFN/XPR (XPR-часть="
-                    f"{excess_value:.6g} {table.units}) не включён; thermal_excess=True — полный вариант")
+            note = ("базовая PAR-модель (решёточная часть); электронный избыток "
+                    f"XFN/XPR (={excess_value:.6g} {table.units}) не включён — "
+                    "для чистого металла включите thermal_excess=True")
         else:
-            note = "PAR-база + слой XFN/XPR (экспериментальная интерпретация)"
+            note = ("PAR-база + электронный избыток XFN/XPR (аддитивная "
+                    "интерпретация; верна для чистых фаз, для концентрированных "
+                    "сплавов завышает — см. docstring модуля)")
         if coverage < 1.0 - 1e-9:
             note += "; покрыты не все конфигурации PAR; отсутствующие конечные члены дают 0"
         components = {"par_part": base_value, "xpr_excess_part": excess_value,

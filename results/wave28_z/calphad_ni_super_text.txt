@@ -1,0 +1,905 @@
+PAGES 9
+=== PAGE 1 ===
+ 
+Abstract 
+ 
+In recent years thermodynamic modelling via the CALPHAD 
+method has been extensively applied to industrial alloys of many 
+types.  Although pertaining to equilibrium conditions, use has 
+shown that valuable information can be gained for a variety of 
+practical applications.  A paper presented at the last Seven 
+Springs meeting gave some theoretical background to the 
+CALPHAD method and described the development of the 
+methodology to Ni-based superalloys.  The main purpose of that 
+paper was to provide validation of results against an extensive 
+experimental literature which, at the time, concentrated on γ/γ' 
+equilibria and liquid/solid equilibria.  The present paper will 
+present an extension of the validation process to take into account 
+η formation and provide a review and examples of the practical 
+application of the CALPHAD method to industrial alloys.  It will 
+expand on some of the topics briefly raised in the previous paper 
+and demonstrate that the CALPHAD route is readily extendable 
+to conditions that depart from equilibrium.  It will also be shown 
+that it can be used to provide fundamental input for calculations 
+of physical and mechanical properties. 
+ 
+Introduction 
+ 
+In a previous paper the construction of a thermodynamic database 
+for calculation of multi-component phase equilibria in Ni-based 
+superalloys was decscribed 1.  In conjunction with an appropriate 
+software package, such as Thermo-Calc 2 (used in the present 
+studies), phase equilibria for multi-component Ni-based 
+superalloys can be readily calculated. Numerous comparisons 
+between calculation and experiment were given for γ/γ' phase 
+equilibria and liquid/solid equilibria, and general phase equilibria 
+calculations for some commercial alloys were shown.  The paper 
+concentrated on γ/γ' alloys touched on aspects to do with the 
+extension of the CALPHAD method to non-equilibrium 
+transformation and also the prediction of fundamental properties 
+such as anti-phase domain boundary (APB) and stacking fault 
+(SFE) energies.  Since this previous paper, the database has 
+undergone substantial development, with the inclusion of new 
+models, and its capabilities extended to new types of alloys, in 
+particular to general NiFe-based superalloys and Re-containing 
+single crystal alloys.  As part of this process, validation work has 
+been undertaken by companies such as Special Metals 
+Corporation. and Rolls-Royce plc. 
+ 
+It has now also been used extensively world-wide and examples 
+of its use are becoming well documented 3,4,5,6,7,8.  The purpose of 
+the present paper is to first describe the extension of capability to 
+NiFe-based superalloys, with emphasis on the formation of η and 
+γ".  A review of examples of its application will then be made, a 
+number of which emphasise that the CALPHAD methodology 
+can be extended to areas outside of the field of equilibrium 
+studies.  Finally, the recent extension of the database to include 
+Re will be discussed 
+ 
+NiFe-based Superalloys 
+ 
+NiFe-based superalloys, such as alloy 706 and alloy 718, can 
+exhibit substantially more complex phase behaviour than γ/γ' type 
+superalloys.  They can be characterised by the formation of 
+δ-Ni3Nb, γ", Laves, η as well as the usual types of TCP phases 
+such as µ and σ.  Transformation behaviour is more complex with 
+the metastable γ" being one of the primary hardening phases and 
+a series of metastable states can arise during heat treatment.  
+ 
+While the CALPHAD route straightforwardly provides an 
+equilibrium calculation, it can also be used to calculate various 
+metastable states that arise if certain phases do not form for 
+In “Superalloys 2000” eds. K. A. Green, T. M. Pollock and R. D. Kissinger (TMS, Warrendale, 2000), 803 
+ 
+ 
+ 
+THE APPLICATION OF CALPHAD CALCULATIONS TO NI-BASED SUPERALLOYS 
+ 
+N. Saunders<, M. Fahrmann and C. J. Small¿ 
+ 
+ 
+<Thermotech Ltd., Surrey Technology Centre, The Surrey Research Park, Guildford, Surrey GU2 5YG, U. K. 
+Special Metals Corporation, 3200 Riverside Drive, Huntington, WV 25705-1771, U. S. A. 
+¿Rolls-Royce plc., PO Box 31, Derby DE24 8BJ, U. K.  
+ 
+=== PAGE 2 ===
+ 
+kinetic reasons.  This approach has been classically used in steels 
+where cementite is formed in preference to graphite during solid 
+state transformations.  In this case, graphite is “suspended” from 
+the calculation by simply not considering it in the thermodynamic 
+calculation; equilibrium is then calculated with cementite instead.  
+Such metastable calculations have been made for numerous other 
+material types, often with excellent success 3.  In a similar fashion 
+such metastable calculations can be made for NiFe-based 
+superalloys, particularly (i) with respect to the formation of γ" 
+and (ii) alloys where γ' and η compete.  It is also possible to take 
+into account kinetic effects using a combined thermodynamic and 
+kinetic approach and work has been done on solidification 
+modelling for NiFe-based superalloys. 
+ 
+γ" Formation. 
+ 
+γ" is a metastable phase and in equilibrium conditions would not 
+form.  Figure 1 shows a calculated phase % vs. Temperature plot 
+for alloy 718.  In the solid state the stable phases are γ, δ-Ni3Nb, 
+γ', sigma, MC (which at low temperatures transforms to M 23C6) 
+and at close to 600°C, α-Cr becomes stable (denoted BCC in the 
+figure).  However, after solution annealing and subsequent heat 
+treatment at temperatures well below the δ solvus, the γ" 
+transformation is favoured over formation of stable δ because of 
+its comparatively rapid transformation rate.  In this circumstance, 
+a metastable equilibrium is formed with γ" instead of the 
+equilibrium δ, and Figure 2  shows a phase  % vs. Temperature 
+plot for this case.  
+ 
+γ" will transform to δ if left at temperature for sufficiently long 
+times, as is well known from experiment, and Figure 3 shows the 
+experimentally established TTT diagram for alloy 7189. Although 
+the equilibrium calculation does not predict transformation rates, 
+certain critical features are well matched.  For example the stable 
+δ solvus and the solvus temperatures for γ and γ" in the absence 
+of δ are well matched, and very close to each other as would be 
+expected in this alloy which is γ'/γ" hardened. 
+ 
+The TTT diagram also shows the formation of σ and α-Cr at low 
+temperatures after long anneals.  The case of α-Cr formation is 
+interesting as its solvus temperature is actually very close to that 
+of σ.  If its transformation rate is accelerated, for example by the 
+application of stress or strain due to prior cold work, or if, in 
+general, its transformation rate is faster than σ, there is the clear 
+potential for it to form in accord with experimental studies 10. In 
+other γ" hardened alloys such as 625 similar calculations can be 
+made for the equilibrium and metastable state and good 
+agreement with experiment is found. 
+ 
+η Formation. 
+ 
+In NiFe-based superalloys there is a tendency to design alloys 
+with lower Al concentrations than in γ/γ' hardened alloys.  This 
+promotes the formation of δ if Nb is present but, if Ti is also 
+present, the Al/Ti ratio can become sufficiently low such that η 
+forms in preference to γ' as the equilibrium phase. This 
+phenomenon is well known in certain γ/γ' alloys, such as some 
+Nimonic types, but in an analogous fashion to the γ"/δ case the 
+faster kinetics of γ' growth permits it to form in preference to η.  
+The γ' will eventually transform to η if left at temperature for 
+sufficiently long periods, but if used at low temperatures the 
+γ'→η transformation is suppressed and “normal” γ' strengthening 
+can be achieved. 
+ 
+For such alloys it is valuable to have some knowledge of both the 
+η and γ' solvus temperatures.  As part of a validation process at 
+Special Metals a wide-ranging comparison was made with known 
+behaviour of alloys and Table 1 shows results of the comparison.  
+600 700 800 900 1000 1100 1200 1300 14000
+2
+4
+6
+8
+10
+12
+14
+16
+Temperature (C)
+Mole % Phase
+718
+LIQUID
+GAMMA
+MC
+DELTA
+GAMMA'
+SIGMA
+M23C6
+BCC
+ 
+Figure 1 Calculated phase % vs. Temp plot for alloy 718 
+600 700 800 900 1000 1100 1200 1300 14000
+2
+4
+6
+8
+10
+12
+14
+16
+Temperature (C)
+Mole % Phase
+718 (metastable)
+LIQUID
+GAMMA
+MC
+GAMMA"
+GAMMA'
+SIGMA
+M23C6
+BCC
+ 
+Figure 2: Calculated phase % vs. Temp. plot for alloy 718 with 
+delta phase suppressed 
+1000 
+800 
+600 
+C 
+Figure 3: TTT diagram for alloy 718 from Basile & 
+Radavich9 
+=== PAGE 3 ===
+ 
+Whenever the presence of η is noted, it was confirmed by phase 
+extraction techniques combined with x-ray diffraction analyses.  
+The absence of η was usually established in laboratory-type 
+annealing studies of up to several thousand hours of exposure. 
+ 
+Table 1: Comparison between observed & calculated η 
+formation‡. 
+ 
+It is clear that the database is providing high quality information 
+on γ'/η phase competition and in a later section this capability 
+was utilised to help design a new alloy for superheater tubes in 
+advanced power plants. 
+ 
+Solidification Modelling. 
+ 
+A great deal of interest surrounds the solidification behaviour of 
+NiFe-based superalloys.  Unlike many γ/γ' types, a Laves phase 
+can form during the final part of solidification.  This phase is 
+often metastable and can be removed by high temperature 
+solution treatment, but in some cases it remains stable in the solid 
+state.  The CALPHAD method can be used to model aspects of 
+solidification11,12 that are otherwise quite difficult or time 
+consuming to measure, e.g., segregation patterns and heat 
+evolution.  It is also possible to directly relate measured thermal 
+effects to particular transformations.   
+ 
+Boutwell et al.8 used an early version of the Ni-database to model 
+the solidification behaviour of a 706 alloy.  Figure 4  shows a 
+Fraction Solid vs. Temperature plot calculated using the so-called 
+“Scheil-Gulliver” model.  This model assumes little or no back 
+diffusion occurs in the solid phase during solidification and has 
+been used with excellent success for a wide range of alloy types8. 
+ 
+Five critical points are calculated.  The onset of solidification 
+with the formation of γ is marked A, B marks the formation of 
+                                                                 
+‡ INCONEL, INCOLOY, NIMONIC and Ni-SPAN-C are trademarks 
+of the Special Metals Corporation family of companies. 
+MC carbide, C the Laves phase start, D the η phase start and 
+finally solidification is complete at point E where the fraction 
+solid equals one.  Experimental DTA confirmed that the 
+calculated transformation temperatures were in good agreement 
+with experiment (Table 2). 
+ 
+Table 2: Comparison between experimentally determined DTA 
+results and a Scheil-Gulliver simulation for a 706 alloy8 
+ 
+The segregation patterns were calculated and Figure 5 shows the 
+composition of γ as a function of solid transformed.  As well as 
+providing results pertaining to the physical metallurgy of the 
+casting, it is also possible to obtain thermo-physical data that can 
+be used for casting simulations.  Figure 6: shows such a plot for 
+the alloy investigated by Boutwell et al.8. 
+Ni-base alloys Obs. Calc. η Solvus 
+Obs.(°C) 
+η Solvus 
+Calc. (°C) 
+NIMONIC alloy 80A No No - - 
+INCONEL Alloy X-750 Yes Yes 900 910 
+NiCo-base alloys     
+Exp. alloy HV8964 Yes (850°C) Yes - - 
+NIMONIC alloy 90 No No - - 
+NIMONIC alloy 105 No No - - 
+NIMONIC alloy 263 Yes (900°C) Yes - - 
+NIMONIC alloy 115 No No - - 
+NIMONIC alloy PK33 No No - - 
+NIMONIC alloy EPK57 Yes (950°C) Yes - - 
+NiFe-base alloys     
+INCOLOY alloy 908 Yes (850°C) Yes - - 
+NI-SPAN-C alloy 902 Yes Yes 870 900 
+INCONEL alloy 706 Yes Yes 950 980 
+NIMONIC alloy 901 Yes Yes 980 1000 
+NIMONIC alloy PE11 Yes Yes >900 800 
+NIMONIC alloy PE16 No No - - 
+0 0.2 0.4 0.6 0.8 1.0 1100 
+1150 
+1200 
+1250 
+1300 
+1350 
+1400 
+Fracti on  S oli d (Wei ght) 
+Temp erat ure ( C) 
+Alloy 706  
+A 
+B 
+C 
+D 
+E 
+ 
+Figure 4: Fraction solid vs. Temperature plot for 
+“Scheil-Gulliver” solidification of a 706 alloy 
+ Liquidus MC 
+start 
+Laves 
+start 
+η 
+start 
+Solidific-
+ation end 
+Centre (DTA) 1381 1240 1164   
+Edge (DTA) 1388 1261    
+Calculated 1385 1277 1168 1126 1125 
+0 0.2 0.4 0.6 0.8 1.00
+10
+20
+30
+40
+50
+60
+Fraction Solid (Weight)
+Wt % Element in GAMMA
+Alloy 706
+AL
+C
+CR
+FE
+NB
+NI
+TI
+ 
+Figure 5: calculated segregation patterns in the γ phase after 
+solidification of a 706 alloy 
+=== PAGE 4 ===
+ 
+ 
+Alloy Design and Development. 
+ 
+Design of an Affordable New Alloy for Superheater Tubing in 
+Advanced Power Plants. 
+ 
+The material requirements for new, advanced power plants means 
+that older, more established alloys, such as Fe-based austenitic 
+and ferritic steels will not match long term service requirements.  
+To this end a design programme was instigated to produce a new 
+Ni-based alloy that could be used for critical components and the 
+following design targets were set6.  
+1. A metal loss of <2mm in 200,000 hrs. of operation in a hot 
+flue gas/coal ash environment. 
+2. A minimum 100 MPa rupture stress for 100,000 hrs at 750°C. 
+3. Metallurgical stability at 750°C for the same period of time. 
+4. Manufacturability in various sizes and lengths. 
+5. Ease of field installation, meeting weldability and bending 
+requirements.  
+A baseline composition for the new allow was derived from the 
+well established NIMONIC alloy 263 and further specifications 
+added to it.  
+1. The Cr content was raised from 20 to 24wt% to increase coal 
+ash corrosion resistance. 
+2. The Mo level was drastically dropped from 5.8wt% to 
+<1wt%.  This was partly done to counteract the increased Cr 
+stabilising σ and µ.  But corrosion testing in a simulated 
+boiler environment also suggested that Mo could significantly 
+reduce corrosion resistance. 
+3. Nb was added to improve weldability. 
+4. The alloy be γ'-hardened with levels of up to 15-20 vol.% γ'. 
+ 
+Using a “traditional” approach to alloy development would have 
+normally mean that a series of alloys would have to be melted, 
+tested and examined so that the effect of all of these changes 
+could be understood.  However, the use of the CALPHAD route 
+meant that the change in phase “make-up” of the alloy could be 
+easily calculated. 
+ 
+The development programme proceeded in a series of steps.  The 
+first step was to look at the effect of adding Al and Ti to the base 
+alloy.  The main aim of this exercise was to see how the 
+competition between δ, η and γ' was affected by various levels of 
+Al and Ti and, also, their ratio.  So that the phase fields involving 
+δ, η and γ' could be evaluated, an isothermal section of the base 
+alloy at 750°C with Al and Ti as the axes was calculated.  In this 
+case 1 wt%Nb was added to improve weldability of the final 
+alloy. 
+It was clear that the alloy could be γ'-hardened across a wide 
+range of Al and Ti levels and the next step was to define the Al 
+and Ti levels such that 15-20 vol.% γ' was produced.  This was 
+done by traversing the section shown in Figure 8  and 
+constraining the amount of η to be zero and varying the amount 
+of Al. 
+ 
+This provided the maximum permissible Ti:Al ratio to strengthen 
+γ' without compromising phase stability.  The flexibility of the 
+Thermo-Calc software allowed this to be done and at the same 
+1100 1150 1200 1250 1300 1350 1400 0 
+0.5 
+1.0 
+1.5 
+2.0 
+2.5 
+3.0 
+3.5 
+4.0 
+Temperature (C)  
+Latent Cp Evolved (Joules/gm/deg C)  Alloy 706 
+ 
+Figure 6: Plot of latent Cp of solidification vs. Temperature for 
+a 706 alloy during “Scheil-Gulliver” solidification. 
+δδδδ
+ηηηη
+γ + γγ + γγ + γγ + γ’
+HV9259
+Figure 7: Calculated isothermal section at 750°C of a 
+baseline alloy 1wt%Nb with Al and Ti as axes. µ and δ labels 
+show areas where these phases are predicted to form.  The 
+desired γ+γ' area is outlined within the bold line. For the 
+sake of clarity carbide formation is not shown (HV9259 
+depicts the composition of an experimental heat) 
+ 
+HV9259
+ 
+Figure 8: : Amount of γ' as a function of Al content added to 
+the baseline alloy with Nb=1wt% calculated at 750°C.  The 
+Ti-content follows the γ'/γ'+η phase boundary in Figure 7. 
+=== PAGE 5 ===
+ 
+time a plot of mole % γ' could be plotted against the Al level in 
+the alloy.  When this level was between 15 and 20% the range of 
+Al and Ti content was defined. 
+ 
+After these steps were complete, the effect of Cr and Mo was 
+more closely examined.  Figure 9 shows an isothermal section of 
+the alloy at a constant 1.1wt%Al, 1.5wt%Ti and 1.0wt%Nb level 
+with Cr and Mo levels varied.  The section clearly shows that, as 
+Cr levels rise above 23wt%, σ stability would be greatly 
+enhanced and the level of Mo was kept well below the critical 
+level of 3wt% for an alloy with 24wt%Cr.  
+ 
+ 
+To confirm that alloys lying outside the calculated ranges of 
+stability did indeed form deleterious phases, critical experiments 
+were made.  These supported the calculated phase diagrams.  The 
+ease of using the calculation route clearly enhanced the alloy 
+design programme, which was both aided and expedited by 
+having calculated information on phase amounts, at hand.  This 
+alleviated the necessity for a wide-ranging testing programme, 
+significantly cutting costs and shortening development cycle 
+times. 
+ 
+Design of a New Gas Turbine Disc Alloy. 
+ 
+In a recent paper, two of the present authors described the 
+background to an alloy development programme for a new gas 
+turbine disc alloy4.  The paper emphasised the way a CALPHAD 
+approach to predicting phase equilibria could accelerate the 
+whole development programme by providing key input 
+parameters for the design concepts.  The paper mainly discussed 
+issues associated with σ and µ stability.  In itself the input of the 
+phase equilibrium input was decisive in the decision making 
+process by which the chemistry of the final alloy was decided.  
+As in the previous example, the CALPHAD route effectively 
+provided a rapid experimentation route that allowed critical 
+features of the alloy to be quantitatively designed on the 
+computer and used in the alloy development process.  The test 
+matrix of experimental design alloys was then much reduced and, 
+with features such as the γ's and amount of γ' under control, 
+common thermo-mechanical treatment schedules were 
+maintained for the experimental alloys. 
+  
+As part of the development programme, the CALPHAD route 
+was extended to predict anti-phase domain boundary (APB) 
+energies.  This information was used to maximise target 
+mechanical properties so that design goals could be reached.  The 
+approach to predicting APB energies using a CALPHAD 
+approach has been described in detail previously 13 and can be 
+summarised as follows. 
+ 
+In a perfectly ordered superlattice, such as the L12, the position of 
+the various unlike and like atoms are prescribed by the ordering 
+of the superlattice.  When dislocations pass through this ordered 
+structure a breakdown of local chemical order ensues with the 
+subsequent creation of an APB.  This boundary has a 
+characteristic energy dependent on the change in the number of 
+like and unlike bonds across the boundary.  The number of such 
+bonds across the APB is known from crystallographic 
+considerations and, if the energy of the various bonds can be 
+calculated, the APB energy can also be calculated. 
+ 
+If it is considered that the APB energy is predominantly 
+controlled by the first nearest neighbours, i.e. second and higher 
+order nearest neighbours are relatively small in comparison, the 
+APB energy is expressed only in terms of first nearest neighbour 
+interactions, W AA, W BB and W AB.  This leads to the following 
+expressions14,  
+ )WW(21WW BBAAAB1 −−=  (1) 
+where W1 is the first nearer neighbour interaction energy.  The 
+APB energy is then given by  
+ 
+
+
+
+
+
+++
+= −
+)lkh(
+haW]hkl[APB
+222
+2
+1 . (2) 
+ 
+Eq.2 implies that APB[001] is equal to zero.  However, 
+experimental results suggest that the APB energy for the {001} 
+planes in Ni 3Al is of the same order of magnitude as the {111}.  
+It is therefore necessary to take into account energies up to at 
+least the third nearest neighbour (W3).  The relevant equations for 
+APB energies then take the form15,16 
+ 
+ ...]W4W3W[31a]111[APB 3212
+1
+2 −+−
+
+
+
+=
+−
+−  (3) 
+and 
+ ...] W4W[a]001[APB 322 −+−= −  (4) 
+ 
+To utilise these equations it is necessary to link the values of W 1, 
+W2 and W 3 with the Ni-database, which can be done using the 
+Bragg-Williams-Gorsky ordering model13.  In this case energy of 
+formation of the γ phase and the subsequent ordering energy to γ' 
+are used as the critical input. 
+ 
+The model was tested on binary L12 compounds before extending 
+it to multi-component alloys.  The end result was that a series of 
+calculations for multi-component Ni-based superalloys were 
+HV9259
+γ + γγ + γγ + γγ + γ’
+σσσσ
+µµµµ
+ 
+Figure 9: Calculated isothermal section at 750°C of a 
+baseline alloy + 1.1%Al + 1.5%Ti + 1%Nb (wt%) with Cr 
+and Mo as axes. µ and σ labels shows areas were these 
+phases appear and the desired γ+γ' area is outlined within the 
+bold line. 
+=== PAGE 6 ===
+ 
+made and validated against experimental measurements.  Figure 
+10 shows the comparison for this validation process and the 
+agreement is very good.   
+ 
+The advantage of using a calculation route is great.  Firstly, the 
+experimental measurement of APB energies is a taxing process, 
+especially if the fault size is small.  It requires great skill and 
+expertise and, very importantly, the accuracy of measurement 
+may be as much reliant on resolution of the electron microscope.  
+Additionally, advances have been made in the correction methods 
+applied to the raw measured data 18.  As a consequence the 
+measured value of the APB energy has tended to increase with 
+time (see for example Fig.3 in ref.13).  The use of older measured 
+values in theoretical equations may therefore incur inherent 
+inaccuracy and it is useful to have a met hod of deriving values 
+that is both internally self-consistent and can be verified by 
+independent recent experiments.  The procedure for calculating 
+the requisite energies is very simple and was routinely performed 
+during the development of the new disc alloy.  
+ 
+One of the design criteria of the alloy was to meet a specified low 
+cycle fatigue life while meeting all of the other mechanical 
+property requirements in an acceptably stable alloy.  To this end 
+Mo levels were increased to strengthen the γ matrix and Ta and Ti 
+used to strengthen the γ'.  However, the alloying additions had to 
+be balanced to ensure that (i) the amounts and solvus 
+temperatures of the TCP phases σ and µ were kept under control, 
+(ii) the target 0.2% proof stress was achieved and (iii) the APB 
+energy was kept sufficiently low for the deformation mechanism 
+in the alloy to be cutting not climb.  The latter provided planar 
+slip rather than wavy slip and ensured that the low cycle fatigue 
+life at high temperatures matched the design target. 
+ 
+The use of APB energy calculations to help control mechanical 
+property requirements provided a clear enhancement to the value 
+of a CALPHAD augmented alloy development approach.  The 
+design programme was progressed rapidly without the 
+commitment of large amounts of time and resource in a 
+‘traditional’ experimental route.  Further details of the alloy 
+development programme will be given in another presentation at 
+the current meeting19. 
+ 
+TCP formation in Re-containing Single Crystal alloys. 
+ 
+Recent alloy development of HP blades has almost exclusively 
+relied on the addition of Re.  Typically levels of between 2-6wt% 
+are now added to single crystal alloys.  Because Re is such a 
+heavy element, this relates to a very small addition in atomic 
+terms, but the effect on properties such as creep and strength is 
+very pronounced.  Re also has a very profound effect on the 
+solvus temperature for TCP formation, raising it substantially20,21.  
+The reason for this is not readily understood in terms of a 
+PHACOMP approach 21, and it is therefore interesting to look at 
+how CALPHAD methods can deal with Re. 
+ 
+In thermodynamic terms, Re is quite different to other elements 
+that have a pronounced effect on TCP formation (e.g. Cr and 
+Mo).  It bears similarity to Cr in that a simple phase diagram 
+between Ni and Re is formed with significant solubility of Re in 
+Ni.  However, in thermodynamic terms, Re forms very stable σ 
+phases with elements such as Mo, Cr and W. Further, these σ 
+phases contain high levels of Re (50-70at%Re).  In contrast a 
+“traditional” σ phase containing Ni, Co, Cr, Mo and W does not 
+exhibit very negative heats of formation.  In fact it is not always 
+stable in the binary systems, only appearing in ternary and higher 
+alloys.  The corollary of both of these affects this is that Re 
+strongly stabilises σ in Ni-alloys, substantially more so than 
+elements such Cr, Mo and W and the partition coefficient, 
+γσ
+ReRe x/x  is very high.  
+ 
+ 
+Re has now been added to the Ni-database whereby the phase 
+behaviour of commercial single crystal alloys can be calculated.  
+The profound effect that Re has on σ stability can be 
+demonstrated by using a CMSX-4 alloy.  CMSX-4 typically has 
+the composition in wt% Ni-6.3Cr-9Co-0.6Mo-6W-6.5Ta-3Re-
+1Ti-0.1Hf.  Figure 11 shows the effect on sigma formation when 
+the Re concentration is changed from 3 to 1wt% (at 0%Re no 
+sigma is predicted).  It is clear that the effect of Re is extremely 
+strong, especially when considering that such a dramatic change 
+in sigma stability is produced by an addition of only 1at%Re.  
+However, although clearly enhancing the formation of TCP 
+ 
+Figure 10: Comparison of calculated and experimentally 
+measured17 [111] and [001] APB energies for some 
+superalloys 
+1%Re
+2%Re
+3%Re
+ 
+Figure 11: Predicted effect of Re on σ formation in CMSX-422 
+=== PAGE 7 ===
+ 
+phases the amount in the alloy is restricted by the total level of Re 
+because σ is so rich in Re.  This has the corollary that Re 
+containing single crystal alloys, such as CMSX-4, may be 
+relatively tolerant to TCP formation even though their 
+temperatures of formation can be very high. 
+ 
+In the present meeting Rae et al. 7 report work from an 
+experimental programme looking at a Re-containing single 
+crystal superalloy, RR2071.  In this alloy 4 different TCP phases 
+can form depending on the heat treatment.  The composition of 
+RR2071 is (in wt%) Ni-9.5Co-6.6Cr-4.5Mo-2.8Re-5.6Al-1.3Ti-
+7.3Ta-0.3Nb-0.1Hf.  The alloy was annealed at various 
+temperatures for times of between 20 and 2600hrs.  The results 7 
+are summarised below.   
+ 
+i) At 1000°C the alloy was observed to form only P. 
+ii) At 950°C some µ is observed as well as P.   
+iii) At 900°C σ forms in the early stages before transforming to 
+µ. 
+iv) At 800°C the alloy is predominantly µ with some σ. 
+ 
+R was occasionally observed at the lower temperatures.  It was 
+noted that at 900°C and below σ was the first phase to form, 
+before transforming to the predominant µ phase.  This feature 
+was attributed to the more rapid transformation kinetics of σ, 
+potentially arising from a favoured low energy (111 )γ interface. 
+ 
+Rae et al. 7 analysed their experimental results using a previous 
+version of the Ni-database.  Although providing valuable 
+information on stability of single crystal alloys, the predictions 
+from this version were incorrect in terms of which phases would 
+form.  For example, only P was predicted to be stable.  However, 
+it was clear that the stability of all the TCP phases was very close 
+and small changes in Gibbs energy would then shift the balance 
+of stability meaning that one phase would then predominate over 
+the other. 
+ 
+The database used in the present paper has since been extensively 
+re-developed and includes new models for σ and µ23.  One of the 
+effects of the new development work is that predictions for the 
+equilibrium phases are now much closer to that observed.  Figure 
+12 shows a calculated phase % vs. Temperature plot for the 
+RR2071 alloy using the new database.  All features now appear 
+accurately predicted, with the exception of the occasional 
+observation of R.  
+ 
+At 1000°C the plot correctly shows the formation of P phase.  At 
+950°C some small amount of µ is predicted in addition to P.  At 
+900°C µ has become the predominant phase, with only trace 
+amounts of P.  Just below 900°C, P disappears and σ forms.  The 
+σ phase then remains as a minor phase as the temperature is 
+lowered.  The absence of the σ phase at 900°C is in accord with 
+the observation by Rae et al. 7 that it is probably metastable at this 
+temperature.  
+ 
+It is interesting to now look at two other single crystal alloys 
+where quantitative experimental assessment of the phases has 
+been performed.  Following the example of Rae et al. 7, CMSX4 
+and a Re-containing experimental “Alloy 800”, studied by 
+Proctor24 and Darolia et al.21 respectively, have been used here. 
+ 
+Proctor24 studied samples annealed at 1050 and 1150°C and 
+found that, at these temperatures, CMSX4 is a µ stable alloy, with 
+small amounts of R present at 1150°C.  At temperatures between 
+870 and 1150°C, Darolia et al. 21 found that Alloy 800 contains 
+predominantly P and σ, with some µ also present.  Figure 13 & 
+Figure 14  show calculated phase % vs. Temperature plots for 
+both alloys. 
+600 700 800 900 1000 1100 12000
+2
+4
+6
+8
+10
+Temperature (C)
+Mole % Phase
+RR2071
+LIQUID
+GAMMA
+GAMMA'
+P_PHASE
+MU
+SIGMA
+ 
+Figure 12: Calculated phase % vs. Temperature plot for the 
+experimental single crystal alloy RR2071 
+600 700 800 900 1000 1100 12000
+2
+4
+6
+8
+10
+Temperature (C)
+Mole % Phase
+CMSX-4
+LIQUID
+GAMMA
+GAMMA'
+P_PHASE
+MU
+SIGMA
+ 
+Figure 13 Calculated phase % vs. Temperature plot for a 
+CMSX-4 single crystal alloy 
+600 700 800 900 1000 1100 12000
+2
+4
+6
+8
+10
+Temperature (C)
+Mole % Phase
+Alloy 800
+LIQUID
+GAMMA
+GAMMA'
+P_PHASE
+SIGMA
+MU
+ 
+Figure 14: Calculated phase % vs. Temperature plot for the 
+experimental single crystal alloy A800 
+=== PAGE 8 ===
+ 
+ 
+CMSX-4 is correctly calculated to be µ dominant at higher 
+temperatures with a small amount of P forming just below the 
+TCP solvus temperature.  The calculations also predict that at 
+lower temperatures σ would form. Alloy 800 is predicted to be 
+predominantly P and σ stable at the temperatures reported by 
+Darolia et al.21, with µ forming at lower temperatures. 
+ 
+It is clear that the new database provides very good predictions 
+for the TCP phases formed in single crystal alloys.  The alloys 
+used for comparison purposes exhibit distinctly different 
+behaviour and the calculations represent almost exactly the 
+phases that are observed.  The comparison between experiment 
+and calculation does however suggest that the calculated TCP 
+solvus temperatures may be too low.  For example, 
+ 
+(i) in CMSX-4 µ and R are observed at 1150°C while the 
+highest TCP solvus temperature is calculated as 1050°C,  
+(ii) in RR2071 P is observed at 1100°C while the calculated 
+solvus temperature is 1075°C and  
+(iii) the maximum rate of TCP formation for alloy 800 is 
+1090°C while the calculated P solvus is 1050°C. 
+ 
+It is, as yet, uncertain if this is due to a fault with the calculations 
+or whether segregation remaining from casting is causing an 
+enhanced susceptibility to TCP formation.  Further work will be 
+undertaken to resolve this question in the future. 
+ 
+Summary and Conclusions 
+ 
+The present paper has reported on recent developments to a 
+database that can be utilised for CALPHAD-type thermodynamic 
+calculations for Ni-based superalloys.  These calculations allow 
+features of both stable and metastable phase equilibria to be 
+calculated for a wide range of Ni-based superalloy types. 
+Examples of its application to NiFe-based superalloys, disc alloys 
+and single crystal alloys are given.  It can also be used in the 
+calculation of non-equilibrium transformations as demonstrated 
+for a case of solidification modelling.  Emphasis has been placed 
+both on the validation of the database against experiment and the 
+practical use of the calculations. As part of the present paper, the 
+extension to predicting fundamental physical properties and 
+mechanical behaviour is discussed and an example of its practical 
+use in such circumstances presented.  It is clear that the 
+CALPHAD methodology has a role to play in many aspects of 
+Ni-based superalloys use and development.  
+ 
+References 
+ 
+1. N. Saunders, Superalloys 1996  eds. R. D. Kissinger, D. J. 
+Deye, D. L. Anton, A. D. Cetel, M. V. Nathal, T. M. Pollock, and 
+D. A. Woodford (Warrendale, PA: TMS, 1996), 101 
+2. B. Sundman, “Thermo-Calc, a General Tool for Phase 
+Diagram Calculations and Manipulations”, User Aspects of Phase 
+Diagrams, ed. F. H. Hayes, (London: Inst.Metals, 1991) 130 
+3. N. Saunders and A. P. Miodownik, CALPHAD – Calculation 
+of Phase Diagrams , Pergamon Materials Series vol.1, 
+ed. R. W. Cahn, (Oxford: Elsevier Science, 1998) 
+4. C. J. Small and N. Saunders, “Development of a New Gas 
+Turbine Disc Alloy”, MRS Bulletin, 24, (1999), 22 
+5. N. Saunders, “Modelling of Nickel-Base Superalloys”, 
+Advanced Materials & Processes, 156, (1999), 29  
+ 
+6. M. G. Fahrmann and G. D. Smith, “Capitalizing on 
+Computational Tools in Alloy and Process Development” to be 
+published in Proc.Symp.Advanced Technologies for Superalloy 
+Affordability (Warrendale, PA: TMS, 2000) 
+7. C. M. F. Rae, M. Karunatatne, C. J. Small, R. W. Broomfield, 
+C. N. Jones and R. C. Reed, “Topologically Close Packed Phases 
+in an Experimnetal Re-containing Single Crystal Superalloy”, 
+presented at 9 th International Symposium on Superalloys, Seven 
+Springs, PA, 2000 
+8. B. A. Boutwell, R. G. Thompson, N. Saunders, S. K. 
+Mannan, and J. J. deBarbadillo, “Phase Formation Modeling of 
+an Alloy 706 Casting Using Computational Thermodynamics”, 
+Superalloys 718, 625, 706 and Various Derivatives , ed. E. A. 
+Loria, (Warrendale, PA: TMS, 1996), 99 
+9. A. O Basile and J. F. Radavich “A Current TTT Diagram for 
+Wrought Alloy 718”, Superalloy 718, 625 & Various Derivatives, 
+ed. E. A Loria, (Warrendale, PA:TMS, 1991), 325 
+10. B. A. Lindsley, X. Pierron, G. E. Maurer, J. Radavich, “ α-Cr 
+Formation in Alloy 718 During Long Term Exposure: The 
+Effects of Chemistry and Deformation", Long Term Stability of 
+High Temperature Materials , eds.G. E Fuchs, K. A. Dannemann 
+and T. C. Deragon, (Warrendale, PA: TMS, 1999.) 123 
+11. W. J. Boettinger, U. R. Kattner, S. R. Coriell, Y. A. Chang 
+and B. A. Mueller, “Development of Multi-Component 
+Solidification Micromodels Using a Thermodynamic Phase 
+Diagram Database” Modeling of Casting, Welding and Advanced 
+Solidification Processes, VII , eds. M. Cross and J. Campbell, J. 
+(Warrendale, PA: TMS 1995) 649 
+12. N. Saunders, "Applicability of the Equilibrium and 'Scheil 
+Model' to Solidification in MultiComponent Alloys", 
+Solidification Processing 1997 " eds. J. Beech and H. Jones 
+(Univ.Sheffield: 1997) 362 
+13. A. P. Miodownik and N. Saunders “The calculation of APB 
+Energies in L1 2 Compounds Using a Thermodynamic Database”, 
+Applications of Thermodynamics in the Synthesis and Processing 
+of Materials , eds. P. Nash and B. Sundman, (Warrendale, PA: 
+TMS, 1995), 91 
+14.  P. A. Flinn, “Theory of Deformation in Superlattices”, 
+Trans.Met.Soc.AIME, 218, (1960), 145 
+15. G. Inden, S. Bruns and H. Ackermann, “The Energy of 
+Mechanically Produced Antiphase Boundaries (APB) in L1 2 and 
+L10 Ordered FCC Alloys”, Phil.Mag.A, 53, (1986) 87 
+16. A. G. Khachaturyan and J. W. Morris Jr., “The Interfacial 
+Tension of Antiphase Domain Boundaries”, Phil.Mag.A. , 56, 
+(1987), 517 
+17. W. M. Stobbs, “Measurement of APB Energy in a Series of 
+Ni-based Alloys”, Univ.Cambridge report to Rolls-Royce plc., 
+Derby, U.K. 1993 
+18. N. Baluc, R. Schaublin and K. J. Hemper, “Methods for 
+Determining Precise Values of Antiphase Boundary Energies in 
+Ni3Al”, Phil.Mag.Lett., 64, (1991), 327 
+19. M.Hardy, C.J.Small, S.A.Franklin and D.J.Bryant, “The 
+development of a new Ni-alloy for disc applications up to 
+725°C”, presented at 9th International Symposium on Superalloys, 
+Seven Springs, PA, 2000  
+20. G. L. Erickson, K. Harris and R. E. Schwer, “The 
+Development of CMSX-5 a 3 rd Generation High Strength Single 
+Crystal Alloy” presented at the TMS Annual Meeting, New York, 
+1985 
+21. R. Darolia, D. F. Lahrman R. D. Field, “Formation of 
+Topologically Closed Packed Phases in Nickel Base Single 
+Crystal Superalloys”, Superalloys 1988 , eds. S. Reichman, D.N. 
+=== PAGE 9 ===
+ 
+ 
+Duhl, G. Maurer, S. Antolovich and C. Lund (Warrendale, PA: 
+TMS, 1988) 255 
+22. N. Saunders, “Calculated Phase Equilibria and its Use in 
+Predicting Long Thermal Stability in Complex Alloys”, Long 
+Term Thermal Stability of High Temperature Materials , eds. 
+G. E Fuchs, K. A. Dannemann and T. C. Deragon. (Warrendale, 
+PA: TMS, 1999), 81 
+23. N. Saunders, Ni-DATA ver.4, Thermotech Ltd., The Surrey 
+Research Park, Guildford, Surrey, UK 
+24. C. S. Proctor, “Formation and Effects of Intermetallics in the 
+Rhenieum-containing Nickel-base Superalloy CMSX-4”, 
+(Ph. D. Thesis, University of Cambridge, 1993) 
