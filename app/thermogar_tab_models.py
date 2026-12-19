@@ -183,11 +183,62 @@ def _render_ttt_block(
 # ---------------------------------------------------------------------------
 # 2. Ползучесть
 # ---------------------------------------------------------------------------
+def _render_creep_curve(block: dict[str, Any]) -> None:
+    """Кривая ε(t) (30-Г) и выбор времени/деформации для блока ползучести."""
+    curve = block["curve"]
+    values = block["values"]
+    st.markdown("**Кривая ползучести ε(t)**")
+    frame = pd.DataFrame({
+        "Деформация ε": curve["strain"],
+        "Первичная": curve["strain_primary"],
+        "Вторичная": curve["strain_secondary"],
+        "Третичная": curve["strain_tertiary"],
+        "Скорость ε̇, 1/с": curve["strain_rate_per_s"],
+    }, index=pd.Index(curve["time_h"], name="Время, ч"))
+    st.line_chart(frame[["Деформация ε"]])
+    with st.expander("Таблица кривой", expanded=False):
+        st.dataframe(frame, width="stretch", hide_index=False, placeholder=EMPTY_CELL_TEXT)
+    col_time, col_strain = st.columns(2)
+    with col_time:
+        time_h = st.number_input(
+            "Время на кривой, ч", min_value=0.0, value=float(values["rupture_hours"]),
+            step=1.0, format="%.4g", key="models_creep_time",
+        )
+        try:
+            point = jcreep.creep_strain_point(
+                values["rate_per_s"], float(time_h) * 3600.0,
+                values["rupture_seconds"], initial_strain=values["initial_strain"],
+                is_ratio=values["is_ratio"])
+            st.metric("ε(t)", f'{point.strain_total:.6g}')
+            st.caption(
+                f'первичная {point.strain_primary:.4g} · вторичная '
+                f'{point.strain_secondary:.4g} · третичная {point.strain_tertiary:.4g}'
+            )
+        except Exception as error:  # noqa: BLE001
+            st.info(str(error))
+    with col_strain:
+        target = st.number_input(
+            "Целевая деформация ε", min_value=float(values["initial_strain"]),
+            value=float(values["strain_at_rupture"]), step=0.001,
+            format="%.5g", key="models_creep_target",
+        )
+        try:
+            t_s = jcreep.time_to_strain(
+                float(target), values["rate_per_s"], values["rupture_seconds"],
+                initial_strain=values["initial_strain"], is_ratio=values["is_ratio"])
+            st.metric("Время до ε", f'{t_s / 3600.0:.6g} ч')
+        except Exception as error:  # noqa: BLE001
+            st.info(str(error))
+
+
 def _render_creep_block(
     composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
 ) -> None:
     st.markdown("### Ползучесть")
-    st.caption("Установившаяся скорость ползучести ε̇ и время до разрушения t_r.")
+    st.caption(
+        "Установившаяся скорость ползучести ε̇, время до разрушения t_r и "
+        "полная кривая ε(t) с выбором времени или деформации."
+    )
     alloy = st.selectbox(
         "Семейство сплава", mr.ALLOY_PRESETS,
         index=list(mr.ALLOY_PRESETS).index(mr.DEFAULT_ALLOY),
@@ -221,14 +272,16 @@ def _render_creep_block(
     block = st.session_state.get("_thermogar_models_creep")
     if isinstance(block, dict) and block.get("available"):
         values = block["values"]
-        metric_columns = st.columns(3)
+        metric_columns = st.columns(4)
         metric_columns[0].metric("ε̇, 1/с", f'{values["rate_per_s"]:.6g}')
         metric_columns[1].metric("t_r, ч", f'{values["rupture_hours"]:.6g}')
-        metric_columns[2].metric(
+        metric_columns[2].metric("ε при разрушении", f'{values["strain_at_rupture"]:.4g}')
+        metric_columns[3].metric(
             "Тип решётки",
             mr.STRUCTURE_LABELS.get(values["structure"], values["structure"]),
         )
         _render_quality(block)
+        _render_creep_curve(block)
     elif isinstance(block, dict):
         _show_unavailable(block)
 

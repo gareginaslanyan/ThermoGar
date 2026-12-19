@@ -1,0 +1,62 @@
+/* strain_calc(double, double, double, double) — fcreep.exe, VA 0x404b06 */
+/* Псевдокод Ghidra 12.2. exe не запускался. */
+
+undefined4 __cdecl
+strain_calc(undefined4 param_1,undefined4 param_2_00,double param_3,double param_4,double param_5)
+{
+  /* param_3 = α (вторичная скорость), param_4 = t (время, с), param_5 = t_r */
+  double dVar1;
+  double dVar2;
+  double dVar3;
+  int iVar4;
+  float10 fVar5;
+  double local_24;
+  double local_1c;
+
+  local_24 = 0.0;
+  local_1c = 0.0;
+  dVar2 = param_3 * __dPSRatio;          /* α·ISRatio */
+  iVar4 = 0;
+  while( true ) {
+    if (iVar4 == 0) {
+      param_4 = param_4 - 1e-06;
+    }
+    if (iVar4 == 1) {
+      param_4 = param_4 + 1e-06;
+    }
+    if (param_4 < 0.0) {
+      param_4 = 0.0;
+    }
+    __strain = __e0;                       /* ε0 */
+    fVar5 = log(__e0 + 1.0);
+    _DAT_0044c078 = (double)fVar5;
+    fVar5 = exp(param_4 * -1e-06);         /* exp(-t/τ), τ=1e6 */
+    fVar5 = log((double)(((float10)1 - fVar5) * (float10)((dVar2 - param_3) / param_3) + (float10)1));
+    _DAT_0044c058 = (double)(fVar5 * (float10)(param_3 / 1e-06));  /* ε_primary */
+    fVar5 = log((__strain + 1.0 + _DAT_0044c058) / (__strain + 1.0));
+    _DAT_0044c080 = (double)fVar5;
+    dVar1 = param_3 * param_4;             /* α·t */
+    dVar3 = __strain + 1.0 + _DAT_0044c058;
+    _DAT_0044c060 = dVar1;                 /* ε_secondary */
+    fVar5 = log((dVar3 + dVar1) / dVar3);
+    _DAT_0044c088 = (double)fVar5;
+    fVar5 = std::__cmath_power<double>((param_4 * 1.1) / param_5,4);  /* pow(1.1·t/t_r,4) */
+    _DAT_0044c068 = (double)((fVar5 + fVar5) * (float10)dVar1);       /* ε_tertiary = 2·(…)^4·α·t */
+    dVar1 = __strain + 1.0 + _DAT_0044c058 + _DAT_0044c060;
+    fVar5 = log((dVar1 + _DAT_0044c068) / dVar1);
+    _DAT_0044c090 = (double)fVar5;
+    _DAT_0044c070 = __strain + _DAT_0044c058 + _DAT_0044c060 + _DAT_0044c068;  /* ε */
+    fVar5 = log(_DAT_0044c070 + 1.0);
+    _DAT_0044c098 = (double)fVar5;         /* ln(1+ε) */
+    if (iVar4 == 1) break;
+    local_1c = _DAT_0044c070;
+    local_24 = _DAT_0044c098;
+    iVar4 = iVar4 + 1;
+    if (1 < iVar4) {
+      return 0;
+    }
+  }
+  __strain_rate = (double)(((float10)_DAT_0044c070 - (float10)local_1c) / (float10)1e-06);
+  __strain_rate_true = (double)((fVar5 - (float10)local_24) / (float10)1e-06);
+  return 0;
+}

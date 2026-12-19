@@ -608,3 +608,118 @@ def test_316l_backstress_and_rupture_trends_with_sigma():
     r_pin, _ = cr.creep_assessment("FCC-FE", T, 100.0, comp, sigma_p_mpa=50.0, **kw)
     assert r_pin.sigma_back_mpa == pytest.approx(50.0)
     assert r_pin.rate_per_s < r_free.rate_per_s
+
+
+# ---------------------------------------------------------------------------
+# полная кривая ползучести ε(t) (fcreep.exe, волна 30-Г)
+# ---------------------------------------------------------------------------
+def test_fcreep_curve_constants_and_is_ratio():
+    assert cr.FCREEP_TAU_S == 1.0e6
+    assert cr.FCREEP_TERTIARY_FACTOR == 1.1
+    assert cr.FCREEP_TERTIARY_POWER == 4.0
+    assert cr.FCREEP_TERTIARY_PREFACTOR == 2.0
+    assert cr.FCREEP_IS_RATIO_DEFAULT == 3.0
+    for structure in ("FCC-FE", "BCC-FE", "FCC-NI", "FCC-FE-GS", "BCC-TI"):
+        assert cr.creep_is_ratio(structure) == 3.0
+
+
+def test_elastic_strain_formula():
+    assert cr.elastic_strain(100.0, 150.0) == pytest.approx(100.0 / 150000.0, rel=1e-15)
+    assert cr.elastic_strain(0.0, 150.0) == 0.0
+    with pytest.raises(cr.CreepModelError):
+        cr.elastic_strain(100.0, 0.0)
+    with pytest.raises(cr.CreepModelError):
+        cr.elastic_strain(-1.0, 150.0)
+
+
+def test_creep_strain_point_decomposition_and_monotonic():
+    rate = 2.2353585394542429e-10
+    tr = 111270796.984795
+    e0 = 100.0 / 150000.0
+    p0 = cr.creep_strain_point(rate, 0.0, tr, initial_strain=e0, is_ratio=3.0)
+    assert p0.strain_total == pytest.approx(e0, rel=1e-15)
+    assert (p0.strain_primary, p0.strain_secondary, p0.strain_tertiary) == (0.0, 0.0, 0.0)
+    # при t=0 полная скорость = ISRatio·α (первичная α·(IS−1) + вторичная α)
+    assert p0.strain_rate_per_s == pytest.approx(3.0 * rate, rel=1e-12)
+    # на разрушении третичная стадия доминирует над вторичной и первичной
+    pr = cr.creep_strain_point(rate, tr, tr, initial_strain=e0, is_ratio=3.0)
+    assert pr.strain_tertiary > pr.strain_secondary > pr.strain_primary > 0.0
+    assert pr.strain_secondary == pytest.approx(rate * tr, rel=1e-12)
+    # контрольные числа чистого Fe (FCC-FE, 1000 K, 100 МПа, E=150 ГПа)
+    assert pr.strain_total == pytest.approx(0.0986184140891608, rel=1e-9)
+    # монотонность по времени
+    strains = [cr.creep_strain_point(rate, t, tr, initial_strain=e0,
+                                     is_ratio=3.0).strain_total
+               for t in (0.0, 1e6, 1e7, 1e8, tr)]
+    assert all(a < b for a, b in zip(strains, strains[1:]))
+
+
+def test_creep_curve_matches_assessment_and_is_monotonic():
+    curve = cr.creep_curve("FCC-FE", 1000.0, 100.0, {"Fe": 1.0},
+                           sfe_J_m2=0.05, E_GPa=150.0, G_GPa=60.0)
+    rate, rup = cr.creep_assessment("FCC-FE", 1000.0, 100.0, {"Fe": 1.0},
+                                    sfe_J_m2=0.05, E_GPa=150.0, G_GPa=60.0)
+    assert curve.rate.rate_per_s == pytest.approx(rate.rate_per_s, rel=1e-15)
+    assert curve.rupture.rupture_seconds == pytest.approx(rup.rupture_seconds, rel=1e-15)
+    assert curve.initial_strain == pytest.approx(100.0 / 150000.0, rel=1e-15)
+    assert curve.is_ratio == 3.0 and curve.tau_s == 1.0e6
+    assert len(curve.time_s) == 101
+    assert curve.time_s[0] == 0.0
+    assert curve.time_s[-1] == pytest.approx(rup.rupture_seconds, rel=1e-12)
+    assert all(a < b for a, b in zip(curve.strain, curve.strain[1:]))
+    assert curve.strain_at_rupture == pytest.approx(curve.strain[-1], rel=1e-12)
+    # скорость имеет классическую U-форму: первичная замедляется, третичная
+    # ускоряется; на старте скорость ≈ ISRatio·α, затем падает к минимуму
+    rates = curve.strain_rate_per_s
+    assert rates[0] == pytest.approx(3.0 * curve.rate.rate_per_s, rel=1e-12)
+    assert rates[1] < rates[0]                      # замедление первичной стадии
+    assert curve.rate_at_rupture_per_s > min(rates)  # ускорение третичной стадии
+    # явная сетка времени воспроизводится
+    curve2 = cr.creep_curve("FCC-FE", 1000.0, 100.0, {"Fe": 1.0},
+                            sfe_J_m2=0.05, E_GPa=150.0, G_GPa=60.0,
+                            time_s=[0.0, 1.0e6, 1.0e8])
+    assert curve2.time_s == (0.0, 1.0e6, 1.0e8)
+    assert curve2.strain[0] == pytest.approx(curve2.initial_strain, rel=1e-15)
+
+
+def test_time_to_strain_round_trip_and_refusals():
+    rate, rup = cr.creep_assessment("FCC-FE", 1000.0, 100.0, {"Fe": 1.0},
+                                    sfe_J_m2=0.05, E_GPa=150.0, G_GPa=60.0)
+    e0 = cr.elastic_strain(100.0, 150.0)
+    for target in (e0 * 1.5, 0.01, 0.05, 0.09):
+        t = cr.time_to_strain(target, rate.rate_per_s, rup.rupture_seconds,
+                              initial_strain=e0, is_ratio=3.0)
+        point = cr.creep_strain_point(rate.rate_per_s, t, rup.rupture_seconds,
+                                      initial_strain=e0, is_ratio=3.0)
+        assert point.strain_total == pytest.approx(target, rel=1e-9)
+    # цель = начальная деформация → 0
+    assert cr.time_to_strain(e0, rate.rate_per_s, rup.rupture_seconds,
+                             initial_strain=e0, is_ratio=3.0) == 0.0
+    # цель меньше начальной → ошибка
+    with pytest.raises(cr.CreepModelError):
+        cr.time_to_strain(e0 - 1.0e-4, rate.rate_per_s, rup.rupture_seconds,
+                          initial_strain=e0, is_ratio=3.0)
+    # цель больше ε(t_r) в пределах по умолчанию t_r → ошибка
+    with pytest.raises(cr.CreepModelError):
+        cr.time_to_strain(1.0, rate.rate_per_s, rup.rupture_seconds,
+                          initial_strain=e0, is_ratio=3.0)
+    # с большим max_time_s достижима (третичная стадия ε_t ~ t^5 неограниченна)
+    t_big = cr.time_to_strain(1.0, rate.rate_per_s, rup.rupture_seconds,
+                              initial_strain=e0, is_ratio=3.0, max_time_s=1.0e10)
+    assert t_big > rup.rupture_seconds
+
+
+def test_creep_curve_unsupported_zr_and_invalid_inputs():
+    for structure in cr.UNSUPPORTED_STRUCTURES:
+        with pytest.raises(cr.CreepNotSupportedError):
+            cr.creep_curve(structure, 1000.0, 100.0, {"Zr": 1.0},
+                           E_GPa=100.0, G_GPa=40.0)
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_point(1.0e-9, -1.0, 1.0e5)  # время < 0
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_point(1.0e-9, 0.0, 0.0)  # t_r <= 0
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_point(1.0e-9, 1.0, 1.0e5, is_ratio=0.5)  # IS < 1
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_curve("FCC-FE", 1000.0, 100.0, {"Fe": 1.0},
+                       sfe_J_m2=0.05, E_GPa=150.0, G_GPa=60.0, points=1)

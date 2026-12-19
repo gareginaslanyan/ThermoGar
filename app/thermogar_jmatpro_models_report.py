@@ -42,6 +42,7 @@ from typing import Any, Mapping, Sequence
 from thermogar_jmatpro_coarsen import coarsening_assessment
 from thermogar_jmatpro_creep import (
     creep_assessment,
+    creep_curve,
     resolve_structure,
 )
 from thermogar_jmatpro_fatigue import (
@@ -317,11 +318,13 @@ def build_creep_report(
     sigma_p_mpa: float = 0.0,
     data_dir: str | None = None,
 ) -> dict[str, Any]:
-    """ε̇ и t_r по 27-В для структуры ``creep.def``.
+    """ε̇, t_r и полная кривая ε(t) (30-Г, fcreep.exe) для ``creep.def``.
 
     Для FCC-структур без ``sfe_J_m2`` creep-модуль поднимает ошибку (SFE в
     27-Б отсутствует) — вкладка передаёт SFE из 28-Г.  Неподдерживаемые
-    структуры (HCP-ZR/BCC-ZR) — ``available=False``.
+    структуры (HCP-ZR/BCC-ZR) — ``available=False``.  Кривая ε(t) строится
+    поверх установившейся скорости и времени до разрушения по полной модели
+    ``fcreep.exe`` (первичная/вторичная/третичная стадии).
     """
     if structure in UNSUPPORTED_CREEP_STRUCTURES:
         return {
@@ -331,22 +334,25 @@ def build_creep_report(
             ),
             "quality": {}, "sources": {}, "values": {}, "note": "",
         }
-    rate, rupture = creep_assessment(
+    curve = creep_curve(
         structure, temperature_k, sigma_mpa, composition,
         sfe_J_m2=sfe_J_m2, E_GPa=E_GPa, G_GPa=G_GPa,
         sigma_p_mpa=sigma_p_mpa, data_dir=data_dir,
     )
+    rate = curve.rate
+    rupture = curve.rupture
     return {
         "available": True,
         "reason": None,
         "quality": _quality({
-            "rate": QUALITY_DATA, "rupture": QUALITY_DATA,
+            "rate": QUALITY_DATA, "rupture": QUALITY_DATA, "curve": QUALITY_DATA,
             "E": QUALITY_DATA, "G": QUALITY_DATA,
             "sfe": QUALITY_ESTIMATE, "sigma_p": QUALITY_ESTIMATE,
         }),
         "sources": {
             "rate": "Скорость ползучести (модель производителя)",
             "rupture": "Время до разрушения (пересчёт модели)",
+            "curve": "Полная кривая ε(t) (модель производителя, первичная/вторичная/третичная стадии)",
             "E": SOURCES["E"], "G": SOURCES["G"],
             "sfe": SOURCES["sfe"],
             "sigma_p": SOURCES["sigma_p"],
@@ -355,13 +361,26 @@ def build_creep_report(
             "temperature_k": temperature_k, "sigma_mpa": sigma_mpa,
             "structure": structure, "rate_per_s": rate.rate_per_s,
             "rupture_hours": rupture.rupture_hours,
+            "rupture_seconds": rupture.rupture_seconds,
+            "initial_strain": curve.initial_strain,
+            "is_ratio": curve.is_ratio,
+            "strain_at_rupture": curve.strain_at_rupture,
             "E_GPa": E_GPa, "G_GPa": G_GPa,
             "sfe_J_m2": sfe_J_m2, "sigma_p_mpa": sigma_p_mpa,
         },
+        "curve": {
+            "time_h": [t / 3600.0 for t in curve.time_s],
+            "strain": list(curve.strain),
+            "strain_rate_per_s": list(curve.strain_rate_per_s),
+            "strain_primary": list(curve.strain_primary),
+            "strain_secondary": list(curve.strain_secondary),
+            "strain_tertiary": list(curve.strain_tertiary),
+        },
         "note": (
-            "ε̇ — установившаяся скорость; t_r — время до разрушения. Энергия "
-            "дефектов упаковки для ГЦК — оценка; обратное напряжение выделений "
-            "без данных = 0 (нижняя оценка)."
+            "ε̇ — установившаяся скорость; t_r — время до разрушения; кривая ε(t) "
+            "складывает первичную, вторичную и третичную стадии ползучести. "
+            "Энергия дефектов упаковки для ГЦК — оценка; обратное напряжение "
+            "выделений без данных = 0 (нижняя оценка)."
         ),
     }
 

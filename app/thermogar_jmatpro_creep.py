@@ -92,6 +92,14 @@ GAMMA_DOUBLE_PRIME_NAMES = ('GAMMA"', "GAMMA''", "GAMMA\u2033")
 _STEEL_TYPES = ("Ferritic Stainless Steel", "Duplex Stainless Steel",
                 "Austenitic Stainless Steel", "General Steel")
 
+# Константы полной кривой ползучести fcreep.exe (strain_calc @ 0x404b06).
+# Восстановлены статически из fcreep.exe (Ghidra 12.2), exe не запускался.
+FCREEP_TAU_S = 1.0e6                 # τ первичной стадии: exp(−t/τ); .rdata 0x449248 = 1e-6
+FCREEP_TERTIARY_FACTOR = 1.1         # множитель 1.1·t/t_r; .rdata 0x449240
+FCREEP_TERTIARY_POWER = 4.0          # степень pow(1.1·t/t_r, 4); литерал в 0x404c3b
+FCREEP_TERTIARY_PREFACTOR = 2.0      # 2·(...)^4; FADD ST0,ST0 (×2) в 0x404c4b
+FCREEP_IS_RATIO_DEFAULT = 3.0        # Creep-ISRatio; .data 0x448018 (дефолт 3.0)
+
 
 class CreepModelError(ValueError):
     """Base error of the creep model."""
@@ -1017,11 +1025,256 @@ def creep_assessment_from_properties(
     return result
 
 
+# ---------------------------------------------------------------------------
+# полная кривая ползучести ε(t) (fcreep.exe, strain_calc @ 0x404b06)
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class CreepStrainPoint:
+    """Одна точка кривой ε(t) по ``strain_calc`` (fcreep.exe).
+
+    ``strain_total`` — инженерная деформация ε = ε0 + ε_p + ε_s + ε_t;
+    ``strain_true`` = ln(1 + ε).  ``strain_rate_*`` — производные по времени.
+    fcreep.exe считает производные конечной разностью с шагом 1e-6 с (адреса
+    ``__strain_rate`` 0x44c028, ``__strain_rate_true`` 0x44c030); здесь дана
+    точная аналитическая производная — тот же предел.
+    """
+    time_s: float
+    strain_primary: float
+    strain_secondary: float
+    strain_tertiary: float
+    strain_total: float
+    strain_rate_per_s: float
+    strain_true: float
+    strain_rate_true_per_s: float
+
+
+def creep_is_ratio(structure: str, *, data_dir: str | Path | None = None) -> float:
+    """Creep-ISRatio (creep.def), который fcreep.exe хранит как ``__dPSRatio``.
+
+    Физический смысл: отношение начальной (t→0) скорости ползучести к
+    установившейся α — при t=0 полная скорость равна ``ISRatio·α``.  Значение
+    по умолчанию 3.0: литерал .data 0x448018 в fcreep.exe и ``Creep-ISRatio``
+    в creep.def (одинаково для всех структур).  В creep.exe (27-В) этот ключ
+    не читается; его использует только полная кривая fcreep.exe.
+    """
+    cfg = load_configs(data_dir)
+    params = cfg.creep_parameters(structure)
+    value = _finite(params.get("Creep-ISRatio", FCREEP_IS_RATIO_DEFAULT),
+                    "Creep-ISRatio")
+    if value < 1.0:
+        raise CreepModelError(f"Creep-ISRatio должно быть >= 1, получено {value}")
+    return value
+
+
+def elastic_strain(sigma_mpa: float, E_GPa: float) -> float:
+    """Начальная упругая деформация ε0 = σ/(1000·E) (σ — МПа, E — ГПа)."""
+    sigma = _finite(sigma_mpa, "sigma_mpa")
+    modulus = _finite(E_GPa, "E_GPa")
+    if sigma < 0.0:
+        raise CreepModelError("sigma_mpa должно быть >= 0")
+    if modulus <= 0.0:
+        raise CreepModelError("E_GPa должно быть > 0")
+    return sigma / (modulus * 1000.0)
+
+
+def creep_strain_point(rate_per_s: float, time_s: float, rupture_seconds: float, *,
+                       initial_strain: float = 0.0,
+                       is_ratio: float = FCREEP_IS_RATIO_DEFAULT) -> CreepStrainPoint:
+    """ε(t) по fcreep.exe ``strain_calc``: первичная + вторичная + третичная.
+
+    Первичная  ε_p = α·τ·ln(1 + (IS−1)·(1 − exp(−t/τ))), τ = 1e6 с.
+    Вторичная  ε_s = α·t.
+    Третичная  ε_t = 2·(1.1·t/t_r)^4·α·t.
+    Полная     ε   = ε0 + ε_p + ε_s + ε_t.
+
+    ``rate_per_s`` — установившаяся (вторичная) скорость α = ε̇ (1/с) из
+    :func:`creep_rate`; ``rupture_seconds`` — время до разрушения t_r (с) из
+    :func:`rupture_time_hours`.  Оба даёт creep.exe (27-В); fcreep.exe читает
+    их из ``Creep.out`` и строит полную кривую поверх них.
+    """
+    alpha = _finite(rate_per_s, "rate_per_s")
+    t = _finite(time_s, "time_s")
+    tr = _finite(rupture_seconds, "rupture_seconds")
+    e0 = _finite(initial_strain, "initial_strain")
+    ps = _finite(is_ratio, "is_ratio")
+    if alpha <= 0.0:
+        raise CreepModelError("rate_per_s должно быть > 0")
+    if t < 0.0:
+        raise CreepModelError("time_s должно быть >= 0")
+    if tr <= 0.0:
+        raise CreepModelError("rupture_seconds должно быть > 0")
+    if e0 < 0.0:
+        raise CreepModelError("initial_strain должно быть >= 0")
+    if ps < 1.0:
+        raise CreepModelError("is_ratio должно быть >= 1")
+    tau = FCREEP_TAU_S
+    decay = math.exp(-t / tau)
+    overshoot = (ps - 1.0) * (1.0 - decay)
+    primary = alpha * tau * math.log1p(overshoot)
+    d_primary = alpha * (ps - 1.0) * decay / (1.0 + overshoot)
+    secondary = alpha * t
+    ratio = FCREEP_TERTIARY_FACTOR * t / tr
+    tertiary = (FCREEP_TERTIARY_PREFACTOR
+                * (ratio ** FCREEP_TERTIARY_POWER) * secondary)
+    d_tertiary = (FCREEP_TERTIARY_PREFACTOR * alpha
+                  * (FCREEP_TERTIARY_FACTOR / tr) ** FCREEP_TERTIARY_POWER
+                  * (FCREEP_TERTIARY_POWER + 1.0) * (t ** FCREEP_TERTIARY_POWER))
+    total = e0 + primary + secondary + tertiary
+    rate = d_primary + alpha + d_tertiary
+    strain_true = math.log1p(total)
+    rate_true = rate / (1.0 + total)
+    return CreepStrainPoint(t, primary, secondary, tertiary, total, rate,
+                            strain_true, rate_true)
+
+
+def time_to_strain(target_strain: float, rate_per_s: float, rupture_seconds: float, *,
+                   initial_strain: float = 0.0,
+                   is_ratio: float = FCREEP_IS_RATIO_DEFAULT,
+                   max_time_s: float | None = None) -> float:
+    """Время t, за которое деформация достигнет ``target_strain`` (бисекция).
+
+    Кривая ε(t) монотонно возрастает, поэтому обращение однозначно.  Цель
+    меньше начальной деформации — ошибка; равная ей — 0.0.  По умолчанию
+    ищется в пределах жизни ``t <= t_r`` (за разрушением кривая физически не
+    осмыслена); если цель больше ε(t_r), нужно явно задать большее
+    ``max_time_s`` (третичная стадия ε_t ~ t^5 неограниченна).
+    """
+    target = _finite(target_strain, "target_strain")
+    e0 = _finite(initial_strain, "initial_strain")
+    tr = _finite(rupture_seconds, "rupture_seconds")
+    if tr <= 0.0:
+        raise CreepModelError("rupture_seconds должно быть > 0")
+    if target < e0:
+        raise CreepModelError(
+            f"target_strain={target} меньше начальной деформации {e0}")
+    if target == e0:
+        return 0.0
+    high = _finite(max_time_s, "max_time_s") if max_time_s is not None else tr
+    if high <= 0.0:
+        raise CreepModelError("max_time_s должно быть > 0")
+    eps_high = creep_strain_point(rate_per_s, high, tr, initial_strain=e0,
+                                  is_ratio=is_ratio).strain_total
+    if eps_high < target:
+        raise CreepModelError(
+            f"Деформация {target} не достижима к {high:.6g} с (ε={eps_high:.6g}); "
+            "задайте большее max_time_s")
+    low = 0.0
+    for _ in range(200):
+        mid = 0.5 * (low + high)
+        if creep_strain_point(rate_per_s, mid, tr, initial_strain=e0,
+                              is_ratio=is_ratio).strain_total < target:
+            low = mid
+        else:
+            high = mid
+    return 0.5 * (low + high)
+
+
+@dataclass(frozen=True)
+class CreepCurveResult:
+    """Полная кривая ползучести ε(t) с разложением по стадиям."""
+    structure: str
+    temperature_k: float
+    sigma_mpa: float
+    initial_strain: float
+    is_ratio: float
+    tau_s: float
+    rate: CreepRateResult = field(repr=False)
+    rupture: RuptureResult = field(repr=False)
+    time_s: tuple[float, ...]
+    strain: tuple[float, ...]
+    strain_rate_per_s: tuple[float, ...]
+    strain_primary: tuple[float, ...]
+    strain_secondary: tuple[float, ...]
+    strain_tertiary: tuple[float, ...]
+    strain_at_rupture: float
+    rate_at_rupture_per_s: float
+
+
+def creep_curve(structure: str, temperature_k: float, sigma_mpa: float,
+                composition: Mapping[str, float], *,
+                sfe_J_m2: float | None = None,
+                E_GPa: float | None = None,
+                G_GPa: float | None = None,
+                sigma_p_mpa: float = 0.0,
+                precipitates: Iterable[Precipitate | Mapping[str, Any]] = (),
+                matrix_fraction: float = 1.0,
+                total_precip_fraction: float = 0.0,
+                diffusion_structure: str | None = None,
+                material_type: str | None = None,
+                material_name: str | None = None,
+                b_m: float | None = None,
+                data_dir: str | Path | None = None,
+                apply_correction: bool = True,
+                initial_strain: float | None = None,
+                is_ratio: float | None = None,
+                time_s: Sequence[float] | None = None,
+                points: int = 101) -> CreepCurveResult:
+    """Полная кривая ε(t) (первичная/вторичная/третичная стадии fcreep.exe).
+
+    Обёртка над :func:`creep_assessment` (вторичная скорость α и t_r по 27-В)
+    плюс разложение полной кривой :func:`creep_strain_point`.  Начальная
+    деформация по умолчанию — упругая σ/(1000·E); Creep-ISRatio — из creep.def
+    (:func:`creep_is_ratio`).  ``time_s`` — явная сетка времени в секундах;
+    иначе линейная сетка из ``points`` точек от 0 до t_r.
+
+    Структуры HCP-ZR/BCC-ZR (в creep.def только DRatio-A) отказывают с
+    :class:`CreepNotSupportedError`, как и :func:`creep_rate`.
+    """
+    rate, rupture = creep_assessment(
+        structure, temperature_k, sigma_mpa, composition, sfe_J_m2=sfe_J_m2,
+        E_GPa=E_GPa, G_GPa=G_GPa, sigma_p_mpa=sigma_p_mpa,
+        precipitates=precipitates, matrix_fraction=matrix_fraction,
+        total_precip_fraction=total_precip_fraction,
+        diffusion_structure=diffusion_structure, material_type=material_type,
+        material_name=material_name, b_m=b_m, data_dir=data_dir,
+        apply_correction=apply_correction)
+    e0 = (elastic_strain(rate.sigma_mpa, rate.E_GPa) if initial_strain is None
+          else _finite(initial_strain, "initial_strain"))
+    ps = (creep_is_ratio(structure, data_dir=data_dir) if is_ratio is None
+          else _finite(is_ratio, "is_ratio"))
+    if ps < 1.0:
+        raise CreepModelError("is_ratio должно быть >= 1")
+    if time_s is None:
+        n = int(points)
+        if n < 2:
+            raise CreepModelError("points должно быть >= 2")
+        times = tuple(rupture.rupture_seconds * i / (n - 1) for i in range(n))
+    else:
+        times = tuple(_finite(t, "time_s[i]") for t in time_s)
+    strains: list[float] = []
+    rates: list[float] = []
+    primaries: list[float] = []
+    secondaries: list[float] = []
+    tertiaries: list[float] = []
+    for t in times:
+        p = creep_strain_point(rate.rate_per_s, t, rupture.rupture_seconds,
+                               initial_strain=e0, is_ratio=ps)
+        strains.append(p.strain_total)
+        rates.append(p.strain_rate_per_s)
+        primaries.append(p.strain_primary)
+        secondaries.append(p.strain_secondary)
+        tertiaries.append(p.strain_tertiary)
+    at_rupture = creep_strain_point(rate.rate_per_s, rupture.rupture_seconds,
+                                    rupture.rupture_seconds, initial_strain=e0,
+                                    is_ratio=ps)
+    return CreepCurveResult(
+        structure=structure, temperature_k=temperature_k, sigma_mpa=rate.sigma_mpa,
+        initial_strain=e0, is_ratio=ps, tau_s=FCREEP_TAU_S,
+        rate=rate, rupture=rupture, time_s=times, strain=tuple(strains),
+        strain_rate_per_s=tuple(rates), strain_primary=tuple(primaries),
+        strain_secondary=tuple(secondaries), strain_tertiary=tuple(tertiaries),
+        strain_at_rupture=at_rupture.strain_total,
+        rate_at_rupture_per_s=at_rupture.strain_rate_per_s)
+
+
 __all__ = [
     "SCHEMA_CREEP", "SCHEMA_DIFFUSION", "SCHEMA_CONSTANTS", "SCHEMA_MANIFEST",
     "R_GAS", "CreepModelError", "CreepDataError", "CreepNotSupportedError",
     "CreepConfig", "CreepRateResult", "DiffusionResult", "ElasticModuli",
-    "Precipitate", "RuptureResult", "load_configs", "creep_data_dir",
+    "Precipitate", "RuptureResult", "CreepStrainPoint", "CreepCurveResult",
+    "FCREEP_TAU_S", "FCREEP_TERTIARY_FACTOR", "FCREEP_TERTIARY_POWER",
+    "FCREEP_TERTIARY_PREFACTOR", "FCREEP_IS_RATIO_DEFAULT",
+    "load_configs", "creep_data_dir",
     "normalize_composition", "resolve_structure", "resolve_diffusion_structure",
     "burgers_vector_m", "elastic_moduli_from_27b", "effective_diffusivity",
     "precipitate_back_stress", "back_stress_mpa", "prefactor_a",
@@ -1029,4 +1282,6 @@ __all__ = [
     "general_steel_cr_weight", "merge_general_steel_rates", "creep_rate",
     "secondary_creep_rate", "rupture_parameters", "rupture_time_hours",
     "creep_assessment", "creep_assessment_from_properties",
+    "creep_is_ratio", "elastic_strain", "creep_strain_point",
+    "time_to_strain", "creep_curve",
 ]
