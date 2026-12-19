@@ -124,7 +124,8 @@ def test_payload_list_is_complete() -> None:
     # блока «Термофизические свойства» вкладки «Свойства») — 159 -> 160.
     # 28-Ж: +app/thermogar_jmatpro_fe_equilibrium.py (обход pycalphad 0.11.2
     # для фазы FE4N на JMatPro Fe-базе) — 159 -> 160.
-    assert len(payload) == 160, len(payload)
+    # Слияние 28-Б и 28-Ж: обе ветки дали +1 файл от 159 (report и fe_equilibrium) -> 161.
+assert len(payload) == 161, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 
