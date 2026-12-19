@@ -129,7 +129,8 @@ def test_payload_list_is_complete() -> None:
     # 28-В: +app/thermogar_jmatpro_models_report.py (слой честных чисел шести
     # блоков вкладки «Модели») и +app/thermogar_tab_models.py (вкладка
     # Streamlit) — 162 -> 164.
-    assert len(payload) == 164, len(payload)
+    # 30-Д: +app/thermogar_mcp_server.py (MCP-сервер по stdio, точка запуска) — 164 -> 165.
+    assert len(payload) == 165, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

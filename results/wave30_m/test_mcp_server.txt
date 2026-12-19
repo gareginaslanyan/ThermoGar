@@ -1,0 +1,18 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 9 items
+
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_initialize_handshake PASSED [ 11%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_tools_list_names PASSED [ 22%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_list_databases PASSED   [ 33%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_equilibrium_316l_900 PASSED [ 44%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_properties_316l PASSED  [ 55%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_creep_316l PASSED       [ 66%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_invalid_database PASSED [ 77%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_invalid_temperature PASSED [ 88%]
+..\ThermoGar-w30m\tools\test_mcp_server.py::test_invalid_composition_over_100 PASSED [100%]
+
+============================= 9 passed in 50.58s ==============================
