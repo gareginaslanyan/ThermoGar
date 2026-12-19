@@ -214,7 +214,10 @@ def test_reaus_report_equilibrium_only():
     assert block["values"]["ae1_K"] == 1000.0
     assert block["quality"]["ae1"] == "оценка"
     assert block["quality"]["a_eq"] == "данные"
-    assert "не восстановлены" in block["note"]
+    assert block["kinetic"] is None
+    assert block["driving_forces"] is None
+    assert "pycalphad" in block["note"]
+    assert block["quality"]["dG"] == "оценка"
 
 
 def test_reaus_report_kinetic_with_driving_forces():
@@ -234,6 +237,42 @@ def test_reaus_report_kinetic_with_driving_forces():
     assert near_1000[0]["austenite"] == pytest.approx(0.0005469752, rel=1e-4)
     # Режим кривых (calc_type=0): TTA-сводка не считается.
     assert block["kinetic"]["tta"] is None
+    # Но CHT-кривые и TTA по скоростям (для экрана) присутствуют.
+    assert len(block["kinetic"]["curves"]) == 1
+    assert block["kinetic"]["curves"][0]["rate_K_s"] == 1.0
+    assert block["kinetic"]["tta_curves"][0]["rate_K_s"] == 1.0
+    assert block["kinetic"]["tta_curves"][0]["start_K"] is not None
+    assert block["driving_forces"]["dG_PTOA_J_per_mol"] == [30.0, 300.0]
+    assert block["quality"]["dG"] == "оценка"
+
+
+def test_reaus_report_driving_meta_marks_estimate_and_method():
+    meta = {
+        "quality": "оценка",
+        "sources": {"dG_PTOA": "createIN [Н]: max(0, GM_eq(F+C)-GM(A)); pycalphad — оценка"},
+        "method": "createIN 0x426f9e -> pycalphad",
+        "pearlite_fraction": 0.09, "ferrite_fraction": 0.91,
+        "g_austenite_j_mol": [-40000.0, -40000.0],
+        "g_ferrite_j_mol": [-39900.0, -39900.0],
+        "g_ferrite_cementite_equilibrium_j_mol": [-39950.0, -39950.0],
+        "g_ferrite_austenite_equilibrium_j_mol": [-40000.0, -40000.0],
+    }
+    block = report.build_reaus_report(
+        ae1_K=1000.0, full_austenite_K=1100.0, pearlite_fraction=0.09,
+        ferrite_fraction=0.91, a_eq_T=_REAUS_T, a_eq_F=_REAUS_F,
+        driving_T=[1000.0, 1100.0], dG_PTOA=[30.0, 300.0],
+        dG_FATOA=[10.0, 100.0], heating_rates_K_per_s=(1.0, 10.0),
+        final_temperature_K=1150.0, driving_meta=meta,
+    )
+    assert block["quality"]["dG"] == "оценка"
+    assert "createIN" in block["sources"]["dG"]
+    assert block["driving_forces"]["quality"] == "оценка"
+    assert block["driving_forces"]["method"] == "createIN 0x426f9e -> pycalphad"
+    assert block["driving_forces"]["g_austenite_j_mol"] == [-40000.0, -40000.0]
+    assert len(block["kinetic"]["curves"]) == 2
+    rates = [row["rate_K_s"] for row in block["kinetic"]["curves"]]
+    assert rates == [1.0, 10.0]
+    assert len(block["kinetic"]["tta_curves"]) == 2
 
 
 def test_reaus_report_partial_driving_forces_raise():

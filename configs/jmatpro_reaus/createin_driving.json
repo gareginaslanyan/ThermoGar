@@ -1,0 +1,130 @@
+{
+  "schema": "thermogar.jmatpro_reaus.createin_driving.v1",
+  "wave": "30-A",
+  "title": "createIN: определение движущих сил ΔG_PA и ΔG_FAA реаустенитизации (статика reaus.exe)",
+  "attribution": "JMatPro 7, Sente Software Ltd. (configs/reaconfig.def, reaus.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). The executable was not run; addresses and constants are transcribed from static analysis (REA 6.9.0 + Ghidra 12.2; capstone cross-check of createIN instructions).",
+  "source": {
+    "executable": "D:\\JMatPro7\\reaus.exe",
+    "size": 2099293,
+    "sha256": "c4a32e4677be4b1b059bdd0637100450598f5c266d16bac57b54fcae9574a0df",
+    "pe": "PE32 x86 MinGW/GCC, image base 0x400000"
+  },
+  "function": {
+    "name": "createIN",
+    "address": "0x426f9e",
+    "role": "термодинамические входы reAust: TPs/TMs, доли фаз при Ae1, _dGPA, _dGFAA, _dGTemp, _dTA0, _dAusMFraEq0"
+  },
+  "globals": {
+    "_dGPA": "0x4c7148",
+    "_dGFAA": "0x4c7154",
+    "_dGTemp": "0x4c7160",
+    "_dPeaFraTPs": "0x4c7178",
+    "_dFerFraTPs": "0x4c7170",
+    "_TPs": "0x4ba018"
+  },
+  "temperature_grid": {
+    "start_K": 1373.15,
+    "stop_K": 873.15,
+    "step_K": -2.0,
+    "count": 251,
+    "order": "descending (как [START]-блоки summary.out при Tstart=1373.15, Tstop=873.15, Tstep=-2.0)",
+    "constants": [
+      {"value": 1373.15, "va": "0x4c11e0", "hex_le": "9a99999999749540"},
+      {"value": 873.15, "va": "0x4c11e8", "hex_le": "3333333333498b40"},
+      {"value": -2.0, "va": "0x4c11f0", "hex_le": "00000000000000c0"}
+    ],
+    "source_in_createin": "local_20/local_28/local_30 = [+0x4c11e0], [+0x4c11e8], [+0x4c11f0]; n=round((1373.15-873.15)/2)+1=251; _dGTemp[i] берётся из T-строк [START] summary.out (findFunctionCurve) в ветви _bNoCm==0",
+    "b_no_cm_quirk": "при _bNoCm!=0 createIN заполняет _dGTemp[i]=1373.15 - i*(-2.0)=1373.15+2i и обнуляет _dGPA (asm 0x42acf4..0x42ad5e); это не основной путь стали с цементитом"
+  },
+  "summary_calls": [
+    {
+      "role": "G_AUSTENITE (одна фаза)",
+      "getSummaryOut_call": "0x42a461",
+      "phases": ["AUSTENITE"],
+      "findFunctionCurve_call": "0x42a607",
+      "function_name": "GM",
+      "target_array": "stack [ebp-0x840]",
+      "temperature_source": "[START]-строки summary.out -> stack [ebp-0x83c]"
+    },
+    {
+      "role": "G_FC_EQ (равновесие FERRITE+CEMENTITE)",
+      "getSummaryOut_call": "0x42a94a",
+      "phases": ["FERRITE", "CEMENTITE"],
+      "findFunctionCurve_call": "0x42aaf0",
+      "function_name": "GM",
+      "target_array": "stack [ebp-0x844]"
+    },
+    {
+      "role": "G_FERRITE (одна фаза)",
+      "getSummaryOut_call": "0x42affc",
+      "phases": ["FERRITE"],
+      "findFunctionCurve_call": "0x42b1a2",
+      "function_name": "GM",
+      "target_array": "stack [ebp-0x848]"
+    },
+    {
+      "role": "G_FA_EQ (равновесие FERRITE+AUSTENITE)",
+      "getSummaryOut_call": "0x42b4db",
+      "phases": ["FERRITE", "AUSTENITE"],
+      "findFunctionCurve_call": "0x42b681",
+      "function_name": "GM",
+      "target_array": "stack [ebp-0x84c]"
+    }
+  ],
+  "summary_output": {
+    "generator": "print_summary_out 0x45a50e",
+    "format": "на каждый T блок [START] ... T = ... GM  = %-13.5f ... [END]",
+    "gm_line_format": "GM  = %-13.5f",
+    "gm_line_format_va": ["0x4c2b7b", "0x4c33dd"],
+    "gm_meaning": "GM — молярная энергия Гиббса равновесного состояния системы (всего набора фаз getSummaryOut) при заданных составе и T; для набора из одной фазы — энергия этой фазы при валовом составе",
+    "gm_extractor": "findFunctionCurve 0x4154be: читает строки, начинающиеся с GM, значение после '=' через atof(); T — число после [START]; те же double пишутся в два массива (param_4 — GM, param_5 — T)"
+  },
+  "fractions_at_ae1": {
+    "meaning": "__dPeaFraTPs/__dFerFraTPs — мольные доли фаз (MP) при T=_TPs из summary.out",
+    "source": "getOnePhaseInfo 0x41641e читает строки MP[<phase>] (mole fraction phase) в поле +8 своего strOnePhaseInfo; iniOnePhaseInfo 0x42502e для AUSTENITE и FERRITE",
+    "getOnePhaseInfo_calls": {
+      "AUSTENITE": "0x4292da (param5 = [ebp-0x4d0] = [ebp-0x558])",
+      "FERRITE": "0x4294c6 (param5 = [ebp-0x5cc] = [ebp-0x5c8])"
+    },
+    "pairing": "__dPeaFraTPs := MP[AUSTENITE] at _TPs (поле [ebp-0x558]+8 -> [ebp-0x550]); __dFerFraTPs := MP[FERRITE] at _TPs ([ebp-0x5c8]+8 -> [ebp-0x5c0])",
+    "normalisation": "__dFerFraTPs /= (__dFerFraTPs + __dPeaFraTPs); __dPeaFraTPs = 1 - __dFerFraTPs",
+    "normalisation_code": "0x4295d2..0x429920 (глобалы 0x4c7170/0x4c7178; печать 'Pearlite/ferrite/total fraction at Ae1')",
+    "note": "Имена переменных exe: «перлит» = равновесная доля AUSTENITE (MP) при Ae1, «феррит» = равновесная доля FERRITE (MP) при Ae1; сумма нормируется на 1. Доли — мольные (MP), не массовые (WP)."
+  },
+  "formulas": {
+    "dG_PA": "max(0, GM_eq(FERRITE+CEMENTITE) - GM(AUSTENITE))",
+    "dG_FAA": "(f_P*GM(AUSTENITE) + f_F*GM(FERRITE) - GM_eq(FERRITE+AUSTENITE)) / (1 - f_P)",
+    "f_P": "__dPeaFraTPs (нормированная MP[AUSTENITE] при Ae1)",
+    "f_F": "__dFerFraTPs = 1 - f_P",
+    "dG_PA_code": "0x42ab7e..0x42ac54: _dGPA[i]=G_FC_EQ[i]-G_A[i]; if (_dGPA[i] < 0) _dGPA[i]=0; _dGTemp[i]=T[i]",
+    "dG_FAA_code": "0x42b7a0..0x42b88b: tmp=(f_P*G_A+f_F*G_F)/(f_P+f_F); _dGFAA[i]=(tmp-G_FA_EQ[i])/(1-f_P)",
+    "dG_FAA_denominator": "1-f_P = f_F после нормировки; в коде делится именно на (1 - __dPeaFraTPs)",
+    "sign_check": "GM_eq(F+A) <= f_P*GM(A)+f_F*GM(F) по выпуклости равновесной энергии, поэтому числитель >=0; отдельного clamp для _dGFAA в asm нет",
+    "b_no_f_quirk": "при _bNoF!=0 _dGFAA обнуляется (ветвь 0x42be72..)"
+  },
+  "units": {
+    "GM": "Дж/моль (молярная энергия Гиббса; GM печатается в summary.out как J/mol-величина термобиблиотеки)",
+    "dG_PA": "Дж/моль",
+    "dG_FAA": "Дж/моль (на 1 моль атомов; нормировка на (1-f_P) — как в createIN)"
+  },
+  "phase_names": {
+    "JMatPro summary": {"AUSTENITE": "FCC_A1", "FERRITE": "BCC_A2", "CEMENTITE": "CEMENTITE"},
+    "pycalphad_database": "databases/jmatpro/Fe.tdb (family='fe')"
+  },
+  "pycalphad_replacement": {
+    "quality": "оценка",
+    "why": "Определение величин (какие GM, каких наборов фаз, вычитание/нормировка/сетка) восстановлено из createIN статически [Н]. Сами численные значения GM в ThermoGar считает pycalphad equilibrium на TDB JMatPro Fe.tdb, а не закрытая термобиблиотека createIN; поэтому числа — замена-оценка, не выгрузка JMatPro.",
+    "functions": [
+      "thermogar_jmatpro_inputs.reaustenitisation_driving_forces",
+      "thermogar_jmatpro_inputs.reaustenitisation_kinetic_inputs"
+    ],
+    "grid_note": "родная сетка _dGTemp: 251 точка, шаг -2 K; pycalphad-замена по умолчанию считает 21 точку 873.15..1373.15 K шагом 25 K (ascending) и передаёт в reAust-таблицу; reAust линейно интерполирует (dLinInter), поэтому шаг — осознанное удешевление расчёта.",
+    "pdens_default": 150
+  },
+  "evidence": {
+    "decompiled_createin": "results/wave27_z/evidence/ghidra/0x426f9e.c (createIN)",
+    "decompiled_helpers": "_to_delete/wave27_z/rea_tmp/decompile_all/functions/0x4154be.c (findFunctionCurve), 0x41641e.c (getOnePhaseInfo), 0x423262.c (getSummaryOut), 0x45a50e.c (print_summary_out)",
+    "createin_asm": "results/wave30_a/evidence/createin_relevant.asm",
+    "readme": "results/wave30_a/reverse_createin.md"
+  }
+}
