@@ -1,0 +1,82 @@
+{
+ "tag": "al_T300_1s",
+ "db": "al",
+ "seed": "0",
+ "tree": "D:\\Pets\\ThermoGar-w28e",
+ "module": "D:\\Pets\\ThermoGar-w28e\\app\\thermogar_precipitation.py",
+ "composition": "CU=4, MG=1",
+ "pair": "FCC_A1 / THETA_AL2CU",
+ "T_c": 300.0,
+ "duration_s": 1.0,
+ "gamma": 0.15,
+ "matrix_vm_cm3_mol": 10.0,
+ "size_nm": [
+  0.2,
+  5.0
+ ],
+ "bins": 30,
+ "bulk_n0": 1e+30,
+ "rows": 97,
+ "t_end_s": 1.0,
+ "fraction_pct": 1.9258098794527422e-33,
+ "fraction_max_pct": 7.144434219104223e-33,
+ "radius_nm": 1.08,
+ "density_m3": 3.6496694693324075e-09,
+ "density_max_m3": 1.353966646620802e-08,
+ "nuc_rate_max": 1.2454619641654068e-06,
+ "first_positive_fraction_i": 16,
+ "first_positive_fraction_t_s": 0.1613668238620038,
+ "first_positive_density_i": 2,
+ "first_positive_density_t_s": 0.02003001,
+ "dt_first_s": 0.01001,
+ "dt_min_s": 0.002937359768342862,
+ "dt_max_s": 0.010996066573657926,
+ "quality_ok": true,
+ "quality_failed": [],
+ "stop_note": "",
+ "stop_diagnostics": {},
+ "wall_s": 15.865379299997585,
+ "rss_gib": 0.2609214782714844,
+ "first_driving_force_J_m3": 288385111.3569632,
+ "first_Rcrit_nm": 1.0402756182119952,
+ "first_Rnuc_nm": 0.0,
+ "first_steps": [
+  {
+   "step": 1,
+   "t_s": 0.01001,
+   "Rcrit_nm": 1.0402756182119486,
+   "beta_1_s": 5471.640068625974,
+   "Z": 0.010633087500580238,
+   "tau_s": 0.8082276570448733,
+   "Gcrit_over_kT": 85.9288781770923,
+   "nucRate_1_m3_s": 2.40172864705535e-41
+  },
+  {
+   "step": 2,
+   "t_s": 0.02003001,
+   "Rcrit_nm": 1.0402756182120374,
+   "beta_1_s": 5471.640068626938,
+   "Z": 0.010633087500578425,
+   "tau_s": 0.8082276570450065,
+   "Gcrit_over_kT": 85.92887817710695,
+   "nucRate_1_m3_s": 8.359757549206009e-24
+  },
+  {
+   "step": 3,
+   "t_s": 0.03006004001,
+   "Rcrit_nm": 1.040275618211989,
+   "beta_1_s": 5471.640068626573,
+   "Z": 0.010633087500579416,
+   "tau_s": 0.8082276570449097,
+   "Gcrit_over_kT": 85.92887817709895,
+   "nucRate_1_m3_s": 5.880509866929614e-18
+  }
+ ],
+ "theta_matrix": 2.0,
+ "tracer_D_m2_s": [
+  2.87420172471003e-17,
+  8.071146481630031e-17,
+  2.814341182453304e-16
+ ],
+ "last_Gcrit_over_kT": 85.92887817710579
+}

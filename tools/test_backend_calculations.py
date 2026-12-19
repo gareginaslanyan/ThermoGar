@@ -77,6 +77,20 @@ SLOW_TIMEOUT = 600
 
 
 @dataclass(frozen=True)
+class KwnModuleCell:
+    """Одна ячейка KWN-регрессии ``test_kwn_module`` (волна 28-Е, BL-28).
+
+    ``require_precipitation`` отличает ячейки, где ненулевая доля обязательна,
+    от законно пустых: kawin возвращает десятки строк кинетики с долей 0 и
+    проходит проверки качества, поэтому одного ``len(kinetics) >= 1`` мало.
+    """
+
+    temperature_c: float
+    duration_s: float = 1.0
+    require_precipitation: bool = False
+
+
+@dataclass(frozen=True)
 class Case:
     """One database plus the alloy the whole matrix is measured on."""
 
@@ -135,6 +149,9 @@ class Case:
     kwn_molar_volume_cm3: float
     kwn_size_nm: tuple[float, float]
     elastic_rows: tuple[dict[str, Any], ...] = field(default=())
+    # Волна 28-Е: ячейки ``test_kwn_module`` для этой базы. Пусто — одна
+    # исходная ячейка case.kwn_temperature_c на 1 с без требования доли.
+    kwn_module_cells: tuple[KwnModuleCell, ...] = field(default=())
 
 
 CASES: dict[str, Case] = {
@@ -197,6 +214,9 @@ CASES: dict[str, Case] = {
             {"phase": "FCC_A1", "volume_fraction": 0.7, "bulk_gpa": 180.0, "shear_gpa": 80.0},
             {"phase": "GAMMA_PRIME", "volume_fraction": 0.3, "bulk_gpa": 175.0, "shear_gpa": 85.0},
         ),
+        kwn_module_cells=(
+            KwnModuleCell(temperature_c=800.0, duration_s=1.0, require_precipitation=True),
+        ),
     ),
     "al": Case(
         key="al",
@@ -255,6 +275,14 @@ CASES: dict[str, Case] = {
         elastic_rows=(
             {"phase": "GP_MAT", "volume_fraction": 0.98, "bulk_gpa": 76.0, "shear_gpa": 26.0},
             {"phase": "THETA_AL2CU", "volume_fraction": 0.02, "bulk_gpa": 110.0, "shear_gpa": 45.0},
+        ),
+        # Волна 28-Е. 1 с при 200 °C — законно пустая ячейка: G*/kT = 47,45,
+        # tau = 442 с >> 1 с, доля 0. Она остаётся контролем качества, но
+        # ненулевой доли здесь не требуем. При той же 200 °C за 1000 с
+        # (> 2 tau) зарождение идёт: доля и плотность частиц ненулевые.
+        kwn_module_cells=(
+            KwnModuleCell(temperature_c=200.0, duration_s=1.0, require_precipitation=False),
+            KwnModuleCell(temperature_c=200.0, duration_s=1000.0, require_precipitation=True),
         ),
     ),
     "fe": Case(
@@ -322,6 +350,11 @@ CASES: dict[str, Case] = {
         elastic_rows=(
             {"phase": "BCC_B2", "volume_fraction": 0.95, "bulk_gpa": 170.0, "shear_gpa": 82.0},
             {"phase": "M23C6", "volume_fraction": 0.05, "bulk_gpa": 260.0, "shear_gpa": 130.0},
+        ),
+        # Волна 28-Е: Fe-ячейка тоже даёт ненулевую долю (4,40097 %,
+        # R 4,277 нм, 1,111·10²³ 1/м³) — пустой расчёт здесь тоже обязан валить.
+        kwn_module_cells=(
+            KwnModuleCell(temperature_c=700.0, duration_s=1.0, require_precipitation=True),
         ),
     ),
 }
@@ -1050,52 +1083,93 @@ def test_diffusion_direct_kawin(db: Database, case: Case) -> None:
 )
 @pytest.mark.timeout(SLOW_TIMEOUT)
 def test_kwn_module(case: Case) -> None:
-    """Level (b): short KWN run through ``thermogar_precipitation``."""
+    """Level (b): KWN run through ``thermogar_precipitation``.
+
+    Волна 28-Е (BL-28): ``len(kinetics) >= 1`` и качество не отличают пустой
+    расчёт (доля 0, частиц 0) от работающего. Поэтому для ячеек с
+    ``require_precipitation`` проверяются ещё итоговые доля, плотность частиц
+    и радиус. Ni (800 °C, 1 с) обязан дать ненулевые долю и частицы; Al при
+    200 °C за 1 с пуст закономерно (tau = 442 с) и остаётся без требования
+    доли, а та же 200 °C за 1000 с обязана дать ненулевую долю.
+    """
 
     pytest.importorskip("kawin")
     from thermogar_precipitation import run_precipitation
     from thermogar_release_policy import RELEASE_DATABASE_LABELS
 
+    cells = case.kwn_module_cells or (
+        KwnModuleCell(temperature_c=case.kwn_temperature_c, duration_s=1.0),
+    )
     with measure("Кинетика", "KWN (модуль)", case.key) as numbers:
         composition_text = ", ".join(
             f"{element}={value:g}" for element, value in case.kwn_composition_pct.items()
         )
-        result = run_precipitation(
-            db=object(),
-            database_path=database_path(case),
-            database_label=RELEASE_DATABASE_LABELS.get(case.key, case.label),
-            database_key=case.key,
-            balance=case.balance,
-            composition_text=composition_text,
-            units=case.kwn_units,
-            matrix_phase=case.kwn_matrix,
-            precipitate_phase=case.kwn_precipitate,
-            schedule_mode="isothermal",
-            temperature_c=case.kwn_temperature_c,
-            duration_h=1.0 / 3600.0,
-            profile_text="",
-            gamma=case.kwn_gamma,
-            matrix_vm=case.kwn_molar_volume_cm3,
-            precip_vm=case.kwn_molar_volume_cm3,
-            nucleation_type="BULK",
-            bulk_n0=1e30,
-            grain_size_um=100.0,
-            dislocation_density=5e12,
-            gb_energy=0.3,
-            cmin_nm=case.kwn_size_nm[0],
-            cmax_nm=case.kwn_size_nm[1],
-            bins=30,
-            input_provenance="SYNTHETIC_BACKEND_REGRESSION_NOT_MATERIAL_INPUT",
-            input_confirmation=True,
-        )
+        records: list[dict[str, Any]] = []
+        for cell in cells:
+            result = run_precipitation(
+                db=object(),
+                database_path=database_path(case),
+                database_label=RELEASE_DATABASE_LABELS.get(case.key, case.label),
+                database_key=case.key,
+                balance=case.balance,
+                composition_text=composition_text,
+                units=case.kwn_units,
+                matrix_phase=case.kwn_matrix,
+                precipitate_phase=case.kwn_precipitate,
+                schedule_mode="isothermal",
+                temperature_c=cell.temperature_c,
+                duration_h=cell.duration_s / 3600.0,
+                profile_text="",
+                gamma=case.kwn_gamma,
+                matrix_vm=case.kwn_molar_volume_cm3,
+                precip_vm=case.kwn_molar_volume_cm3,
+                nucleation_type="BULK",
+                bulk_n0=1e30,
+                grain_size_um=100.0,
+                dislocation_density=5e12,
+                gb_energy=0.3,
+                cmin_nm=case.kwn_size_nm[0],
+                cmax_nm=case.kwn_size_nm[1],
+                bins=30,
+                input_provenance="SYNTHETIC_BACKEND_REGRESSION_NOT_MATERIAL_INPUT",
+                input_confirmation=True,
+            )
+            last = result.kinetics.iloc[-1]
+            fraction_pct = float(last["Объёмная доля, %"])
+            radius_nm = float(last["Средний радиус, нм"])
+            particle_density = float(last["Плотность частиц, 1/м³"])
+            quality_ok = bool((result.quality["Статус"] == "пройдена").all())
+            label = f"{case.key}, {cell.temperature_c:g} °C, {cell.duration_s:g} с"
+            assert len(result.kinetics) >= 1
+            assert quality_ok
+            if cell.require_precipitation:
+                assert fraction_pct > 0.0, (
+                    f"KWN {label}: пустой расчёт — итоговая объёмная доля "
+                    f"{fraction_pct!r} % при {len(result.kinetics)} строках кинетики"
+                )
+                assert particle_density > 0.0, (
+                    f"KWN {label}: пустой расчёт — плотность частиц "
+                    f"{particle_density!r} 1/м³ при {len(result.kinetics)} строках кинетики"
+                )
+                assert radius_nm > 0.0, (
+                    f"KWN {label}: пустой расчёт — средний радиус "
+                    f"{radius_nm!r} нм при {len(result.kinetics)} строках кинетики"
+                )
+            records.append({
+                "T, °C": cell.temperature_c,
+                "длительность, с": cell.duration_s,
+                "строк кинетики": len(result.kinetics),
+                "доля, %": fraction_pct,
+                "средний радиус, нм": radius_nm,
+                "плотность частиц, 1/м³": particle_density,
+                "проверки качества": quality_ok,
+                "требуется ненулевая доля": cell.require_precipitation,
+            })
         numbers["пара"] = f"{case.kwn_matrix} / {case.kwn_precipitate}"
-        numbers["T, °C"] = case.kwn_temperature_c
-        numbers["строк кинетики"] = len(result.kinetics)
-        numbers["проверки качества"] = bool(
-            (result.quality["Статус"] == "пройдена").all()
-        )
-        assert len(result.kinetics) >= 1
-        assert bool((result.quality["Статус"] == "пройдена").all())
+        numbers["T, °C"] = records[0]["T, °C"]
+        numbers["строк кинетики"] = records[0]["строк кинетики"]
+        numbers["проверки качества"] = records[0]["проверки качества"]
+        numbers["ячейки"] = records
 
 
 # Клетка железа (BCC_A2 / M23C6) вынесена в `slow`, но не удалена и не
