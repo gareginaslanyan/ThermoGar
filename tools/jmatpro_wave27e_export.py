@@ -267,26 +267,41 @@ def build_sfe() -> dict[str, Any]:
             },
         },
         "model": {
-            "status": "[В]: в доступных PDF нет ни формулы, ни численного коэффициента, "
-                      "ни межфазного члена; ниже — наша минимальная реконструкция",
-            "formula": "gamma_SFE = coefficient * (G_HCP_A3 - G_FCC_A1) / A_111",
+            "status": "[В]: в доступных PDF нет численного уравнения SFE; коэффициент "
+                      "взят из открытой литературы (Olson–Cohen 1976, Miodownik 1978, "
+                      "Allain 2004): γ = 2ρΔG + 2σ",
+            "formula": "gamma_SFE = coefficient * (G_HCP_A3 - G_FCC_A1) / A_111 + 2 * sigma_interface",
             "a_from_vm": "a = (4*Vm/N_A)^(1/3)",
             "A_111": "sqrt(3)*a^2*N_A/4  (площадь плоскости (111) FCC на моль атомов)",
             "rho_111": "1/A_111 = 4/(sqrt(3)*a^2*N_A)  (моль/м^2)",
-            "coefficient_default": 1.0,
-            "interfacial_term": None,
+            "coefficient_default": 2.0,
+            "coefficient_meaning": "2 — множитель классической формы γ=2ρΔG+2σ "
+                                   "(две границы внутреннего дефекта упаковки)",
+            "sigma_interface_j_m2": {
+                "default": 0.0,
+                "literature_range_mJ_m2": "5–15, чаще 8 (Allain 2004; Saeed-Akbari 2009; Curtze 2011)",
+                "note": "энергия ОДНОЙ границы γ/ε; в формуле вклад 2·σ",
+            },
             "assumptions": [
-                "чистая (без подгонки) форма ρ·ΔG; множитель 1.0 не калиброван",
+                "форма γ=2ρΔG+2σ по Olson–Cohen (Metall.Trans.A 7 (1976) 1897, DOI 10.1007/BF02659822)",
+                "Miodownik CALPHAD 2 (1978) 207, DOI 10.1016/0364-5916(78)90010-X — тот же двухслойный смысл",
                 "G_FCC и G_HCP — на моль атомов, при одном и том же составе и T",
                 "Vm — молярный объём FCC-фазы из 27-Б, м^3/моль",
                 "4 атома на элементарную ячейку FCC; плоскость (111)",
+            ],
+            "calibration_28z": [
+                "coefficient=2.0: чистый Ag 300 K 17.9 мДж/м² против 16.3±1.7 (Cockayne et al. 1971)",
+                "coefficient=2.0: чистый Cu 300 K 38.8 мДж/м² против 41±9 (Cockayne et al. 1971)",
+                "чистый Ni 300 K 220.6 мДж/м² против 120–130 (Carter & Holmes 1977) — завышение из-за "
+                "ненадёжной решёточной стабильности HCP в Ni.tdb, а не из-за коэффициента",
+                "чистый Al — в Al.tdb нет HCP_A3 (чистая Al HCP не моделируется), SFE не считается",
             ],
             "not_verified": "сверки с JMatPro FaultBox/выгрузками JMatPro нет",
         },
         "constants": {
             "avogadro_per_mol": 6.02214076e23,
             "fcc_atoms_per_cell": 4.0,
-            "coefficient_default": 1.0,
+            "coefficient_default": 2.0,
         },
         "example_pure_ni_1000K": {
             "description": "чистый Ni, 1000 K: GM(FCC_A1) и GM(HCP_A3) из databases/jmatpro/Ni.tdb "
@@ -298,13 +313,15 @@ def build_sfe() -> dict[str, Any]:
             "molar_volume_fcc_m3_mol": 6.806965e-06,
             "lattice_parameter_m": 3.5624944970529857e-10,
             "molar_area_111_m2_per_mol": 33094.813858930065,
-            "sfe_j_m2_coefficient_1": 0.13449841473572505,
+            "sfe_j_m2_coefficient_2": 0.2689968294714501,
         },
         "notes_ru": [
             "В исходных PDF нет численного уравнения SFE — только фраза о разности G(fcc) и G(hcp).",
-            "Поэтому число 134.5 мДж/м² для чистого Ni@1000K — наш расчёт [В], а не JMatPro.",
-            "Коэффициент можно передать явно; добавление межфазного члена — на стороне вызывающего.",
-            "Модель HCP_A3 в TDB JMatPro — экстраполяция; вклад магнитного/межфазного членов не учтён.",
+            "Коэффициент 2.0 — из открытой литературы (Olson–Cohen 1976; Miodownik 1978; Allain 2004), "
+            "не из JMatPro; это физический множитель двух границ дефекта, а не подгонка.",
+            "Поэтому число 269.0 мДж/м² для чистого Ni@1000K (coefficient=2) — наш расчёт [В], а не JMatPro.",
+            "Межфазный член 2·σ (σ≈5–15 мДж/м²) передаётся явно через sigma_interface_j_m2; по умолчанию 0.",
+            "Модель HCP_A3 в TDB JMatPro — экстраполяция; для Ni/Fe завышает ΔG (см. calibration_28z).",
         ],
     }
 

@@ -9,11 +9,11 @@
    "sha256": "ff5c9c2ba36a43159c3244b5b48fa82c643a6e1323d3b643977c39d58095dad0"
   },
   "sfe.json": {
-   "bytes": 3991,
-   "sha256": "891d646473b434edde2c02d456cd5462b74f4facf8592c4a3fb416fe88adea20"
+   "bytes": 5389,
+   "sha256": "513b38716b0ef20a442a0910b3be7492a8b9b265ba2854a45ddeb6acc16a6de4"
   }
  },
- "total_bytes": 8722,
+ "total_bytes": 10120,
  "raw_sources": {
   "heist.exe": {
    "sha256": "7e23196bc8ed228c5f897d1cc4a2bdea8f621f860e2f3165e350ce60f4ee9209",

@@ -107,9 +107,13 @@ def test_attribution_marks_pdf_vs_code():
     sfecfg = sfe.load_sfe_config()
     assert "dCalcAPBE" in apb["title_ru"]
     assert "PDF" in sfecfg["title_ru"]
-    assert sfecfg["model"]["interfacial_term"] is None
-    assert sfecfg["model"]["coefficient_default"] == 1.0
-    assert "не калиброван" in " ".join(sfecfg["model"]["assumptions"])
+    assert sfecfg["model"]["sigma_interface_j_m2"]["default"] == 0.0
+    assert sfecfg["model"]["coefficient_default"] == 2.0
+    assert sfecfg["constants"]["coefficient_default"] == 2.0
+    assert "Olson" in " ".join(sfecfg["model"]["assumptions"])
+    assert "Miodownik" in " ".join(sfecfg["model"]["assumptions"])
+    assert "coefficient=2.0" in " ".join(sfecfg["model"]["calibration_28z"])
+    assert "Ag 300 K" in " ".join(sfecfg["model"]["calibration_28z"])
     assert "не сверена" in " ".join(sfecfg["notes_ru"]).lower() or "нет" in " ".join(sfecfg["notes_ru"])
 
 
@@ -263,19 +267,50 @@ def test_sfe_constants_and_example_consistency():
 
 
 def test_sfe_control_number_pure_ni_1000k():
+    # По умолчанию coefficient=2.0 (множитель 2 классической формы γ=2ρΔG+2σ).
     got = sfe.sfe_from_gibbs(-44814.72877641624, -40363.52877641624, 6.806965e-06)
-    assert got == pytest.approx(0.13449841473572505, rel=1e-13)
-    assert 132.0 < got * 1000.0 < 137.0           # мДж/м²; разумный порядок, не подгонка
+    assert got == pytest.approx(0.2689968294714501, rel=1e-13)
+    assert 265.0 < got * 1000.0 < 275.0           # мДж/м²
+    # coefficient=1 даёт ровно половину (прежняя реконструкция 27-Е).
+    half = sfe.sfe_from_gibbs(-44814.72877641624, -40363.52877641624, 6.806965e-06,
+                              coefficient=1.0)
+    assert half == pytest.approx(0.13449841473572505, rel=1e-13)
     a = sfe.fcc_lattice_parameter_m(6.806965e-06)
     assert a == pytest.approx(3.5624944970529857e-10, rel=1e-15)
     assert sfe.molar_area_111_m2_per_mol(6.806965e-06) == pytest.approx(
         33094.813858930065, rel=1e-12)
 
 
-def test_sfe_linearity_sign_and_coefficient():
+def test_sfe_coefficient_2_matches_literature_ag_cu():
+    """28-З: coefficient=2.0 сверяет Ag и Cu с экспериментом (Cockayne et al. 1971).
+
+    ΔG и Vm — из databases/jmatpro/Solder.tdb через pycalphad (results/wave28_z/
+    sfe_comparison.json); числа эталонов — расчёт ThermoGar, а не подгонка.
+    """
+    # Ag 300 K: γ = 17.9 мДж/м² против 16.3±1.7 (DOI 10.1080/14786437108217419)
+    ag = sfe.sfe_from_gibbs(-12765.145402915834, -12375.145402915827, 1.0269337215e-05)
+    assert ag * 1000.0 == pytest.approx(17.917416736262002, rel=1e-13)
+    assert 14.6 < ag * 1000.0 < 18.0            # в пределах ошибки эксперимента
+    # Cu 300 K: γ = 38.8 мДж/м² против 41±9 (тот же источник)
+    cu = sfe.sfe_from_gibbs(-9945.139085825453, -9285.139085825445, 7.092787877e-06)
+    assert cu * 1000.0 == pytest.approx(38.8065486123817, rel=1e-13)
+    assert 32.0 < cu * 1000.0 < 50.0            # в пределах ошибки эксперимента
+
+
+def test_sfe_interfacial_term_adds_two_sigma():
     kw = dict(g_fcc_j_mol=-44814.72877641624, g_hcp_j_mol=-40363.52877641624,
               molar_volume_m3_mol=6.806965e-06)
     base = sfe.sfe_from_gibbs(**kw)
+    with_sigma = sfe.sfe_from_gibbs(sigma_interface_j_m2=8.0e-3, **kw)   # σ=8 мДж/м²
+    assert with_sigma == pytest.approx(base + 2.0 * 8.0e-3, rel=1e-15)
+    # σ по умолчанию 0, вклад линейный
+    assert sfe.sfe_from_gibbs(**kw) == pytest.approx(base, rel=1e-15)
+
+
+def test_sfe_linearity_sign_and_coefficient():
+    kw = dict(g_fcc_j_mol=-44814.72877641624, g_hcp_j_mol=-40363.52877641624,
+              molar_volume_m3_mol=6.806965e-06)
+    base = sfe.sfe_from_gibbs(coefficient=1.0, **kw)
     assert sfe.sfe_from_gibbs(g_fcc_j_mol=-44814.72877641624,
                               g_hcp_j_mol=-40363.52877641624 + 1000.0,
                               molar_volume_m3_mol=6.806965e-06) > base
