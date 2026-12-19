@@ -1,0 +1,171 @@
+{
+  "jm_fe": {
+    "phases_checked": [
+      "BCC_A2",
+      "CEMENTITE",
+      "FCC_A1",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "C",
+      "CR",
+      "FE",
+      "NI"
+    ],
+    "missing_elements": []
+  },
+  "jm_ss": {
+    "phases_checked": [
+      "BCC_A2",
+      "FCC_A1",
+      "LIQUID",
+      "M23C6",
+      "SIGMA"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "C",
+      "CR",
+      "FE",
+      "NI"
+    ],
+    "missing_elements": []
+  },
+  "jm_gs": {
+    "phases_checked": [
+      "BCC_A2",
+      "CEMENTITE",
+      "FCC_A1",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "C",
+      "CR",
+      "FE",
+      "MN",
+      "SI"
+    ],
+    "missing_elements": []
+  },
+  "jm_ci": {
+    "phases_checked": [
+      "BCC_A2",
+      "FCC_A1",
+      "GRAPHITE",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "C",
+      "FE",
+      "MN",
+      "SI"
+    ],
+    "missing_elements": []
+  },
+  "jm_ni": {
+    "phases_checked": [
+      "FCC_A1",
+      "GAMMA_PRIME",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "AL",
+      "CR",
+      "NI"
+    ],
+    "missing_elements": []
+  },
+  "jm_al": {
+    "phases_checked": [
+      "AL2CU",
+      "FCC_A1",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "AL",
+      "CU",
+      "MG",
+      "SI"
+    ],
+    "missing_elements": []
+  },
+  "jm_mg": {
+    "phases_checked": [
+      "HCP_A3",
+      "LIQUID",
+      "MG17AL12"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "AL",
+      "MG",
+      "MN",
+      "ZN"
+    ],
+    "missing_elements": []
+  },
+  "jm_ti": {
+    "phases_checked": [
+      "BCC_A2",
+      "HCP_A3",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "AL",
+      "TI",
+      "V"
+    ],
+    "missing_elements": []
+  },
+  "jm_zr": {
+    "phases_checked": [
+      "BCC_A2",
+      "HCP_A3",
+      "LIQUID",
+      "ZR3FE"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "CR",
+      "FE",
+      "SN",
+      "ZR"
+    ],
+    "missing_elements": []
+  },
+  "jm_co": {
+    "phases_checked": [
+      "FCC_A1",
+      "GAMMA_PRIME",
+      "HCP_A3",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "CO",
+      "CR",
+      "NI"
+    ],
+    "missing_elements": []
+  },
+  "jm_solder": {
+    "phases_checked": [
+      "BCT_A5",
+      "CU41SN11",
+      "LIQUID"
+    ],
+    "missing_phases": [],
+    "elements_checked": [
+      "AG",
+      "CU",
+      "SN"
+    ],
+    "missing_elements": []
+  }
+}

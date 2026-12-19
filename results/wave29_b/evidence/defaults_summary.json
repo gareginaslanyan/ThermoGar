@@ -1,0 +1,941 @@
+[
+  {
+    "database": "jm_fe",
+    "binary": {
+      "system": "FE–C",
+      "units": "wt",
+      "c": [
+        0.0,
+        6.7,
+        0.1
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "C",
+      "fixed": "CR=18, NI=8",
+      "c": [
+        0.0,
+        1.5,
+        0.25
+      ],
+      "t": [
+        600.0,
+        1200.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "CR",
+        "NI",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "C",
+        "CR",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 20.0,
+      "phase": "CEMENTITE",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1500.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "BCC_A2",
+        "FCC_A1",
+        "LIQUID"
+      ],
+      "driving_phase": "FCC_A1",
+      "tzero_phases": [
+        "BCC_A2",
+        "FCC_A1"
+      ],
+      "variable_element": "C",
+      "units": "wt",
+      "c": [
+        0.0,
+        2.0,
+        0.1
+      ],
+      "t": [
+        300.0,
+        1700.0,
+        25.0
+      ],
+      "tzero_t": [
+        200.0,
+        950.0
+      ]
+    }
+  },
+  {
+    "database": "jm_ss",
+    "binary": {
+      "system": "FE–CR",
+      "units": "wt",
+      "c": [
+        0.0,
+        30.0,
+        1.0
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "C",
+      "fixed": "CR=18, NI=8",
+      "c": [
+        0.0,
+        1.5,
+        0.25
+      ],
+      "t": [
+        600.0,
+        1200.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "CR",
+        "NI",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "C",
+        "CR",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 20.0,
+      "phase": "M23C6",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1500.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "BCC_A2",
+        "FCC_A1",
+        "LIQUID",
+        "SIGMA"
+      ],
+      "driving_phase": "FCC_A1",
+      "tzero_phases": [
+        "BCC_A2",
+        "FCC_A1"
+      ],
+      "variable_element": "CR",
+      "units": "wt",
+      "c": [
+        10.0,
+        30.0,
+        1.0
+      ],
+      "t": [
+        300.0,
+        1600.0,
+        25.0
+      ],
+      "tzero_t": [
+        600.0,
+        1200.0
+      ]
+    }
+  },
+  {
+    "database": "jm_gs",
+    "binary": {
+      "system": "FE–C",
+      "units": "wt",
+      "c": [
+        0.0,
+        6.7,
+        0.1
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "C",
+      "fixed": "MN=1, SI=0.3",
+      "c": [
+        0.0,
+        1.5,
+        0.25
+      ],
+      "t": [
+        600.0,
+        1200.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "MN",
+        "SI",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "C",
+        "CR",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 20.0,
+      "phase": "CEMENTITE",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1500.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "BCC_A2",
+        "FCC_A1",
+        "LIQUID",
+        "CEMENTITE"
+      ],
+      "driving_phase": "FCC_A1",
+      "tzero_phases": [
+        "BCC_A2",
+        "FCC_A1"
+      ],
+      "variable_element": "C",
+      "units": "wt",
+      "c": [
+        0.0,
+        2.0,
+        0.1
+      ],
+      "t": [
+        300.0,
+        1700.0,
+        25.0
+      ],
+      "tzero_t": [
+        200.0,
+        950.0
+      ]
+    }
+  },
+  {
+    "database": "jm_ci",
+    "binary": {
+      "system": "FE–C",
+      "units": "wt",
+      "c": [
+        0.0,
+        6.7,
+        0.1
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "C",
+      "fixed": "SI=2.5, MN=0.7",
+      "c": [
+        2.0,
+        4.5,
+        0.25
+      ],
+      "t": [
+        600.0,
+        1300.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "C",
+        "SI",
+        "FE"
+      ],
+      "temperature": 1000.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "C",
+        "SI",
+        "FE"
+      ],
+      "temperature": 800.0,
+      "step": 20.0,
+      "phase": "GRAPHITE",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1400.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "BCC_A2",
+        "FCC_A1",
+        "LIQUID",
+        "GRAPHITE"
+      ],
+      "driving_phase": "FCC_A1",
+      "tzero_phases": [
+        "BCC_A2",
+        "FCC_A1"
+      ],
+      "variable_element": "C",
+      "units": "wt",
+      "c": [
+        2.0,
+        4.5,
+        0.1
+      ],
+      "t": [
+        300.0,
+        1500.0,
+        25.0
+      ],
+      "tzero_t": [
+        600.0,
+        1100.0
+      ]
+    }
+  },
+  {
+    "database": "jm_ni",
+    "binary": {
+      "system": "NI–AL",
+      "units": "at",
+      "c": [
+        0.0,
+        35.0,
+        1.0
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "AL",
+      "fixed": "CR=8",
+      "c": [
+        0.0,
+        30.0,
+        2.0
+      ],
+      "t": [
+        625.0,
+        1625.0,
+        50.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "AL",
+        "CR",
+        "NI"
+      ],
+      "temperature": 1000.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "AL",
+        "CR",
+        "NI"
+      ],
+      "temperature": 1000.0,
+      "step": 20.0,
+      "phase": "GAMMA_PRIME",
+      "units": "at",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1600.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "FCC_A1",
+        "GAMMA_PRIME",
+        "LIQUID"
+      ],
+      "driving_phase": "GAMMA_PRIME",
+      "tzero_phases": [
+        "FCC_A1",
+        "GAMMA_PRIME"
+      ],
+      "variable_element": "AL",
+      "units": "at",
+      "c": [
+        0.0,
+        25.0,
+        1.0
+      ],
+      "t": [
+        300.0,
+        1700.0,
+        25.0
+      ],
+      "tzero_t": [
+        300.0,
+        1700.0
+      ]
+    }
+  },
+  {
+    "database": "jm_al",
+    "binary": {
+      "system": "AL–CU",
+      "units": "wt",
+      "c": [
+        0.0,
+        55.0,
+        1.0
+      ],
+      "t": [
+        200.0,
+        800.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "CU",
+      "fixed": "MG=1, SI=1",
+      "c": [
+        0.0,
+        6.0,
+        0.5
+      ],
+      "t": [
+        300.0,
+        700.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "CU",
+        "MG",
+        "AL"
+      ],
+      "temperature": 500.0,
+      "step": 10.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "CU",
+        "MG",
+        "AL"
+      ],
+      "temperature": 500.0,
+      "step": 20.0,
+      "phase": "AL2CU",
+      "units": "at",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 850.0,
+      "step_temperature_c": 5.0
+    },
+    "energy": {
+      "phases": [
+        "FCC_A1",
+        "LIQUID",
+        "AL2CU"
+      ],
+      "driving_phase": "LIQUID",
+      "tzero_phases": [
+        "FCC_A1",
+        "LIQUID"
+      ],
+      "variable_element": "CU",
+      "units": "at",
+      "c": [
+        0.0,
+        15.0,
+        0.5
+      ],
+      "t": [
+        100.0,
+        1000.0,
+        10.0
+      ],
+      "tzero_t": [
+        100.0,
+        1000.0
+      ]
+    }
+  },
+  {
+    "database": "jm_mg",
+    "binary": {
+      "system": "MG–AL",
+      "units": "wt",
+      "c": [
+        0.0,
+        35.0,
+        1.0
+      ],
+      "t": [
+        200.0,
+        700.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "AL",
+      "fixed": "ZN=1, MN=0.3",
+      "c": [
+        0.0,
+        10.0,
+        0.5
+      ],
+      "t": [
+        250.0,
+        650.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "AL",
+        "ZN",
+        "MG"
+      ],
+      "temperature": 350.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "AL",
+        "ZN",
+        "MG"
+      ],
+      "temperature": 350.0,
+      "step": 20.0,
+      "phase": "MG17AL12",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 700.0,
+      "step_temperature_c": 5.0
+    },
+    "energy": {
+      "phases": [
+        "HCP_A3",
+        "LIQUID",
+        "MG17AL12"
+      ],
+      "driving_phase": "LIQUID",
+      "tzero_phases": [
+        "HCP_A3",
+        "LIQUID"
+      ],
+      "variable_element": "AL",
+      "units": "wt",
+      "c": [
+        0.0,
+        12.0,
+        0.5
+      ],
+      "t": [
+        100.0,
+        700.0,
+        10.0
+      ],
+      "tzero_t": [
+        100.0,
+        700.0
+      ]
+    }
+  },
+  {
+    "database": "jm_ti",
+    "binary": {
+      "system": "TI–AL",
+      "units": "wt",
+      "c": [
+        0.0,
+        50.0,
+        1.0
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "AL",
+      "fixed": "V=4",
+      "c": [
+        0.0,
+        10.0,
+        0.5
+      ],
+      "t": [
+        400.0,
+        1200.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "AL",
+        "V",
+        "TI"
+      ],
+      "temperature": 800.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "AL",
+        "V",
+        "TI"
+      ],
+      "temperature": 800.0,
+      "step": 20.0,
+      "phase": "HCP_A3",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1750.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "HCP_A3",
+        "BCC_A2",
+        "LIQUID"
+      ],
+      "driving_phase": "BCC_A2",
+      "tzero_phases": [
+        "HCP_A3",
+        "BCC_A2"
+      ],
+      "variable_element": "AL",
+      "units": "wt",
+      "c": [
+        0.0,
+        10.0,
+        0.5
+      ],
+      "t": [
+        300.0,
+        1700.0,
+        25.0
+      ],
+      "tzero_t": [
+        400.0,
+        1200.0
+      ]
+    }
+  },
+  {
+    "database": "jm_zr",
+    "binary": {
+      "system": "ZR–SN",
+      "units": "wt",
+      "c": [
+        0.0,
+        10.0,
+        0.25
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "SN",
+      "fixed": "FE=0.2, CR=0.1",
+      "c": [
+        0.0,
+        3.0,
+        0.1
+      ],
+      "t": [
+        400.0,
+        1100.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "SN",
+        "FE",
+        "ZR"
+      ],
+      "temperature": 800.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "SN",
+        "FE",
+        "ZR"
+      ],
+      "temperature": 800.0,
+      "step": 20.0,
+      "phase": "ZR3FE",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1950.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "HCP_A3",
+        "BCC_A2",
+        "LIQUID"
+      ],
+      "driving_phase": "BCC_A2",
+      "tzero_phases": [
+        "HCP_A3",
+        "BCC_A2"
+      ],
+      "variable_element": "SN",
+      "units": "wt",
+      "c": [
+        0.0,
+        3.0,
+        0.1
+      ],
+      "t": [
+        300.0,
+        1800.0,
+        25.0
+      ],
+      "tzero_t": [
+        400.0,
+        1200.0
+      ]
+    }
+  },
+  {
+    "database": "jm_co",
+    "binary": {
+      "system": "CO–CR",
+      "units": "wt",
+      "c": [
+        0.0,
+        40.0,
+        1.0
+      ],
+      "t": [
+        400.0,
+        1600.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "CR",
+      "fixed": "NI=10",
+      "c": [
+        0.0,
+        30.0,
+        1.0
+      ],
+      "t": [
+        600.0,
+        1500.0,
+        25.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "CR",
+        "NI",
+        "CO"
+      ],
+      "temperature": 1000.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "CR",
+        "NI",
+        "CO"
+      ],
+      "temperature": 1000.0,
+      "step": 20.0,
+      "phase": "FCC_A1",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 1600.0,
+      "step_temperature_c": 10.0
+    },
+    "energy": {
+      "phases": [
+        "HCP_A3",
+        "FCC_A1",
+        "LIQUID",
+        "GAMMA_PRIME"
+      ],
+      "driving_phase": "FCC_A1",
+      "tzero_phases": [
+        "HCP_A3",
+        "FCC_A1"
+      ],
+      "variable_element": "CR",
+      "units": "wt",
+      "c": [
+        0.0,
+        30.0,
+        1.0
+      ],
+      "t": [
+        300.0,
+        1600.0,
+        25.0
+      ],
+      "tzero_t": [
+        300.0,
+        1200.0
+      ]
+    }
+  },
+  {
+    "database": "jm_solder",
+    "binary": {
+      "system": "SN–AG",
+      "units": "wt",
+      "c": [
+        0.0,
+        10.0,
+        0.5
+      ],
+      "t": [
+        100.0,
+        400.0,
+        10.0
+      ]
+    },
+    "isopleth": {
+      "variable": "CU",
+      "fixed": "AG=3",
+      "c": [
+        0.0,
+        2.0,
+        0.1
+      ],
+      "t": [
+        150.0,
+        350.0,
+        10.0
+      ]
+    },
+    "ternary": {
+      "vertices": [
+        "AG",
+        "CU",
+        "SN"
+      ],
+      "temperature": 220.0,
+      "step": 5.0,
+      "tieline_every": 5
+    },
+    "phase_map": {
+      "vertices": [
+        "AG",
+        "CU",
+        "SN"
+      ],
+      "temperature": 220.0,
+      "step": 20.0,
+      "phase": "BCT_A5",
+      "units": "wt",
+      "appearance_threshold": 0.1
+    },
+    "solidification": {
+      "start_temperature_c": 300.0,
+      "step_temperature_c": 5.0
+    },
+    "energy": {
+      "phases": [
+        "BCT_A5",
+        "LIQUID",
+        "CU41SN11"
+      ],
+      "driving_phase": "LIQUID",
+      "tzero_phases": [
+        "BCT_A5",
+        "LIQUID"
+      ],
+      "variable_element": "CU",
+      "units": "wt",
+      "c": [
+        0.0,
+        5.0,
+        0.1
+      ],
+      "t": [
+        100.0,
+        350.0,
+        10.0
+      ],
+      "tzero_t": [
+        100.0,
+        350.0
+      ]
+    }
+  }
+]

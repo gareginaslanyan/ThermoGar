@@ -1,0 +1,162 @@
+{
+  "app": "D:\\Pets\\ThermoGar-w29b\\app",
+  "texts_module": "D:\\Pets\\ThermoGar-w29b\\app\\thermogar_app_texts.py",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "access_count": 84,
+  "rows": [
+    {
+      "database": "ni",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "fe",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "al",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_fe",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_ss",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_gs",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_ci",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_ni",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_al",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_mg",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_ti",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_zr",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_co",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_solder",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    }
+  ]
+}

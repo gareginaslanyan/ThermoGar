@@ -1,0 +1,2 @@
+app=D:\Pets\ThermoGar-w29b\app databases=14 dictionaries=6 accesses=84 failing_databases=[] missing_pairs=0
+EXIT=0

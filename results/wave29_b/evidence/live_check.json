@@ -1,0 +1,122 @@
+{
+  "port": 8643,
+  "base": "jm_fe",
+  "option": "Железо и сплавы — база Fe",
+  "health_ready": true,
+  "models_subtabs": {
+    "TTT/CCT": true,
+    "Ползучесть": true,
+    "Кривая течения": true,
+    "Отпуск": true,
+    "Реаустенитизация": true,
+    "SFE, укрупнение и усталость": true
+  },
+  "snapshots": [
+    {
+      "stage": "after_select_jm_fe",
+      "exception_count": 0,
+      "exception_texts": [],
+      "keyerror_in_body": false,
+      "traceback_in_body": false,
+      "tabs": [
+        "Диаграммы",
+        "Затвердевание",
+        "Изменение состава",
+        "Кинетика",
+        "Модели",
+        "Одна температура",
+        "Проекты и данные",
+        "Расчёты",
+        "Свойства",
+        "Температурный диапазон",
+        "Энергии"
+      ]
+    },
+    {
+      "stage": "open_Диаграммы",
+      "exception_count": 0,
+      "exception_texts": [],
+      "keyerror_in_body": false,
+      "traceback_in_body": false,
+      "tabs": [
+        "Бинарная T–X",
+        "Диаграммы",
+        "Затвердевание",
+        "Карта доли фазы",
+        "Кинетика",
+        "Многокомпонентное T–X",
+        "Модели",
+        "Проекты и данные",
+        "Расчёты",
+        "Свойства",
+        "Тройная при T = const",
+        "Энергии"
+      ]
+    },
+    {
+      "stage": "open_Затвердевание",
+      "exception_count": 0,
+      "exception_texts": [],
+      "keyerror_in_body": false,
+      "traceback_in_body": false,
+      "tabs": [
+        "Диаграммы",
+        "Затвердевание",
+        "Кинетика",
+        "Модели",
+        "Проекты и данные",
+        "Расчёты",
+        "Свойства",
+        "Энергии"
+      ]
+    },
+    {
+      "stage": "open_Энергии",
+      "exception_count": 0,
+      "exception_texts": [],
+      "keyerror_in_body": false,
+      "traceback_in_body": false,
+      "tabs": [
+        "T₀",
+        "Движущая сила",
+        "Диаграммы",
+        "Затвердевание",
+        "Кинетика",
+        "Модели",
+        "Проекты и данные",
+        "Расчёты",
+        "Свойства",
+        "Энергии",
+        "Энергии фаз"
+      ]
+    },
+    {
+      "stage": "open_Модели",
+      "exception_count": 0,
+      "exception_texts": [],
+      "keyerror_in_body": false,
+      "traceback_in_body": false,
+      "tabs": [
+        "SFE, укрупнение и усталость",
+        "TTT/CCT",
+        "Диаграммы",
+        "Затвердевание",
+        "Кинетика",
+        "Кривая течения",
+        "Модели",
+        "Отпуск",
+        "Ползучесть",
+        "Проекты и данные",
+        "Расчёты",
+        "Реаустенитизация",
+        "Свойства",
+        "Энергии"
+      ]
+    }
+  ],
+  "console_errors": [
+    "Failed to fetch metrics config: TimeoutError: signal timed out",
+    "Undefined metrics config - deactivating metrics tracking."
+  ],
+  "ok": true
+}

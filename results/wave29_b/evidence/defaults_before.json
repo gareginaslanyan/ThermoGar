@@ -1,0 +1,162 @@
+{
+  "app": "D:\\Pets\\ThermoGar\\app",
+  "texts_module": "D:\\Pets\\ThermoGar\\app\\thermogar_app_texts.py",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "access_count": 84,
+  "rows": [
+    {
+      "database": "ni",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "fe",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "al",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "ok",
+        "ISOPLETH_DEFAULTS": "ok",
+        "TERNARY_DIAGRAM_DEFAULTS": "ok",
+        "TERNARY_PHASE_MAP_DEFAULTS": "ok",
+        "SOLIDIFICATION_DEFAULTS": "ok",
+        "ENERGY_DEFAULTS": "ok"
+      }
+    },
+    {
+      "database": "jm_fe",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_fe'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_fe'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_fe'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_fe'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_fe'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_fe'"
+      }
+    },
+    {
+      "database": "jm_ss",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ss'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_ss'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ss'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_ss'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_ss'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_ss'"
+      }
+    },
+    {
+      "database": "jm_gs",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_gs'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_gs'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_gs'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_gs'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_gs'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_gs'"
+      }
+    },
+    {
+      "database": "jm_ci",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ci'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_ci'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ci'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_ci'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_ci'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_ci'"
+      }
+    },
+    {
+      "database": "jm_ni",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ni'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_ni'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ni'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_ni'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_ni'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_ni'"
+      }
+    },
+    {
+      "database": "jm_al",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_al'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_al'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_al'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_al'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_al'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_al'"
+      }
+    },
+    {
+      "database": "jm_mg",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_mg'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_mg'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_mg'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_mg'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_mg'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_mg'"
+      }
+    },
+    {
+      "database": "jm_ti",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ti'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_ti'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_ti'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_ti'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_ti'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_ti'"
+      }
+    },
+    {
+      "database": "jm_zr",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_zr'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_zr'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_zr'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_zr'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_zr'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_zr'"
+      }
+    },
+    {
+      "database": "jm_co",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_co'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_co'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_co'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_co'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_co'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_co'"
+      }
+    },
+    {
+      "database": "jm_solder",
+      "accesses": {
+        "BINARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_solder'",
+        "ISOPLETH_DEFAULTS": "KeyError: 'jm_solder'",
+        "TERNARY_DIAGRAM_DEFAULTS": "KeyError: 'jm_solder'",
+        "TERNARY_PHASE_MAP_DEFAULTS": "KeyError: 'jm_solder'",
+        "SOLIDIFICATION_DEFAULTS": "KeyError: 'jm_solder'",
+        "ENERGY_DEFAULTS": "KeyError: 'jm_solder'"
+      }
+    }
+  ]
+}

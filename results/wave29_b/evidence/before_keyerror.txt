@@ -1,0 +1,7 @@
+app=D:\Pets\ThermoGar\app databases=14 dictionaries=6 accesses=84 failing_databases=['jm_fe', 'jm_ss', 'jm_gs', 'jm_ci', 'jm_ni', 'jm_al', 'jm_mg', 'jm_ti', 'jm_zr', 'jm_co', 'jm_solder'] missing_pairs=66
+Traceback (most recent call last):
+  File "D:\Pets\ThermoGar-w29b\results\wave29_b\scripts\check_defaults.py", line 76, in main
+    t.ENERGY_DEFAULTS["jm_fe"]
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'jm_fe'
+EXIT=1
