@@ -4634,6 +4634,7 @@ SERVICES = RunServices(
     diffusion_tab,
     models_tab,
     reference_tab,
+    settings_tab,
 ) = st.tabs(
     [
         "Расчёты",
@@ -4644,6 +4645,7 @@ SERVICES = RunServices(
         "Кинетика",
         "Модели",
         "Проекты и данные",
+        "Настройки",
     ]
 )
 
@@ -9724,3 +9726,189 @@ with reference_tab:
                 "spreadsheetml.sheet"
             ),
         )
+
+
+# ---------------------------------------------------------------------------
+# Настройки → MCP-доступ (волна 30-З)
+# ---------------------------------------------------------------------------
+# Подписи и тексты этого раздела — черновики, на согласование владельцу
+# (конституция V, «слова экрана — только после „да“»). Слово «JMatPro» на экран
+# не попадает.
+# ---------------------------------------------------------------------------
+
+
+def _mcp_port_listening(host: str, port: int) -> bool:
+    """Правда, если на ``host:port`` кто-то принимает TCP-соединение."""
+    import socket
+
+    try:
+        with socket.create_connection((host, port), timeout=0.25):
+            return True
+    except OSError:
+        return False
+
+
+def _mcp_spawn_server(paths: ThermoGarPaths) -> None:
+    """Поднять HTTP-сервер MCP отдельным процессом (best-effort, без исключений).
+
+    Сервер сам завершается, когда флаг ``enabled`` становится ложным (он
+    перечитывает настройки между запросами), поэтому хранить и убивать pid здесь
+    не нужно.
+    """
+    import os
+    import subprocess
+    import sys
+
+    server_py = PROJECT_ROOT / "app" / "thermogar_mcp_server.py"
+    env = dict(os.environ, PYTHONHASHSEED="0")
+    env.setdefault("THERMOGAR_STATE_ROOT", str(paths.state_root))
+    popen_kwargs: dict[str, Any] = {}
+    if os.name == "nt":
+        popen_kwargs["creationflags"] = (
+            subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+        )
+    else:
+        popen_kwargs["start_new_session"] = True
+    try:
+        subprocess.Popen(
+            [sys.executable, "-B", "-X", "utf8", str(server_py), "--http"],
+            cwd=str(PROJECT_ROOT),
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            **popen_kwargs,
+        )
+    except OSError:
+        pass
+
+
+def _render_mcp_access(paths: ThermoGarPaths) -> None:
+    from thermogar_mcp_access import (
+        DEFAULT_HOST,
+        DEFAULT_PORT,
+        ensure_token,
+        generate_token,
+        load_settings,
+        save_settings,
+    )
+
+    settings = load_settings(paths)
+    enabled = bool(settings.get("enabled", False))
+    port = int(settings.get("port", DEFAULT_PORT))
+    token = str(settings.get("token", ""))
+
+    # --- статус и адрес ---
+    listening = _mcp_port_listening(DEFAULT_HOST, port)
+    status = "работает" if (enabled and listening) else "выкл"
+    st.caption(f"Статус: **{status}**")
+    st.caption(f"Адрес: `http://{DEFAULT_HOST}:{port}/mcp`")
+
+    # --- вкл/выкл ---
+    toggle = st.toggle(
+        "Включить сетевой доступ",
+        value=enabled,
+        key="mcp_access_enabled",
+        help="Включает/выключает сетевой MCP-доступ (только 127.0.0.1).",
+    )
+    if toggle != enabled:
+        new_settings = dict(settings)
+        new_settings["enabled"] = toggle
+        if toggle and not token:
+            new_settings = ensure_token(new_settings)
+            token = new_settings["token"]
+        save_settings(paths, new_settings)
+        settings = new_settings
+        enabled = toggle
+        if toggle:
+            _mcp_spawn_server(paths)
+
+    # --- порт ---
+    new_port = st.number_input(
+        "Порт",
+        min_value=1,
+        max_value=65535,
+        value=port,
+        step=1,
+        key="mcp_access_port",
+        help="Порт сетевого MCP-доступа (по умолчанию 8301).",
+    )
+    if int(new_port) != port:
+        new_settings = dict(settings)
+        new_settings["port"] = int(new_port)
+        save_settings(paths, new_settings)
+        settings = new_settings
+        port = int(new_port)
+
+    # --- токен ---
+    if token:
+        show_token = st.toggle(
+            "Показать токен",
+            value=False,
+            key="mcp_access_show_token",
+        )
+        if show_token:
+            st.code(token, language=None)
+            st.caption("Токен можно скопировать кнопкой в углу блока.")
+        else:
+            st.caption("Токен скрыт.")
+        if st.button("Сгенерировать заново", key="mcp_access_regenerate"):
+            new_settings = dict(settings)
+            new_settings["token"] = generate_token()
+            save_settings(paths, new_settings)
+            settings = new_settings
+            token = new_settings["token"]
+            st.success("Токен обновлён. Старый токен больше не действует.")
+    else:
+        st.caption("Токен не создан — включите доступ, чтобы его получить.")
+
+    # --- предупреждения ---
+    st.warning(
+        "Токен даёт доступ ко всем девяти инструментам ThermoGar. "
+        "Не передавайте его и не вставляйте в публичные места."
+    )
+    st.warning(
+        "Доступ открыт только локально (127.0.0.1). Не включайте его на "
+        "машине, которой пользуются другие люди."
+    )
+
+    # --- готовые конфиги для клиента ---
+    st.subheader("Готовый конфиг для клиента")
+    stdio_config = {
+        "mcpServers": {
+            "thermogar": {
+                "command": "python",
+                "args": [
+                    "-B", "-X", "utf8",
+                    str(PROJECT_ROOT / "app" / "thermogar_mcp_server.py"),
+                ],
+                "env": {"PYTHONHASHSEED": "0"},
+            }
+        }
+    }
+    st.caption("Локальный (stdio):")
+    st.code(json.dumps(stdio_config, ensure_ascii=False, indent=2), language="json")
+
+    st.caption("Сетевой (HTTP, требует включённого доступа):")
+    if token:
+        http_config = {
+            "mcpServers": {
+                "thermogar-http": {
+                    "url": f"http://{DEFAULT_HOST}:{port}/mcp",
+                    "headers": {"Authorization": f"Bearer {token}"},
+                }
+            }
+        }
+        st.code(json.dumps(http_config, ensure_ascii=False, indent=2),
+                language="json")
+    else:
+        st.caption("Включите доступ, чтобы получить токен для сетевого конфига.")
+
+
+with settings_tab:
+    st.subheader("MCP-доступ")
+    st.caption(
+        "Сетевой доступ к расчётным инструментам ThermoGar для агентов. "
+        "Подписи раздела — черновики."
+    )
+    _render_mcp_access(THERMOGAR_PATHS)

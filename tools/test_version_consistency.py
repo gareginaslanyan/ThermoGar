@@ -134,7 +134,8 @@ def test_payload_list_is_complete() -> None:
     # 30-А + 30-Д: 164 -> 166 (createin_driving.json + thermogar_mcp_server.py).
     # 30-Б: +app/thermogar_jmatpro_ttp.py и два JSON configs/jmatpro_ttp/ — 164 -> 167.
     # Слияние 30-А + 30-Д + 30-Б: 166 + 3 = 169.
-    assert len(payload) == 169, len(payload)
+    # 30-З: +app/thermogar_mcp_access.py — 169 -> 170.
+    assert len(payload) == 170, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

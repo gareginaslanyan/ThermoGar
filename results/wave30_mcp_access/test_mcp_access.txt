@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w30mcp
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 10 items
+
+tools/test_mcp_access.py::test_no_token_401 PASSED                       [ 10%]
+tools/test_mcp_access.py::test_initialize_and_tools_list_with_token PASSED [ 20%]
+tools/test_mcp_access.py::test_wrong_token_401 PASSED                    [ 30%]
+tools/test_mcp_access.py::test_token_not_in_logs PASSED                  [ 40%]
+tools/test_mcp_access.py::test_regenerate_invalidates_old PASSED         [ 50%]
+tools/test_mcp_access.py::test_disabled_does_not_listen PASSED           [ 60%]
+tools/test_mcp_access.py::test_binds_localhost_only PASSED               [ 70%]
+tools/test_mcp_access.py::test_generate_token_length PASSED              [ 80%]
+tools/test_mcp_access.py::test_request_size_limit_413 PASSED             [ 90%]
+tools/test_mcp_access.py::test_settings_section PASSED                   [100%]
+
+======================= 10 passed in 284.47s (0:04:44) ========================
