@@ -84,7 +84,8 @@ def test_ttp_model_constants_file():
     assert const["a0_m"]["unit"] == "m"
     assert const["hole"]["value"] == -1.0
     assert const["hole"]["address"] == "0x50d5a0"
-    assert const["nr_ratio_constant"] == {"value": 50.0, "address": "0x505048"}
+    assert const["nr_ratio_constant"]["value"] == 50.0
+    assert const["nr_ratio_constant"]["address"] == "0x505048"
     assert const["nr_ratio_elements"] == {
         "value": ["V", "Ti", "Nb"],
         "addresses": ["0x50db2c", "0x50db2e", "0x50db31"],

@@ -130,8 +130,8 @@ def test_payload_list_is_complete() -> None:
     # блоков вкладки «Модели») и +app/thermogar_tab_models.py (вкладка
     # Streamlit) — 162 -> 164.
     # 30-Б: +app/thermogar_jmatpro_ttp.py (TTP M(C,N) по ttpcn.exe) и два
-    # JSON в configs/jmatpro_ttp/ (ttp_model, _manifest) — 164 -> 166.
-    assert len(payload) == 166, len(payload)
+    # JSON в configs/jmatpro_ttp/ (ttp_model, _manifest) — 164 -> 167.
+    assert len(payload) == 167, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 
