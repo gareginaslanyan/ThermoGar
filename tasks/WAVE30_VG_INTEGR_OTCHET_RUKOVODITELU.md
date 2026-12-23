@@ -188,10 +188,10 @@ $env:PYTHONHASHSEED = '0'
 | `tools/test_tab_models.py` | **26 passed in 18.35s** | 0 |
 | `tools/test_version_consistency.py` | **183 passed in 1.06s** | 0 |
 
-Полные логи: `results/wave30_vg/test_jmatpro_flow.log`,
-`results/wave30_vg/test_jmatpro_creep.log`,
-`results/wave30_vg/test_tab_models.log`,
-`results/wave30_vg/test_version_consistency.log`.
+Полные логи: `results/wave30_vg/test_jmatpro_flow.txt`,
+`results/wave30_vg/test_jmatpro_creep.txt`,
+`results/wave30_vg/test_tab_models.txt`,
+`results/wave30_vg/test_version_consistency.txt`.
 
 ## 5. Конфликт `tasks/REGISTER.md`
 
