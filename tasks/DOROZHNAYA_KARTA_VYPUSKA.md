@@ -474,3 +474,8 @@ MCP реализован (30-Д): app/thermogar_mcp_server.py, 9 read-only ин�
 Тесты мастера: test_tab_models+test_jmatpro_flow+test_jmatpro_creep+version = 286 passed (22 с). Отчёт: 19 passed (mcp_access+wave30_zh).
 Риск: в «Моделях» теперь 8 подвкладок (тесно) — решение владельца: оставить/вложить. Worktree w30i и ветка wave30-ti-ui удалены; status чист.
 Осталось: Руководство 0.7.0 → версия+сборка → выпуск → BL-81.
+
+### 30-К влита (23.12.2026, main `b9534b0d`, fast-forward)
+
+«Модели» снова 7 подвкладок: 8-я убрана, блоки «Прочность Ti (dTiStrength)» и «Прочность γ′/γ″ (dHTSol-overload)» вложены в «Кривую течения» двумя раскрытиями (expanded=False) под кривой. Тест wiring обновлён. Тесты мастера: 286 passed (22 с). Снимки для владельца: results/wave30_k/snimki/ — 01_krivaya_techeniya_ti_svet/tyomn.png (оба блока раскрыты), 02_ti_rezultat_svet/tyomn.png. Мастер посмотрел 01_svet — 7 подвкладок, блоки на месте. Worktree w30k и ветка wave30-ti-nest удалены; status чист.
+Осталось: Руководство 0.7.0 → версия+сборка → выпуск → BL-81.
