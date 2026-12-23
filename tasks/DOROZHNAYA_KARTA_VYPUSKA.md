@@ -426,3 +426,8 @@ Verified-слой на jm_*: (SC-001) «Одна температура» — о
 У мастера одно падение — ПРЕДСУЩЕСТВУЮЩЕЕ (30-Г): `test_wave21_m::test_no_line_chart_in_app` — st.line_chart в thermogar_tab_models.py. Мастер исправил (`53ee35ca`): _plot_creep_curve через ThemedFigure + style_chart_axes + st.pyplot(chart_figure(...)); policy-тест 1 passed, наборы test_wave30_zh+test_tab_models+version 226 passed (2:07).
 Уборка: worktree ThermoGar-w30zh и ветка wave30-verified удалены; осталось только main. (После удаления _to_delete числилась пустой — восстановлено `git checkout -- _to_delete`; status чист.)
 Осталось в воротах: версия 0.7.0 (Spec Kit) → выпуск → BL-81.
+
+### 23.12.2026 — после 30-Ж: порядок до выпуска
+
+MCP реализован (30-Д): app/thermogar_mcp_server.py, 9 read-only инструментов по stdio, §10 «MCP-сервер» в USER_GUIDE_THERMOGAR.md; отдельного UI-раздела настроек MCP нет (подключение — конфигом агента).
+Порядок дальше: **Дизайн-30** (новые экраны 30-х волн; подписи-черновики на «да») → **Руководство 0.7.0** (USER_GUIDE_THERMOGAR.md: Модели, Термофизические свойства, 14 баз/jm_ni по умолчанию, ограничения; docs/FEATURES.md, docs/guide HTML) → **версия 0.7.0 + сборка + проверка на чистой папке** (Spec Kit) → **выпуск** → **BL-81** (56 кадров, вставка в HTML, пересборка установщика под тем же номером).
