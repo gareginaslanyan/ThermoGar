@@ -516,6 +516,55 @@ def test_new_report_blocks_quality_labels_are_data_or_estimate():
             assert label in ("данные", "оценка")
         assert block["sources"], "sources не заполнены"
 
+# 30-И: рендер Ti/γ′/γ″ в «Моделях»
+# ---------------------------------------------------------------------------
+def test_ti_strength_input_errors():
+    """Ошибки входа dTiStrength не глотаются (e=0, знаменатель a·r+c=0)."""
+    from thermogar_jmatpro_flow import FlowModelError
+
+    with pytest.raises(FlowModelError):
+        report.build_ti_strength_report(1.0, 2.0, 3.0, 4.0, 0.0, 6.0)  # e = 0
+    with pytest.raises(FlowModelError):
+        report.build_ti_strength_report(0.0, 2.0, 0.0, 4.0, 5.0, 6.0)  # a·r + c = 0
+
+
+def test_precipitate_strength_input_errors():
+    """Ошибки входа dHTSol-overload не глотаются (длины, температура)."""
+    from thermogar_jmatpro_flow import FlowModelError
+
+    with pytest.raises(FlowModelError):
+        # elements/fractions разной длины.
+        report.build_precipitate_strength_report(
+            1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0, 2.0])
+    with pytest.raises(FlowModelError):
+        # temperature_k <= 0.
+        report.build_precipitate_strength_report(
+            0.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0])
+    with pytest.raises(FlowModelError):
+        # пустые элементы.
+        report.build_precipitate_strength_report(
+            1000.0, 300.0, 200.0, "BCC-FE", [], [])
+
+
+def test_ti_and_precip_blocks_wired_in_models_tab():
+    """Оба блока подключены в render_models_tab («Прочность Ti и γ′/γ″»)."""
+    import ast
+
+    source = Path(ROOT / "app" / "thermogar_tab_models.py").read_text("utf-8")
+    tree = ast.parse(source)
+    names = {node.name for node in ast.walk(tree)
+             if isinstance(node, ast.FunctionDef)}
+    assert "_render_ti_strength_block" in names
+    assert "_render_precipitate_strength_block" in names
+    render = next(node for node in ast.walk(tree)
+                  if isinstance(node, ast.FunctionDef)
+                  and node.name == "render_models_tab")
+    body = ast.unparse(render)
+    assert "Прочность Ti и γ′/γ″" in body
+    assert "_render_ti_strength_block(services=services)" in body
+    assert "_render_precipitate_strength_block(services=services)" in body
+
+
 # 30-Е: база по умолчанию — JMatPro, поэтому вкладка «Модели» доступна сразу
 # ---------------------------------------------------------------------------
 def test_default_database_is_jmatpro_and_models_tab_is_available():

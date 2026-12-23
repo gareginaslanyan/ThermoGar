@@ -593,16 +593,16 @@ def _render_reaus_block(
         metric_columns[0].metric("Ae1, °C", f'{values["ae1_K"] - 273.15:.1f}')
         metric_columns[1].metric("Полный аустенит, °C", f'{values["full_austenite_K"] - 273.15:.1f}')
         metric_columns[2].metric(
-            "f_P (перлит) при Ae1, %", f'{100.0 * values["pearlite_fraction"]:.3f}')
+            "Перлит при Ae1, %", f'{100.0 * values["pearlite_fraction"]:.3f}')
         metric_columns[3].metric(
-            "f_F (феррит) при Ae1, %", f'{100.0 * values["ferrite_fraction"]:.3f}')
+            "Феррит при Ae1, %", f'{100.0 * values["ferrite_fraction"]:.3f}')
         kinetic = block.get("kinetic") or {}
         active_curve = kinetic.get("curve") or []
         if active_curve:
             metric_columns[4].metric(
-                "f_A в конце нагрева", f'{float(active_curve[-1]["austenite"]):.4f}')
+                "Аустенит в конце нагрева", f'{float(active_curve[-1]["austenite"]):.4f}')
         else:
-            metric_columns[4].metric("f_A в конце нагрева", "—")
+            metric_columns[4].metric("Аустенит в конце нагрева", "—")
 
         driving = block.get("driving_forces")
         if isinstance(driving, dict) and driving.get("T_K"):
@@ -615,7 +615,7 @@ def _render_reaus_block(
             st.dataframe(driving_frame, width="stretch", hide_index=True,
                          placeholder=EMPTY_CELL_TEXT)
             st.caption(
-                "Определение createIN: ΔG_PA = max(0, GM(феррит+цементит) − GM(аустенит)); "
+                "Движущие силы: ΔG_PA = max(0, GM(феррит+цементит) − GM(аустенит)); "
                 "ΔG_FAA = (f_P·GM(аустенит) + f_F·GM(феррит) − GM(феррит+аустенит))/(1−f_P). "
                 "Числа — pycalphad-замена, качество «оценка»."
             )
@@ -821,6 +821,111 @@ def _render_sfe_lsw_fatigue_block(
 
 
 # ---------------------------------------------------------------------------
+# 7. Прочность Ti и γ′/γ″ (30-И: рендер чистого слоя 30-В)
+# ---------------------------------------------------------------------------
+def _render_ti_strength_block(*, services: RunServices) -> None:
+    """Прочность Ti по dTiStrength (6 ручных входов a..f — оценка)."""
+    st.markdown("**Прочность Ti**")
+    st.caption(
+        "Прочность титанового сплава по формуле модели. Входы a–f — оценка: "
+        "цепочка их вычисления в JMatPro не перенесена, поэтому значения "
+        "вводятся вручную."
+    )
+    cols = st.columns(3)
+    a = cols[0].number_input("a", value=1.0, step=0.1, format="%.4g",
+                             key="models_ti_a", help="Вход a — оценка.")
+    b = cols[1].number_input("b", value=2.0, step=0.1, format="%.4g",
+                             key="models_ti_b", help="Вход b — оценка.")
+    c = cols[2].number_input("c", value=3.0, step=0.1, format="%.4g",
+                             key="models_ti_c", help="Вход c — оценка.")
+    d = cols[0].number_input("d", value=4.0, step=0.1, format="%.4g",
+                             key="models_ti_d", help="Вход d — оценка.")
+    e = cols[1].number_input("e", value=5.0, step=0.1, format="%.4g",
+                             key="models_ti_e", help="Вход e — оценка; не может быть нулём.")
+    f = cols[2].number_input("f", value=6.0, step=0.1, format="%.4g",
+                             key="models_ti_f", help="Вход f — оценка.")
+    if st.button("Рассчитать прочность Ti", type="primary", key="models_ti_calc"):
+        try:
+            block = mr.build_ti_strength_report(
+                float(a), float(b), float(c), float(d), float(e), float(f))
+            st.session_state["_thermogar_models_ti"] = block
+        except Exception as error:  # noqa: BLE001
+            services.render_friendly_error(error, context="прочность Ti")
+    block = st.session_state.get("_thermogar_models_ti")
+    if isinstance(block, dict) and block.get("available"):
+        values = block["values"]
+        st.metric("σ, МПа", f'{values["sigma_mpa"]:.4g}')
+        _render_quality(block)
+    elif isinstance(block, dict):
+        _show_unavailable(block)
+
+
+def _render_precipitate_strength_block(*, services: RunServices) -> None:
+    """Прочность γ′/γ″ по dHTSol-overload (ручные входы; X2 — оценка)."""
+    st.markdown("**Прочность γ′/γ″**")
+    st.caption(
+        "Прочность выделения γ′/γ″ при высокой температуре. Эталонная "
+        "прочность выделения X2 — оценка (расчёт выделений в JMatPro не "
+        "перенесён)."
+    )
+    gamma_kind = st.radio(
+        "Тип фазы",
+        options=[mr.GAMMA_PRIME, mr.GAMMA_DOUBLE_PRIME],
+        format_func=lambda kind: "γ′" if kind == mr.GAMMA_PRIME else "γ″",
+        index=0,
+        horizontal=True,
+        key="models_precip_gamma_kind",
+    )
+    temperature_c = st.number_input(
+        "Температура, °C", value=727.0, step=10.0, format="%.0f",
+        key="models_precip_T", help="Температура расчёта прочности выделения.")
+    x_mpa = st.number_input(
+        "Прочность твёрдого раствора X, МПа", min_value=0.0, value=300.0,
+        step=10.0, format="%.1f", key="models_precip_X",
+        help="Эталонная прочность твёрдого раствора при комнатной температуре.")
+    x2_mpa = st.number_input(
+        "Прочность выделения X2, МПа", min_value=0.0, value=200.0,
+        step=10.0, format="%.1f", key="models_precip_X2",
+        help="Эталонная прочность выделения — оценка.")
+    phase = st.text_input(
+        "Фаза", value="BCC-FE", key="models_precip_phase",
+        help="Область фазы в таблице прочности (например, BCC-FE).")
+    elements_text = st.text_input(
+        "Элементы (через запятую)", value="Fe", key="models_precip_elements",
+        help="Состав фазы: символы элементов через запятую.")
+    fractions_text = st.text_input(
+        "Доли (через запятую, мольн.)", value="1.0",
+        key="models_precip_fractions",
+        help="Мольные доли элементов, в том же порядке, что и элементы.")
+    if st.button("Рассчитать прочность γ′/γ″", type="primary",
+                 key="models_precip_calc"):
+        try:
+            elements = [item.strip() for item in str(elements_text).split(",")
+                        if item.strip()]
+            fractions = [float(item) for item in str(fractions_text).split(",")
+                         if item.strip()]
+            block = mr.build_precipitate_strength_report(
+                float(temperature_c) + 273.15, float(x_mpa), float(x2_mpa),
+                str(phase), elements, fractions,
+                gamma_kind=str(gamma_kind or mr.GAMMA_PRIME),
+            )
+            st.session_state["_thermogar_models_precip"] = block
+        except Exception as error:  # noqa: BLE001
+            services.render_friendly_error(error, context="прочность γ′/γ″")
+    block = st.session_state.get("_thermogar_models_precip")
+    if isinstance(block, dict) and block.get("available"):
+        values = block["values"]
+        st.metric("σ, МПа", f'{values["sigma_mpa"]:.4g}')
+        st.caption(
+            f'вклад выделения {values["precipitate_high_t_mpa"]:.4g} МПа · '
+            f'член γ′/γ″ {values["gamma_term_mpa"]:.4g} МПа'
+        )
+        _render_quality(block)
+    elif isinstance(block, dict):
+        _show_unavailable(block)
+
+
+# ---------------------------------------------------------------------------
 # Точка входа вкладки
 # ---------------------------------------------------------------------------
 def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None:
@@ -846,10 +951,11 @@ def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None
             error, context="модели", title="Состав для моделей не принят.")
         return
 
-    (ttt_tab, ttp_tab, creep_tab, flow_tab, temper_tab, reaus_tab,
-     sfe_tab) = st.tabs(
+    (ttt_tab, ttp_tab, creep_tab, flow_tab, temper_tab, reaus_tab, sfe_tab,
+     ti_tab) = st.tabs(
         ["TTT/CCT", "TTP M(C,N)", "Ползучесть", "Кривая течения", "Отпуск",
-         "Реаустенитизация", "SFE, укрупнение и усталость"]
+         "Реаустенитизация", "SFE, укрупнение и усталость",
+         "Прочность Ti и γ′/γ″"]
     )
     with ttt_tab:
         _render_ttt_block(composition_wt, sidebar=sidebar, services=services)
@@ -865,3 +971,7 @@ def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None
         _render_reaus_block(composition_wt, sidebar=sidebar, services=services)
     with sfe_tab:
         _render_sfe_lsw_fatigue_block(composition_wt, sidebar=sidebar, services=services)
+    with ti_tab:
+        _render_ti_strength_block(services=services)
+        st.divider()
+        _render_precipitate_strength_block(services=services)
