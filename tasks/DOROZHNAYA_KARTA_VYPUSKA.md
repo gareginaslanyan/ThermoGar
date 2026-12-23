@@ -397,3 +397,8 @@ FCC_A1 (сайт-доли): A Ni-7.5Al-8.5Cr → Al 5.43, Cr 8.86, Ni 85.71 ат
 ### 23.12.2026 — решение владельца: дальше все волны через Spec Kit
 
 30-Б и 30-Е доделываются по уже выданным промтам. Со следующей волны (версия 0.7.0 + сборка + проверка) и далее — обязательный цикл Spec Kit: `specs/NNN-<slug>/spec.md` (требования + измеримые критерии приёмки) → `plan.md` → `tasks.md` → `implement` → приёмка мастером по критериям спецификации. Цель — чтобы результат сверялся с заранее записанным ожиданием, а не толковался задним числом.
+
+### 30-Б влит (23.12.2026, main `decc5664`)
+
+TTP M(C,N) из ttpcn.exe статически: поток readGUI→createIN→readTTTIn→diffCalc0→nucCalc→growthCalc→TTTCalc; каждому параметру ttpconfig приписан адрес (n→0x5152f0, Nv→0x5152fc, theta→0x515320, k→0x5152e4, alpha→0x51532c, L0→0x515308, DG→0x5152d8). Отличия от документации: префактор Nr — Nv (не 16π/3·D·Xα·N/a0²), n=2.25 как есть, IFE и DG-флаг ttpcn.exe не читает, деформационный N0 только печатается, dNrRatio=50·(xV+xTi+xNb). Реализовано: app/thermogar_jmatpro_ttp.py (Nr, Gr, K1/K2, время до доли X, TTP-кривые, гварды TTTCalc, pycalphad-адаптер), configs/jmatpro_ttp/ (ttp_model.json + _manifest), build_ttp_report, подблок «TTP M(C,N)» в «Моделях» (7-я подвкладка, рядом с TTT/CCT; новые подписи — черновики). Термодинамические Veq/DG/HM — pycalphad-оценка («недоступно», где решатель нефизичен).
+Тесты: test_jmatpro_ttp.py 22 passed; на ветке tab_models 24, version 184; у мастера после слияния 237 passed (20 с). Конфликты: __all__ models_report (добавлен build_ttp_report), счётчик нагрузки 166→169 (+app/thermogar_jmatpro_ttp.py, 2 JSON), REGISTER; разрешены. Осталась только 30-Е → версия 0.7.0.
