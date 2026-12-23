@@ -443,3 +443,7 @@ MCP реализован (30-Д): app/thermogar_mcp_server.py, 9 read-only ин�
 Владелец дал материалы для изучения: X-пост https://x.com/isaacdsign/status/2130374365435060500?s=20 ; Apple HIG layout https://developer.apple.com/design/human-interface-guidelines/layout ; Atlassian spacing https://atlassian.design/foundations/spacing ; Carbon spacing https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview ; Fluent 2 layout https://fluent2.microsoft.design/layout ; Material 3 canonical examples https://m3.material.io/foundations/layout/canonical-examples/overview .
 Задача волны «ресёрч» (только документ, без кода): тезисы по каждому источнику, сравнение, перенос на ThermoGar (style.css/.streamlit/config.toml/палитра), 10–15 правил-чек-лист; если ссылка недоступна — честно записать. Результат — tasks/DESIGN_RESEARCH_LAYOUT.md. Модель Pro high; не видит изображений — не выдумывать содержимое картинок.
 Потом: 30-З (MCP-доступ) → Дизайн-30 (с учётом ресёрча) → руководство → версия/сборка → выпуск → BL-81.
+
+### 23.12.2026 — Spec Kit во всех промтах
+
+30-Ж (specs/030-zh-verified-jm) и 30-З (specs/031-mcp-access) идут по Spec Kit. В промтах на ресёрч дизайнера и Дизайн-30 блок был забыт — дополнено: ресёрч — specs/032-design-research/spec.md → plan.md → tasks.md; Дизайн-30 — specs/033-design-30. Дальше в каждом промте: «## Spec Kit — обязательно» + критерии приёмки из spec.md и отчёт по каждому критерию.
