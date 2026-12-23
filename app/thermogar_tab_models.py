@@ -23,10 +23,17 @@ from __future__ import annotations
 import math
 from typing import Any
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
-from thermogar_app_common import build_input, parse_composition
+from thermogar_palette import ThemedFigure
+from thermogar_app_common import (
+    build_input,
+    chart_figure,
+    parse_composition,
+    style_chart_axes,
+)
 from thermogar_app_context import RunServices, SidebarContext
 from thermogar_user_errors import EMPTY_CELL_TEXT
 from thermogar_jmatpro_report import is_jmatpro_database
@@ -267,6 +274,16 @@ def _render_ttp_block(
 # ---------------------------------------------------------------------------
 # 2. Ползучесть
 # ---------------------------------------------------------------------------
+def _plot_creep_curve(frame: pd.DataFrame, theme_type: str | None = None) -> plt.Figure:
+    """Кривая ползучести ε(t) в теме ThermoGar (норма: без st.line_chart)."""
+    figure, axes = plt.subplots(figsize=(8.0, 4.0))
+    axes.plot(frame.index.to_numpy(), frame["Деформация ε"].to_numpy())
+    style_chart_axes(
+        figure, axes, "Кривая ползучести ε(t)", "Время, ч", "Деформация ε", theme_type
+    )
+    return figure
+
+
 def _render_creep_curve(block: dict[str, Any]) -> None:
     """Кривая ε(t) (30-Г) и выбор времени/деформации для блока ползучести."""
     curve = block["curve"]
@@ -279,7 +296,9 @@ def _render_creep_curve(block: dict[str, Any]) -> None:
         "Третичная": curve["strain_tertiary"],
         "Скорость ε̇, 1/с": curve["strain_rate_per_s"],
     }, index=pd.Index(curve["time_h"], name="Время, ч"))
-    st.line_chart(frame[["Деформация ε"]])
+    if not frame.empty:
+        figure = ThemedFigure(_plot_creep_curve, frame[["Деформация ε"]])
+        st.pyplot(chart_figure(figure))
     with st.expander("Таблица кривой", expanded=False):
         st.dataframe(frame, width="stretch", hide_index=False, placeholder=EMPTY_CELL_TEXT)
     col_time, col_strain = st.columns(2)
