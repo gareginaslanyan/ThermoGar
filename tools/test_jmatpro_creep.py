@@ -723,3 +723,120 @@ def test_creep_curve_unsupported_zr_and_invalid_inputs():
     with pytest.raises(cr.CreepModelError):
         cr.creep_curve("FCC-FE", 1000.0, 100.0, {"Fe": 1.0},
                        sfe_J_m2=0.05, E_GPa=150.0, G_GPa=60.0, points=1)
+
+
+# ---------------------------------------------------------------------------
+# Полная кривая: контрольные случаи 30-В, переведённые на канонический API
+# 30-Г (creep_strain_point/time_to_strain с is_ratio). Старых имён и
+# сигнатур 30-В в модуле нет — см. отчёт tasks/WAVE30_VG_INTEGR_OTCHET_RUKOVODITELU.md.
+# ---------------------------------------------------------------------------
+def test_creep_strain_point_control_numbers_at_zero_initial_strain():
+    # rate=1e-8 1/с, t=1e6 с, t_r=1e7 с, IS=3, ε0=0.
+    pt = cr.creep_strain_point(1e-8, 1e6, 1e7, initial_strain=0.0, is_ratio=3.0)
+    assert pt.strain_primary == pytest.approx(0.008172396554020776, rel=1e-12)
+    assert pt.strain_secondary == pytest.approx(0.01, rel=1e-12)
+    assert pt.strain_tertiary == pytest.approx(2.9282e-06, rel=1e-9)
+    assert pt.strain_total == pytest.approx(0.018175324754020773, rel=1e-12)
+    assert pt.strain_true == pytest.approx(
+        math.log(1.0 + 0.018175324754020773), rel=1e-12)
+    # независимая запись первичной добавки из strain_calc
+    primary = (1e-8 * 1e6) * math.log(1.0 + 2.0 * (1.0 - math.exp(-1.0)))
+    assert pt.strain_primary == pytest.approx(primary, rel=1e-12)
+    # канонические константы fcreep.exe (30-Г)
+    assert cr.FCREEP_TAU_S == 1.0e6
+    assert cr.FCREEP_TERTIARY_FACTOR == 1.1
+    assert cr.FCREEP_TERTIARY_POWER == 4.0
+    assert cr.FCREEP_TERTIARY_PREFACTOR == 2.0
+    assert cr.FCREEP_IS_RATIO_DEFAULT == 3.0
+
+
+def test_creep_strain_point_initial_strain_and_is_ratio():
+    # ε0 сдвигает кривую вверх на ε0
+    base = cr.creep_strain_point(1e-8, 1e6, 1e7, initial_strain=0.0, is_ratio=3.0)
+    with_e0 = cr.creep_strain_point(1e-8, 1e6, 1e7, initial_strain=0.005,
+                                    is_ratio=3.0)
+    assert with_e0.strain_total == pytest.approx(
+        base.strain_total + 0.005, rel=1e-12)
+    assert with_e0.strain_true == pytest.approx(
+        math.log1p(base.strain_total + 0.005), rel=1e-12)
+    # IS=1 → первичной добавки нет
+    ps1 = cr.creep_strain_point(1e-8, 1e6, 1e7, initial_strain=0.0, is_ratio=1.0)
+    assert ps1.strain_primary == pytest.approx(0.0, abs=1e-15)
+    # IS↑ → первичная добавка ↑ (при том же t)
+    ps10 = cr.creep_strain_point(1e-8, 1e6, 1e7, initial_strain=0.0, is_ratio=10.0)
+    assert ps10.strain_primary > base.strain_primary > ps1.strain_primary
+    # начальная полная скорость = IS·α и для несимметричного IS
+    at0 = cr.creep_strain_point(1e-8, 0.0, 1e7, is_ratio=10.0)
+    assert at0.strain_rate_per_s == pytest.approx(10.0e-8, rel=1e-12)
+
+
+def test_creep_strain_point_monotonic_and_analytic_rate():
+    ts = [0.0, 1e5, 1e6, 5e6, 9e6]
+    pts = [cr.creep_strain_point(1e-8, t, 1e7, is_ratio=3.0) for t in ts]
+    assert all(a.strain_total < b.strain_total for a, b in zip(pts, pts[1:]))
+    assert all(a.strain_true < b.strain_true for a, b in zip(pts, pts[1:]))
+    # скорость положительна; при t=0 аналитическая производная даёт точно IS·α
+    at0 = pts[0]
+    assert at0.strain_rate_per_s == pytest.approx(3e-8, rel=1e-12)
+    assert at0.strain_rate_true_per_s == pytest.approx(3e-8, rel=1e-12)
+    for pt in pts[1:]:
+        assert pt.strain_rate_per_s > 0.0
+        # истинная скорость = ε̇/(1+ε)
+        assert pt.strain_rate_true_per_s == pytest.approx(
+            pt.strain_rate_per_s / (1.0 + pt.strain_total), rel=1e-13)
+    # у t_r третичная расходится → скорость сильно выше вторичной
+    near_rupture = cr.creep_strain_point(1e-8, 9.5e6, 1e7, is_ratio=3.0)
+    assert near_rupture.strain_rate_per_s > 1e-7
+
+
+def test_time_to_strain_round_trip_canonical_arguments():
+    rate, tr = 1e-8, 1e7
+    for target in (0.005, 0.01, 0.02, 0.05):
+        t = cr.time_to_strain(target, rate, tr, is_ratio=3.0)
+        back = cr.creep_strain_point(rate, t, tr, is_ratio=3.0)
+        assert back.strain_total == pytest.approx(target, rel=1e-8)
+        assert back.strain_true == pytest.approx(math.log1p(target), rel=1e-8)
+    # с ε0 цель отсчитывается от неё
+    t2 = cr.time_to_strain(0.015, rate, tr, initial_strain=0.005, is_ratio=3.0)
+    back2 = cr.creep_strain_point(
+        rate, t2, tr, initial_strain=0.005, is_ratio=3.0)
+    assert back2.strain_total == pytest.approx(0.015, rel=1e-8)
+
+
+def test_creep_strain_point_and_time_to_strain_input_errors():
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_point(0.0, 1e6, 1e7)
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_point(1e-8, -1.0, 1e7)
+    with pytest.raises(cr.CreepModelError):
+        cr.creep_strain_point(1e-8, 1e6, 0.0)
+    # цель ниже начальной деформации → ошибка; равная ей → 0 с (канон 30-Г)
+    with pytest.raises(cr.CreepModelError):
+        cr.time_to_strain(0.001, 1e-8, 1e7, initial_strain=0.005)
+    assert cr.time_to_strain(0.005, 1e-8, 1e7, initial_strain=0.005) == 0.0
+    # цель недостижима в пределах жизни t_r по умолчанию
+    with pytest.raises(cr.CreepModelError):
+        cr.time_to_strain(1e9, 1e-8, 1e7)
+
+
+def test_only_canonical_fcreep_curve_api_is_exported():
+    """Итог слияния 30-В в 30-Г: старых дублей кривой в модуле не осталось."""
+    import inspect
+    assert list(inspect.signature(cr.creep_curve).parameters)[:4] == [
+        "structure", "temperature_k", "sigma_mpa", "composition"]
+    assert list(inspect.signature(cr.time_to_strain).parameters)[:3] == [
+        "target_strain", "rate_per_s", "rupture_seconds"]
+    for old_name in ("creep_strain_at_time", "_primary_secondary_ratio",
+                     "_strain_components", "CreepCurvePoint",
+                     "PRIMARY_DECAY_RATE", "TERTIARY_TIME_FACTOR",
+                     "TERTIARY_POWER", "TERTIARY_PREFACTOR",
+                     "CREEP_IS_RATIO_DEFAULT"):
+        assert not hasattr(cr, old_name), old_name
+        assert old_name not in cr.__all__
+    for canonical_name in ("creep_strain_point", "creep_curve", "time_to_strain",
+                           "creep_is_ratio", "elastic_strain",
+                           "CreepStrainPoint", "CreepCurveResult",
+                           "FCREEP_TAU_S", "FCREEP_TERTIARY_FACTOR",
+                           "FCREEP_TERTIARY_POWER", "FCREEP_TERTIARY_PREFACTOR",
+                           "FCREEP_IS_RATIO_DEFAULT"):
+        assert canonical_name in cr.__all__, canonical_name

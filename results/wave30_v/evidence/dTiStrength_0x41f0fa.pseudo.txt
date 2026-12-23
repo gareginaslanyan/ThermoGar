@@ -1,0 +1,29 @@
+# heist.exe dTiStrength (VA 0x41f0fa) — Ghidra 12.2 pseudocode (REA 6.9.0)
+
+sha256(heist.exe) = 7e23196bc8ed228c5f897d1cc4a2bdea8f621f860e2f3165e350ce60f4ee9209
+
+/* dTiStrength(double, double, double, double, double, double) */
+float10 __cdecl dTiStrength(double param_1, double param_2, double param_3,
+                            double param_4, double param_5, double param_6)
+{
+  double dVar1;
+  double dVar2;
+
+  dVar1 = param_6 / param_5;
+  dVar2 = (param_1 * param_1 * dVar1) / (param_1 * dVar1 + param_3);
+  dVar1 = (param_3 * param_3) / (param_1 * dVar1 + param_3);
+  return (float10)(((1.0 - dVar1) - dVar2) * (param_3 * param_4 + param_1 * param_2)
+                   + dVar1 * param_4 + dVar2 * param_2);
+}
+
+Декодированная формула (без констант):
+  r  = f / e
+  w2 = a²·r / (a·r + c)
+  w1 = c² / (a·r + c)
+  σ  = (1 − w1 − w2)·(c·d + a·b) + w1·d + w2·b
+
+Тело функции: 0x41f0fa..0x41f172 (121 байт), 46 инструкций, без строк/констант.
+Вызывается только из runHighTemp (0x40d3ae), call-site 0x416f3f:
+  dTiStrength(local_84c[i][0], local_89c[i][0]/local_84c[i][0],
+              local_84c[i][1], dVar1/dVar2, local_94c, local_944)
+для «Titanium Alloy» при числе фаз > 1 и local_934 == 1.

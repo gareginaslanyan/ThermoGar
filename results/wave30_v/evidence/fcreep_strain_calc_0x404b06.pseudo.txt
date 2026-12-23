@@ -1,0 +1,37 @@
+# fcreep.exe strain_calc (VA 0x404b06) — Ghidra 12.2 pseudocode (REA 6.9.0)
+
+sha256(fcreep.exe) = 0392a5214fec6427c52fc766ef58a8e79d9db2c1917239dfdaca0be03717e824
+
+/* strain_calc(double rate, double time, double t_r) */
+undefined4 __cdecl strain_calc(undefined4 param_1, undefined4 param_2_00,
+                               double param_3, double param_4, double param_5)
+{
+  // param_1/param_2_00 — скрытый слот возврата double (не используются в теле)
+  // param_3 = ε̇ (вторичная скорость, 1/с); param_4 = t (с); param_5 = t_r (с)
+  dVar2 = param_3 * __dPSRatio;                 // ε̇ · PS-отношение
+  // цикл: param_4 −= 1e-6 (iter 0), затем += 1e-6 (iter 1), кламп t<0 → 0
+  __strain = __e0;                              // ε0 (начальная деформация)
+  fVar5 = log(__e0 + 1.0);                      // ln(ε0+1)
+  fVar5 = exp(param_4 * -1e-06);                // exp(−t·1e-6)
+  fVar5 = log((1−fVar5)·((dVar2−param_3)/param_3) + 1);
+  _DAT_0044c058 = fVar5 · (param_3 / 1e-06);    // первичная = (ε̇/1e-6)·ln(1+(PS−1)·(1−exp(−t·1e-6)))
+  dVar1 = param_3 · param_4;                    // вторичная = ε̇·t
+  _DAT_0044c060 = dVar1;
+  fVar5 = power((param_4·1.1)/param_5, 4);      // (1.1·t/t_r)^4
+  _DAT_0044c068 = (fVar5+fVar5)·dVar1;          // третичная = 2·(1.1·t/t_r)^4·(ε̇·t)
+  _DAT_0044c070 = __strain + A + B + C;         // ε_инж = ε0 + первичная + вторичная + третичная
+  _DAT_0044c098 = log(_DAT_0044c070 + 1.0);     // ε_истинная = ln(1+ε_инж)
+  // конечная разность: t0 = max(0, t−1e-6), t1 = t0+1e-6
+  __strain_rate      = (ε_инж(t1) − ε_инж(t0)) / 1e-6;
+  __strain_rate_true = (ε_ист(t1) − ε_ист(t0)) / 1e-6;
+}
+
+__dPSRatio — глобальное PS-отношение (= Creep-ISRatio в creep.def = 3.0);
+__e0 — начальная деформация.  Строки «ISRatio»/«PSRatio» в fcreep.exe не
+найдены (это глобальная переменная, не ключ конфига).  Вызывается из _main
+(0x401396) на 6 сайтах (0x402f95, 0x40359f, 0x4035e9, 0x403709, 0x4037ce,
+0x403bb4); _main — крупная функция, не декомпилируется целиком (Ghidra
+«Unable to force merge of op at 0x403930»).
+
+Константы: PRIMARY_DECAY_RATE=1e-6 (1/с), TERTIARY_TIME_FACTOR=1.1,
+TERTIARY_POWER=4.0, TERTIARY_PREFACTOR=2.0 (литералы в теле функции).

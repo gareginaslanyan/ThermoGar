@@ -21,7 +21,6 @@
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
@@ -411,3 +410,51 @@ def test_alloy_presets_resolve_to_creep_structure():
     for alloy in report.ALLOY_PRESETS:
         structure = resolve_structure(alloy)
         assert structure
+
+
+# ---------------------------------------------------------------------------
+# 7. Ti и γ′/γ″ (волна 30-В)
+#
+# Полная кривая ползучести — канон 30-Г: её отчёт и UI проверяют
+# test_creep_report_curve_present_and_monotonic выше. Дублирующий отчёт
+# 30-В build_full_creep_curve_report при слиянии убран.
+# ---------------------------------------------------------------------------
+def test_ti_strength_report():
+    block = report.build_ti_strength_report(1.0, 2.0, 3.0, 4.0, 5.0, 6.0)
+    assert block["available"] is True
+    assert block["values"]["sigma_mpa"] == pytest.approx(-10.857142857142854, rel=1e-12)
+    assert block["quality"]["sigma_ti"] == "данные"
+    assert block["quality"]["ti_inputs"] == "оценка"
+    assert block["sources"]["sigma_ti"] and block["sources"]["ti_inputs"]
+
+
+def test_precipitate_strength_report_gamma_prime_and_double_prime():
+    block = report.build_precipitate_strength_report(
+        1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0],
+        gamma_kind=report.GAMMA_PRIME,
+    )
+    assert block["available"] is True
+    assert block["values"]["sigma_mpa"] == pytest.approx(87.26253625694125, rel=1e-11)
+    assert block["values"]["gamma_kind"] == "gamma_prime"
+    assert block["quality"]["gamma_precip"] == "данные"
+    assert block["quality"]["precip_rt"] == "оценка"
+    # γ″ — другой результат
+    block_dp = report.build_precipitate_strength_report(
+        1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0],
+        gamma_kind=report.GAMMA_DOUBLE_PRIME,
+    )
+    assert block_dp["values"]["gamma_kind"] == "gamma_double_prime"
+    assert block_dp["values"]["sigma_mpa"] != pytest.approx(
+        block["values"]["sigma_mpa"], rel=1e-6)
+
+
+def test_new_report_blocks_quality_labels_are_data_or_estimate():
+    blocks = [
+        report.build_ti_strength_report(1.0, 2.0, 3.0, 4.0, 5.0, 6.0),
+        report.build_precipitate_strength_report(
+            1000.0, 300.0, 200.0, "BCC-FE", ["Fe"], [1.0]),
+    ]
+    for block in blocks:
+        for label in block["quality"].values():
+            assert label in ("данные", "оценка")
+        assert block["sources"], "sources не заполнены"
