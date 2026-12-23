@@ -9908,7 +9908,6 @@ def _render_mcp_access(paths: ThermoGarPaths) -> None:
 with settings_tab:
     st.subheader("MCP-доступ")
     st.caption(
-        "Сетевой доступ к расчётным инструментам ThermoGar для агентов. "
-        "Подписи раздела — черновики."
+        "Сетевой доступ к расчётным инструментам ThermoGar для агентов."
     )
     _render_mcp_access(THERMOGAR_PATHS)

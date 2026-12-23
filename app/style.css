@@ -3,6 +3,28 @@
 /* Цвета — light-dark(светлая, тёмная): Streamlit 1.62 ставит color-scheme
    light/dark на контейнер приложения и на боковую панель. */
 
+/* Дизайн-30 (P1): явная шкала отступов с базовым шагом 4 px — как у Fluent и
+   Atlassian (ресёрч layout/spacing). Все отступы слоя — только через токены,
+   «голых» px вне шкалы в новых правилах нет. */
+:root {
+    --tg-space-1: 4px;
+    --tg-space-2: 8px;
+    --tg-space-3: 12px;
+    --tg-space-4: 16px;
+    --tg-space-6: 24px;
+    --tg-space-8: 32px;
+    --tg-space-10: 40px;
+    --tg-space-12: 48px;
+}
+
+/* L-6: ограничение ширины окна (находка 38 аудита 21-А). Прежний селектор
+   .main .block-container в Streamlit 1.62 не срабатывал (класса main нет);
+   здесь — актуальный testid области основного контента. */
+div[data-testid="stMainBlockContainer"] {
+    max-width: 1150px;
+    margin-inline: auto;
+}
+
 /* T-6 / D-27: сплошной текст не растягивается на всю ширину. */
 .stMarkdown p,
 .stMarkdown li,
@@ -20,12 +42,12 @@ div[data-testid="stCaptionContainer"] {
 
 /* L-2: подпись ближе к своему полю, чем к следующей группе. */
 div[data-testid="stWidgetLabel"] {
-    margin-bottom: 4px;
+    margin-bottom: var(--tg-space-1);
 }
 
 /* Явный межгрупповой ритм. */
 div[data-testid="stVerticalBlock"] {
-    row-gap: 16px;
+    row-gap: var(--tg-space-4);
 }
 
 /* Отступление от S-4, решение владельца 24.09.2026 (1Г, 2Б, 4Б); проверка S-5 — 21-Е.
@@ -117,7 +139,7 @@ div[data-testid="stVerticalBlock"] > div[data-testid="stLayoutWrapper"]:has(> [c
     z-index: 2;
     background-color: light-dark(#F8F8F9, #17181B);
     border-top: 1px solid light-dark(#CFD1D5, #33373E);
-    padding: 12px 0;
+    padding: var(--tg-space-3) 0;
 }
 
 /* BL-79, решения владельца 27.09.2026 (холст «ThermoGar: английские надписи Streamlit — на «да»»: 0Б, 1–8 А, 10, 11): отступление от S-4 — надписи самого Streamlit 1.62 заменяются оформлением; сторож — tools/test_wave21_ya.py. */

@@ -148,7 +148,7 @@ def test_sticky_action_row_rule() -> None:
         "z-index": "2",
         "background-color": "light-dark(#F8F8F9, #17181B)",
         "border-top": "1px solid light-dark(#CFD1D5, #33373E)",
-        "padding": "12px 0",
+        "padding": "var(--tg-space-3) 0",
     }]
 
 
