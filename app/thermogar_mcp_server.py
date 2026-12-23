@@ -4,8 +4,9 @@
 Точка запуска локального Model Context Protocol (MCP) сервера, через который
 агент видит инструменты ThermoGar и вызывает расчёты.  Сервер самодостаточен
 по транспорту: только стандартная библиотека Python, свой разбор JSON-RPC 2.0
-по newline-delimited JSON на stdin/stdout — без пакета ``mcp``, без сети, без
-портов и без записи файлов.  Расчётные модули (``thermogar_jmatpro_inputs``,
+— по newline-delimited JSON на stdin/stdout (без пакета ``mcp``, без сети и
+без записи файлов) либо в режиме ``--http`` — Streamable HTTP на 127.0.0.1 с
+Bearer-токеном (волна 30-З).  Расчётные модули (``thermogar_jmatpro_inputs``,
 ``thermogar_jmatpro_report``, ``thermogar_jmatpro_models_report`` и лежащие
 под ними 27-Б…27-З) импортируются лениво, внутри вызова инструмента.
 
@@ -43,14 +44,21 @@
 
 Запуск:
 
-    python -B -X utf8 app/thermogar_mcp_server.py
+    python -B -X utf8 app/thermogar_mcp_server.py            # stdio (локально)
+    python -B -X utf8 app/thermogar_mcp_server.py --http     # Streamable HTTP
+
+Режим ``--http`` читает настройки и токен из пользовательского состояния
+(``thermogar_mcp_access``); по умолчанию выключен и порт не слушает.
 """
 from __future__ import annotations
 
+import http.server
 import json
 import math
 import os
 import queue
+import secrets
+import socketserver
 import sys
 import threading
 from pathlib import Path
@@ -258,12 +266,13 @@ def _send(message: Mapping[str, Any]) -> None:
     sys.stdout.buffer.flush()
 
 
-def _response(request_id: Any, result: Any) -> None:
-    _send({"jsonrpc": "2.0", "id": request_id, "result": result})
+def _response_dict(request_id: Any, result: Any) -> dict[str, Any]:
+    return {"jsonrpc": "2.0", "id": request_id, "result": result}
 
 
-def _rpc_error(request_id: Any, code: int, message: str) -> None:
-    _send({"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}})
+def _error_dict(request_id: Any, code: int, message: str) -> dict[str, Any]:
+    return {"jsonrpc": "2.0", "id": request_id,
+            "error": {"code": code, "message": message}}
 
 
 def _timeout_seconds() -> float:
@@ -979,50 +988,44 @@ _TOOL_HANDLERS = {
 
 
 # ---------------------------------------------------------------------------
-# диспетчер JSON-RPC
+# диспетчер JSON-RPC (общий для stdio и HTTP)
 # ---------------------------------------------------------------------------
-def _handle(message: Any) -> None:
+def dispatch(message: Any) -> dict[str, Any] | None:
+    """Обработать одно JSON-RPC сообщение и вернуть ответ (None — уведомление)."""
     if not isinstance(message, dict):
-        _rpc_error(None, INVALID_REQUEST, "запрос должен быть объектом JSON")
-        return
+        return _error_dict(None, INVALID_REQUEST, "запрос должен быть объектом JSON")
     method = message.get("method")
     request_id = message.get("id")
     params = message.get("params")
 
     if method == "initialize":
-        _response(request_id, {
+        return _response_dict(request_id, {
             "protocolVersion": PROTOCOL_VERSION,
             "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
         })
-        return
     if method == "notifications/initialized":
-        return  # уведомление, без ответа
+        return None  # уведомление, без ответа
     if method == "ping":
-        _response(request_id, {})
-        return
+        return _response_dict(request_id, {})
     if method == "tools/list":
-        _response(request_id, {"tools": _tool_definitions()})
-        return
+        return _response_dict(request_id, {"tools": _tool_definitions()})
     if method == "tools/call":
         if not isinstance(params, dict):
-            _rpc_error(request_id, INVALID_PARAMS, "params должен быть объектом")
-            return
+            return _error_dict(request_id, INVALID_PARAMS, "params должен быть объектом")
         name = params.get("name")
         arguments = params.get("arguments") or {}
         if name not in _TOOL_HANDLERS:
-            _rpc_error(request_id, INVALID_PARAMS, f"неизвестный инструмент {name!r}")
-            return
+            return _error_dict(request_id, INVALID_PARAMS,
+                               f"неизвестный инструмент {name!r}")
         if not isinstance(arguments, Mapping):
-            _rpc_error(request_id, INVALID_PARAMS, "arguments должен быть объектом")
-            return
+            return _error_dict(request_id, INVALID_PARAMS, "arguments должен быть объектом")
         handler = _TOOL_HANDLERS[name]
-        _response(request_id, _wrap_errors(handler, arguments))
-        return
-    _rpc_error(request_id, METHOD_NOT_FOUND, f"неизвестный метод {method!r}")
+        return _response_dict(request_id, _wrap_errors(handler, arguments))
+    return _error_dict(request_id, METHOD_NOT_FOUND, f"неизвестный метод {method!r}")
 
 
-def main() -> None:
+def _run_stdio() -> None:
     while True:
         line = sys.stdin.buffer.readline(MAX_INPUT_BYTES + 1)
         if not line:
@@ -1031,8 +1034,8 @@ def main() -> None:
             # Слишком длинная строка: дочитать её остаток и вернуть ошибку.
             while line and not line.endswith(b"\n"):
                 line = sys.stdin.buffer.readline(MAX_INPUT_BYTES + 1)
-            _rpc_error(None, PARSE_ERROR,
-                       f"запрос превышает лимит {MAX_INPUT_BYTES} байт")
+            _send(_error_dict(None, PARSE_ERROR,
+                              f"запрос превышает лимит {MAX_INPUT_BYTES} байт"))
             continue
         stripped = line.strip()
         if not stripped:
@@ -1040,12 +1043,218 @@ def main() -> None:
         try:
             message = json.loads(stripped.decode("utf-8"))
         except (UnicodeDecodeError, ValueError):
-            _rpc_error(None, PARSE_ERROR, "некорректный JSON-RPC запрос")
+            _send(_error_dict(None, PARSE_ERROR, "некорректный JSON-RPC запрос"))
             continue
         try:
-            _handle(message)
+            response = dispatch(message)
         except BaseException as error:  # noqa: BLE001 — сервер не должен падать
-            _rpc_error(None, INTERNAL_ERROR, f"внутренняя ошибка: {error}")
+            response = _error_dict(None, INTERNAL_ERROR, f"внутренняя ошибка: {error}")
+        if response is not None:
+            _send(response)
+
+
+# ---------------------------------------------------------------------------
+# Streamable HTTP (волна 30-З): 127.0.0.1, Bearer-токен, лимит и таймаут
+# ---------------------------------------------------------------------------
+HTTP_MCP_PATH = "/mcp"
+HTTP_REQUEST_TIMEOUT_SECONDS = 30.0
+
+#: Коды ошибок HTTP-слоя (поверх JSON-RPC; важны HTTP-статусы).
+AUTH_ERROR = -32001
+DISABLED_ERROR = -32002
+ORIGIN_ERROR = -32003
+BODY_TOO_LARGE_ERROR = -32004
+
+
+class _McpHttpHandler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    server_version = "thermogar-mcp"
+
+    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+        # Токены и содержимое запросов в журнал не пишем; запросы не логируем.
+        del format, args
+
+    def _settings(self) -> dict[str, Any]:
+        from thermogar_mcp_access import load_settings
+
+        return load_settings(self.server.mcp_paths)
+
+    def _send_bytes(self, status: int, body: bytes, content_type: str,
+                    extra: Mapping[str, str] | None = None) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("MCP-Protocol-Version", PROTOCOL_VERSION)
+        self.send_header("Connection", "close")
+        for key, value in (extra or {}).items():
+            self.send_header(key, value)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if body:
+            self.wfile.write(body)
+
+    def _send_json(self, status: int, payload: Mapping[str, Any],
+                   extra: Mapping[str, str] | None = None) -> None:
+        body = json.dumps(payload, ensure_ascii=False,
+                          separators=(",", ":")).encode("utf-8")
+        self._send_bytes(status, body, "application/json", extra)
+
+    def _send_unauthorized(self) -> None:
+        self._send_json(401, _error_dict(None, AUTH_ERROR, "unauthorized"),
+                        extra={"WWW-Authenticate": 'Bearer realm="thermogar-mcp"'})
+
+    def _send_disabled(self) -> None:
+        self._send_json(503, _error_dict(None, DISABLED_ERROR,
+                                         "MCP HTTP access is disabled"))
+
+    def _authorized(self, settings: Mapping[str, Any]) -> bool:
+        token = settings.get("token", "")
+        if not isinstance(token, str) or not token:
+            return False
+        expected = "Bearer " + token
+        provided = self.headers.get("Authorization", "")
+        return secrets.compare_digest(provided, expected)
+
+    def _origin_allowed(self) -> bool:
+        origin = self.headers.get("Origin")
+        if not origin or origin == "null":
+            return True
+        # Только loopback-источники; внешний сайт (DNS rebinding) отклоняется.
+        return origin.startswith(("http://127.0.0.1", "http://localhost",
+                                  "http://[::1]"))
+
+    def _guard(self, settings: Mapping[str, Any]) -> bool:
+        if not settings.get("enabled", False):
+            self._send_disabled()
+            return False
+        if not self._origin_allowed():
+            self._send_json(403, _error_dict(None, ORIGIN_ERROR,
+                                             "origin not allowed"))
+            return False
+        if not self._authorized(settings):
+            self._send_unauthorized()
+            return False
+        return True
+
+    def _read_body(self) -> bytes | None:
+        raw = self.headers.get("Content-Length")
+        try:
+            length = int(raw) if raw is not None else 0
+        except ValueError:
+            self._send_json(400, _error_dict(None, PARSE_ERROR, "bad Content-Length"))
+            return None
+        if length < 0:
+            self._send_json(400, _error_dict(None, PARSE_ERROR, "bad Content-Length"))
+            return None
+        if length > MAX_INPUT_BYTES:
+            # Прочитать и отбросить тело (с ограничением), чтобы клиент успел
+            # дописать запрос и прочитал 413 без обрыва соединения (RST).
+            remaining = min(length, MAX_INPUT_BYTES + 1024 * 1024)
+            while remaining > 0:
+                chunk = self.rfile.read(min(65536, remaining))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+            self._send_json(413, _error_dict(
+                None, BODY_TOO_LARGE_ERROR,
+                f"request exceeds {MAX_INPUT_BYTES} bytes"))
+            return None
+        if length == 0:
+            return b""
+        body = self.rfile.read(length)
+        return body
+
+    def do_POST(self) -> None:
+        try:
+            self.connection.settimeout(HTTP_REQUEST_TIMEOUT_SECONDS)
+        except OSError:
+            pass
+        settings = self._settings()
+        if not self._guard(settings):
+            return
+        body = self._read_body()
+        if body is None:
+            return
+        if not body.strip():
+            self._send_json(400, _error_dict(None, PARSE_ERROR, "empty body"))
+            return
+        try:
+            message = json.loads(body.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            self._send_json(200, _error_dict(None, PARSE_ERROR,
+                                             "некорректный JSON-RPC запрос"))
+            return
+        try:
+            response = dispatch(message)
+        except BaseException as error:  # noqa: BLE001 — сервер не должен падать
+            response = _error_dict(None, INTERNAL_ERROR, f"внутренняя ошибка: {error}")
+        if response is None:
+            self._send_bytes(202, b"", "application/json")
+            return
+        self._send_json(200, response)
+
+    def do_GET(self) -> None:
+        # Сервер без серверных сообщений: авторизованный GET открывает SSE-поток
+        # и сразу закрывает его (клиенту нечего слушать). Метод поддерживается,
+        # как требует Streamable HTTP.
+        try:
+            self.connection.settimeout(HTTP_REQUEST_TIMEOUT_SECONDS)
+        except OSError:
+            pass
+        settings = self._settings()
+        if not self._guard(settings):
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.send_header("MCP-Protocol-Version", PROTOCOL_VERSION)
+        self.end_headers()
+        self.wfile.write(b": thermogar-mcp: no server-initiated messages\n\n")
+        self.wfile.flush()
+
+
+def run_http_server() -> int:
+    """Поднять Streamable HTTP-сервер на 127.0.0.1; 0 если выключен (без bind)."""
+    from thermogar_mcp_access import (DEFAULT_HOST, ensure_token, load_settings,
+                                      save_settings)
+    from thermogar_paths import ThermoGarPaths
+
+    paths = ThermoGarPaths()
+    settings = load_settings(paths)
+    if not settings.get("enabled", False):
+        print("thermogar-mcp: HTTP access is disabled "
+              "(enable it in Настройки → MCP-доступ)", file=sys.stderr)
+        return 0
+    if not settings.get("token") or len(settings["token"]) < 43:
+        settings = ensure_token(settings)
+        save_settings(paths, settings)
+    host = DEFAULT_HOST
+    port = int(settings["port"])
+    server = socketserver.ThreadingTCPServer((host, port), _McpHttpHandler)
+    server.daemon_threads = True
+    server.allow_reuse_address = True
+    server.mcp_paths = paths
+    server.timeout = 1.0  # между запросами перечитываем флаг enabled
+    print(f"thermogar-mcp: listening on http://{host}:{port}{HTTP_MCP_PATH}",
+          file=sys.stderr)
+    try:
+        while True:
+            if not load_settings(paths).get("enabled", False):
+                break  # «выкл» в настройках → закрыть сокет, не слушать порт
+            server.handle_request()
+    finally:
+        server.server_close()
+    print("thermogar-mcp: disabled, stopped listening", file=sys.stderr)
+    return 0
+
+
+def main() -> None:
+    if "--http" in sys.argv[1:]:
+        run_http_server()
+        return
+    _run_stdio()
 
 
 if __name__ == "__main__":

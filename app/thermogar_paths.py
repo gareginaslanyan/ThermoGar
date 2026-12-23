@@ -173,6 +173,7 @@ class ThermoGarPaths:
     stage14_errors_path: Path
     matplotlib_root: Path
     temp_root: Path
+    mcp_access_path: Path
 
     def __init__(self, state_root: str | os.PathLike[str] | None = None) -> None:
         selected: str | os.PathLike[str]
@@ -203,6 +204,7 @@ class ThermoGarPaths:
             "stage14_errors_path": root / "logs" / "stage14" / "errors.jsonl",
             "matplotlib_root": root / "runtime" / "matplotlib",
             "temp_root": root / "runtime" / "tmp",
+            "mcp_access_path": root / "workspace" / "mcp_access.json",
         }
         for field_name, value in values.items():
             object.__setattr__(self, field_name, value)
