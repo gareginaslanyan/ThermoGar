@@ -1237,6 +1237,111 @@ def scenario_soobshcheniya(page, log):
     note_reading(log, "nucleus_warning", nucleus_warning)
 
 
+def scenario_modeli(page, log):
+    """Модели: семь подвкладок, в т.ч. вложенные «Прочность Ti» и «Прочность γ′/γ″»."""
+    shooter = Shooter(page, "modeli", log)
+    set_database(page, "Железо и сплавы — база Fe")
+    set_composition(page, "Fe", "массовые %", "C=0.42, Mn=0.68, Si=0.16, Cr=0.93")
+    open_tab(page, "Модели")
+    root = main_area(page)
+
+    open_tab(page, "TTT/CCT")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать TTT/CCT", exact=True).first,
+        "Модели → TTT/CCT: кнопка расчёта",
+    )
+
+    open_tab(page, "TTP M(C,N)")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать TTP M(C,N)", exact=True).first,
+        "Модели → TTP M(C,N): кнопка расчёта",
+    )
+
+    open_tab(page, "Ползучесть")
+    creep = root.get_by_role("button", name="Рассчитать ползучесть", exact=True).first
+    shooter.shot(creep, "Модели → Ползучесть: кнопка расчёта")
+    creep.click()
+    root.locator('[data-testid="stMetric"]:visible').first.wait_for(timeout=CALC_TIMEOUT_MS)
+    wait_idle(page)
+    shooter.shot(
+        root.locator('[data-testid="stMetric"]:visible').first,
+        "Ползучесть: ε̇, t_r и кривая ε(t)",
+        tall=True,
+    )
+
+    open_tab(page, "Кривая течения")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать кривую течения", exact=True).first,
+        "Модели → Кривая течения: кнопка расчёта",
+    )
+
+    block_ti = open_expander(page, root, "Прочность Ti (dTiStrength)")
+    shooter.shot(
+        block_ti.locator('[data-testid="stNumberInput"]:visible').first,
+        "Раскрытие «Прочность Ti (dTiStrength)»: поля a…f",
+    )
+
+    block_g = open_expander(page, root, "Прочность γ′/γ″ (dHTSol-overload)")
+    shooter.shot(
+        block_g.locator('[data-testid="stRadio"]:visible').first,
+        "Раскрытие «Прочность γ′/γ″ (dHTSol-overload)»: тип фазы γ′/γ″",
+    )
+
+    open_tab(page, "Отпуск")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать отпуск", exact=True).first,
+        "Модели → Отпуск: кнопка расчёта",
+    )
+
+    open_tab(page, "Реаустенитизация")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать кинетику реаустенитизации (CHT)", exact=True).first,
+        "Модели → Реаустенитизация: кнопка расчёта",
+    )
+
+    open_tab(page, "SFE, укрупнение и усталость")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать ЭДУ", exact=True).first,
+        "Модели → SFE, укрупнение и усталость: кнопка «Рассчитать ЭДУ»",
+    )
+
+
+def scenario_jm_svoystva(page, log):
+    """Свойства на базе JMatPro: jm-плотность и Термофизические свойства."""
+    shooter = Shooter(page, "jm-svoystva", log)
+    set_database(page, "Никелевые сплавы — база Ni")
+    open_tab(page, "Свойства")
+    root = main_area(page)
+
+    open_tab(page, "Плотность")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать плотность и объёмные доли", exact=True).first,
+        "Свойства → Плотность на базе JMatPro",
+    )
+
+    open_tab(page, "Термофизические свойства")
+    shooter.shot(
+        root.get_by_role("button", name="Рассчитать свойства", exact=True).first,
+        "Свойства → Термофизические свойства",
+    )
+
+
+def scenario_mcp(page, log):
+    """Настройки → MCP-доступ."""
+    shooter = Shooter(page, "mcp", log)
+    open_tab(page, "Настройки")
+    root = main_area(page)
+
+    shooter.shot(
+        root.locator('h3', has_text="Готовый конфиг для клиента").first,
+        "Настройки → MCP-доступ: готовый конфиг для клиента",
+    )
+    shooter.shot(
+        widget(root, "stNumberInput", "Порт"),
+        "Настройки → MCP-доступ: порт и переключатель доступа",
+    )
+
+
 SCENARIOS = {
     "start": scenario_start,
     "raschety": scenario_raschety,
@@ -1247,6 +1352,9 @@ SCENARIOS = {
     "kinetika": scenario_kinetika,
     "proekty": scenario_proekty,
     "soobshcheniya": scenario_soobshcheniya,
+    "modeli": scenario_modeli,
+    "jm_svoystva": scenario_jm_svoystva,
+    "mcp": scenario_mcp,
 }
 
 # Порядок съёмки отличается от порядка вкладок: базы переключаются один раз,
@@ -1263,6 +1371,10 @@ SCENARIO_ORDER = [
     # Последним: сценарий сам переключает базы и меняет состав в боковой
     # панели, а «proekty» сохраняет текущий состав как есть.
     "soobshcheniya",
+    # Новые экраны 30-х: сами переключают базу на jm_*.
+    "modeli",
+    "jm_svoystva",
+    "mcp",
 ]
 
 
