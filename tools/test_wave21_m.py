@@ -634,3 +634,70 @@ def test_concentration_defaults(base: str, element: str, labels: dict[str, float
         assert (
             values["physical_t_min_fe"], values["physical_t_max_fe"], values["physical_t_step_fe"]
         ) == (500.0, 900.0, 100.0)
+
+
+# --------------------------------------------------------------------------- #
+# 30-Е: новый сеанс — jm_ni; выбор в сеансе не сбрасывается
+# --------------------------------------------------------------------------- #
+
+
+def test_fresh_session_defaults_to_jm_ni_and_mobility_refusals_are_readable(
+    tmp_path, monkeypatch
+) -> None:
+    """Новый сеанс без ключа открывает jm_ni; у неё нет mobility.
+
+    Проверяется экран, а не только константа: selectbox показывает базу Ni,
+    исключений нет, а «Кинетика» честно отказывает понятными фразами
+    (без traceback и без выключенной кнопки, притворяющейся рабочей).
+    Затем пользователь выбирает mc_ni — выбор остаётся на следующем прогоне,
+    и диффузия снова доступна.
+    """
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("THERMOGAR_STATE_ROOT", str(tmp_path / "state"))
+    app = AppTest.from_file(str(APP / "ThermoGar_app.py"), default_timeout=1800)
+    assert "thermogar_database_key" not in app.session_state
+    app.run()
+    assert not app.exception, [element.message for element in app.exception]
+    assert app.session_state["thermogar_database_key"] == "jm_ni"
+    selector = app.sidebar.selectbox("thermogar_database_key")
+    assert selector.value == "jm_ni"
+    assert "Никелевые сплавы — база Ni" in list(selector.options)
+
+    # На пустых добавках: диффузия уже отказывает по mobility, а KWN — по
+    # пустому составу (это другая, тоже понятная проверка ввода).
+    errors = [str(element.value) for element in app.error]
+    assert (
+        "Для выбранных элементов в базе нет фазы с полным набором "
+        "параметров подвижности." in errors
+    ), errors
+    assert any("Укажите хотя бы одну добавку." in text for text in errors), errors
+
+    # С добавкой Al=15 KWN доходит до проверки подвижности и отказывает своей
+    # фразой; кнопок расчёта диффузии/выделений на jm_ni нет вовсе.
+    app.sidebar.text_area(key="thermogar_composition_jm_ni").set_value("AL=15").run()
+    assert not app.exception, [element.message for element in app.exception]
+    errors = [str(element.value) for element in app.error]
+    assert (
+        "Для выбранных элементов в базе нет фазы с полным набором "
+        "параметров подвижности." in errors
+    ), errors
+    assert (
+        "Нет матричной фазы с полным набором параметров подвижности для состава."
+        in errors
+    ), errors
+    keys = {str(element.key) for element in app.button if element.key}
+    assert "kin_single_run_jm_ni" not in keys
+    assert "precipitation_jm_ni_user_calculate" not in keys
+
+    # Остальные базы по-прежнему выбираются, и выбор не сбрасывается rerun-ом.
+    app.sidebar.selectbox("thermogar_database_key").set_value("ni").run()
+    assert not app.exception, [element.message for element in app.exception]
+    assert app.session_state["thermogar_database_key"] == "ni"
+    assert app.sidebar.selectbox("thermogar_database_key").value == "ni"
+    app.run()
+    assert app.session_state["thermogar_database_key"] == "ni"
+    assert app.sidebar.selectbox("thermogar_database_key").value == "ni"
+    errors = [str(element.value) for element in app.error]
+    assert not any("параметров подвижности" in text for text in errors), errors
+    assert any(str(element.key) == "kin_single_run_ni" for element in app.button)

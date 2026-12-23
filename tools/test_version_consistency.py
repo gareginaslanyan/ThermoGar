@@ -156,6 +156,19 @@ def test_sidebar_caption() -> None:
     assert match.group(1) == APP_VERSION
 
 
+def test_default_database_is_jm_ni_in_payload() -> None:
+    """30-Е: база по умолчанию — jm_ni, её TDB входит в нагрузку поставки."""
+    from thermogar_app_texts import DATABASE_DEFINITIONS, DEFAULT_DATABASE_KEY
+
+    assert DEFAULT_DATABASE_KEY == "jm_ni"
+    definition = DATABASE_DEFINITIONS[DEFAULT_DATABASE_KEY]
+    assert definition["label"] == "Никелевые сплавы — база Ni"
+    relative = definition["relative_path"]
+    assert relative == "databases/jmatpro/Ni.tdb"
+    assert (ROOT / relative).is_file()
+    assert relative in tracked(*PAYLOAD_TREES), relative
+
+
 def test_guide_builder_names_current_version() -> None:
     source = (ROOT / "tools/make_guide_screens.py").read_text("utf-8")
     assert f'HTML_NAME = "ThermoGar_Guide_{APP_VERSION}.html"' in source

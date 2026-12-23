@@ -242,6 +242,7 @@ from thermogar_app_texts import (
     BINARY_DIAGRAM_DEFAULTS,
     CONCENTRATION_SCAN_DEFAULTS,
     DATABASE_DEFINITIONS,
+    DEFAULT_DATABASE_KEY,
     ENERGY_DEFAULTS,
     EXACT_DESCRIPTION_TRANSLATIONS,
     FE_PROFILE_UI_LABEL,
@@ -4225,14 +4226,19 @@ if st.session_state.get("thermogar_database_key") not in DATABASE_DEFINITIONS:
     if "thermogar_database_key" in st.session_state:
         st.error(
             "Сохранённый выбор базы не распознан. Выбрана база "
-            f"«{DATABASE_DEFINITIONS['fe']['label']}»."
+            f"«{DATABASE_DEFINITIONS[DEFAULT_DATABASE_KEY]['label']}»."
         )
-    st.session_state["thermogar_database_key"] = "fe"
+        del st.session_state["thermogar_database_key"]
+    # 30-Е: новый сеанс открывается на jm_ni. Ветка работает только когда
+    # ключа ещё нет или он не из списка; выбор пользователя в сеансе живёт
+    # в session_state и сюда не попадает. Сам выбор по умолчанию задаёт
+    # index= ниже — один источник значения, без записи в session_state.
     st.session_state["thermogar_fe_profile"] = FE_PROFILE_CANONICAL
 
 database_key = st.sidebar.selectbox(
     "База материалов",
     options=list(DATABASE_DEFINITIONS),
+    index=list(DATABASE_DEFINITIONS).index(DEFAULT_DATABASE_KEY),
     format_func=lambda key: DATABASE_DEFINITIONS[key]["label"],
     key="thermogar_database_key",
 )
