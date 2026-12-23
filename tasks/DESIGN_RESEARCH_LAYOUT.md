@@ -82,7 +82,7 @@
 8. **Layering.** «Use the levitate adaptive strategy to create a layered layout» для сфокусированных задач (корзина, комментарии, событие календаря); «Layering panes helps people focus on a specific task» («Advanced custom layouts → Layering»).
 9. **Брейкпоинты — «compact / medium / expanded»** (ранее «window size classes»): терминология изменилась, суть (класс доступного места) та же, что у Apple size classes («Overview»).
 
-### 2.6 X-пост Isaac (недоступен)
+### 2.6 X-пост Isaac — получен 23.12.2026 (см. дополнение в конце)
 Ссылка: https://x.com/isaacdsign/status/2130374365435060500 . Подключение к `x.com` не устанавливается (TCP timeout, в т.ч. с форсированным IPv4); контент требует входа в X. **Недоступен** — тезисы не формируются, содержимое не выдумывается.
 
 ---
@@ -193,3 +193,22 @@ Fluent: 44×44 (web/iOS), 48×48 (Android). Для десктопного Stream
 - `results/wave30_design_research/excerpts_apple.md`, `excerpts_fluent.md`, `excerpts_material.md`, `excerpts_atlassian_tokens.md`, `excerpts_carbon.md`, `excerpts_x_post.md` — выдержки/цитаты.
 - `tasks/WAVE30_DESIGN_RESEARCH_OTCHET_RUKOVODITELU.md` — отчёт руководителю.
 - `specs/032-design-research/{spec,plan,tasks}.md` — Spec Kit-артефакты.
+
+## Дополнение 23.12.2026 — X-пост получен (через api.fxtwitter.com)
+
+Пост https://x.com/isaacdsign/status/2130374365435060500 — анонс статьи Isaac «Color for Designers»
+(8 дек 2026), https://x.com/i/article/2130352207610388480. Текст получен полностью
+(`results/wave30_design_research/excerpts_x_post.md`); изображения не анализировались.
+Тема — **цвет, а не layout/spacing**: в раздел сравнения layout тезисы не добавляются.
+
+Тезисы статьи (для цветовой части дизайна): приглушённая палитра, яркое — только для внимания
+(главная кнопка); greyscale-тест; один бренд-цвет + нейтрали; 60-30-10; шкала 10 ступеней
+вместо придумывания оттенков; имена цветов по роли (text-secondary, error), не по виду;
+один цвет для кликабельного; состояния default/hover/pressed/focused/disabled; тёмная тема
+не «инверсия» (тёмно-серый вместо чёрного, светлее поверхности, приглушённые цвета);
+контраст текста ≥ 4.5:1; не полагаться на цвет (иконка/текст, подписи на графиках);
+жёлтый/синий по-разному светлы; тонировать серые и тени; судить цвет в контексте.
+
+Предложение к чек-листу Дизайн-30: (14) контраст текста ≥4.5:1; (15) статус/ошибка не только
+цветом; (16) имена ролей цветов из палитры; (17) тёмная тема не инверсия; (18) проверка в
+оттенках серого.
