@@ -1,0 +1,50 @@
+{
+  "port": 8652,
+  "app": "ThermoGar 0.7.0",
+  "health_ready": true,
+  "sidebar_has_0_7_0": true,
+  "base_option_count": 12,
+  "bases": [
+    "Никелевые сплавы — mc_ni 2.036",
+    "Стали и Fe-сплавы — mc_fe 2.062",
+    "Алюминиевые сплавы — mc_al 2.037",
+    "Железо и сплавы — база Fe",
+    "Нержавеющие стали — база ss",
+    "Углеродистые стали — база gs",
+    "Чугуны — база ci",
+    "Никелевые сплавы — база Ni",
+    "Алюминиевые сплавы — база Al",
+    "Магниевые сплавы — база Mg",
+    "Титановые сплавы — база Ti",
+    "Циркониевые сплавы — база Zr"
+  ],
+  "has_jm_ni_default": true,
+  "has_jm_fe": true,
+  "start_problems": {
+    "exception_count": 0,
+    "keyerror": false,
+    "traceback": false
+  },
+  "models_subtabs": {
+    "TTT/CCT": true,
+    "TTP M(C,N)": true,
+    "Ползучесть": true,
+    "Кривая течения": true,
+    "Отпуск": true,
+    "Реаустенитизация": true,
+    "SFE, укрупнение и усталость": true
+  },
+  "krivaya_techeniya_nested": {
+    "Ti": true,
+    "gamma_prime": true
+  },
+  "has_thermophysical_subtab": true,
+  "thermophysical_calc_button": true,
+  "console_errors": [],
+  "final_problems": {
+    "exception_count": 0,
+    "keyerror": false,
+    "traceback": false
+  },
+  "ok": false
+}

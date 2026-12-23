@@ -1,0 +1,13 @@
+{
+  "install": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg32_clean_install",
+  "state": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg32_clean_state",
+  "launcher_pid": 8800,
+  "launcher_exit_early": 8,
+  "healthy": false,
+  "health_status": null,
+  "health_last": "{\"schema\":1,\"status\":\"NO_RUN\",\"detail_code\":4}",
+  "stop_stdout": "{\"schema\":1,\"status\":\"NO_RUN\",\"detail_code\":4}",
+  "stop_rc": 4,
+  "launcher_final_rc": 8,
+  "ok": false
+}

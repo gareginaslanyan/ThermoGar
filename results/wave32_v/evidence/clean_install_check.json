@@ -1,0 +1,19 @@
+{
+  "install": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg32_clean_install",
+  "state": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg32_clean_state",
+  "install_files": 15381,
+  "app_version_0_7_0": true,
+  "app_stage_0_7_0": true,
+  "jmatpro_tdb_count": 11,
+  "has_attribution": true,
+  "guide_header_0_7_0": true,
+  "launcher_pid": 14404,
+  "launcher_exit_early": 8,
+  "healthy": false,
+  "health_status": null,
+  "health_last": "{\"schema\":1,\"status\":\"NO_RUN\",\"detail_code\":4}",
+  "stop_stdout": "{\"schema\":1,\"status\":\"NO_RUN\",\"detail_code\":4}",
+  "stop_returncode": 4,
+  "launcher_final_rc": 8,
+  "ok": false
+}
