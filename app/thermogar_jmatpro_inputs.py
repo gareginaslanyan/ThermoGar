@@ -279,7 +279,12 @@ def run_equilibrium(
             raise InputsModelError("сумма состава > 100 %")
         comp["FE"] = 100.0 - known
     mole = mass_to_mole(comp, database)
-    components = sorted(comp) + ["VA"]
+    # 30-Ж: компоненты — только элементы с ненулевой долей. Заполнитель
+    # баланса стали `FE` с долей 0.0 (для чистого Ni) не должен попадать в
+    # компоненты: иначе у pycalphad появляется лишняя степень свободы и
+    # равновесие чистого элемента падает «Number of degrees of freedom is
+    # not zero» (pycalphad/core/starting_point.py).
+    components = sorted(mole) + ["VA"]
     balance = balance_element(mole)
     conditions = {v.N: 1.0, v.P: 101325.0, v.T: t}
     for element, value in mole.items():

@@ -15,6 +15,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 import matplotlib.pyplot as plt
+import math
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -52,6 +53,7 @@ from thermogar_properties import (
     STRENGTHENING_CONFIRMATION_TEXT,
     STRENGTHENING_PROVENANCE_TEXT,
     elastic_rows_missing_text,
+    vrh_homogenization,
 )
 from thermogar_release_ui import (
     BLOCK_PHASES,
@@ -1645,6 +1647,498 @@ def render_b4b_jmatpro_properties(
         )
 
 
+def _jm_single_point_phases(
+    context: B4BPhysicalContext,
+    inputs: dict[str, Any],
+    temperature_k: float,
+    pressure_pa: float,
+    *,
+    sidebar: SidebarContext,
+) -> tuple[tuple[jp.EquilibriumPhase, ...], list[str], str]:
+    """Равновесие одной точки для jm-экранов свойств (общий движок).
+
+    Возвращает (фазы 27-Б, компоненты, примечание о снятых фазах). Это тот же
+    путь, что у работающих «Плотность по T» и «Термофизические свойства»: точка
+    идёт через движок волны 5B, а не через verified-бэкенд.
+    """
+    atomic, _mass = verified_physical.composition_fractions(sidebar.db, inputs)
+    components = [element for element, _value in atomic] + ["VA"]
+    calc_phases, removed = verified_physical.buildable_phases(
+        sidebar.db,
+        components,
+        verified_physical.effective_phases(context, (), sidebar.db),
+    )
+    point = {
+        "N": 1.0,
+        "P": float(pressure_pa),
+        "T": float(temperature_k),
+        "X": {
+            element: value
+            for element, value in atomic
+            if element != inputs["balance"]
+        },
+    }
+    run = run_equilibrium_points(
+        components,
+        list(calc_phases),
+        [point],
+        pdens=500,
+        capture=("X", "Y"),
+        progress_text="Точка свойств",
+        sidebar=sidebar,
+    )
+    snapshot = parallel_ui.snapshot_of(run.results[0])
+    eq_phases = jp.phases_from_pycalphad(sidebar.db, snapshot, components)
+    removed_note = verified_physical.excluded_phases_note(removed)
+    return eq_phases, components, removed_note
+
+
+def render_jmatpro_density_single(
+    context: B4BPhysicalContext,
+    database_key: str,
+    composition_text: str,
+    units: str,
+    balance: str,
+    pressure_pa: float,
+    default_temperature_c: float,
+    physical_overrides: bool = True,
+    *,
+    sidebar: SidebarContext,
+    services: RunServices,
+) -> None:
+    """«Плотность при одной температуре» для jm-баз.
+
+    Отдельной физической PDB у jm-баз нет, поэтому плотность считается той же
+    общей базой плотностей элементов, что и «Плотность по T» (которое на jm_*
+    работает). Подписи — черновики.
+    """
+    st.markdown("### Плотность при одной температуре")
+    st.caption(
+        "Плотность и объёмные доли по равновесию и общей базе плотностей "
+        "элементов. Отдельной физической базы у этой базы нет."
+    )
+    temperature_c = st.number_input(
+        "Температура, °C",
+        value=float(default_temperature_c),
+        step=10.0,
+        format="%.0f",
+        key=f"jm_density_t_{database_key}",
+    )
+    too_cold = density_below_pdb_text(temperature_c, physical_overrides)
+    if too_cold is not None:
+        st.error(too_cold)
+        st.button(
+            "Рассчитать плотность и объёмные доли",
+            type="primary",
+            key="jm_density_single_calculate",
+            disabled=True,
+        )
+        return
+    try:
+        inputs = verified_physical.make_physical_inputs(
+            "property_density_single",
+            balance=balance,
+            units=units,
+            composition_pct=parse_composition(composition_text),
+            pressure_pa=float(pressure_pa),
+            temperatures_k=(float(temperature_c) + 273.15,),
+        )
+    except Exception as error:
+        services.render_friendly_error(
+            error,
+            context="плотность",
+            title="Исходные данные для плотности не приняты.",
+        )
+        return
+    state_key = "_thermogar_jm_density_single_result"
+    signature = (
+        database_key,
+        round(float(temperature_c), 9),
+        str(composition_text),
+        str(balance),
+        str(units),
+        bool(physical_overrides),
+    )
+    calculate_clicked = st.button(
+        "Рассчитать плотность и объёмные доли",
+        type="primary",
+        key="jm_density_single_calculate",
+    )
+    if calculate_clicked:
+        try:
+            with st.spinner("Расчёт плотности…"):
+                physical_db = load_physical_database(physical_overrides)
+                # Тот же маршрут, что у «Плотность по T» (общий движок +
+                # общая база плотностей элементов), для одной точки.
+                atomic, _mass = verified_physical.composition_fractions(sidebar.db, inputs)
+                density_components = [element for element, _value in atomic] + ["VA"]
+                calc_phases, removed = verified_physical.buildable_phases(
+                    sidebar.db,
+                    density_components,
+                    verified_physical.effective_phases(context, (), sidebar.db),
+                )
+                point = {
+                    "N": 1.0,
+                    "P": float(pressure_pa),
+                    "T": float(temperature_c) + 273.15,
+                    "X": {
+                        element: value
+                        for element, value in atomic
+                        if element != inputs["balance"]
+                    },
+                }
+                density_run = run_equilibrium_points(
+                    density_components,
+                    list(calc_phases),
+                    [point],
+                    pdens=500,
+                    capture=("X", "Y"),
+                    progress_text="Точка плотности",
+                    sidebar=sidebar,
+                )
+                props = calculate_physical_properties(
+                    sidebar.db,
+                    parallel_ui.snapshot_of(density_run.results[0]),
+                    list(density_components),
+                    float(temperature_c) + 273.15,
+                    physical_db,
+                )
+                projection = verified_physical.physical_projection(
+                    props,
+                    excluded_phases=removed,
+                )
+                removed_note = verified_physical.excluded_phases_note(removed)
+            st.session_state[state_key] = {
+                "signature": signature,
+                "database_key": database_key,
+                "projection": projection,
+                "removed_note": removed_note,
+            }
+        except Exception as error:
+            services.render_friendly_error(error, context="плотность и объёмные доли")
+    state = st.session_state.get(state_key)
+    if (
+        type(state) is dict
+        and state.get("database_key") == database_key
+        and state.get("signature") == signature
+    ):
+        projection = state["projection"]
+        st.metric(
+            "Плотность сплава, кг/м³",
+            "—"
+            if projection["alloy_density_kg_m3"] is None
+            else f'{projection["alloy_density_kg_m3"]:.1f}',
+        )
+        st.caption("Режим фаз: Автоматически")
+        if state.get("removed_note"):
+            st.caption(str(state["removed_note"]))
+        coverage = pd.DataFrame(
+            [
+                ("Температура, °C", f"{float(temperature_c):.1f}"),
+                (
+                    "Покрытие базы плотностей по массе, %",
+                    f'{projection["mass_coverage_pct"]:.2f}',
+                ),
+                (
+                    "Покрытие базы плотностей по молям, %",
+                    f'{projection["mole_coverage_pct"]:.2f}',
+                ),
+                ("Качество оценки", projection["quality_label"]),
+                (
+                    "Версия базы плотностей",
+                    projection["physical_database_version"],
+                ),
+            ],
+            columns=["Параметр", "Значение"],
+        )
+        st.dataframe(coverage, width="stretch", hide_index=True, placeholder=EMPTY_CELL_TEXT)
+        if projection["alloy_density_kg_m3"] is None:
+            missing_names = ", ".join(
+                sorted(
+                    {
+                        str(row.get("Фаза") or row.get("phase") or "")
+                        for row in projection["missing_rows"]
+                    }
+                    - {""}
+                )
+            )
+            st.error(
+                "Плотность сплава не рассчитана: покрытие базы плотностей "
+                f'{projection["mass_coverage_pct"]:.2f} % по массе, '
+                "то есть плотность есть не у всех равновесных фаз."
+                + (f" Без данных остались: {missing_names}." if missing_names else "")
+                + " Плотности отдельных фаз ниже посчитаны и выгружаются."
+            )
+        for warning_text in projection["warnings"]:
+            st.warning(warning_text)
+        st.dataframe(
+            element_columns_for_display(pd.DataFrame(projection["phase_rows"])),
+            width="stretch",
+            hide_index=True,
+            placeholder=EMPTY_CELL_TEXT,
+        )
+        if projection["missing_rows"]:
+            st.dataframe(
+                element_columns_for_display(pd.DataFrame(projection["missing_rows"])),
+                width="stretch",
+                hide_index=True,
+                placeholder=EMPTY_CELL_TEXT,
+            )
+        _b4b_render_result_downloads(
+            "jm_density_single",
+            {
+                "Параметры": coverage,
+                "Фазы": pd.DataFrame(projection["phase_rows"]),
+                "Без данных базы плотностей": pd.DataFrame(projection["missing_rows"]),
+            },
+            file_stem="ThermoGar_density_single",
+            history_label="Плотность при одной температуре",
+            history_details={
+                "temperature_c": float(temperature_c),
+                "alloy_density_kg_m3": projection["alloy_density_kg_m3"],
+                "mass_coverage_pct": projection["mass_coverage_pct"],
+            },
+            sidebar=sidebar,
+            services=services,
+        )
+
+
+def render_jmatpro_physical_not_applicable(
+    database_key: str,
+    *,
+    which: str,
+) -> None:
+    """Понятный отказ для jm-баз: отдельной физической PDB нет.
+
+    ``which`` — «coverage» (покрытие) или «self_test» (проверка чтения).
+    Показывает сообщение и ссылку на «Термофизические свойства» вместо
+    ``DATA_UNAVAILABLE``. Подписи — черновики.
+    """
+    if which == "coverage":
+        st.markdown("### Что покрывает физическая база")
+        st.info(
+            "Для этой базы отдельной физической PDB нет — экран «Покрытие "
+            "физической базы» относится к базам Ni/Al/Fe. Плотность считается "
+            "по общей базе плотностей элементов (вкладка «Плотность»), а "
+            "термофизические свойства (λ, E/K/ν, Vm, Hall–Petch, η, σ) — во "
+            "вкладке «Термофизические свойства»."
+        )
+    else:
+        st.info(
+            "Для этой базы отдельной физической PDB нет — «Проверку чтения "
+            "физической базы» выполнить нельзя. Плотность считается по общей "
+            "базе плотностей элементов, а термофизические свойства — во "
+            "вкладке «Термофизические свойства»."
+        )
+
+
+def render_jmatpro_elastic_properties(
+    context: B4BPhysicalContext,
+    database_key: str,
+    composition_text: str,
+    units: str,
+    balance: str,
+    pressure_pa: float,
+    default_temperature_c: float,
+    *,
+    sidebar: SidebarContext,
+    services: RunServices,
+) -> None:
+    """«Упругие свойства по фазовым долям» для jm-баз (данные JMatPro 27-Б).
+
+    Фазовые доли — из равновесия; E, ν и Vm — из таблиц JMatPro 27-Б; K и G —
+    изотропные соотношения K = E/(3(1−2ν)), G = E/(2(1+ν)); объёмные доли —
+    через Vm. Подписи — черновики.
+    """
+    st.markdown("### Упругие свойства по фазовым долям")
+    st.caption(
+        "Фазовые доли по равновесию; модули E, ν и молярный объём Vm — по "
+        "таблицам свойств этой базы. Объёмный модуль K и сдвиговый G выводятся "
+        "из E и ν (изотропные соотношения)."
+    )
+    temperature_c = st.number_input(
+        "Температура, °C",
+        value=float(default_temperature_c),
+        step=10.0,
+        format="%.0f",
+        key=f"jm_elastic_t_{database_key}",
+    )
+    try:
+        inputs = verified_physical.make_physical_inputs(
+            "property_density_single",
+            balance=balance,
+            units=units,
+            composition_pct=parse_composition(composition_text),
+            pressure_pa=float(pressure_pa),
+            temperatures_k=(float(temperature_c) + 273.15,),
+        )
+    except Exception as error:
+        services.render_friendly_error(
+            error,
+            context="упругие свойства",
+            title="Исходные данные для упругих свойств не приняты.",
+        )
+        return
+    prepare_state_key = "_thermogar_jm_elastic_prepare_result"
+    vrh_state_key = "_thermogar_jm_elastic_vrh_result"
+    signature = (
+        database_key,
+        round(float(temperature_c), 9),
+        str(composition_text),
+        str(balance),
+        str(units),
+    )
+    prepare_clicked = st.button(
+        "Получить фазовые доли",
+        type="primary",
+        key="jm_elastic_prepare_calculate",
+    )
+    if prepare_clicked:
+        try:
+            with st.spinner("Расчёт фазовых долей…"):
+                eq_phases, _components, removed_note = _jm_single_point_phases(
+                    context,
+                    inputs,
+                    float(temperature_c) + 273.15,
+                    float(pressure_pa),
+                    sidebar=sidebar,
+                )
+                temperature_k = float(temperature_c) + 273.15
+                rows: list[dict[str, Any]] = []
+                for phase in eq_phases:
+                    e_value = jp.phase_property(
+                        "youngs_modulus", phase.phase, phase.site_fractions, temperature_k
+                    )
+                    nu_value = jp.phase_property(
+                        "poissons_ratio", phase.phase, phase.site_fractions, temperature_k
+                    )
+                    vm_value = jp.phase_property(
+                        "molar_volume", phase.phase, phase.site_fractions, temperature_k
+                    )
+                    rows.append(
+                        {
+                            "phase": phase.phase,
+                            "mole_fraction": phase.phase_fraction,
+                            "young_gpa": e_value.value,
+                            "poisson": nu_value.value,
+                            "molar_volume_m3_mol": vm_value.value,
+                        }
+                    )
+            st.session_state[prepare_state_key] = {
+                "signature": signature,
+                "database_key": database_key,
+                "temperature_k": temperature_k,
+                "rows": rows,
+                "removed_note": removed_note,
+            }
+        except Exception as error:
+            services.render_friendly_error(error, context="упругие свойства")
+    prepared = st.session_state.get(prepare_state_key)
+    if (
+        type(prepared) is not dict
+        or prepared.get("database_key") != database_key
+        or prepared.get("signature") != signature
+    ):
+        return
+    if prepared.get("removed_note"):
+        st.caption(str(prepared["removed_note"]))
+    rows = prepared["rows"]
+    phase_table = pd.DataFrame(
+        [
+            {
+                "Фаза": row["phase"],
+                "Доля, мольн. %": (
+                    "—"
+                    if row["mole_fraction"] is None
+                    else f'{100.0 * row["mole_fraction"]:.4f}'
+                ),
+                "E, ГПа": "—" if row["young_gpa"] is None else f'{row["young_gpa"]:.4g}',
+                "ν": "—" if row["poisson"] is None else f'{row["poisson"]:.4g}',
+                "Vm, м³/моль": (
+                    "—"
+                    if row["molar_volume_m3_mol"] is None
+                    else f'{row["molar_volume_m3_mol"]:.6g}'
+                ),
+            }
+            for row in rows
+        ]
+    )
+    st.dataframe(phase_table, width="stretch", hide_index=True, placeholder=EMPTY_CELL_TEXT)
+    st.caption(
+        "Vm — на формульную единицу таблиц (у фаз вроде M23C6 — на 29 атомов), "
+        "поэтому объёмная доля через Vm — приближение для многоатомных фаз."
+    )
+
+    usable = [
+        row
+        for row in rows
+        if row["young_gpa"] is not None
+        and row["poisson"] is not None
+        and row["molar_volume_m3_mol"] is not None
+        and row["mole_fraction"] is not None
+        and float(row["young_gpa"]) > 0.0
+        and 0.0 < float(row["poisson"]) < 0.5
+        and float(row["molar_volume_m3_mol"]) > 0.0
+    ]
+    missing_phases = [row["phase"] for row in rows if row not in usable]
+    if missing_phases:
+        st.warning(
+            "Для фаз без полных E/ν/Vm в таблицах свойств упругость не "
+            "считается: " + ", ".join(missing_phases) + "."
+        )
+    vrh_clicked = st.button(
+        "Рассчитать Voigt–Reuss–Hill",
+        type="primary",
+        key="jm_elastic_vrh_calculate",
+        disabled=not usable,
+    )
+    if vrh_clicked and usable:
+        try:
+            weight_sum = math.fsum(
+                float(row["mole_fraction"]) * float(row["molar_volume_m3_mol"])
+                for row in usable
+            )
+            phase_rows: list[dict[str, float | str]] = []
+            for row in usable:
+                e_gpa = float(row["young_gpa"])
+                nu = float(row["poisson"])
+                volume_fraction = (
+                    float(row["mole_fraction"]) * float(row["molar_volume_m3_mol"]) / weight_sum
+                )
+                shear_gpa = e_gpa / (2.0 * (1.0 + nu))
+                bulk_gpa = e_gpa / (3.0 * (1.0 - 2.0 * nu))
+                phase_rows.append(
+                    {
+                        "phase": row["phase"],
+                        "volume_fraction": volume_fraction,
+                        "bulk_gpa": bulk_gpa,
+                        "shear_gpa": shear_gpa,
+                    }
+                )
+            bounds_table, summary = vrh_homogenization(phase_rows)
+            st.session_state[vrh_state_key] = {
+                "database_key": database_key,
+                "signature": signature,
+                "bounds_table": bounds_table,
+                "summary": summary,
+            }
+        except Exception as error:
+            services.render_friendly_error(error, context="Voigt–Reuss–Hill")
+    vrh_state = st.session_state.get(vrh_state_key)
+    if (
+        type(vrh_state) is dict
+        and vrh_state.get("database_key") == database_key
+        and vrh_state.get("signature") == signature
+    ):
+        bounds_table = vrh_state["bounds_table"]
+        summary = vrh_state["summary"]
+        st.dataframe(bounds_table, width="stretch", hide_index=True, placeholder=EMPTY_CELL_TEXT)
+        metric_columns = st.columns(3)
+        metric_columns[0].metric("E Hill, ГПа", f'{summary["E_Hill_GPa"]:.3f}')
+        metric_columns[1].metric("G Hill, ГПа", f'{summary["G_Hill_GPa"]:.3f}')
+        metric_columns[2].metric("ν Hill", f'{summary["nu_Hill"]:.5f}')
+
+
 def plot_density_temperature(
     dataframe: pd.DataFrame,
     theme_type: str | None = None,
@@ -1689,6 +2183,7 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
     render_friendly_error = services.render_friendly_error
     SIDEBAR = sidebar
     SERVICES = services
+    is_jmatpro = jmatpro_report.is_jmatpro_database(database_key)
 
     st.subheader("Физические свойства и механизмы упрочнения")
     st.caption(
@@ -1731,6 +2226,19 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
     with physical_single_tab:
         if b4b_physical_context is None:
             st.error(PHYSICAL_BINDING_ERROR_TITLE)
+        elif is_jmatpro:
+            render_jmatpro_density_single(
+                b4b_physical_context,
+                database_key,
+                composition_text,
+                units,
+                balance,
+                float(pressure_pa),
+                float(definition["default_temperature"]),
+                physical_overrides,
+                sidebar=SIDEBAR,
+                services=SERVICES,
+            )
         else:
             render_b4b_density_single(
                 b4b_physical_context,
@@ -1767,6 +2275,18 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
     with elastic_properties_tab:
         if b4b_physical_context is None:
             st.error(PHYSICAL_BINDING_ERROR_TITLE)
+        elif is_jmatpro:
+            render_jmatpro_elastic_properties(
+                b4b_physical_context,
+                database_key,
+                composition_text,
+                units,
+                balance,
+                float(pressure_pa),
+                float(definition["default_temperature"]),
+                sidebar=SIDEBAR,
+                services=SERVICES,
+            )
         else:
             render_b4b2_elastic_properties(
                 b4b_physical_context,
@@ -1813,6 +2333,9 @@ def render_properties_tab(*, sidebar: SidebarContext, services: RunServices) -> 
         st.markdown("### Что покрывает физическая база")
         if b4b_physical_context is None:
             st.error(PHYSICAL_BINDING_ERROR_TITLE)
+        elif is_jmatpro:
+            render_jmatpro_physical_not_applicable(database_key, which="coverage")
+            render_jmatpro_physical_not_applicable(database_key, which="self_test")
         else:
             st.caption("Физическая база " + PHYSICAL_DATABASE_VERSION)
             with st.expander("Технические сведения", expanded=False):
