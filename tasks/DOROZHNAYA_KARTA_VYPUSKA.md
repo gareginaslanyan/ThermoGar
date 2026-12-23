@@ -389,3 +389,7 @@ FCC_A1 (сайт-доли): A Ni-7.5Al-8.5Cr → Al 5.43, Cr 8.86, Ni 85.71 ат
 - **30-В Ti/γ′γ″/DDC** (`81edcd05`, merge wave30-ti, docs 950036c8/65415722): интеграция с 30-Г — канон полной кривой 30-Г; дубли 30-В убраны (creep_curve/time_to_strain/константы), тесты 30-В переписаны на API 30-Г (33+5+1=39); сохранены `ti_strength`, `high_temperature_precipitate_strength`, `build_ti_strength_report`, `build_precipitate_strength_report`; `build_full_creep_curve_report` удалён как дубль `build_creep_report`. Исполнитель — merge30v; отчёт tasks/WAVE30_VG_INTEGR_OTCHET_RUKOVODITELU.md.
 - У мастера после всего: `test_jmatpro_flow` 26 + `test_jmatpro_creep` 39 + `test_tab_models` 26 + `version` 183 = **274 passed, 21 с**. Нагрузка 166 (30-А json + mcp module).
 - Остались: **30-Б** TTP M(C,N) (wave30-ttp, коммитов нет), **30-Е** jm_ni по умолчанию (wave30-ni, коммитов нет). Потом версия → выпуск → BL-81.
+
+### 23.12.2026 — Spec Kit подключён к разработке ThermoGar
+
+Владелец подключил Spec Kit 1.5.1 (github/spec-kit, DSH-интеграция): `.specify/` + `.dsh/skills/speckit-*`. Мастер закоммитил `.specify` и `.dsh/skills` в main и заполнил `.specify/memory/constitution.md` (v1.0.0, из tasks/RULES.md): 6 принципов (данные неизменны, ничего не удаляем, число с доказательством, ворота выпуска, слова экрана только после «да», волна = дерево+мастер-приёмка) + ограничения + workflow. С новых волн — spec → plan → tasks → implement (`specs/NNN-<slug>/`); отчёт руководителю остаётся.
