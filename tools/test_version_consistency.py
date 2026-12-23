@@ -131,7 +131,9 @@ def test_payload_list_is_complete() -> None:
     # Streamlit) — 162 -> 164.
     # 30-А: +configs/jmatpro_reaus/createin_driving.json (определение
     # ΔG_PA/ΔG_FAA из createIN 0x426f9e: адреса, сетка, формулы) — 164 -> 165.
-    assert len(payload) == 165, len(payload)
+    # 30-Д: +app/thermogar_mcp_server.py (MCP-сервер по stdio, точка запуска) — 164 -> 165.
+    # 30-А + 30-Д: 164 -> 166 (createin_driving.json + thermogar_mcp_server.py)
+    assert len(payload) == 166, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 
