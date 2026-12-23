@@ -1,0 +1,145 @@
+strain_calc — fcreep.exe, VA 0x404b06 (Ghidra 12.2, x86 cdecl). exe не запускался.
+
+0x404b06: PUSH EBP
+0x404b07: MOV EBP, ESP
+0x404b09: PUSH EBX
+0x404b0a: SUB ESP, 0x54
+0x404b0d: FLDZ
+0x404b0f: FST double ptr [EBP + -0x20]
+0x404b12: FSTP double ptr [EBP + -0x18]
+0x404b15: FLD double ptr [EBP + 0x10]      ; α
+0x404b18: FMUL double ptr [0x00448018]      ; × __dPSRatio (ISRatio=3.0, .data 0x448018)
+0x404b1e: FSTP double ptr [EBP + -0x10]     ; dVar2 = α·IS
+0x404b21: MOV EBX, 0x0
+0x404b26: TEST EBX, EBX
+0x404b28: JNZ 0x00404b36
+0x404b2a: FLD double ptr [EBP + 0x18]       ; t
+0x404b2d: FSUB double ptr [0x00449248]      ; − 1e-6 (0x449248)
+0x404b33: FSTP double ptr [EBP + 0x18]
+0x404b36: CMP EBX, 0x1
+0x404b39: JNZ 0x00404b47
+0x404b3b: FLD double ptr [EBP + 0x18]
+0x404b3e: FADD double ptr [0x00449248]      ; + 1e-6
+0x404b44: FSTP double ptr [EBP + 0x18]
+0x404b47: FLDZ
+0x404b49: FLD double ptr [EBP + 0x18]
+0x404b4c: FXCH
+0x404b4e: FUCOM
+0x404b50: FNSTSW AX
+0x404b52: FSTP ST1
+0x404b54: SAHF
+0x404b55: JBE 0x00404b5c
+0x404b57: FSTP double ptr [EBP + 0x18]      ; if t < 0 → t = 0
+0x404b5a: JMP 0x00404b5e
+0x404b5c: FSTP ST0
+0x404b5e: FLD double ptr [0x0044c0a0]       ; __e0 (0x44c0a0)
+0x404b64: FST double ptr [0x0044c050]       ; __strain = ε0
+0x404b6a: FLD1
+0x404b6c: FADDP
+0x404b6e: FSTP double ptr [ESP]
+0x404b71: CALL 0x00415f70                   ; log(ε0 + 1)
+0x404b76: FSTP double ptr [0x0044c078]
+0x404b7c: FLD double ptr [0x00449248]       ; 1e-6
+0x404b82: FDIVR double ptr [EBP + 0x10]     ; α / 1e-6
+0x404b85: FSTP double ptr [EBP + -0x28]
+0x404b88: FLD double ptr [EBP + -0x10]      ; α·IS
+0x404b8b: FSUB double ptr [EBP + 0x10]      ; − α
+0x404b8e: FDIV double ptr [EBP + 0x10]      ; / α = (IS−1)
+0x404b91: FSTP double ptr [EBP + -0x30]
+0x404b94: MOV EAX, 0xa0b5ed8d               ; младший dword −1e-6
+0x404b99: MOV EDX, 0x3eb0c6f7
+0x404b9e: XOR EDX, 0x80000000               ; старший dword −1e-6 (0xBEB0C6F7)
+0x404ba4: MOV dword ptr [EBP + -0x48], EAX
+0x404ba7: MOV dword ptr [EBP + -0x44], EDX
+0x404baa: FLD double ptr [EBP + -0x48]      ; −1e-6
+0x404bad: FMUL double ptr [EBP + 0x18]      ; × t
+0x404bb0: FSTP double ptr [ESP]
+0x404bb3: CALL 0x00415fb0                   ; exp(−t·1e−6)
+0x404bb8: FLD1
+0x404bba: FSUBR ST1, ST0                    ; 1 − exp(...)
+0x404bbc: FXCH
+0x404bbe: FMUL double ptr [EBP + -0x30]     ; × (IS−1)
+0x404bc1: FADDP                               ; 1 + (IS−1)(1−exp)
+0x404bc3: FSTP double ptr [ESP]
+0x404bc6: CALL 0x00415f70                   ; log(...)
+0x404bcb: FMUL double ptr [EBP + -0x28]     ; × α/1e-6 = α·τ
+0x404bce: FSTP double ptr [0x0044c058]      ; ε_primary
+0x404bd4: FLD1
+0x404bd6: FADD double ptr [0x0044c050]      ; 1 + ε0
+0x404bdc: FLD ST0
+0x404bde: FADD double ptr [0x0044c058]      ; + ε_p
+0x404be4: FDIVRP
+0x404be6: FSTP double ptr [ESP]
+0x404be9: CALL 0x00415f70                   ; log((1+ε0+ε_p)/(1+ε0))
+0x404bee: FSTP double ptr [0x0044c080]
+0x404bf4: FLD double ptr [EBP + 0x10]       ; α
+0x404bf7: FMUL double ptr [EBP + 0x18]      ; × t
+0x404bfa: FST double ptr [EBP + -0x38]      ; dVar1 = α·t
+0x404bfd: FSTP double ptr [0x0044c060]      ; ε_secondary
+0x404c03: FLD1
+0x404c05: FADD double ptr [0x0044c050]
+0x404c0b: FADD double ptr [0x0044c058]
+0x404c11: FLD ST0
+0x404c13: FADD double ptr [0x0044c060]
+0x404c19: FDIVRP
+0x404c1b: FSTP double ptr [ESP]
+0x404c1e: CALL 0x00415f70
+0x404c23: FSTP double ptr [0x0044c088]
+0x404c29: FLD double ptr [EBP + -0x38]      ; α·t
+0x404c2c: FSTP double ptr [EBP + -0x40]
+0x404c2f: FLD double ptr [EBP + 0x18]       ; t
+0x404c32: FMUL double ptr [0x00449240]      ; × 1.1 (0x449240)
+0x404c38: FDIV double ptr [EBP + 0x20]      ; / t_r
+0x404c3b: MOV dword ptr [ESP + 0x8], 0x4    ; степень 4
+0x404c43: FSTP double ptr [ESP]
+0x404c46: CALL 0x0044207c                   ; pow(1.1·t/t_r, 4)
+0x404c4b: FADD ST0, ST0                     ; × 2
+0x404c4d: FMUL double ptr [EBP + -0x40]     ; × α·t
+0x404c50: FSTP double ptr [0x0044c068]      ; ε_tertiary
+0x404c56: FLD1
+0x404c58: FADD double ptr [0x0044c050]
+0x404c5e: FADD double ptr [0x0044c058]
+0x404c64: FADD double ptr [0x0044c060]
+0x404c6a: FLD ST0
+0x404c6c: FADD double ptr [0x0044c068]
+0x404c72: FDIVRP
+0x404c74: FSTP double ptr [ESP]
+0x404c77: CALL 0x00415f70
+0x404c7c: FSTP double ptr [0x0044c090]
+0x404c82: FLD double ptr [0x0044c050]       ; ε0
+0x404c88: FADD double ptr [0x0044c058]      ; + ε_p
+0x404c8e: FADD double ptr [0x0044c060]      ; + ε_s
+0x404c94: FADD double ptr [0x0044c068]      ; + ε_t
+0x404c9a: FST double ptr [0x0044c070]       ; ε_total
+0x404ca0: FLD1
+0x404ca2: FADDP
+0x404ca4: FSTP double ptr [ESP]
+0x404ca7: CALL 0x00415f70                   ; ln(1+ε)
+0x404cac: FLD ST0
+0x404cae: FSTP double ptr [0x0044c098]
+0x404cb4: CMP EBX, 0x1
+0x404cb7: JNZ 0x00404ce1
+0x404cb9: FLD double ptr [EBP + -0x18]
+0x404cbc: FSUBR double ptr [0x0044c070]
+0x404cc2: FLD double ptr [0x00449248]       ; 1e-6
+0x404cc8: FDIV ST1, ST0
+0x404cca: FXCH
+0x404ccc: FSTP double ptr [0x0044c028]      ; __strain_rate
+0x404cd2: FLD double ptr [EBP + -0x20]
+0x404cd5: FSUBP ST2, ST0
+0x404cd7: FDIVP
+0x404cd9: FSTP double ptr [0x0044c030]      ; __strain_rate_true
+0x404cdf: JMP 0x00404cff
+0x404ce1: FSTP ST0
+0x404ce3: FLD double ptr [0x0044c070]
+0x404ce9: FSTP double ptr [EBP + -0x18]
+0x404cec: FLD double ptr [0x0044c098]
+0x404cf2: FSTP double ptr [EBP + -0x20]
+0x404cf5: INC EBX
+0x404cf6: CMP EBX, 0x1
+0x404cf9: JLE 0x00404b26
+0x404cff: MOV EAX, 0x0
+0x404d04: ADD ESP, 0x54
+0x404d07: POP EBX
+0x404d08: POP EBP
+0x404d09: RET

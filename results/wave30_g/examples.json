@@ -1,0 +1,18 @@
+{
+  "pure_fe": {
+    "rate_per_s": 2.2353585394542429e-10,
+    "rupture_seconds": 111270796.984795,
+    "rupture_hours": 30908.554717998613,
+    "initial_strain": 0.0006666666666666666,
+    "is_ratio": 3.0,
+    "strain_at_rupture": 0.0986184140891608,
+    "rate_at_rupture_per_s": 3.4963242915603824e-09
+  },
+  "316l_900c": {
+    "rate_per_s": 2.204122094244661e-08,
+    "rupture_hours": 556.4501945370966,
+    "initial_strain": 0.0007834483853319657,
+    "is_ratio": 3.0,
+    "strain_at_rupture": 0.19636459888505492
+  }
+}

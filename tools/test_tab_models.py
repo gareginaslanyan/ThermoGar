@@ -125,6 +125,30 @@ def test_creep_report_unsupported_structure():
     assert "HCP-ZR" in block["reason"]
 
 
+def test_creep_report_curve_present_and_monotonic():
+    block = report.build_creep_report(
+        {"FE": 100.0}, structure="FCC-FE", temperature_k=1000.0, sigma_mpa=100.0,
+        E_GPa=150.0, G_GPa=60.0, sfe_J_m2=0.05,
+    )
+    assert block["available"] is True
+    curve = block["curve"]
+    assert len(curve["time_h"]) == 101
+    assert curve["time_h"][0] == 0.0
+    assert len(curve["strain"]) == 101
+    assert all(a < b for a, b in zip(curve["strain"], curve["strain"][1:]))
+    # разложение по стадиям заполнено и сумма совпадает с полной деформацией
+    for i in range(101):
+        total = (curve["strain_primary"][i] + curve["strain_secondary"][i]
+                 + curve["strain_tertiary"][i])
+        assert curve["strain"][i] == pytest.approx(
+            block["values"]["initial_strain"] + total, rel=1e-12)
+    assert block["values"]["strain_at_rupture"] == pytest.approx(
+        curve["strain"][-1], rel=1e-9)
+    assert block["values"]["initial_strain"] == pytest.approx(100.0 / 150000.0, rel=1e-12)
+    assert block["values"]["is_ratio"] == 3.0
+    assert block["quality"]["curve"] == "данные"
+
+
 def test_creep_report_unknown_structure_raises():
     with pytest.raises(Exception):
         report.build_creep_report(
