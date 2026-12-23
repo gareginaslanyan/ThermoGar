@@ -33,6 +33,7 @@ import thermogar_jmatpro_models_report as mr
 import thermogar_jmatpro_inputs as ji
 import thermogar_jmatpro_creep as jcreep
 import thermogar_jmatpro_ttt as jttt
+import thermogar_jmatpro_ttp as jttp
 import thermogar_jmatpro_temper as jtemper
 import thermogar_jmatpro_coarsen as jcoarsen
 
@@ -175,6 +176,88 @@ def _render_ttt_block(
         st.markdown("**CCT: начало превращений**")
         st.dataframe(pd.DataFrame(cct_rows), width="stretch", hide_index=True,
                      placeholder=EMPTY_CELL_TEXT)
+        _render_quality(block)
+    elif isinstance(block, dict):
+        _show_unavailable(block)
+
+
+# ---------------------------------------------------------------------------
+# 1б. TTP M(C,N)
+# ---------------------------------------------------------------------------
+def _render_ttp_block(
+    composition_wt: dict[str, float], *, sidebar: SidebarContext, services: RunServices
+) -> None:
+    st.markdown("### Диаграмма TTP M(C,N) (аустенит)")
+    st.caption(
+        "Время до 0.1 % и 99 % выделения карбонитридов M(C,N) в аустените; "
+        "две модели — по границам зёрен и в матрице."
+    )
+    has_mcn = any(
+        str(p).upper() == "FCC_A1__M_C_N" for p in sidebar.db.phases)
+    if not mr.is_steel_composition(composition_wt):
+        st.info(
+            "Модель для аустенита с M(C,N): нужен состав с Fe и C или N. "
+            "Для текущего состава блок недоступен."
+        )
+        return
+    if not has_mcn:
+        st.info(
+            "В выбранной базе нет фазы M(C,N) — блок недоступен. "
+            "Выберите базу стали/нержавеющей стали."
+        )
+        return
+    austenitisation_c = st.number_input(
+        "Температура аустенитизации, °C", value=1100.0, step=10.0,
+        format="%.0f", key="models_ttp_aust",
+    )
+    state_key = "_thermogar_models_ttp"
+    if st.button("Рассчитать TTP M(C,N)", type="primary", key="models_ttp_calc"):
+        try:
+            with st.spinner("Равновесие и кривые TTP M(C,N)…"):
+                thermo = jttp.ttp_thermo_inputs_pycalphad(
+                    composition_wt, database=sidebar.db,
+                    start_temp_K=float(austenitisation_c) + 273.15,
+                    stop_temp_K=float(austenitisation_c) - 500.0, step_K=25.0,
+                )
+                block = mr.build_ttp_report(
+                    composition_wt,
+                    temperatures_K=thermo["temperatures_K"],
+                    veq=thermo["veq"],
+                    delta_gm_j_mol=thermo["delta_gm_j_mol"],
+                    delta_hm_j_mol=thermo["delta_hm_j_mol"],
+                    solution_temperature_k=float(austenitisation_c) + 273.15,
+                )
+            st.session_state[state_key] = block
+        except Exception as error:  # noqa: BLE001
+            services.render_friendly_error(error, context="TTP M(C,N)")
+    block = st.session_state.get(state_key)
+    if isinstance(block, dict) and block.get("available"):
+        for name, nose in block["noses"].items():
+            metric_columns = st.columns(2)
+            label = "по границам зёрен" if name == "M(C,N) GB" else "в матрице"
+            if nose is not None:
+                metric_columns[0].metric(
+                    f"Нос TTP ({label}), °C", f"{nose[0] - 273.15:.1f}")
+                metric_columns[1].metric(
+                    f"Время носа ({label}), с", f"{nose[1]:.4g}")
+            else:
+                metric_columns[0].metric(f"Нос TTP ({label}), °C", "—")
+                metric_columns[1].metric(f"Время носа ({label}), с", "—")
+        st.markdown("**Кривые TTP M(C,N) (доля от равновесного количества)**")
+        st.dataframe(
+            pd.DataFrame(
+                [{
+                    "T, °C": f'{row["T_K"] - 273.15:.1f}',
+                    "GB 0.1 %, с": mr.format_number(row["M(C,N) GB;t0"]),
+                    "GB 99 %, с": mr.format_number(row["M(C,N) GB;t1"]),
+                    "Матрица 0.1 %, с": mr.format_number(row["M(C,N) Matrix;t0"]),
+                    "Матрица 99 %, с": mr.format_number(row["M(C,N) Matrix;t1"]),
+                } for row in block["rows"]],
+                columns=["T, °C", "GB 0.1 %, с", "GB 99 %, с",
+                         "Матрица 0.1 %, с", "Матрица 99 %, с"],
+            ),
+            width="stretch", hide_index=True, placeholder=EMPTY_CELL_TEXT,
+        )
         _render_quality(block)
     elif isinstance(block, dict):
         _show_unavailable(block)
@@ -564,12 +647,15 @@ def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None
             error, context="модели", title="Состав для моделей не принят.")
         return
 
-    (ttt_tab, creep_tab, flow_tab, temper_tab, reaus_tab, sfe_tab) = st.tabs(
-        ["TTT/CCT", "Ползучесть", "Кривая течения", "Отпуск",
+    (ttt_tab, ttp_tab, creep_tab, flow_tab, temper_tab, reaus_tab,
+     sfe_tab) = st.tabs(
+        ["TTT/CCT", "TTP M(C,N)", "Ползучесть", "Кривая течения", "Отпуск",
          "Реаустенитизация", "SFE, укрупнение и усталость"]
     )
     with ttt_tab:
         _render_ttt_block(composition_wt, sidebar=sidebar, services=services)
+    with ttp_tab:
+        _render_ttp_block(composition_wt, sidebar=sidebar, services=services)
     with creep_tab:
         _render_creep_block(composition_wt, sidebar=sidebar, services=services)
     with flow_tab:

@@ -1,0 +1,33 @@
+{
+ "schema": "thermogar-jmatpro-ttp-manifest-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/ttpconfig.def, configs/diffusion.def, ttpcn.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). The constants are transcribed from static analysis of ttpcn.exe (REA 6.9.0 + Ghidra 12.2); the executable was not run.",
+ "source_directory": "D:\\JMatPro7",
+ "files": [
+  {
+   "name": "ttp_model.json",
+   "bytes": 5557,
+   "sha256": "1ad7f21d55489f9becc835cf894313ca859326d3d865d3a27cbfbcb049aa7303"
+  }
+ ],
+ "binary_ttpcn": {
+  "file": "ttpcn.exe",
+  "bytes": 2554659,
+  "sha256": "10c427c82b085f6a76cfcf3802065e7bf3c377fc3dced94bc3e44e9cb96ae6a7"
+ },
+ "parameter_source": {
+  "file": "configs/jmatpro_ttt/ttpconfig.json",
+  "sha256": "46cba7a9c25ad98be6551d4276a5e85207c2fc76d31c55ed9bc318bf07ba8c2d",
+  "bytes": 8033,
+  "note": "n, Nv, theta, k, alpha, L0, DG of the two M(C,N) models and phase-level IFE are loaded unchanged from configs/jmatpro_ttt/ttpconfig.json (wave 27-G export of ttpconfig.def)."
+ },
+ "diffusion_source": {
+  "file": "configs/jmatpro_creep/diffusion.json",
+  "note": "D0/Q pairs of diffusion.def are loaded from the wave 27-V diffusion.json export."
+ },
+ "counts": {
+  "constants": 17,
+  "formulas": 11,
+  "function_addresses": 18
+ },
+ "notes_ru": "Транскрипт констант и формул ttpcn.exe (TTP M(C,N)) с адресами. Параметры моделей — в configs/jmatpro_ttt/ttpconfig.json (27-Г). IFE и DG-флаг в ttpcn.exe не используются (зафиксировано в ttp_model.json.formulas.not_used)."
+}

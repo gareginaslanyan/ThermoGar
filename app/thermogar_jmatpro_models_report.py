@@ -67,6 +67,11 @@ from thermogar_jmatpro_ttt import (
     calculate_ttt,
     martensite_start_C,
 )
+from thermogar_jmatpro_ttp import (
+    DEFAULT_DIFFUSION_STRUCTURE,
+    ttp_curve,
+    ttp_models,
+)
 
 QUALITY_DATA = "данные"
 QUALITY_ESTIMATE = "оценка"
@@ -146,6 +151,12 @@ QUALITY_LABELS: dict[str, str] = {
     "Ms": "Ms", "Bs": "Bs",
     "TFs": "Начало феррита", "TPs": "Начало перлита",
     "times": "Времена превращений",
+    "ttp_times": "Времена TTP M(C,N)",
+    "ttp_veq": "Равновесная доля M(C,N)",
+    "ttp_dg": "Движущая сила ΔGm",
+    "ttp_hm": "Энтальпия ΔHm",
+    "ttp_diff": "Диффузия в аустените",
+    "ttp_tst": "Температура растворения",
     "rate": "Скорость ε̇", "rupture": "Время t_r",
     "E": "Модуль Юнга E", "G": "Модуль сдвига G", "nu": "Коэффициент Пуассона ν",
     "sfe": "Энергия дефектов упаковки",
@@ -298,6 +309,114 @@ def build_ttt_report(
         "note": (
             "Начало феррита и перлита — оценка по термодинамической базе; "
             "размер зерна — параметр модели, не номер ASTM."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 1б. TTP M(C,N)
+# ---------------------------------------------------------------------------
+def build_ttp_report(
+    composition: Mapping[str, float],
+    *,
+    temperatures_K: Sequence[float],
+    veq: Sequence[float],
+    delta_gm_j_mol: Sequence[float],
+    delta_hm_j_mol: Sequence[float],
+    solution_temperature_k: float | None = None,
+    structure: str = DEFAULT_DIFFUSION_STRUCTURE,
+    fractions: Sequence[float] = (0.001, 0.999),
+    dnr_ratio: float | None = None,
+    data_dir: str | None = None,
+) -> dict[str, Any]:
+    """TTP M(C,N) в аустените по ``ttpcn.exe`` (две модели: GB и Matrix).
+
+    ``temperatures_K/veq/delta_gm_j_mol/delta_hm_j_mol`` — таблицы «T Veq DG
+    HM» (у JMatPro их считает закрытый ``createIN``; здесь — pycalphad-адаптер
+    ``ttp_thermo_inputs_pycalphad``, качество «оценка»).  ``fractions`` — X,
+    доли от равновесного количества; по умолчанию 0.001/0.999 (0.1 %/99 %).
+    Нестальной состав (нет Fe и C или N) → ``available=False``.
+    """
+    comp = {str(k).strip().upper(): float(v) for k, v in composition.items()}
+    if comp.get("FE", 0.0) <= 0.0 or not (
+            comp.get("C", 0.0) > 0.0 or comp.get("N", 0.0) > 0.0):
+        return {
+            "available": False,
+            "reason": (
+                "Модель для аустенита с M(C,N): нужен состав с Fe и C или N "
+                "(мас.%)."
+            ),
+            "quality": {}, "sources": {}, "values": {}, "note": "",
+        }
+    models = ttp_models(data_dir=data_dir)
+    curves: dict[str, Any] = {}
+    for name, model in models.items():
+        curves[name] = ttp_curve(
+            model, temperatures_K=temperatures_K, veq=veq,
+            delta_gm_j_mol=delta_gm_j_mol, delta_hm_j_mol=delta_hm_j_mol,
+            structure=structure, composition=comp, fractions=fractions,
+            solution_temperature_k=solution_temperature_k,
+            dnr_ratio=dnr_ratio, data_dir=data_dir,
+        )
+    if not any(
+            any(t >= 0.0 for t in point.times.values())
+            for curve in curves.values() for point in curve.points):
+        return {
+            "available": False,
+            "reason": (
+                "Термодинамическая база не дала физичного M(C,N) "
+                "(все точки пустые) — кривые TTP не построены. "
+                "Проверьте состав (C/N и Nb/Ti/V) или базу."
+            ),
+            "quality": {}, "sources": {}, "values": {}, "note": "",
+        }
+    # Носы по доле 0 (первой доле X).
+    first_fraction = f"{float(fractions[0]):g}"
+    noses = {}
+    for name, curve in curves.items():
+        nose = curve.nose(first_fraction)
+        noses[name] = None if nose is None else list(nose)
+    rows: list[dict[str, Any]] = []
+    for index, t_k in enumerate(temperatures_K):
+        row: dict[str, Any] = {"T_K": float(t_k)}
+        for name, curve in curves.items():
+            point = curve.points[index]
+            row[f"{name};t0"] = point.time(first_fraction)
+            row[f"{name};t1"] = point.time(f"{float(fractions[-1]):g}")
+        rows.append(row)
+    return {
+        "available": True,
+        "reason": None,
+        "quality": _quality({
+            "ttp_times": QUALITY_DATA,
+            "ttp_veq": QUALITY_ESTIMATE,
+            "ttp_dg": QUALITY_ESTIMATE,
+            "ttp_hm": QUALITY_ESTIMATE,
+            "ttp_diff": QUALITY_DATA,
+            "ttp_tst": QUALITY_ESTIMATE,
+        }),
+        "sources": {
+            "ttp_times": "Кинетика TTP M(C,N) (модель производителя)",
+            "ttp_veq": "Равновесная доля M(C,N) (оценка по термодинамической базе)",
+            "ttp_dg": "Движущая сила ΔGm (оценка по термодинамической базе)",
+            "ttp_hm": "Энтальпия выделения ΔHm (оценка по термодинамической базе)",
+            "ttp_diff": "Диффузия в аустените (данные производителя)",
+            "ttp_tst": "Температура растворения (оценка по термодинамической базе)",
+        },
+        "values": {
+            "structure": structure,
+            "fractions": tuple(float(f) for f in fractions),
+            "solution_temperature_k": solution_temperature_k,
+            "dnr_ratio": curves["M(C,N) GB"].diagnostics["dnr_ratio"],
+        },
+        "noses": noses,
+        "curves": {name: curve for name, curve in curves.items()},
+        "rows": rows,
+        "note": (
+            "Равновесная доля, движущая сила и энтальпия M(C,N) — оценка по "
+            "термодинамической базе (закрытый расчёт производителя не "
+            "восстановлен). Время — до доли от равновесного количества "
+            "M(C,N): 0.1 % и 99 %."
         ),
     }
 
@@ -739,7 +858,7 @@ __all__ = [
     "SOURCES", "SFE_NOTE",
     "format_number", "is_steel_composition", "resolve_structure",
     "coarsen_alloy_name", "MatrixProperties", "CoffinMansonParameters",
-    "build_ttt_report", "build_creep_report", "build_flow_report",
+    "build_ttt_report", "build_ttp_report", "build_creep_report", "build_flow_report",
     "build_temper_report", "build_reaus_report",
     "sfe_summary", "build_coarsen_report", "build_fatigue_report",
 ]
