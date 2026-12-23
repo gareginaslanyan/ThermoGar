@@ -1,0 +1,31 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w30b
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 22 items
+
+tools/test_jmatpro_ttp.py::test_ttp_model_constants_file PASSED          [  4%]
+tools/test_jmatpro_ttp.py::test_manifest_ttp PASSED                      [  9%]
+tools/test_jmatpro_ttp.py::test_ttpconfig_models PASSED                  [ 13%]
+tools/test_jmatpro_ttp.py::test_diffusion_averages_match_creep_module PASSED [ 18%]
+tools/test_jmatpro_ttp.py::test_diffusion_no_data_raises PASSED          [ 22%]
+tools/test_jmatpro_ttp.py::test_diffusion_grows_with_temperature PASSED  [ 27%]
+tools/test_jmatpro_ttp.py::test_wetting_factor PASSED                    [ 31%]
+tools/test_jmatpro_ttp.py::test_nucleation_energy_factor PASSED          [ 36%]
+tools/test_jmatpro_ttp.py::test_nr_ratio PASSED                          [ 40%]
+tools/test_jmatpro_ttp.py::test_nucleation_rate_control_number PASSED    [ 45%]
+tools/test_jmatpro_ttp.py::test_growth_rate_control_number PASSED        [ 50%]
+tools/test_jmatpro_ttp.py::test_rate_constants_getng PASSED              [ 54%]
+tools/test_jmatpro_ttp.py::test_time_to_fraction_continuous_regime PASSED [ 59%]
+tools/test_jmatpro_ttp.py::test_time_to_fraction_saturation_regime PASSED [ 63%]
+tools/test_jmatpro_ttp.py::test_time_to_fraction_holes PASSED            [ 68%]
+tools/test_jmatpro_ttp.py::test_nucleation_rate_rejects_zero_dg PASSED   [ 72%]
+tools/test_jmatpro_ttp.py::test_ttp_curve_guards PASSED                  [ 77%]
+tools/test_jmatpro_ttp.py::test_ttp_curve_c_shape PASSED                 [ 81%]
+tools/test_jmatpro_ttp.py::test_ttp_curve_matrix_faster_than_gb PASSED   [ 86%]
+tools/test_jmatpro_ttp.py::test_ttp_curve_invalid_n_rejected PASSED      [ 90%]
+tools/test_jmatpro_ttp.py::test_ttp_curve_invalid_tables_rejected PASSED [ 95%]
+tools/test_jmatpro_ttp.py::test_ttp_curve_requires_composition_for_dnr PASSED [100%]
+
+============================= 22 passed in 0.34s ==============================

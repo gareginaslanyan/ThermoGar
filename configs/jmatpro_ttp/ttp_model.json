@@ -1,0 +1,72 @@
+{
+ "schema": "thermogar-jmatpro-ttp-model-1",
+ "attribution": "JMatPro 7, Sente Software Ltd. (configs/ttpconfig.def, configs/diffusion.def, ttpcn.exe). The right holder allowed use of the data in ThermoGar with attribution in the user guide (JMatPro Reverse, PERENOS_FUNKCIONALA.md, section 3). Constants are transcribed from static analysis of ttpcn.exe (REA 6.9.0 + Ghidra 12.2; the executable was not run).",
+ "source": {
+  "file": "ttpcn.exe",
+  "bytes": 2554659,
+  "sha256": "10c427c82b085f6a76cfcf3802065e7bf3c377fc3dced94bc3e44e9cb96ae6a7",
+  "path": "D:\\JMatPro7\\ttpcn.exe",
+  "format": "PE32 x86 MinGW",
+  "note": "In _main (0x43b9ee) there is an hp(argv[1]) license check; the executable was not run."
+ },
+ "constants": {
+  "gas_constant_J_mol_K": {"value": 8.3144, "address": "0x50d6f0", "unit": "J/(mol*K)"},
+  "gas_constant_negative": {"value": -8.3144, "address": "0x50d6e0", "unit": "J/(mol*K)"},
+  "a0_m": {"value": 3.515e-10, "address": "0x50d6e8", "unit": "m", "note": "atomic spacing in the nucleation prefactor"},
+  "pi": {"value": 3.1415926, "address": "0x50d6a0"},
+  "sixteen_pi": {"value": 50.26544, "address": "0x50d6c8", "note": "16*pi, divided by 3.0 (0x50d6b0) in nucCalc"},
+  "k_min": {"value": 1.0e-60, "address": "0x50d5a8", "note": "TTTCalc guard: K <= 1e-60 -> HOLE"},
+  "hole": {"value": -1.0, "address": "0x50d5a0", "note": "no precipitation at this T"},
+  "tst_tolerance_K": {"value": 1.0, "note": "TTTCalc guard: |T - Tst| < 1 K -> HOLE"},
+  "nr_ratio_constant": {"value": 50.0, "address": "0x505048", "note": "createIN: dNrRatio = 50*(x_V + x_Ti + x_Nb)"},
+  "nr_ratio_elements": {"value": ["V", "Ti", "Nb"], "addresses": ["0x50db2c", "0x50db2e", "0x50db31"]},
+  "nr_ratio_floor": {"value": 1.0e-12, "note": "createIN: dNrRatio < 1e-12 -> 1.0"},
+  "n00_prefactor": {"value": 0.5, "note": "createIN: N00 = 0.5*rho^1.5*dNvConstant (printed only)"},
+  "dnv_constant_multiplier": {"value": 5.0, "address": "0x505050"},
+  "taylor_factor_M0": {"value": 3.1, "address": "0x505020", "note": "getDisDensity"},
+  "burgers_vector_b0_m": {"value": 2.48e-10, "address": "0x505018", "note": "getDisDensity"},
+  "pipe_diffusion_delta_Q": {"value": 63000.0, "address": "0x50a1b8", "note": "diffCalc0 pipe branch: Q - 63000; inactive by default"},
+  "reference_strain_rate_1_per_s": {"value": 3.33e-5, "address": "0x505030"}
+ },
+ "formulas": {
+  "diffusion": "D0_avg = sum(x_i*D0_i)/sum(x_i), Q_avg = sum(x_i*Q_i)/sum(x_i) over elements with D0>0 and Q>0 (diffCalc0 0x4037be; keys 'Diff-<El>,D0' / 'Diff-<El>,Q' of diffusion.def); D(T) = D0_avg*exp(-Q_avg/(R*T)) [0x515098]. Pipe branch (flags only): Q-63000 and D += (D0_avg/DRatio-A)*exp(-(Q_avg-63000)/(2*R*T)).",
+  "wetting_factor": "f(theta) = (2 - 3*cos(theta) + cos(theta)^3)/4; theta_rad = theta*pi/180 (nucCalc 0x43862e; arrays 0x515344, 0x515338)",
+  "energy_factor": "E = f(theta)*(16*pi/3)*alpha^3 (nucCalc: (50.26544/3)*alpha^3 at 0x439cd3-0x439d18, multiplied by f(theta) in dNucCalc 0x43af16-0x43af20)",
+  "Y": "Y(T) = E * deltaHm(T)^3 / deltaGm(T)^2 (nucCalc inner loop 0x43a585-0x43a5ec, array 0x5152c0)",
+  "nucleation_rate": "Nr(T) = Nv*D(T)*exp(-Y/(R*T))/a0^2*dNrRatio (nucCalc inner loop 0x43a653-0x43a730, array 0x5152cc; dNucCalc 0x43a968 for the CCT path: D0_avg*exp(-Q_avg/(R*T))*exp(-Y/(R*T))/a0^2*dNrRatio)",
+  "growth_rate": "Gr(T) = k*D(T)*deltaGm(T)/(R*T) (growthCalc 0x437bce; dGrowthCalc 0x437df2)",
+  "rate_constants": "K1 = Nr*Gr^(n-1)*L0^(4-n)/n; K2 = Nv*Gr^(n-1)*L0^(4-n) (GetNG 0x43397a)",
+  "time": "t(X,T) = (-ln(1-X)/K1)^(1/n); if Nr*t > n*Nv then t = (-ln(1-X)/K2)^(1/(n-1)) (TTTCalc 0x43448e, revN 0x433c20 = 1/x)",
+  "fraction": "X = percentage/(100*MF*Veq(T)); MF = matrix molar fraction (TTTCalc 0x434cc0-0x434cc8)",
+  "guards": "|T-Tst| < 1 K -> HOLE (0x434d14-0x434d27); Veq == 0 -> HOLE (0x434d53-0x434d62); K1 <= 1e-60 -> HOLE (0x434f6e-0x434f8e); X >= 1 -> HOLE (0x434f7b-0x434f8c); HOLE = -1.0",
+  "dnr_ratio": "dNrRatio = 50*(x_V + x_Ti + x_Nb); if < 1e-12 -> 1.0 (createIN 0x44038e, 0x441505-0x44161a)",
+  "not_used": "IFE (phase level of ttpconfig.def) and the DG flag of the model are read into arrays (0x5152d8) but are NOT used by TTTCalc/GetNG — discrepancy with the ttpconfig.def comments. nCalc (phase level) is a counter only."
+ },
+ "function_addresses": {
+  "_main": "0x43b9ee",
+  "createIN": "0x44038e",
+  "readGUI": "0x43f66e",
+  "readTTTIn": "0x43be0e",
+  "diffCalc": "0x4031ae/0x4032ea",
+  "diffCalc0": "0x4037be",
+  "getDisDensity": "0x42cf6e/0x42cfb2",
+  "nucCalc": "0x43862e",
+  "growthCalc": "0x437bce",
+  "dNucCalc": "0x43a968",
+  "dGrowthCalc": "0x437df2",
+  "GetNG": "0x43397a",
+  "revN": "0x433c20",
+  "TTTCalc": "0x43448e",
+  "CCTCalc": "0x42ee0e",
+  "findPhaseBoundary": "0x417f8e",
+  "getKineticParams": "0x4188fe",
+  "eqcalc": "0x454dce"
+ },
+ "input_output": {
+  "in_files": ["configs/ttpconfig.def", "configs/diffusion.def", "temp/GUI.dat", "temp/ttp_mcn.in"],
+  "ttp_mcn_in_columns": "T Veq DG HM (header string 0x50dc9c); plus per-phase Tst and 'Saturation nucleation density = N0' (N0 is printed only, not used in the kinetics — the config Nv is used)",
+  "out_files": ["temp/dg.out (T = %-8.3f DG = %-8.1f, 0x50e22d)", "TTP table with Time_unit = s/min/h"],
+  "temp_step_K": 10
+ },
+ "notes": "The thermodynamic columns Veq/DG/HM are produced by the closed JMatPro code (createIN/getKineticParams); ThermoGar substitutes pycalphad (ttp_thermo_inputs_pycalphad, quality 'estimate'). The formulas above were verified by static analysis of ttpcn.exe; the executable was not run (hp license check)."
+}

@@ -1,0 +1,33 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- D:\Pets\ThermoGar\.venv-windows\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Pets\ThermoGar-w30b
+plugins: anyio-4.15.1, cov-7.1.0, timeout-2.4.0
+collecting ... collected 24 items
+
+tools/test_tab_models.py::test_ttt_report_steel_5140 PASSED              [  4%]
+tools/test_tab_models.py::test_ttt_report_not_steel_unavailable PASSED   [  8%]
+tools/test_tab_models.py::test_ttt_report_requires_veq PASSED            [ 12%]
+tools/test_tab_models.py::test_ttp_report_available PASSED               [ 16%]
+tools/test_tab_models.py::test_ttp_report_not_steel_unavailable PASSED   [ 20%]
+tools/test_tab_models.py::test_ttp_report_all_holes_unavailable PASSED   [ 25%]
+tools/test_tab_models.py::test_creep_report_fcc_control_numbers PASSED   [ 29%]
+tools/test_tab_models.py::test_creep_report_unsupported_structure PASSED [ 33%]
+tools/test_tab_models.py::test_creep_report_unknown_structure_raises PASSED [ 37%]
+tools/test_tab_models.py::test_flow_report_ddg_ddc_and_mechanism PASSED  [ 41%]
+tools/test_tab_models.py::test_flow_report_strain_monotonic PASSED       [ 45%]
+tools/test_tab_models.py::test_temper_report_5140_control_numbers PASSED [ 50%]
+tools/test_tab_models.py::test_temper_no_cementite_raises PASSED         [ 54%]
+tools/test_tab_models.py::test_reaus_report_equilibrium_only PASSED      [ 58%]
+tools/test_tab_models.py::test_reaus_report_kinetic_with_driving_forces PASSED [ 62%]
+tools/test_tab_models.py::test_reaus_report_partial_driving_forces_raise PASSED [ 66%]
+tools/test_tab_models.py::test_sfe_summary_is_estimate PASSED            [ 70%]
+tools/test_tab_models.py::test_coarsen_report_lsw_control_numbers PASSED [ 75%]
+tools/test_tab_models.py::test_fatigue_report_life_and_quality PASSED    [ 79%]
+tools/test_tab_models.py::test_fatigue_invalid_b_raises PASSED           [ 83%]
+tools/test_tab_models.py::test_format_number_dash PASSED                 [ 87%]
+tools/test_tab_models.py::test_is_steel_composition PASSED               [ 91%]
+tools/test_tab_models.py::test_all_quality_labels_are_data_or_estimate PASSED [ 95%]
+tools/test_tab_models.py::test_alloy_presets_resolve_to_creep_structure PASSED [100%]
+
+============================= 24 passed in 19.73s =============================

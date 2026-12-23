@@ -129,11 +129,12 @@ def test_payload_list_is_complete() -> None:
     # 28-В: +app/thermogar_jmatpro_models_report.py (слой честных чисел шести
     # блоков вкладки «Модели») и +app/thermogar_tab_models.py (вкладка
     # Streamlit) — 162 -> 164.
-    # 30-А: +configs/jmatpro_reaus/createin_driving.json (определение
-    # ΔG_PA/ΔG_FAA из createIN 0x426f9e: адреса, сетка, формулы) — 164 -> 165.
-    # 30-Д: +app/thermogar_mcp_server.py (MCP-сервер по stdio, точка запуска) — 164 -> 165.
-    # 30-А + 30-Д: 164 -> 166 (createin_driving.json + thermogar_mcp_server.py)
-    assert len(payload) == 166, len(payload)
+    # 30-А: +configs/jmatpro_reaus/createin_driving.json — 164 -> 165.
+    # 30-Д: +app/thermogar_mcp_server.py — 164 -> 165.
+    # 30-А + 30-Д: 164 -> 166 (createin_driving.json + thermogar_mcp_server.py).
+    # 30-Б: +app/thermogar_jmatpro_ttp.py и два JSON configs/jmatpro_ttp/ — 164 -> 167.
+    # Слияние 30-А + 30-Д + 30-Б: 166 + 3 = 169.
+    assert len(payload) == 169, len(payload)
     missing = [name for name in checked_files() if not (ROOT / name).is_file()]
     assert not missing, missing
 

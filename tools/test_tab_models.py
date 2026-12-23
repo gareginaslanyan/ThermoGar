@@ -99,6 +99,63 @@ def test_ttt_report_requires_veq():
 
 
 # ---------------------------------------------------------------------------
+# 1б. TTP M(C,N)
+# ---------------------------------------------------------------------------
+def ttp_thermo_fixture() -> dict:
+    """Синтетические таблицы «T Veq DG HM» M(C,N) (демо-вход 30-Б)."""
+    temps = [1300.0 - 25.0 * i for i in range(17)]
+    veq = [0.0 if t >= 1200.0 else min(0.01 * (1200.0 - t) / 30.0 + 0.002, 0.02)
+           for t in temps]
+    dg = [0.0 if t >= 1200.0 else 8000.0 * (1200.0 - t) / 300.0 for t in temps]
+    hm = [0.0 if t >= 1200.0 else 30000.0 for t in temps]
+    return {"temperatures_K": temps, "veq": veq,
+            "delta_gm_j_mol": dg, "delta_hm_j_mol": hm}
+
+
+def test_ttp_report_available():
+    comp = {"FE": 67.0, "CR": 18.0, "NI": 12.0, "MN": 1.5, "MO": 0.5,
+            "SI": 0.5, "C": 0.08, "N": 0.02, "NB": 0.4}
+    block = report.build_ttp_report(comp, solution_temperature_k=1300.0,
+                                    **ttp_thermo_fixture())
+    assert block["available"] is True
+    # Обе модели дали носы по доле 0.001.
+    for name in ("M(C,N) GB", "M(C,N) Matrix"):
+        nose = block["noses"][name]
+        assert nose is not None
+        assert nose[0] > 0.0 and nose[1] > 0.0
+    # Строки кривых: время 0.001 и 0.999 для обеих моделей.
+    assert len(block["rows"]) == 17
+    first_active = next(r for r in block["rows"]
+                        if r["M(C,N) GB;t0"] > 0.0)
+    assert first_active["M(C,N) GB;t1"] > first_active["M(C,N) GB;t0"]
+    # Качество: кинетика и диффузия — данные, термодинамика — оценка.
+    assert block["quality"]["ttp_times"] == "данные"
+    assert block["quality"]["ttp_veq"] == "оценка"
+    assert block["quality"]["ttp_diff"] == "данные"
+    assert block["sources"]["ttp_times"]
+
+
+def test_ttp_report_not_steel_unavailable():
+    block = report.build_ttp_report({"NI": 100.0}, **ttp_thermo_fixture())
+    assert block["available"] is False
+    assert "Fe" in block["reason"]
+
+
+def test_ttp_report_all_holes_unavailable():
+    """Без физичного M(C,N) (все точки пустые) — честный недоступный блок."""
+    thermo = ttp_thermo_fixture()
+    block = report.build_ttp_report(
+        {"FE": 99.0, "C": 0.5, "MN": 0.5},  # без Nb/Ti/V и без N
+        temperatures_K=thermo["temperatures_K"],
+        veq=[0.0] * len(thermo["temperatures_K"]),
+        delta_gm_j_mol=[0.0] * len(thermo["temperatures_K"]),
+        delta_hm_j_mol=[0.0] * len(thermo["temperatures_K"]),
+    )
+    assert block["available"] is False
+    assert "не дала физичного M(C,N)" in block["reason"]
+
+
+# ---------------------------------------------------------------------------
 # 2. Ползучесть
 # ---------------------------------------------------------------------------
 def test_creep_report_fcc_control_numbers():
