@@ -515,3 +515,27 @@ def test_new_report_blocks_quality_labels_are_data_or_estimate():
         for label in block["quality"].values():
             assert label in ("данные", "оценка")
         assert block["sources"], "sources не заполнены"
+
+# 30-Е: база по умолчанию — JMatPro, поэтому вкладка «Модели» доступна сразу
+# ---------------------------------------------------------------------------
+def test_default_database_is_jmatpro_and_models_tab_is_available():
+    """Новый сеанс открывается на jm_ni; «Модели» — только для баз JMatPro.
+
+    До 30-Е новым сеансом была mc_fe, и вкладка «Модели» показывала отказ
+    «Для этой базы данных моделей нет». Теперь база по умолчанию — jm_ni,
+    то есть модели ДОЛЖНЫ быть доступны без выбора другой базы.
+    """
+    from thermogar_app_texts import DATABASE_DEFINITIONS, DEFAULT_DATABASE_KEY
+    from thermogar_jmatpro_report import is_jmatpro_database
+
+    assert DEFAULT_DATABASE_KEY == "jm_ni"
+    assert DEFAULT_DATABASE_KEY in DATABASE_DEFINITIONS
+    assert is_jmatpro_database(DEFAULT_DATABASE_KEY) is True
+    # У моделей есть никелевое семейство: по умолчанию не steel-only.
+    assert "Nickel Based Superalloy" in report.ALLOY_PRESETS
+    creep = report.build_creep_report(
+        {"NI": 100.0}, structure="FCC-NI", temperature_k=1000.0,
+        sigma_mpa=100.0, E_GPa=150.0, G_GPa=60.0, sfe_J_m2=0.05,
+    )
+    assert creep["available"] is True, creep.get("reason")
+    assert creep["values"]["rate_per_s"] > 0.0

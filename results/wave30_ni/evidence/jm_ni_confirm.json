@@ -1,0 +1,84 @@
+{
+  "state_root": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg30ni_probe_szdd7kd1",
+  "steps": {
+    "physical_scan_calculate": {
+      "elapsed_s": 108.2,
+      "exception": [],
+      "errors": [
+        "Для выбранных элементов в базе нет фазы с полным набором параметров подвижности.",
+        "Состав не принят.\n\nУкажите хотя бы одну добавку."
+      ],
+      "warnings_count": 13,
+      "result_key_present": true,
+      "result_dict_keys": [
+        "binding_digest",
+        "database_key",
+        "engine_note",
+        "envelope_digest",
+        "figure",
+        "physical_overrides",
+        "projections",
+        "receipt_digest",
+        "request_digest"
+      ],
+      "projection_count": 29,
+      "first_projection_keys": [
+        "alloy_density_g_cm3",
+        "alloy_density_kg_m3",
+        "direct_mole_pct",
+        "inherited_mole_pct",
+        "mass_coverage_pct",
+        "missing_rows",
+        "mole_coverage_pct",
+        "phase_rows",
+        "physical_database_sha256",
+        "physical_database_version",
+        "quality_label",
+        "temperature_k",
+        "warnings"
+      ],
+      "first_density": 8714.46682881667,
+      "first_coverage_pct": 100.0
+    },
+    "jmatpro_props_calculate": {
+      "elapsed_s": 16.8,
+      "exception": [],
+      "errors": [
+        "Для выбранных элементов в базе нет фазы с полным набором параметров подвижности.",
+        "Состав не принят.\n\nУкажите хотя бы одну добавку."
+      ],
+      "warnings_count": 13,
+      "result_key_present": true,
+      "result_dict_keys": [
+        "database_key",
+        "phase_mode",
+        "removed_note",
+        "report",
+        "run_note",
+        "signature"
+      ]
+    },
+    "physical_single_calculate": {
+      "elapsed_s": 5.9,
+      "exception": [],
+      "errors": [
+        "ThermoGar не завершил расчёт.\n\nПроверьте состав, диапазон и набор фаз. Если ошибка повторяется, скачайте технический отчёт ниже.",
+        "Для выбранных элементов в базе нет фазы с полным набором параметров подвижности.",
+        "Состав не принят.\n\nУкажите хотя бы одну добавку."
+      ],
+      "warnings_count": 13,
+      "result_key_present": false
+    }
+  },
+  "fresh": {
+    "elapsed_s": 237.3,
+    "key": "jm_ni",
+    "exception": [],
+    "errors": [
+      "Для выбранных элементов в базе нет фазы с полным набором параметров подвижности.",
+      "Состав не принят.\n\nУкажите хотя бы одну добавку."
+    ],
+    "keys_count": 215
+  },
+  "finished": true
+}

@@ -39,6 +39,7 @@ from thermogar_workspace import (  # noqa: E402
     validate_widget_state,
 )
 from thermogar_release_policy import RELEASE_DATABASE_LABELS  # noqa: E402
+from thermogar_app_texts import DEFAULT_DATABASE_KEY  # noqa: E402
 
 
 # Compositions and temperatures of the release test matrix.
@@ -190,6 +191,11 @@ FOREIGN_ERRORS = (
     # 14-Б (BL-21): the limit is 10 now, and no composition here is that long.
     # thermogar_precipitation.py, render_precipitation_section
     "Нет матричной фазы с полным набором параметров подвижности для состава.",
+    # 30-Е: база по умолчанию нового сеанса — jm_ni, у неё нет mobility.
+    # Поэтому на пустом составе по умолчанию «Кинетика» показывает эти два
+    # сообщения на каждом прогоне; они не про раздел «Проекты и данные».
+    "Для выбранных элементов в базе нет фазы с полным набором параметров подвижности.",
+    "Состав не принят.\n\nУкажите хотя бы одну добавку.",
 )
 
 
@@ -407,10 +413,11 @@ def test_project_saves_fourteen_keys_and_restores_state(app, database_key, tmp_p
     assert payload["context"]["database_key"] == database_key
     assert payload["widget_state"][f"single_temperature_{database_key}"] == 812.0
 
-    # A new session starts on the default steel database and knows nothing
-    # about the project until it is opened.
+    # 30-Е: новый сеанс начинается на базе по умолчанию jm_ni и ничего не
+    # знает о проекте, пока его не откроют.
     fresh, _ = app(state_root)
-    assert fresh.session_state["thermogar_database_key"] == "fe"
+    assert fresh.session_state["thermogar_database_key"] == DEFAULT_DATABASE_KEY
+    assert DEFAULT_DATABASE_KEY == "jm_ni"
     if database_key != "fe":
         assert f"single_temperature_{database_key}" not in fresh.session_state
     widget(fresh.button, "project_load_button").click()
@@ -422,6 +429,10 @@ def test_project_saves_fourteen_keys_and_restores_state(app, database_key, tmp_p
 
 def test_project_export_is_portable_and_imports_back(app, tmp_path):
     at, state_root = app()
+    # 30-Е: по умолчанию теперь jm_ni, а сценарий про стальной проект и его
+    # ключи *_fe — выбираем сталь явно, как раньше её давал новый сеанс.
+    at.sidebar.selectbox("thermogar_database_key").set_value("fe")
+    at.run()
     at.number_input("single_temperature_fe").set_value(755.0)
     at.run()
     labelled(at.text_input, "Название проекта").set_value("Проект H")
@@ -490,7 +501,8 @@ def test_history_records_events_exports_csv_and_clears(app):
         if line.strip()
     ]
     assert [entry["event_type"] for entry in entries] == ["alloy_saved"]
-    assert entries[0]["database_key"] == "fe"
+    # 30-Е: новый сеанс открывается на jm_ni — история пишет выбранную базу.
+    assert entries[0]["database_key"] == DEFAULT_DATABASE_KEY == "jm_ni"
     assert entries[0]["previous_sha256"] == ""
 
     widget(at.radio, "projects_history_mode").set_value("История расчётов")

@@ -50,6 +50,9 @@ SIX_DEFAULTS = {
 _TDB_PHASE_DECLARATION = re.compile(
     r"(?m)^\s*PHASE\s+([A-Z][A-Z0-9_]*)\s"
 )
+_TDB_KINETIC_PARAMETER = re.compile(
+    r"(?m)^\s*(?:PARAMETER\s+)?(?:MQ|MF|DQ|DF)\s*\("
+)
 
 EXPECTED_PHASE_COUNTS = {
     "ni": 99,
@@ -321,6 +324,39 @@ class JmDefaultsTest(unittest.TestCase):
         for name in looked_up - {"CONCENTRATION_SCAN_DEFAULTS"}:
             mapping = getattr(texts, name)
             self.assertEqual(set(mapping), set(ALL_KEYS), name)
+
+    def test_010_default_database_is_jm_ni(self) -> None:
+        """30-Е: у нового сеанса по умолчанию — никелевая JMatPro (jm_ni)."""
+        key = texts.DEFAULT_DATABASE_KEY
+        self.assertEqual(key, "jm_ni")
+        self.assertIn(key, texts.DATABASE_DEFINITIONS)
+        self.assertEqual(
+            texts.DATABASE_DEFINITIONS[key]["label"],
+            "Никелевые сплавы — база Ni",
+        )
+        self.assertEqual(
+            texts.DATABASE_DEFINITIONS[key]["relative_path"],
+            "databases/jmatpro/Ni.tdb",
+        )
+        self.assertEqual(texts.DATABASE_DEFINITIONS[key]["default_balance"], "NI")
+        self.assertEqual(texts.DATABASE_DEFINITIONS[key]["default_composition"], "")
+
+    def test_011_default_database_has_no_mobility_parameters(self) -> None:
+        """У базы по умолчанию нет ни одного параметра подвижности.
+
+        Паспорт jm_ni говорит «Без mobility». Это же видно в самом TDB:
+        ни одной строки MQ/MF/DQ/DF. Для контраста у mc_ni такие строки есть —
+        значит, отказ Кинетики на jm_ni не вызван регуляркой теста.
+        """
+        key = texts.DEFAULT_DATABASE_KEY
+        path = ROOT / texts.DATABASE_DEFINITIONS[key]["relative_path"]
+        text = path.read_text(encoding="utf-8")
+        self.assertEqual(_TDB_KINETIC_PARAMETER.findall(text), [])
+        restrictions = " ".join(passport(key)["restrictions"]).lower()
+        self.assertIn("без mobility", restrictions)
+        control = ROOT / texts.DATABASE_DEFINITIONS["ni"]["relative_path"]
+        control_text = control.read_text(encoding="utf-8")
+        self.assertGreater(len(_TDB_KINETIC_PARAMETER.findall(control_text)), 0)
 
 
 if __name__ == "__main__":

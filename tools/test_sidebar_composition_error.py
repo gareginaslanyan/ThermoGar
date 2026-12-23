@@ -34,7 +34,8 @@ from streamlit.testing.v1 import AppTest
 
 APP_SCRIPT = str(ROOT / "app" / "ThermoGar_app.py")
 
-# The Fe database is the default one; its balance is FE.
+# 30-Е: умолчание нового сеанса — jm_ni, а тексты ниже стальные (mc_fe).
+# Поэтому базу выбираем явно; её основа — FE.
 DATABASE_KEY = "fe"
 COMPOSITION_KEY = f"thermogar_composition_{DATABASE_KEY}"
 VALID_COMPOSITION = "C=0.20, CR=11.5, NI=0.7"

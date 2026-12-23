@@ -8,6 +8,7 @@ JMatPro у новых), происхождение; по кнопке откры
 
 from __future__ import annotations
 
+import ast
 import sys
 import unittest
 from pathlib import Path
@@ -96,6 +97,44 @@ class DatabasesSectionTest(unittest.TestCase):
             self.assertEqual(section.REASON_BY_KIND[kind], section.REASON_BY_KIND[error.kind])
         unknown = catalog.DatabaseCatalogError("технический текст", kind="чужой")
         self.assertEqual(unknown.kind, "passport")
+
+    def test_005_new_session_defaults_to_jm_ni(self) -> None:
+        """30-Е: выбор по умолчанию — никелевая JMatPro, не первая строка списка.
+
+        Поведенческая проверка нового сеанса — в ``test_wave21_m.py``
+        (AppTest). Здесь лёгкая сверка: имя умолчания, подпись/файл базы и
+        то, что selectbox действительно получает ``index`` по этому ключу,
+        а не молчаливое «первое в списке» (то была бы mc_ni).
+        """
+
+        sys.path.insert(0, str(APP))
+        import thermogar_app_texts as texts
+
+        self.assertEqual(texts.DEFAULT_DATABASE_KEY, "jm_ni")
+        definition = texts.DATABASE_DEFINITIONS[texts.DEFAULT_DATABASE_KEY]
+        self.assertEqual(definition["label"], "Никелевые сплавы — база Ni")
+        self.assertEqual(definition["relative_path"], "databases/jmatpro/Ni.tdb")
+        self.assertNotEqual(
+            texts.DEFAULT_DATABASE_KEY, next(iter(texts.DATABASE_DEFINITIONS))
+        )
+        tree = ast.parse((APP / "ThermoGar_app.py").read_text("utf-8"))
+        selectors = [
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "selectbox"
+            and node.args
+            and isinstance(node.args[0], ast.Constant)
+            and node.args[0].value == "База материалов"
+        ]
+        self.assertEqual(len(selectors), 1)
+        keywords = {item.arg: item.value for item in selectors[0].keywords}
+        self.assertIn("index", keywords)
+        index_source = ast.unparse(keywords["index"])
+        self.assertIn("DATABASE_DEFINITIONS", index_source)
+        self.assertIn("DEFAULT_DATABASE_KEY", index_source)
+        self.assertEqual(ast.literal_eval(keywords["key"]), "thermogar_database_key")
 
 
 if __name__ == "__main__":

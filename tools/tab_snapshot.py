@@ -847,7 +847,13 @@ def h_check_upstream() -> Any:
 
 def h_start(d: Driver, name: str = "app", state_dir: str = "state") -> App:
     h_check_upstream()
-    return d.new(name, state_dir=state_dir).run("запуск")
+    # 30-Е: новый сеанс раньше был на fe, и сценарии h_* сняты на fe. Теперь
+    # умолчание — jm_ni; привязываем прежнюю базу явно, чтобы эталон h_* не
+    # менялся. Единственный случай без базы — h_first_run (проверяет новый
+    # сеанс как есть).
+    return d.new(
+        name, state={"thermogar_database_key": "fe"}, state_dir=state_dir
+    ).run("запуск")
 
 
 def h_labelled(elements: Any, label: str) -> Any:

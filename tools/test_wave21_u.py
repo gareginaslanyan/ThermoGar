@@ -280,6 +280,9 @@ def test_batch_empty_element_cell_is_no_addition() -> None:
         "NI-AL,ni,NI,ат.%,700,,15,\n"
     ).encode("utf-8")
     app_test = AppTest.from_file(str(APP / "ThermoGar_app.py"), default_timeout=1800)
+    # 30-Е: раньше новый сеанс был на fe; сценарий про пакетный расчёт, а не
+    # про базу по умолчанию, — фиксируем прежнюю базу явно.
+    app_test.session_state["thermogar_database_key"] = "fe"
     app_test.run()
     _assert_clean(app_test)
     uploader = next(
