@@ -547,7 +547,7 @@ def test_precipitate_strength_input_errors():
 
 
 def test_ti_and_precip_blocks_wired_in_models_tab():
-    """Оба блока подключены в render_models_tab («Прочность Ti и γ′/γ″»)."""
+    """Блоки Ti и γ′/γ″ вложены в «Кривую течению», отдельной подвкладки нет."""
     import ast
 
     source = Path(ROOT / "app" / "thermogar_tab_models.py").read_text("utf-8")
@@ -560,9 +560,20 @@ def test_ti_and_precip_blocks_wired_in_models_tab():
                   if isinstance(node, ast.FunctionDef)
                   and node.name == "render_models_tab")
     body = ast.unparse(render)
-    assert "Прочность Ti и γ′/γ″" in body
+    # Вложены в «Кривую течению» двумя раскрытиями.
+    assert "Прочность Ti (dTiStrength)" in body
+    assert "Прочность γ′/γ″ (dHTSol-overload)" in body
     assert "_render_ti_strength_block(services=services)" in body
     assert "_render_precipitate_strength_block(services=services)" in body
+    # Список подвкладок — снова семь, без отдельной «Прочность Ti и γ′/γ″».
+    tabs_call = next(node for node in ast.walk(tree)
+                     if isinstance(node, ast.Call)
+                     and isinstance(node.func, ast.Attribute)
+                     and node.func.attr == "tabs")
+    tabs = [ast.literal_eval(item) for item in tabs_call.args[0].elts]
+    assert len(tabs) == 7
+    assert "Прочность Ti и γ′/γ″" not in tabs
+    assert "Кривая течения" in tabs
 
 
 # 30-Е: база по умолчанию — JMatPro, поэтому вкладка «Модели» доступна сразу

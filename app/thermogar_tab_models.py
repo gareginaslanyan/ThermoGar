@@ -825,7 +825,6 @@ def _render_sfe_lsw_fatigue_block(
 # ---------------------------------------------------------------------------
 def _render_ti_strength_block(*, services: RunServices) -> None:
     """Прочность Ti по dTiStrength (6 ручных входов a..f — оценка)."""
-    st.markdown("**Прочность Ti**")
     st.caption(
         "Прочность титанового сплава по формуле модели. Входы a–f — оценка: "
         "цепочка их вычисления в JMatPro не перенесена, поэтому значения "
@@ -862,7 +861,6 @@ def _render_ti_strength_block(*, services: RunServices) -> None:
 
 def _render_precipitate_strength_block(*, services: RunServices) -> None:
     """Прочность γ′/γ″ по dHTSol-overload (ручные входы; X2 — оценка)."""
-    st.markdown("**Прочность γ′/γ″**")
     st.caption(
         "Прочность выделения γ′/γ″ при высокой температуре. Эталонная "
         "прочность выделения X2 — оценка (расчёт выделений в JMatPro не "
@@ -951,11 +949,10 @@ def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None
             error, context="модели", title="Состав для моделей не принят.")
         return
 
-    (ttt_tab, ttp_tab, creep_tab, flow_tab, temper_tab, reaus_tab, sfe_tab,
-     ti_tab) = st.tabs(
+    (ttt_tab, ttp_tab, creep_tab, flow_tab, temper_tab, reaus_tab,
+     sfe_tab) = st.tabs(
         ["TTT/CCT", "TTP M(C,N)", "Ползучесть", "Кривая течения", "Отпуск",
-         "Реаустенитизация", "SFE, укрупнение и усталость",
-         "Прочность Ti и γ′/γ″"]
+         "Реаустенитизация", "SFE, укрупнение и усталость"]
     )
     with ttt_tab:
         _render_ttt_block(composition_wt, sidebar=sidebar, services=services)
@@ -965,13 +962,14 @@ def render_models_tab(*, sidebar: SidebarContext, services: RunServices) -> None
         _render_creep_block(composition_wt, sidebar=sidebar, services=services)
     with flow_tab:
         _render_flow_block(composition_wt, sidebar=sidebar, services=services)
+        st.divider()
+        with st.expander("Прочность Ti (dTiStrength)", expanded=False):
+            _render_ti_strength_block(services=services)
+        with st.expander("Прочность γ′/γ″ (dHTSol-overload)", expanded=False):
+            _render_precipitate_strength_block(services=services)
     with temper_tab:
         _render_temper_block(composition_wt, sidebar=sidebar, services=services)
     with reaus_tab:
         _render_reaus_block(composition_wt, sidebar=sidebar, services=services)
     with sfe_tab:
         _render_sfe_lsw_fatigue_block(composition_wt, sidebar=sidebar, services=services)
-    with ti_tab:
-        _render_ti_strength_block(services=services)
-        st.divider()
-        _render_precipitate_strength_block(services=services)
