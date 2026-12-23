@@ -418,3 +418,11 @@ TTP M(C,N) из ttpcn.exe статически: поток readGUI→createIN→
 ### 23.12.2026 — уборка после приёмок
 
 Убрано: 32 влитых worktree (остались `ThermoGar` и `ThermoGar-w30zh` — 30-Ж в работе), удалены merged-ветки (остались main и wave30-verified), удалены 6 scratch-папок (w27d/e, w28g, w30b/g/v_scratch, ~108 МБ). 3 изменённых файла (w25v results, w26m два лога) и описи scratch — в C:\Users\gareg\AppData\Local\Temp\ThermoGar_cleaned_2026-12-23\. Из основного дерева убран 13 270 файлов старых неотслеживаемых results/wave20_a и wave18_a (334 МБ, tracked-файлы wave18_a восстановлены из HEAD), плюс корневые PDF/txt/fetch_pdfs.py/PEREDACHA_MASTERA.md/.dsh-acl-recovery — туда же в untracked/. `git status` чист. В tasks/RULES.md добавлен раздел «Уборка после приёмки».
+
+### 30-Ж влита (23.12.2026, main `627303bb`, fix `53ee35ca`)
+
+Verified-слой на jm_*: (SC-001) «Одна температура» — общий движок для `fe` и jm_*; (SC-002) 4 экрана «Свойств»: jm-плотность (8515.10 кг/м³ 100 %), jm-упругость VRH из E/ν (27-Б), «покрытие/самотест» — понятное сообщение + ссылка на «Термофизические свойства»; (SC-003) ползучесть/ЭДУ на чистом Ni — `run_equilibrium` берёт компоненты из `mole` (VA) — DOF ошибка ушла (FCC_A1 1.0); (SC-004) причина verified-ошибки показывается на экране (DATABASE_KEY_REJECTED, DATA_UNAVAILABLE); (SC-005) тесты: 228 + новые 9 (237 passed, 182 subtests у мастера); (SC-006) базы не менялись, нагрузка 164 (потом 169? — от 30-Б).
+Спека: specs/030-zh-verified-jm/spec.md (Spec Kit).
+У мастера одно падение — ПРЕДСУЩЕСТВУЮЩЕЕ (30-Г): `test_wave21_m::test_no_line_chart_in_app` — st.line_chart в thermogar_tab_models.py. Мастер исправил (`53ee35ca`): _plot_creep_curve через ThemedFigure + style_chart_axes + st.pyplot(chart_figure(...)); policy-тест 1 passed, наборы test_wave30_zh+test_tab_models+version 226 passed (2:07).
+Уборка: worktree ThermoGar-w30zh и ветка wave30-verified удалены; осталось только main. (После удаления _to_delete числилась пустой — восстановлено `git checkout -- _to_delete`; status чист.)
+Осталось в воротах: версия 0.7.0 (Spec Kit) → выпуск → BL-81.
