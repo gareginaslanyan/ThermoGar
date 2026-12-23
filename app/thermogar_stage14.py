@@ -300,6 +300,25 @@ def _friendly_error_text(error: Exception, context: str) -> tuple[str, str]:
             "набор фаз либо немного измените границы расчёта.",
         )
 
+    # 30-Ж: отказ verified-слоя с «белым списком» (база/данные недоступны) несёт
+    # reason_code — это своя ошибка ThermoGar (не третьей библиотеки), поэтому её
+    # причина показывается на экране, а не только в техническом отчёте. Раньше
+    # общий текст «Проверьте состав…» маскировал настоящую причину. Прочие коды
+    # verified-слоя (RESULT_INVALID, BACKEND_FAILED, …) сохраняют прежний текст.
+    verified_reason = getattr(error, "reason_code", None)
+    if verified_reason is not None and not own:
+        code = str(getattr(verified_reason, "value", verified_reason))
+        reason_text = {
+            "DATABASE_KEY_REJECTED": "выбранная база не поддерживается для этого расчёта",
+            "DATA_UNAVAILABLE": "для выбранной базы нет требуемых данных",
+        }.get(code)
+        if reason_text is not None:
+            detail = getattr(error, "detail", "")
+            return (
+                "Расчёт не выполнен.",
+                "Причина: " + reason_text + (f". {detail}" if detail else ""),
+            )
+
     if isinstance(error, ValueError) and own:
         return (
             "Расчёт не выполнен из-за неверных исходных данных.",

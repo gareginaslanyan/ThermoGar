@@ -4775,9 +4775,10 @@ with single_tab:
                     single_feature_decision,
                     THERMOGAR_PATHS,
                 ) as single_lease:
-                    if database_key == "fe":
-                        # Fe-точка идёт тем же общим маршрутом, что и
-                        # Fe-сканы после волны 2A: список фаз приходит из
+                    if database_key == "fe" or database_key.startswith("jm_"):
+                        # Fe- и jm_*-точки идут тем же общим маршрутом, что и
+                        # Fe-сканы после волны 2A (30-Ж расширила на jm_*):
+                        # список фаз приходит из
                         # prepare_calculation, то есть уже без C15_LAVES;
                         # численный бэкенд тот же pycalphad.equilibrium,
                         # а таблицы и выгрузки — общие с Ni и Al.
