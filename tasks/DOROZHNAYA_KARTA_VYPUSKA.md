@@ -402,3 +402,15 @@ FCC_A1 (сайт-доли): A Ni-7.5Al-8.5Cr → Al 5.43, Cr 8.86, Ni 85.71 ат
 
 TTP M(C,N) из ttpcn.exe статически: поток readGUI→createIN→readTTTIn→diffCalc0→nucCalc→growthCalc→TTTCalc; каждому параметру ttpconfig приписан адрес (n→0x5152f0, Nv→0x5152fc, theta→0x515320, k→0x5152e4, alpha→0x51532c, L0→0x515308, DG→0x5152d8). Отличия от документации: префактор Nr — Nv (не 16π/3·D·Xα·N/a0²), n=2.25 как есть, IFE и DG-флаг ttpcn.exe не читает, деформационный N0 только печатается, dNrRatio=50·(xV+xTi+xNb). Реализовано: app/thermogar_jmatpro_ttp.py (Nr, Gr, K1/K2, время до доли X, TTP-кривые, гварды TTTCalc, pycalphad-адаптер), configs/jmatpro_ttp/ (ttp_model.json + _manifest), build_ttp_report, подблок «TTP M(C,N)» в «Моделях» (7-я подвкладка, рядом с TTT/CCT; новые подписи — черновики). Термодинамические Veq/DG/HM — pycalphad-оценка («недоступно», где решатель нефизичен).
 Тесты: test_jmatpro_ttp.py 22 passed; на ветке tab_models 24, version 184; у мастера после слияния 237 passed (20 с). Конфликты: __all__ models_report (добавлен build_ttp_report), счётчик нагрузки 166→169 (+app/thermogar_jmatpro_ttp.py, 2 JSON), REGISTER; разрешены. Осталась только 30-Е → версия 0.7.0.
+
+### 30-Е влита (23.12.2026, main `eb5a79c5`); подписи блока TTP утверждены владельцем
+
+30-Е: `DEFAULT_DATABASE_KEY="jm_ni"`, `selectbox index` по нему; прежний лес был `fe` (не `ni`), теперь новый сеанс — jm_ni. У владельца — «да» на подписи блока TTP M(C,N) (черновики 30-Б утверждены).
+Тесты мастера: 228 passed + 182 subtests (25 с). Конфликты: REGISTER и test_tab_models (обе ветки дописали тесты в конец — объединены).
+НО: на `jm_ni` **0 параметров mobility** (Кинетика отказывает понятными фразами) и, шире, отказывают:
+- «Одна температура» — `verified_equilibrium` пускает только ni/al (`DATABASE_KEY_REJECTED`); «Температурный диапазон»/«Изменение состава» работают (прямой движок);
+- 4 экрана «Свойств» (Плотность одна T, Покрытие физбазы, Проверка чтения, Упругие — фазовые доли) — белые списки `("ni","al","fe")` в thermogar_verified_physical.py:585 и thermogar_verified_properties.py:824 → `DATA_UNAVAILABLE`;
+- «Модели → Ползучесть/ЭДУ» на чистом Ni — `ValueError: Number of degrees of freedom is not zero`;
+- на экране общий текст «Проверьте состав…», не объясняющий причину.
+Работает 7 из 14 проверенных кнопок (T-диапазон, скан состава, Энергии, движущая сила, T0, Плотность по T 8714.47 кг/м³ 100 %, Термофизические свойства JMatPro).
+→ **НОВАЯ ВОЛНА 30-Ж (критично, в ворота): подключить jm_* к verified-слою** (белые списки, одна температура, свойства на JMatPro-данных или понятный отказ, DOF на чистом Ni, текст причины). После 30-Ж — версия 0.7.0 (Spec Kit).
