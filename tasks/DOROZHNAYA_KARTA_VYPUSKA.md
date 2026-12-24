@@ -527,3 +527,10 @@ Worktree w33r и ветка wave33-release удалены; status чист.
 - Проверка: version 190 passed (мастер); отчёт — 207 passed (190+6+11), healthcheck HEALTHY на stage. Полный smoke_installed на новом установщике не гонялся (UAC; старый 979F92… прошёл smoke PASS). Мастер смотрел mcp-01.png: 0.7.0, «девяти», путь без worktree.
 - Найдено: README «Первый запуск» зовёт jm_fe для стали, а разделы и сценарии — mc_fe (текстовая несостыковка); подпись базы в сайдбаре визуально обрезается.
 - Уборка: w34b и ветка wave34-bl81 удалены; status чист.
+
+### 35-П влита (25.12.2026, main `e93f16c3`, fast-forward)
+
+README «Первый запуск»: база стального примера — собственная mc_fe (подпись «Стали и Fe-сплавы — mc_fe 2.062»), а не jm_fe; запуск — своё окно ThermoGar.exe (Tauri/WebView2), не браузер; описание 14 баз — по подписям (mc_* с номером версии, jm_* «… — база …»). HTML пересобран (70 картинок, jm_fe в README-части 0).
+Сайдбар: app/style.css `[data-testid="stSidebar"] { width: 22rem; min-width: 22rem }` — подписи 14 баз не обрезаются (замер: до 13 из 14, после 0; scrollWidth ≤ clientWidth в обеих темах). Слова не менялись. Снимки results/wave35_p/snimki (6 PNG), мастер смотрел svet_spisok_raskryt.png — все подписи видны.
+Установщик 0.7.0 пересобран: 158 407 641 Б, sha256 4BE28443FE73B651930A462DA92F8435B291D9A23B8CA0E6B00CA10A7F8C669E (до CE3D00F0…032C) — мастер сверил. Тесты мастера: version + CSS-тесты 191 passed (22 deselected); отчёт — 224 passed + 182 subtests. Тег v0.7.0 не двигался (c3ef2053), CHANGELOG не менялся. Worktree w35p и ветка wave35-polish удалены; status чист.
+Примечание: main ушёл вперёд тега на BL-81 и 35-П; установщик 4BE… собран из e93f16c3.
