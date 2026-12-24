@@ -664,14 +664,17 @@ def test_fresh_session_defaults_to_jm_ni_and_mobility_refusals_are_readable(
     assert selector.value == "jm_ni"
     assert "Никелевые сплавы — база Ni" in list(selector.options)
 
-    # На пустых добавках: диффузия уже отказывает по mobility, а KWN — по
-    # пустому составу (это другая, тоже понятная проверка ввода).
+    # На пустых добавках: диффузия отказывает по mobility; выделения вместо
+    # ошибки показывают подсказку (пустой состав — штатное состояние свежего
+    # запуска jm_ni, не UserValueError и не технический отчёт об ошибке — 32-Б).
     errors = [str(element.value) for element in app.error]
     assert (
         "Для выбранных элементов в базе нет фазы с полным набором "
         "параметров подвижности." in errors
     ), errors
-    assert any("Укажите хотя бы одну добавку." in text for text in errors), errors
+    assert not any("Укажите хотя бы одну добавку." in text for text in errors), errors
+    infos = [str(element.value) for element in app.info]
+    assert any("Состав пуст" in text for text in infos), infos
 
     # С добавкой Al=15 KWN доходит до проверки подвижности и отказывает своей
     # фразой; кнопок расчёта диффузии/выделений на jm_ni нет вовсе.

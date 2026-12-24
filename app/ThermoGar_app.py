@@ -4219,7 +4219,7 @@ st.sidebar.caption(
 
 st.sidebar.header("Настройки расчётных разделов")
 st.sidebar.caption(
-    "Параметры ниже относятся ко всем семи рабочим разделам."
+    "Параметры ниже относятся ко всем девяти рабочим разделам."
 )
 
 if st.session_state.get("thermogar_database_key") not in DATABASE_DEFINITIONS:

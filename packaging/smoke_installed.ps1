@@ -39,9 +39,9 @@ param(
     # Cold start imports pycalphad, starts Streamlit and runs the app script
     # once before the launcher will publish a run record. Measured at ~17 s for
     # the script alone on a warm cache; the launcher's own discovery budget is
-    # 240 s, so this has to be larger than that or a slow first start reads as
-    # a failure that is really just a timeout.
-    [int]$HealthTimeoutSeconds = 300,
+    # 1200 s (32-Б, поднят из-за сна машины), so this has to be larger than that
+    # or a slow first start reads as a failure that is really just a timeout.
+    [int]$HealthTimeoutSeconds = 1500,
     # Leave the product installed after the run (skips step 7).
     [switch]$SkipUninstall,
     # Internal: this script re-invokes itself elevated in this mode to serve as

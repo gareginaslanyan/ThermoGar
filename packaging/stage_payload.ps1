@@ -151,16 +151,18 @@ if (-not (Test-Path -LiteralPath (Join-Path $RuntimeSource 'python.exe'))) {
 }
 $runtimeDest = Join-Path $StageRoot 'runtime'
 Write-Step "copying runtime from $RuntimeSource"
-$robocopyOutput = & robocopy.exe $RuntimeSource $runtimeDest '/E' '/NFL' '/NDL' '/NJH' '/NJS' '/NP' '/R:2' '/W:1' '/XD' '__pycache__' '.git' 2>&1
+# 32-Б: __pycache__ больше НЕ исключается. Рантайм поставляется с заранее
+# скомпилированным байткодом (в runtime-clean-3119 ~9 тыс. .pyc, ~187 МБ), а
+# launcher.pyw запускает ребёнка с -B (не пишет .pyc). Если байткод вычистить,
+# каждый запуск компилирует pycalphad/streamlit/kawin из исходников заново —
+# первый прогон растягивается на минуты и healthcheck не успевает дать HEALTHY.
+$robocopyOutput = & robocopy.exe $RuntimeSource $runtimeDest '/E' '/NFL' '/NDL' '/NJH' '/NJS' '/NP' '/R:2' '/W:1' '/XD' '.git' 2>&1
 $robocopyExit = $LASTEXITCODE
 $global:LASTEXITCODE = 0
 if ($robocopyExit -ge 8) {
     Write-Host ($robocopyOutput | Out-String)
     throw "RUNTIME_COPY_FAILED: robocopy exit $robocopyExit"
 }
-
-Get-ChildItem -LiteralPath $runtimeDest -Directory -Filter '__pycache__' -Recurse -Force -ErrorAction SilentlyContinue |
-    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
 
 if (-not (Test-Path -LiteralPath (Join-Path $runtimeDest 'pythonw.exe'))) { throw 'RUNTIME_MISSING_PYTHONW' }
 

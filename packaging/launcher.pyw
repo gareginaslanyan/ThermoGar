@@ -54,7 +54,13 @@ RECORD_CLEAR_SECONDS = 30.0
 SERVER_HEALTH_TIMEOUT = 1.0
 SCRIPT_HEALTH_TIMEOUT = 60.0
 # Budget for the whole discovery loop, which needs two consecutive good probes.
-UI_DISCOVERY_SECONDS = 240.0
+# 32-Б: поднят с 240 с. На машине, которая засыпает, холодный первый прогон
+# (импорт pycalphad/streamlit, кэш шрифтов matplotlib, разбор TDB, рендер всех
+# вкладок) растягивается на минуты стенных часов, и прежний бюджет давал
+# ложный таймаут (exit 8) вместо HEALTHY. На обычной машине первый прогон
+# ~30-70 с, поэтому это лишь потолок: launcher возвращается, как только
+# приложение готово, а не по истечении всего бюджета.
+UI_DISCOVERY_SECONDS = 1200.0
 RUN_KEYS = (
     "schema",
     "state",

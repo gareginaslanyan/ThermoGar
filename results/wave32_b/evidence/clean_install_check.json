@@ -1,0 +1,17 @@
+{
+  "install": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg32b_clean_install",
+  "state": "C:\\Users\\gareg\\AppData\\Local\\Temp\\tg32b_clean_state",
+  "install_files": 24393,
+  "app_version_0_7_0": true,
+  "empty_hint_present": true,
+  "launcher_pid": 15848,
+  "healthy": true,
+  "health_status": "HEALTHY",
+  "health_last": "{\"schema\":1,\"status\":\"HEALTHY\",\"install_identity_sha256\":\"6C548F4051C273B697BD81999D9F2B2A0120D83A1E138DD5973388735F5EA0B0\",\"supervisor_pid\":15848,\"supervisor_creation_filetime\":\"134425294975522590\",\"child_pid\":16312,\"child_creation_filetime\":\"134425294979562516\",\"control_port\":64844,\"ui_port\":64847,\"nonce\":\"98b4884d43088bc78e0bb782fda513c2912b25b09a818f2993af87db6b9690c5\"}",
+  "ui_port": 64847,
+  "control_port": 64844,
+  "stop_stdout": "{\"schema\":1,\"status\":\"STOPPED\",\"supervisor_pid\":15848,\"supervisor_creation_filetime\":\"134425294975522590\",\"nonce\":\"98b4884d43088bc78e0bb782fda513c2912b25b09a818f2993af87db6b9690c5\"}",
+  "stop_rc": 0,
+  "launcher_final_rc": 0,
+  "ok": true
+}

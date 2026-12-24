@@ -1574,6 +1574,15 @@ def render_precipitation_section(
         composition = str(current_context.get("composition", ""))
         units = str(current_context.get("units", "at"))
         effective_context = current_context
+    # Пустой состав — штатное состояние свежего запуска (по умолчанию база
+    # jm_ni открывается без добавок). Это не ошибка ввода, а подсказка: не
+    # поднимаем UserValueError и не пишем технический отчёт об ошибке.
+    if not demo and not str(composition).strip():
+        st.info(
+            "Состав пуст — задайте добавки в боковой панели, чтобы рассчитать "
+            "кинетику выделений."
+        )
+        return
     try:
         elements, _x_at, _x_wt = _composition_vectors(db, balance, composition, units)
         matrices = _selectable_phases(database_key, _matrix_candidates(db, elements))
