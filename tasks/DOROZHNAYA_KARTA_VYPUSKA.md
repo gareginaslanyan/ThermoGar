@@ -511,3 +511,9 @@ test_ui_h.py (все 26 тестов, без фильтра): **26 passed in 721
 
 dist\smoke-20261224T172114Z.json: overall PASS, uac_prompts 1, elevated_helper true. Шаги: 1 install 46,6 с; 2 files/shortcut/registry version 0.7.0; 3 launcher; 4 healthcheck HEALTHY 546,6 с; 5 UI 200 + script-health-check 200 (12,6 с); 6 stop (2,5 с); 7 uninstall, LOCALAPPDATA сохранён (9,2 с); 8 upgrade поверх установленной 0.7.0 + пользовательский проект сохранён — 766,4 с PASS. Журнал C:\Users\gareg\AppData\Local\Temp\smoke_after32b.log.
 Ворота до выпуска закрыты: версия 0.7.0, установщик 158 395 589 Б sha 979F92…7411, healthcheck HEALTHY, smoke PASS, test_ui_h 26 passed (2:00:12 — медленно, 4,8× нормы; разбор после выпуска). Дальше: CHANGELOG 0.7.0 → тег v0.7.0 → push → BL-81.
+
+### ВЫПУСК 0.7.0 (24.12.2026)
+
+CHANGELOG 0.7.0 (11 блоков) влит в main (fast-forward на 924a8d46/c3ef2053), test_version 190 passed. Аннотированный тег **v0.7.0** («ThermoGar 0.7.0 — 2026-12-24») на c3ef2053, запушен в origin (refs/tags/v0.7.0 → 04297dbc, peeled c3ef2053). Раньше тега v0.6.0 не было — 0.7.0 первый тег после v0.5.0; GitHub Release страницы не создавались (gh нет) — публикация = main + тег.
+Worktree w33r и ветка wave33-release удалены; status чист.
+Осталось: BL-81 (56 кадров по выпущенной 0.7.0 → HTML → пересборка установщика тем же номером), потом разбор медленного test_ui_h.
