@@ -517,3 +517,13 @@ dist\smoke-20261224T172114Z.json: overall PASS, uac_prompts 1, elevated_helper t
 CHANGELOG 0.7.0 (11 блоков) влит в main (fast-forward на 924a8d46/c3ef2053), test_version 190 passed. Аннотированный тег **v0.7.0** («ThermoGar 0.7.0 — 2026-12-24») на c3ef2053, запушен в origin (refs/tags/v0.7.0 → 04297dbc, peeled c3ef2053). Раньше тега v0.6.0 не было — 0.7.0 первый тег после v0.5.0; GitHub Release страницы не создавались (gh нет) — публикация = main + тег.
 Worktree w33r и ветка wave33-release удалены; status чист.
 Осталось: BL-81 (56 кадров по выпущенной 0.7.0 → HTML → пересборка установщика тем же номером), потом разбор медленного test_ui_h.
+
+### BL-81 влит (24.12.2026, main `d5740770`, fast-forward; тег v0.7.0 не двигался — c3ef2053)
+
+- 70 кадров руководства, 12 сценариев, пересняты по коду 0.7.0 (1605 с, свежий state, лог results/wave34_bl81/scenarios.log; _manifest.json 70). Съёмка из основного D:\Pets\ThermoGar → на mcp-* путь D:\Pets\ThermoGar\app\thermogar_mcp_server.py (не worktree). verify_frames: sidebar 0.7.0, 9 вкладок, «Модели» 7 подвкладок, оба раскрытия Ti/γ′γ″.
+- Правка генератора tools/make_guide_screens.py: полные подписи баз (… — mc_ni 2.036 / mc_fe 2.062 / mc_al 2.037), scenario_start переключается на fe (новый сеанс теперь jm_ni).
+- HTML: docs/guide/ThermoGar_Guide_0.7.0.html 6 642 808 Б, 70 data:image/png;base64, «0.6.0»/«0.5.0»/worktree — 0.
+- Установщик пересобран тем же 0.7.0: 158 393 735 Б, sha256 CE3D00F08BB9424D3EF1A635F1C01C4B5547027B4ED5B3333372D0CA5BB8032C (до: 158 395 589, 979F92…). dist\ThermoGar-0.7.0-win64.exe перезаписан; мастер сверил хеш.
+- Проверка: version 190 passed (мастер); отчёт — 207 passed (190+6+11), healthcheck HEALTHY на stage. Полный smoke_installed на новом установщике не гонялся (UAC; старый 979F92… прошёл smoke PASS). Мастер смотрел mcp-01.png: 0.7.0, «девяти», путь без worktree.
+- Найдено: README «Первый запуск» зовёт jm_fe для стали, а разделы и сценарии — mc_fe (текстовая несостыковка); подпись базы в сайдбаре визуально обрезается.
+- Уборка: w34b и ветка wave34-bl81 удалены; status чист.
