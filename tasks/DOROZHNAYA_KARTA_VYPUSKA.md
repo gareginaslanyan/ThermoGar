@@ -539,3 +539,8 @@ README «Первый запуск»: база стального примера
 
 dist\smoke-20261224T214824Z.json: overall PASS, uac_prompts 1, installer dist\ThermoGar-0.7.0-win64.exe (sha 4BE28443…C669E, 158 407 641 Б). Шаги 1–8 PASS, в т.ч. step 7 uninstall 8,9 с; step 8 upgrade + проект сохранён 678,4 с. Журнал C:\Users\gareg\AppData\Local\Temp\smoke_35p.log. Значит, финальный установщик после BL-81 и 35-П проверен полностью.
 Идёт профилировка test_ui_h (--durations=30): C:\Users\gareg\AppData\Local\Temp\test_ui_h_durations.txt.
+
+### 25.12.2026 02:19 — разбор медленного test_ui_h (--durations=30)
+
+26 passed in 6655.42 s (1:50:55). Медленные ВСЕ равномерно: 278–607 с на тест (топ: test_project_export_is_portable_and_imports_back 606.54; test_library_export_and_import_round_trip 588.17; test_batch_calculates_three_databases_and_exports_excel 347.54; …; setup 0.06 с). Каждый тест зовёт app() → AppTest.from_file(...).run() полностью, т.е. один прогон приложения ~4–5 мин против ~55 с в норме 0.6.0 (24 теста за 21:59). Одного виноватого теста нет. Причина не доказана; гипотеза — после 30-Е дефолтная база jm_ni утяжелила старт AppTest. Не ворота; 26 passed. Лог: C:\Users\gareg\AppData\Local\Temp\test_ui_h_durations.txt.
+ФИНАЛЬНЫЙ ВЫПУСК: тег v0.7.0 перенесён на фактический финальный main (включает BL-81, 35-П, записи о смоуке); установщик 4BE28443…C669E (158 407 641 Б) собран из 35-П (e93f16c3). Смоук финального установщика OVERALL PASS (smoke-20261224T214824Z.json).
