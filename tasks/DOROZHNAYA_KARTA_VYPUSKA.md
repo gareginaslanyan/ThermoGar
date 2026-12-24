@@ -506,3 +506,8 @@ MCP реализован (30-Д): app/thermogar_mcp_server.py, 9 read-only ин�
 
 test_ui_h.py (все 26 тестов, без фильтра): **26 passed in 7212.56 s (2:00:12)** — зелёный, но 4,8× нормы 0.6.0 (21:59 notslow + 3:06 slow). Процесс жёг 1 ядро всё время; причина медленности не установлена (кандидат — смена базы по умолчанию на jm_ni с 30-Е). Принято как зелёный; разбор медленности — после выпуска (прогнать с --durations).
 Смоук (запуск мастера, UAC владельца): step 1 install PASS 46,6 с; step 2 files/shortcut/registry PASS, version 0.7.0; step 3 launcher PASS; step 4 healthcheck HEALTHY 546,6 с; step 5 UI 200 + script-health-check 200 PASS; step 6 stop PASS (порты свободны); step 7 uninstall PASS (LOCALAPPDATA сохранён). Идёт шаг 8 (upgrade same version). Ждём.
+
+### 24.12.2026 20:21 — СМОУК 0.7.0: OVERALL PASS (8/8)
+
+dist\smoke-20261224T172114Z.json: overall PASS, uac_prompts 1, elevated_helper true. Шаги: 1 install 46,6 с; 2 files/shortcut/registry version 0.7.0; 3 launcher; 4 healthcheck HEALTHY 546,6 с; 5 UI 200 + script-health-check 200 (12,6 с); 6 stop (2,5 с); 7 uninstall, LOCALAPPDATA сохранён (9,2 с); 8 upgrade поверх установленной 0.7.0 + пользовательский проект сохранён — 766,4 с PASS. Журнал C:\Users\gareg\AppData\Local\Temp\smoke_after32b.log.
+Ворота до выпуска закрыты: версия 0.7.0, установщик 158 395 589 Б sha 979F92…7411, healthcheck HEALTHY, smoke PASS, test_ui_h 26 passed (2:00:12 — медленно, 4,8× нормы; разбор после выпуска). Дальше: CHANGELOG 0.7.0 → тег v0.7.0 → push → BL-81.
