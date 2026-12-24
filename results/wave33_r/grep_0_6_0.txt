@@ -1,0 +1,3 @@
+desktop/src-tauri/Cargo.lock:1306:version = "0.6.0"
+desktop/src-tauri/Cargo.lock:1841:version = "0.6.0+11769913"
+desktop/src-tauri/Cargo.lock:3679:version = "0.6.0"
