@@ -1,0 +1,210 @@
+{
+  "generated_utc": "2026-12-24T20:46:17Z",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "criteria": "scrollWidth <= clientWidth для всех 14 баз (обе темы)",
+  "results": {
+    "light": [
+      {
+        "key": "ni",
+        "label": "Никелевые сплавы — mc_ni 2.036",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "fe",
+        "label": "Стали и Fe-сплавы — mc_fe 2.062",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "al",
+        "label": "Алюминиевые сплавы — mc_al 2.037",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_fe",
+        "label": "Железо и сплавы — база Fe",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ss",
+        "label": "Нержавеющие стали — база ss",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_gs",
+        "label": "Углеродистые стали — база gs",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ci",
+        "label": "Чугуны — база ci",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ni",
+        "label": "Никелевые сплавы — база Ni",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_al",
+        "label": "Алюминиевые сплавы — база Al",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_mg",
+        "label": "Магниевые сплавы — база Mg",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ti",
+        "label": "Титановые сплавы — база Ti",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_zr",
+        "label": "Циркониевые сплавы — база Zr",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_co",
+        "label": "Кобальтовые сплавы — база Co",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_solder",
+        "label": "Припои — база Solder",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      }
+    ],
+    "dark": [
+      {
+        "key": "ni",
+        "label": "Никелевые сплавы — mc_ni 2.036",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "fe",
+        "label": "Стали и Fe-сплавы — mc_fe 2.062",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "al",
+        "label": "Алюминиевые сплавы — mc_al 2.037",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_fe",
+        "label": "Железо и сплавы — база Fe",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ss",
+        "label": "Нержавеющие стали — база ss",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_gs",
+        "label": "Углеродистые стали — база gs",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ci",
+        "label": "Чугуны — база ci",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ni",
+        "label": "Никелевые сплавы — база Ni",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_al",
+        "label": "Алюминиевые сплавы — база Al",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_mg",
+        "label": "Магниевые сплавы — база Mg",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_ti",
+        "label": "Титановые сплавы — база Ti",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_zr",
+        "label": "Циркониевые сплавы — база Zr",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_co",
+        "label": "Кобальтовые сплавы — база Co",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      },
+      {
+        "key": "jm_solder",
+        "label": "Припои — база Solder",
+        "scrollWidth": 293,
+        "clientWidth": 293,
+        "overflow": false
+      }
+    ]
+  }
+}

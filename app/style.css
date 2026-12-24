@@ -25,6 +25,17 @@ div[data-testid="stMainBlockContainer"] {
     margin-inline: auto;
 }
 
+/* 35-П: подписи 14 баз не обрезаются в selectbox «База материалов» сайдбара.
+   Штатная ширина сайдбара (300 px) не вмещала длинные подписи собственных баз
+   («Никелевые сплавы — mc_ni 2.036», «Стали и Fe-сплавы — mc_fe 2.062»,
+   «Алюминиевые сплавы — mc_al 2.037»): scrollWidth (до 269 px) > clientWidth
+   (197 px). Ширина 22rem подобрана по замеру scrollWidth ≤ clientWidth для
+   всех 14 баз; подписи в app/thermogar_app_texts.py не менялись. */
+[data-testid="stSidebar"] {
+    width: 22rem;
+    min-width: 22rem;
+}
+
 /* T-6 / D-27: сплошной текст не растягивается на всю ширину. */
 .stMarkdown p,
 .stMarkdown li,
