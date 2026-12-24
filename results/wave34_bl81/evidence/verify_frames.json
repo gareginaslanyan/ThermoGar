@@ -1,0 +1,145 @@
+{
+  "app_root": "D:\\Pets\\ThermoGar",
+  "port": 8653,
+  "manifest_frame_count": 70,
+  "frames_by_scenario": {
+    "diagrammy": 5,
+    "energii": 5,
+    "jm": 2,
+    "kinetika": 8,
+    "mcp": 2,
+    "modeli": 10,
+    "proekty": 8,
+    "raschety": 7,
+    "soobshcheniya": 5,
+    "start": 7,
+    "svoystva": 5,
+    "zatverdevanie": 6
+  },
+  "md_image_refs": {
+    "01-raschety.md": [
+      "raschety-01.png",
+      "raschety-02.png",
+      "raschety-03.png",
+      "raschety-04.png",
+      "raschety-05.png",
+      "raschety-06.png",
+      "raschety-07.png",
+      "soobshcheniya-01.png",
+      "soobshcheniya-02.png"
+    ],
+    "02-diagrammy.md": [
+      "diagrammy-01.png",
+      "diagrammy-02.png",
+      "diagrammy-03.png",
+      "diagrammy-04.png",
+      "diagrammy-05.png"
+    ],
+    "03-zatverdevanie.md": [
+      "zatverdevanie-01.png",
+      "zatverdevanie-02.png",
+      "zatverdevanie-03.png",
+      "zatverdevanie-04.png",
+      "zatverdevanie-05.png",
+      "zatverdevanie-06.png"
+    ],
+    "04-energii.md": [
+      "energii-01.png",
+      "energii-02.png",
+      "energii-03.png",
+      "energii-04.png",
+      "energii-05.png"
+    ],
+    "05-svoystva.md": [
+      "jm-svoystva-01.png",
+      "jm-svoystva-02.png",
+      "svoystva-01.png",
+      "svoystva-02.png",
+      "svoystva-03.png",
+      "svoystva-04.png",
+      "svoystva-05.png"
+    ],
+    "06-kinetika.md": [
+      "kinetika-01.png",
+      "kinetika-02.png",
+      "kinetika-03.png",
+      "kinetika-04.png",
+      "kinetika-05.png",
+      "kinetika-06.png",
+      "kinetika-07.png",
+      "kinetika-08.png",
+      "soobshcheniya-03.png",
+      "soobshcheniya-04.png",
+      "soobshcheniya-05.png"
+    ],
+    "07-proekty.md": [
+      "proekty-01.png",
+      "proekty-02.png",
+      "proekty-03.png",
+      "proekty-04.png",
+      "proekty-05.png",
+      "proekty-06.png",
+      "proekty-07.png",
+      "proekty-08.png"
+    ],
+    "08-ogranicheniya.md": [],
+    "09-modeli.md": [
+      "modeli-01.png",
+      "modeli-02.png",
+      "modeli-03.png",
+      "modeli-04.png",
+      "modeli-05.png",
+      "modeli-06.png",
+      "modeli-07.png",
+      "modeli-08.png",
+      "modeli-09.png",
+      "modeli-10.png"
+    ],
+    "10-mcp.md": [
+      "mcp-01.png",
+      "mcp-02.png"
+    ],
+    "README.md": [
+      "start-01.png",
+      "start-02.png",
+      "start-03.png",
+      "start-04.png",
+      "start-05.png",
+      "start-06.png",
+      "start-07.png"
+    ]
+  },
+  "sidebar_has_0_7_0": true,
+  "top_tab_count": 12,
+  "top_tabs_match": {
+    "Расчёты": true,
+    "Диаграммы": true,
+    "Затвердевание": true,
+    "Энергии": true,
+    "Свойства": true,
+    "Кинетика": true,
+    "Проекты и данные": true,
+    "Модели": true,
+    "Настройки": true
+  },
+  "models_subtabs_match": {
+    "TTT/CCT": true,
+    "TTP M(C,N)": true,
+    "Ползучесть": true,
+    "Кривая течения": true,
+    "Отпуск": true,
+    "Реаустенитизация": true,
+    "SFE, укрупнение и усталость": true
+  },
+  "nested_expanders": {
+    "Прочность Ti (dTiStrength)": true,
+    "Прочность γ′/γ″ (dHTSol-overload)": true
+  },
+  "mcp_config_has_server": true,
+  "mcp_config_neutral_path": true,
+  "mcp_server_path_line": "\"D:\\\\Pets\\\\ThermoGar\\\\app\\\\thermogar_mcp_server.py\"",
+  "no_keyerror": false,
+  "no_traceback": false,
+  "exception_count": 0,
+  "ok": true
+}
