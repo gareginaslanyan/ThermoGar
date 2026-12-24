@@ -501,3 +501,8 @@ MCP реализован (30-Д): app/thermogar_mcp_server.py, 9 read-only ин�
 ### 24.12.2026 — владелец: текст подсказки 32-Б — «да»; запуск UAC-смоука
 
 Владелец утвердил текст «Состав пуст — задайте добавки…» (st.info пустого старта jm_ni, 32-Б) — «да». Мастер запустил packaging\smoke_installed.ps1 –InstallerPath dist\ThermoGar-0.7.0-win64.exe в фоне (лог C:\Users\gareg\AppData\Local\Temp\smoke_after32b.log), скрипт запрашивает UAC — владелец подтверждает. test_ui_h после 32-Б всё ещё идёт (~100 мин CPU); лог C:\Users\gareg\AppData\Local\Temp\test_ui_h_after32b.txt.
+
+### 24.12.2026 20:17 — test_ui_h после 32-Б завершён; смоук идёт (шаг 8)
+
+test_ui_h.py (все 26 тестов, без фильтра): **26 passed in 7212.56 s (2:00:12)** — зелёный, но 4,8× нормы 0.6.0 (21:59 notslow + 3:06 slow). Процесс жёг 1 ядро всё время; причина медленности не установлена (кандидат — смена базы по умолчанию на jm_ni с 30-Е). Принято как зелёный; разбор медленности — после выпуска (прогнать с --durations).
+Смоук (запуск мастера, UAC владельца): step 1 install PASS 46,6 с; step 2 files/shortcut/registry PASS, version 0.7.0; step 3 launcher PASS; step 4 healthcheck HEALTHY 546,6 с; step 5 UI 200 + script-health-check 200 PASS; step 6 stop PASS (порты свободны); step 7 uninstall PASS (LOCALAPPDATA сохранён). Идёт шаг 8 (upgrade same version). Ждём.
