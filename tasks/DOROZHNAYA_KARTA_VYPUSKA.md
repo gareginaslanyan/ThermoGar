@@ -497,3 +497,7 @@ MCP реализован (30-Д): app/thermogar_mcp_server.py, 9 read-only ин�
 - Доказано: clean_install_check.json — HEALTHY, stop STOPPED, launcher rc 0; установщик dist\ThermoGar-0.7.0-win64.exe = 158 395 589 Б, sha256 979F9200732B7D1C3DD8598A7E3306556F4BA0575F38740790D791E090F07411 (сверено мастером). Тесты мастера: version 190 + ui_databases_jm 11 (182 subtests) = 201 passed; в отчёте ещё test_wave21_m 23 (655 с), test_wave15_z 15, test_precipitation_grid 32.
 - НЕ завершён: test_ui_h (прерван ~120 мин против нормы 22 мин). Мастер перезапустил его в фоне в main (лог C:\Users\gareg\AppData\Local\Temp\test_ui_h_after32b.txt).
 - Осталось владельцу: UAC-смоук — `.\\packaging\\smoke_installed.ps1 -InstallerPath D:\\Pets\\ThermoGar\\dist\\ThermoGar-0.7.0-win64.exe` (нужен админ). Потом выпуск и BL-81.
+
+### 24.12.2026 — владелец: текст подсказки 32-Б — «да»; запуск UAC-смоука
+
+Владелец утвердил текст «Состав пуст — задайте добавки…» (st.info пустого старта jm_ni, 32-Б) — «да». Мастер запустил packaging\smoke_installed.ps1 –InstallerPath dist\ThermoGar-0.7.0-win64.exe в фоне (лог C:\Users\gareg\AppData\Local\Temp\smoke_after32b.log), скрипт запрашивает UAC — владелец подтверждает. test_ui_h после 32-Б всё ещё идёт (~100 мин CPU); лог C:\Users\gareg\AppData\Local\Temp\test_ui_h_after32b.txt.
