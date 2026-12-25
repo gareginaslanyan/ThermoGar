@@ -544,3 +544,12 @@ dist\smoke-20261224T214824Z.json: overall PASS, uac_prompts 1, installer dist\Th
 
 26 passed in 6655.42 s (1:50:55). Медленные ВСЕ равномерно: 278–607 с на тест (топ: test_project_export_is_portable_and_imports_back 606.54; test_library_export_and_import_round_trip 588.17; test_batch_calculates_three_databases_and_exports_excel 347.54; …; setup 0.06 с). Каждый тест зовёт app() → AppTest.from_file(...).run() полностью, т.е. один прогон приложения ~4–5 мин против ~55 с в норме 0.6.0 (24 теста за 21:59). Одного виноватого теста нет. Причина не доказана; гипотеза — после 30-Е дефолтная база jm_ni утяжелила старт AppTest. Не ворота; 26 passed. Лог: C:\Users\gareg\AppData\Local\Temp\test_ui_h_durations.txt.
 ФИНАЛЬНЫЙ ВЫПУСК: тег v0.7.0 перенесён на фактический финальный main (включает BL-81, 35-П, записи о смоуке); установщик 4BE28443…C669E (158 407 641 Б) собран из 35-П (e93f16c3). Смоук финального установщика OVERALL PASS (smoke-20261224T214824Z.json).
+
+### 36-Х влита (25.12.2026, main `22bf46e6`, fast-forward) — hotfix 0.7.0
+
+- Корень медленного старта: раздел «Базы» (catalog.overview → _overview_for_root) разбирал все 14 TDB через pycalphad.Database.from_file без кэша только ради числа фаз — ~276 с из 335 (82 %); Ni 65 с, Co 46, Fe 34, ss 30. Правка: считать канонические PHASE-объявления по тексту. AppTest первый прогон 335 → 67,6 с; test_ui_h 1:50:55 → 30:29 (26 passed). test_database_catalog 14 OK (числа фаз те же), test_version 190, у мастера version+catalog 204 passed.
+- Tauri: PORT_WAIT_SECONDS 260 → 1260 (launcher 1200 + запас); пока запуск — заставка index.html, потом переход на приложение; error.html только после 1260 с.
+- Мастер проверил на ПРАВИЛЬНОМ stage (w36x, с фиксом): smoke_window HEALTHY 175 с (у исполнителя 166,4), окно есть; UIA после загрузки — «ThermoGar 0.7.0…», «ко всем девяти», «Элементов: 23 · Фаз: 56», «не запустился» нет. Тёплый повторный запуск — 33 с до HEALTHY.
+- ВАЖНО (дефект гейта): smoke_window.ps1 проверяет только «окно существует» — НЕ содержимое. Мой первый прогон с -InstallRoot '.\dist\stage' ушёл в ОСНОВНОЕ дерево (в main лежит старый stage от 12-07 без фикса) → PASS при error.html на 428 с; снимок показал «не запустился». Нужно добавить UIA-проверку текста окна (есть 0.7.0, нет «не запустился») — отдельная правка.
+- Установщик 0.7.0: 158 392 051 Б, sha256 9A7F06CBD8E923F81542166CEA41FA770133C71B73F2BA0F5985FB532B03B9F7 (до 4BE28443…C669E). Старый stage в main dist\stage (12-07) — убрать/обновить.
+- w36x и ветка wave36-hotfix удалены.
