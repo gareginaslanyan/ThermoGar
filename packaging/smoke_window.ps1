@@ -13,10 +13,14 @@
     1. start ThermoGar.exe from an unrelated working directory
     2. poll healthcheck.py --json until HEALTHY, measuring seconds
     3. verify the ThermoGar window exists (a real window handle)
-    4. capture a screenshot of the window for the owner/master
+    4. verify the window really shows the app: UI Automation text of the
+       WebView2 window must contain the app UI (version / sidebar heading)
+       and must not contain the error.html text «не запустился»
+    5. capture a screenshot of the window for the owner/master
 
-  PASS requires the window to exist while the app is HEALTHY. If the shell
-  gives up and shows error.html (the 36-X incident), the healthcheck still
+  PASS requires the window to exist and to show the app while HEALTHY. A
+  window handle alone is not enough: if the shell gives up and shows
+  error.html (the 36-X incident), the healthcheck still
   turns HEALTHY later, but the run fails on the window check: the window shows
   "не запустился" instead of the app, and the screenshot proves it.
 
@@ -48,7 +52,9 @@ $InstallRoot = [IO.Path]::GetFullPath($InstallRoot).TrimEnd('\')
 $exe = Join-Path $InstallRoot 'ThermoGar.exe'
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "SHELL_MISSING: $exe" }
 
-if (-not $ScreenshotPath) { $ScreenshotPath = Join-Path $InstallRoot 'window-screenshot.png' }
+# Default to a writable place: an installed copy lives under Program Files,
+# where a non-elevated run cannot write a PNG or the report.
+if (-not $ScreenshotPath) { $ScreenshotPath = Join-Path ([IO.Path]::GetTempPath()) 'thermogar-window-screenshot.png' }
 
 function Wait-ForCondition {
     param([scriptblock]$Condition, [int]$Timeout, [double]$Interval = 0.5)
@@ -150,22 +156,60 @@ try {
     }
     Add-Result 3 'window exists' ([bool]$found) $(if ($found) { "hwnd=$($window.MainWindowHandle) title='$($window.MainWindowTitle)'" } else { 'no ThermoGar window handle' })
 
-    # --- 4. screenshot (best-effort, not a gate) ----------------------------
+    # --- 4. window shows the app (UIA content, gate) -------------------------
+    # A window handle alone is not proof: in the 36-X incident the shell showed
+    # error.html in a real window and the old check still passed. Read the
+    # accessibility tree of the WebView2 window: it must contain the app UI
+    # (version / sidebar heading) and must not say «не запустился».
+    $uiaOk = $false
+    $uiaDetail = 'no window'
+    if ($found) {
+        try {
+            Add-Type -AssemblyName UIAutomationClient
+            Add-Type -AssemblyName UIAutomationTypes
+            $uiaDeadline = (Get-Date).AddSeconds(90)
+            $names = @()
+            while ((Get-Date) -lt $uiaDeadline) {
+                $names = @()
+                try {
+                    $element = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$window.MainWindowHandle)
+                    $nodes = $element.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+                    $limit = [Math]::Min($nodes.Count, 800)
+                    for ($i = 0; $i -lt $limit; $i++) {
+                        $name = $nodes.Item($i).Current.Name
+                        if ($name) { $names += [string]$name }
+                    }
+                } catch { $names = @() }
+                $text = $names -join ' | '
+                $isError = $text -match 'не запустился'
+                $isApp = ($text -match '0\.7\.0') -or ($text -match 'Настройки расчётных разделов')
+                if ($isApp -and -not $isError) { $uiaOk = $true; break }
+                Start-Sleep -Milliseconds 500
+            }
+            $sample = (@($names) | Select-Object -First 5) -join ' ; '
+            $uiaDetail = "names=$($names.Count) sample=$sample"
+        } catch {
+            $uiaDetail = "UIA failed: $($_.Exception.Message)"
+        }
+    }
+    Add-Result 4 'window shows app (UIA)' $uiaOk $uiaDetail
+
+    # --- 5. screenshot (best-effort, not a gate) ----------------------------
     # A pixel capture of a WebView2 window is unreliable (PrintWindow may return
     # black), so this step never fails the run: it only records whether a PNG
-    # was produced. The real gate is steps 1-3 (shell -> HEALTHY -> window).
+    # was produced. The real gate is steps 1-4 (shell -> HEALTHY -> window -> app).
     if ($found) {
         try {
             & (Join-Path $PSScriptRoot 'capture_window.ps1') -ProcessId $window.Id -OutputPath $ScreenshotPath
             $captured = Test-Path -LiteralPath $ScreenshotPath
-            Add-Result 4 'screenshot (best-effort)' $true $(if ($captured) { $ScreenshotPath } else { 'no PNG produced (WebView2), gate unaffected' })
+            Add-Result 5 'screenshot (best-effort)' $true $(if ($captured) { $ScreenshotPath } else { 'no PNG produced (WebView2), gate unaffected' })
         }
         catch {
-            Add-Result 4 'screenshot (best-effort)' $true "unavailable: $($_.Exception.Message); gate unaffected"
+            Add-Result 5 'screenshot (best-effort)' $true "unavailable: $($_.Exception.Message); gate unaffected"
         }
     }
     else {
-        Add-Result 4 'screenshot (best-effort)' $true 'skipped: no window'
+        Add-Result 5 'screenshot (best-effort)' $true 'skipped: no window'
     }
 }
 catch {
@@ -194,7 +238,14 @@ $report = [ordered]@{
     steps         = $results
 }
 $reportJson = Join-Path $InstallRoot 'window-smoke.json'
-[IO.File]::WriteAllText($reportJson, ($report | ConvertTo-Json -Depth 6), [Text.UTF8Encoding]::new($false))
+$reportText = $report | ConvertTo-Json -Depth 6
+try {
+    [IO.File]::WriteAllText($reportJson, $reportText, [Text.UTF8Encoding]::new($false))
+}
+catch {
+    $reportJson = Join-Path ([IO.Path]::GetTempPath()) ("window-smoke-{0}.json" -f [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ'))
+    [IO.File]::WriteAllText($reportJson, $reportText, [Text.UTF8Encoding]::new($false))
+}
 Write-Host ''
 Write-Host ("OVERALL: {0}" -f $report.overall)
 Write-Host "report: $reportJson"

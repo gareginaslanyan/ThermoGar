@@ -553,3 +553,9 @@ dist\smoke-20261224T214824Z.json: overall PASS, uac_prompts 1, installer dist\Th
 - ВАЖНО (дефект гейта): smoke_window.ps1 проверяет только «окно существует» — НЕ содержимое. Мой первый прогон с -InstallRoot '.\dist\stage' ушёл в ОСНОВНОЕ дерево (в main лежит старый stage от 12-07 без фикса) → PASS при error.html на 428 с; снимок показал «не запустился». Нужно добавить UIA-проверку текста окна (есть 0.7.0, нет «не запустился») — отдельная правка.
 - Установщик 0.7.0: 158 392 051 Б, sha256 9A7F06CBD8E923F81542166CEA41FA770133C71B73F2BA0F5985FB532B03B9F7 (до 4BE28443…C669E). Старый stage в main dist\stage (12-07) — убрать/обновить.
 - w36x и ветка wave36-hotfix удалены.
+
+### 25.12.2026 — мастер сам: гейт smoke_window UIA + переустановка 0.7.0
+
+smoke_window.ps1: добавлен шаг 4 «window shows app (UIA)» — читает дерево UIA WebView2 до 90 с, требует «0.7.0»/«Настройки расчётных разделов» и запрещает «не запустился»; скриншот стал шагом 5. Дефолтные скриншот и отчёт — в Temp (Program Files без прав не пишется; было «Access denied»/GDI+ error). Старый dist\stage (12-07, 793 МБ) удалён.
+Переустановка: запущен dist\ThermoGar-0.7.0-win64.exe /S от админа (UAC владельца), exit 0; установлено с фиксом 36-Х (thermogar_database_catalog._TDB_PHASE_DECLARATION есть; ThermoGar.exe 3 155 968 Б от 10:29).
+Гейт по установленному (C:\Program Files\ThermoGar): PASS — HEALTHY 53 с (первый после установки, тёплый state), окно есть, UIA «ThermoGar 0.7.0…»+«Настройки расчётных разделов» (53,8 с), скриншот/отчёт в Temp; повторный запуск — HEALTHY 29 с, UIA 11 имён, PASS; отчёт C:\Users\gareg\AppData\Local\Temp\window-smoke-20261225T121105Z.json.
