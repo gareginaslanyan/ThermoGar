@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -25,6 +26,13 @@ from typing import Any, Final, Mapping
 
 CATALOG_RELATIVE_PATH: Final = "configs/databases"
 PASSPORT_SCHEMA: Final = "THERMOGAR-DATABASE-PASSPORT-1"
+
+# Каноническое объявление фазы в TDB: только ``PHASE <ИМЯ> ...`` в верхнем
+# регистре. Тот же разбор, что в ``thermogar_app_common._TDB_PHASE_DECLARATION``
+# и в ``tools/test_ui_databases_jm.py``; число таких объявлений равно числу фаз,
+# которое видит pycalphad (сверено тестами), поэтому обзору «Базы» не нужен
+# полный разбор базы через ``Database.from_file``.
+_TDB_PHASE_DECLARATION = re.compile(r"(?m)^\s*PHASE\s+([A-Z][A-Z0-9_]*)\s")
 
 
 class DatabaseCatalogError(ValueError):
@@ -337,8 +345,6 @@ class DatabaseOverview:
 
 @lru_cache(maxsize=8)
 def _overview_for_root(root: str, state_root: str | None) -> tuple[DatabaseOverview, ...]:
-    from pycalphad import Database
-
     # Слияние вызывается и ради проверки подмены: дубль идентификатора — отказ.
     merged_catalog(root, state_root)
     sources: list[tuple[DatabasePassport, str]] = [
@@ -351,7 +357,11 @@ def _overview_for_root(root: str, state_root: str | None) -> tuple[DatabaseOverv
         )
     result: list[DatabaseOverview] = []
     for passport, base in sources:
-        database = Database.from_file(database_path(passport, base))
+        # 36-Х: полный разбор 14 баз через ``Database.from_file`` стоил ~276 с
+        # (82 % первого прогона) только ради числа фаз; счёт канонических
+        # объявлений ``PHASE`` по тексту даёт то же число за чтение файла.
+        text = database_path(passport, base).read_text(encoding="utf-8")
+        phase_count = len(set(_TDB_PHASE_DECLARATION.findall(text)))
         upstream = str(passport.provenance.get("upstream", "")).strip()
         version = str(passport.provenance.get("version", "")).strip()
         provenance = " ".join(part for part in (upstream, version) if part)
@@ -360,7 +370,7 @@ def _overview_for_root(root: str, state_root: str | None) -> tuple[DatabaseOverv
                 id=passport.id,
                 label=passport.label,
                 elements=len(passport.elements),
-                phases=len(database.phases),
+                phases=phase_count,
                 licenses=tuple(name for name, _relative in passport.licenses),
                 provenance=provenance,
                 excluded_phases=tuple(sorted(passport.excluded_phases)),

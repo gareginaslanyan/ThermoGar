@@ -19,16 +19,18 @@ use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use tauri::{RunEvent, WebviewUrl, WebviewWindowBuilder};
+use tauri::{Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
 
 /// The launcher publishes its settled UI port in run.json, under
 /// %LOCALAPPDATA%\ThermoGar\runtime\. Key names come from RUN_KEYS in
 /// packaging/launcher.pyw and must stay in sync with it.
 const RECORD_RELATIVE: &str = r"ThermoGar\runtime\run.json";
 
-/// The launcher budgets UI_DISCOVERY_SECONDS = 240 s to find and prove the port.
-/// Wait past that so a slow first start is reported by the launcher, not by us.
-const PORT_WAIT_SECONDS: f64 = 260.0;
+/// The launcher budgets UI_DISCOVERY_SECONDS = 1200 s to find and prove the
+/// port (32-Б: поднят с 240 с из-за сна машины). Wait past that so a slow first
+/// start is reported by the launcher, not by us. 36-Х: 260 s was stale — the
+/// shell showed «не запустился» while the core was still loading.
+const PORT_WAIT_SECONDS: f64 = 1260.0;
 
 /// The launcher this shell started, if any. Shared rather than reached through
 /// tauri::State: a State guard borrows the app handle, and holding one across a
@@ -123,22 +125,39 @@ fn wait_for_ui() -> Option<u16> {
     None
 }
 
-fn open_window(handle: &tauri::AppHandle, port: Option<u16>) {
-    let builder = match port {
+/// Open the window on the splash page first. The user sees «запуск идёт»
+/// instead of nothing, and instead of a premature «не запустился».
+fn open_splash(handle: &tauri::AppHandle) {
+    let _ = WebviewWindowBuilder::new(handle, "main", WebviewUrl::App("index.html".into()))
+        .title("ThermoGar")
+        .inner_size(1440.0, 900.0)
+        .min_inner_size(1024.0, 700.0)
+        .center()
+        .build();
+}
+
+/// Replace the splash with the app page once the port is up, or with the error
+/// page once the whole budget has really expired.
+fn show_page(handle: &tauri::AppHandle, port: Option<u16>) {
+    let Some(window) = handle.get_webview_window("main") else {
+        return;
+    };
+    match port {
         Some(p) => {
             let url = format!("http://127.0.0.1:{}/", p);
-            WebviewWindowBuilder::new(
-                handle,
-                "main",
-                WebviewUrl::External(url.parse().expect("valid local URL")),
-            )
-            .inner_size(1440.0, 900.0)
-            .min_inner_size(1024.0, 700.0)
+            let _ = window.navigate(url.parse().expect("valid local URL"));
         }
-        None => WebviewWindowBuilder::new(handle, "main", WebviewUrl::App("error.html".into()))
-            .inner_size(760.0, 420.0),
-    };
-    let _ = builder.title("ThermoGar").center().build();
+        None => {
+            // index.html and error.html sit side by side in frontendDist, so the
+            // error page is one join away from whatever asset URL the window is
+            // currently showing.
+            if let Ok(current) = window.url() {
+                if let Ok(target) = current.join("error.html") {
+                    let _ = window.navigate(target);
+                }
+            }
+        }
+    }
 }
 
 fn main() {
@@ -155,6 +174,8 @@ fn main() {
             let slot = Arc::clone(&slot_for_setup);
 
             std::thread::spawn(move || {
+                // Показываем заставку сразу, до ожидания порта.
+                open_splash(&handle);
                 // Attach to a run that is already up; otherwise start one.
                 let port = match read_ui_port() {
                     Some(p) if server_ready(p) => Some(p),
@@ -167,7 +188,7 @@ fn main() {
                         wait_for_ui()
                     }
                 };
-                open_window(&handle, port);
+                show_page(&handle, port);
             });
 
             // Watch the launcher we started. If it goes away on its own -- the

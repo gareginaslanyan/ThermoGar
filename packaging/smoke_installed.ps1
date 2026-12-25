@@ -30,6 +30,13 @@
 .EXAMPLE
   .\packaging\smoke_installed.ps1
   .\packaging\smoke_installed.ps1 -InstallerPath dist\ThermoGar-0.3.0-win64.exe
+
+.NOTES
+  Steps 1-8 prove install, files, health and uninstall. The real user path —
+  the desktop window showing the app (not error.html) — is a separate gate in
+  .\packaging\smoke_window.ps1 (36-Х): launch ThermoGar.exe, wait for HEALTHY,
+  verify the window exists and capture a screenshot. Run both for a full
+  acceptance.
 #>
 [CmdletBinding()]
 param(
