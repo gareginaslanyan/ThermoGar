@@ -7,7 +7,13 @@
   Best-effort window screenshot used by smoke_window.ps1. Uses
   PW_RENDERFULLCONTENT (0x2) so a WebView2/Chromium window renders instead of
   returning a black frame. A screenshot is evidence for the owner/master, not a
-  hard gate: smoke_window.ps1 only requires the PNG to exist.
+  hard gate: smoke_window.ps1 treats this step as non-fatal.
+
+  Notes: System.Drawing on PowerShell 7 is in System.Drawing.Common and, on
+  .NET 8+, in System.Private.Windows.GdiPlus — the C# snippet here only declares
+  the P/Invoke (System.Runtime.InteropServices), and the bitmap work is done in
+  PowerShell so no fragile assembly-reference chain is compiled. WebView2 may
+  still produce a black frame; that is acceptable for a best-effort capture.
 #>
 [CmdletBinding()]
 param(
@@ -23,35 +29,32 @@ $proc = Get-Process -Id $ProcessId -ErrorAction Stop
 $hwnd = $proc.MainWindowHandle
 if ($hwnd -eq 0) { throw "NO_WINDOW_HANDLE for pid $ProcessId" }
 
-# System.Drawing lives in System.Drawing.Common on PowerShell 7 (.NET Core).
-Add-Type -AssemblyName System.Drawing.Common -ErrorAction SilentlyContinue
+Add-Type -AssemblyName System.Drawing.Common -ErrorAction Stop
+
 Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
-using System.Drawing;
-using System.Drawing.Imaging;
 
-public static class WindowCapture {
-    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
-    [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
+public static class WindowNative {
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+    [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
     [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
-
-    public static void Save(IntPtr hWnd, string path) {
-        RECT r;
-        if (!GetWindowRect(hWnd, out r)) throw new InvalidOperationException("GetWindowRect failed");
-        int w = r.Right - r.Left, h = r.Bottom - r.Top;
-        if (w <= 0 || h <= 0) throw new InvalidOperationException("window has no size");
-        using (var bmp = new Bitmap(w, h)) {
-            using (var g = Graphics.FromImage(bmp)) {
-                IntPtr hdc = g.GetHdc();
-                try { PrintWindow(hWnd, hdc, 0x2); }
-                finally { g.ReleaseHdc(hdc); }
-            }
-            bmp.Save(path, ImageFormat.Png);
-        }
-    }
 }
-'@ -ReferencedAssemblies @('System.Drawing.Common', 'System.Drawing.Primitives')
+'@
 
-[WindowCapture]::Save([IntPtr]$hwnd, $OutputPath)
+$rect = New-Object WindowNative+RECT
+if (-not [WindowNative]::GetWindowRect([IntPtr]$hwnd, [ref]$rect)) { throw 'GetWindowRect failed' }
+$w = $rect.Right - $rect.Left
+$h = $rect.Bottom - $rect.Top
+if ($w -le 0 -or $h -le 0) { throw 'window has no size' }
+
+$bmp = New-Object System.Drawing.Bitmap ($w), ($h)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$hdc = $g.GetHdc()
+try { [WindowNative]::PrintWindow([IntPtr]$hwnd, $hdc, 2) | Out-Null }
+finally { $g.ReleaseHdc($hdc) }
+$g.Dispose()
+$bmp.Save($OutputPath, [System.Drawing.Imaging.ImageFormat]::Png)
+$bmp.Dispose()
+
 Write-Host "screenshot: $OutputPath"
